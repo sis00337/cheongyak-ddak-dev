@@ -654,9 +654,37 @@
     return bits.join(' · ');
   }
 
+  /* 청약홈은 어떤 방법으로 로그인해도 서버가 첫 화면(selectMainView)으로 보낸다.
+     로그인 화면의 이동 주소(nextUrl)가 코드에 고정돼 있어 외부에서 바꿀 수 없으므로,
+     로그인 창을 이름 붙인 창(AH_WIN)으로 열고 로그인이 끝나면 같은 창을 신청 화면으로 보낸다.
+     로그인 세션(쿠키)은 브라우저 전체에서 공유되므로 이후 신청 화면은 로그인된 상태로 열린다. */
+  var AH = 'https://www.applyhome.co.kr';
+  var AH_LOGIN = AH + '/co/coz/selectComplexLoginView.do';
+  var AH_WIN = 'cheongyak-applyhome';
+  var PENDING_KEY = 'cheongyakddak:apply';
+  var PENDING_TTL = 30 * 60 * 1000;
+  var ahWindow = null;
+  var pendingApply = null;
+
+  function applyRoute(L) {
+    var se = L.houseSecd || '';
+    var apt = AH + '/ap/aph/reqst/selectSubscrtReqstAptMainView.do';
+    if (se === '02') return { url: AH + '/ap/apb/reqst/selectSubscrtReqstUOMainView.do',
+      menu: '청약신청 › 오피스텔/생활숙박시설/도시형/민간임대 › 청약신청' };
+    if (se === '03') return { url: AH + '/ap/apc/reqst/selectSubscrtReqstPRMainView.do',
+      menu: '청약신청 › 공공지원민간임대 › 청약신청' };
+    if (se === '04') return { url: apt, menu: 'APT 청약신청 › APT 무순위 탭' };
+    if (se === '06') return { url: apt, menu: 'APT 청약신청 › APT 불법행위 재공급 탭' };
+    if (se === '11') return { url: apt, menu: 'APT 청약신청 › APT 임의공급 탭' };
+    if (se === '01' || L.category === 'apt') return { url: apt,
+      menu: 'APT 청약신청 › 오늘 접수 중인 탭(APT 특별공급 또는 APT 1순위·2순위)' };
+    return null;
+  }
+
   /* 카드·드로어의 버튼 하나만 상태에 따라 바뀐다: 신청 → 공고 보기(마감·미달) */
   function applyMeta(L, st, ok) {
-    var applyUrl = L.applyUrl || '';
+    var route = applyRoute(L);
+    var applyUrl = L.applyUrl || (route ? route.url : '');
     var detailUrl = L.detailUrl || L.applyhomeUrl || '';
     var path = L.applyPath || '청약홈 청약신청';
     if (!L.verified || L.eligibilityStatus === 'needs_review') {
@@ -664,8 +692,8 @@
         url: detailUrl, path: path, tone: 'wait', note: '신청 자격과 접수 시간을 공고문에서 확인해 주세요.' };
     }
     if (ok && st.key === 'open' && applyUrl) {
-      return { kind: 'apply', label: '청약홈에서 신청하기', short: '청약홈에서 신청 →',
-        url: applyUrl, path: path, tone: 'go', note: applyNote(L, st) };
+      return { kind: 'apply', label: '청약홈 로그인하고 신청하기', short: '청약홈에서 신청 →',
+        url: AH_LOGIN, applyUrl: applyUrl, path: path, tone: 'go', note: applyNote(L, st) };
     }
     if (st.key === 'closed') {
       return { kind: 'closed', label: '접수 마감 · 공고 보기', short: '공고 보기',
@@ -684,10 +712,43 @@
       url: detailUrl, path: path, tone: 'muted', note: applyNote(L, st) };
   }
 
+  function applyStepsHTML(L, st) {
+    var route = applyRoute(L);
+    if (!route || st.key === 'closed') return '';
+    var pending = pendingApply && pendingApply.id === L.id;
+    var code = L.houseManageNo || '';
+    return '<div class="apply-steps' + (pending ? ' is-step2' : '') + '" id="applySteps">' +
+      '<p class="apply-steps-title">청약홈에서 이 공고로 바로 이어가기</p>' +
+      '<ol>' +
+        '<li class="as-step as-login"><span class="as-num">1</span><div>' +
+          '<button type="button" class="as-btn" data-ah-login="' + esc(L.id) + '">청약홈 로그인 창 열기</button>' +
+          '<p class="as-hint">로그인하면 청약홈은 항상 첫 화면으로 가요. 이 창은 그대로 두세요.</p>' +
+        '</div></li>' +
+        '<li class="as-step as-open"><span class="as-num">2</span><div>' +
+          '<button type="button" class="as-btn as-btn--go" data-ah-open="' + esc(L.id) + '">로그인했어요 · 신청 화면 열기</button>' +
+          '<p class="as-hint">같은 청약홈 창에 신청 화면이 열려요: <b>' + esc(route.menu) + '</b></p>' +
+        '</div></li>' +
+        '<li class="as-step"><span class="as-num">3</span><div>' +
+          '<p class="as-text">주택 목록에서 <b>' + esc(L.name) + '</b>을(를) 고르세요.</p>' +
+          (code ? '<button type="button" class="as-copy" data-ah-copy="' + esc(L.name) + '">공고명 복사</button>' +
+            '<span class="as-code">주택관리번호 ' + esc(code) + '</span>' : '') +
+        '</div></li>' +
+      '</ol>' +
+    '</div>';
+  }
+
   function applyBoxHTML(e) {
     var L = e.l, st = e.status;
     var cta = applyMeta(L, st, e.ok);
     var alt = [];
+    if (cta.kind === 'apply') {
+      return '<section class="d-sec d-apply">' +
+        (cta.note ? '<p class="apply-note">' + esc(cta.note) + '</p>' : '') +
+        applyStepsHTML(L, st) +
+        '<div class="apply-alt"><a class="d-link" href="' + esc(L.detailUrl || '') + '" target="_blank" rel="noopener">청약홈 공고 상세 ↗</a></div>' +
+        '<p class="apply-fine">신청·전자서명은 청약홈에서 본인 인증(공동인증서·금융인증서) 후 직접 해야 해요. 이 앱은 신청을 대신하지 않아요.</p>' +
+      '</section>';
+    }
     if (L.applyUrl && L.applyUrl !== cta.url) {
       alt.push('<a class="d-link" href="' + esc(L.applyUrl) + '" target="_blank" rel="noopener">' +
         esc(L.applyPath || '청약신청 화면') + ' ↗</a>');
@@ -699,6 +760,7 @@
       '</a>' +
       (cta.note ? '<p class="apply-note">' + esc(cta.note) + '</p>' : '') +
       (alt.length ? '<div class="apply-alt">' + alt.join('') + '</div>' : '') +
+      (st.key === 'open' ? applyStepsHTML(L, st) : '') +
       '<p class="apply-fine">신청·전자서명은 청약홈에서 본인 인증(공동인증서·금융인증서) 후 직접 해야 해요. 이 앱은 신청을 대신하지 않아요.</p>' +
     '</section>';
   }
@@ -737,7 +799,7 @@
     var announce = L.winnersDate ? '발표 <b>' + mdw(L.winnersDate) + '</b>' : '발표일 미정';
     var cta = applyMeta(L, st, e.ok);
     var applyRow = cta.kind === 'apply'
-      ? '<a class="card-apply" data-apply href="' + esc(cta.url) + '" target="_blank" rel="noopener"' +
+      ? '<a class="card-apply" data-apply data-ah-login="' + esc(L.id) + '" href="' + esc(cta.url) + '" target="' + AH_WIN + '"' +
         ' aria-label="' + esc(L.name) + ' — 청약홈에서 신청">청약홈에서 신청하기 <b>→</b></a>'
       : '';
 
@@ -1068,8 +1130,10 @@
         '<button type="button" class="btn-secondary" id="drawerFav" aria-pressed="' + isFav + '">' +
           (isFav ? '관심 담김 ✓' : '관심 담기') + '</button>' +
         '<button type="button" class="btn-secondary" id="drawerCal" aria-label="캘린더에 추가">캘린더</button>' +
-        '<a class="btn-primary" href="' + esc(applyMeta(L, st, e.ok).url) + '" target="_blank" rel="noopener">' +
-          esc(applyMeta(L, st, e.ok).short) + '</a>' +
+        (applyMeta(L, st, e.ok).kind === 'apply'
+          ? '<button type="button" class="btn-primary" data-ah-login="' + esc(L.id) + '">청약홈 로그인 →</button>'
+          : '<a class="btn-primary" href="' + esc(applyMeta(L, st, e.ok).url) + '" target="_blank" rel="noopener">' +
+            esc(applyMeta(L, st, e.ok).short) + '</a>') +
       '</div>';
   }
 
@@ -1098,6 +1162,75 @@
     $('#backdrop').hidden = true;
     document.body.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  /* ───────────────────────── 청약홈 이어서 신청 ───────────────────────── */
+  function savePending() {
+    try {
+      if (pendingApply) localStorage.setItem(PENDING_KEY, JSON.stringify(pendingApply));
+      else localStorage.removeItem(PENDING_KEY);
+    } catch (e) { /* 저장 실패는 무시 */ }
+  }
+  function loadPending() {
+    try {
+      var p = JSON.parse(localStorage.getItem(PENDING_KEY) || 'null');
+      if (p && p.id && Date.now() - p.at < PENDING_TTL && byId(p.id)) return p;
+    } catch (e) { /* 무시 */ }
+    return null;
+  }
+
+  /* 청약홈 창을 연다. 같은 이름의 창이 있으면 재사용한다.
+     opener를 끊으면 로그인 뒤 같은 창을 신청 화면으로 보낼 수 없어서(브라우저가 막음) 그대로 둔다. */
+  function openApplyhome(url) {
+    var w = null;
+    try { w = window.open(url, AH_WIN); } catch (e) { w = null; }
+    if (w) {
+      ahWindow = w;
+      try { w.focus(); } catch (e) { /* 무시 */ }
+    }
+    return w;
+  }
+
+  function markStep2() {
+    var box = $('#applySteps');
+    if (box && box.classList) box.classList.add('is-step2');
+  }
+
+  function startApply(id) {
+    var L = byId(id);
+    if (!L) return;
+    pendingApply = { id: id, at: Date.now() };
+    savePending();
+    var w = openApplyhome(AH_LOGIN);
+    if ($('#drawer').getAttribute('data-id') !== id) openDrawer(id);
+    markStep2();
+    toast(w ? '청약홈에서 로그인한 뒤 이 화면의 2단계를 눌러 주세요' : '팝업이 막혔어요. 브라우저에서 팝업을 허용해 주세요');
+  }
+
+  function continueApply(id) {
+    var L = byId(id);
+    var route = L && applyRoute(L);
+    if (!route) return;
+    var url = L.applyUrl || route.url;
+    var w = null;
+    if (ahWindow && !ahWindow.closed) {
+      try { ahWindow.location.href = url; ahWindow.focus(); w = ahWindow; } catch (e) { w = null; }
+    }
+    if (!w) w = openApplyhome(url);
+    pendingApply = null;
+    savePending();
+    toast(w ? '청약홈 신청 화면에서 ' + L.name + '을(를) 고르세요' : '팝업이 막혔어요. 브라우저에서 팝업을 허용해 주세요');
+  }
+
+  function copyText(text) {
+    var done = function () { toast('공고명을 복사했어요'); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { toast(text); });
+        return;
+      }
+    } catch (e) { /* 아래로 */ }
+    toast(text);
   }
 
   /* ───────────────────────── 관심 ───────────────────────── */
@@ -1172,6 +1305,18 @@
   /* ───────────────────────── 이벤트 ───────────────────────── */
   function bind() {
     document.addEventListener('click', function (ev) {
+      var ahLogin = ev.target.closest('[data-ah-login]');
+      if (ahLogin) {
+        if (ev.preventDefault) ev.preventDefault();
+        if (ev.stopPropagation) ev.stopPropagation();
+        startApply(ahLogin.getAttribute('data-ah-login'));
+        return;
+      }
+      var ahOpen = ev.target.closest('[data-ah-open]');
+      if (ahOpen) { continueApply(ahOpen.getAttribute('data-ah-open')); return; }
+      var ahCopy = ev.target.closest('[data-ah-copy]');
+      if (ahCopy) { copyText(ahCopy.getAttribute('data-ah-copy')); return; }
+
       /* 청약홈 링크는 새 창으로 열고, 카드 상세(드로어)는 열지 않는다 */
       if (ev.target.closest('[data-apply]')) return;
 
@@ -1359,6 +1504,16 @@
     bind();
     loadSyncStatus();
     registerServiceWorker();
+    resumePending();
+  }
+
+  /* 청약딱 탭이 새로 고쳐졌어도 고르던 공고와 2단계로 돌아온다. */
+  function resumePending() {
+    pendingApply = loadPending();
+    if (!pendingApply) { savePending(); return; }
+    openDrawer(pendingApply.id);
+    markStep2();
+    toast('청약홈 로그인을 마쳤다면 2단계를 눌러 주세요');
   }
 
   /* 오프라인에서도 마지막으로 본 공고를 열 수 있게 한다. 웹 푸시의 전제이기도 하다. */

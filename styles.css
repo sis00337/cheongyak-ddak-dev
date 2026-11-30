@@ -1188,6 +1188,45 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
   font-feature-settings: "tnum" on;
 }
 .apply-alt { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+
+/* 청약홈 로그인 → 신청 화면 → 공고 선택 3단계 */
+.apply-steps {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: var(--r-md);
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-line);
+}
+.apply-steps-title { font-size: 13px; font-weight: 800; color: var(--blue-deep); margin-bottom: 10px; }
+.apply-steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.as-step { display: flex; gap: 10px; align-items: flex-start; }
+.as-step > div { flex: 1; min-width: 0; }
+.as-num {
+  flex: none; width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 12px; font-weight: 800; color: #fff; background: var(--blue);
+}
+.as-btn {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 14px; font-weight: 800;
+  color: var(--blue-deep); background: #fff;
+  border: 1px solid var(--blue-line);
+}
+.as-btn--go { color: #fff; background: var(--blue); border-color: var(--blue); }
+.as-btn:active { transform: scale(.99); }
+.as-hint, .as-text { margin-top: 5px; font-size: 12px; line-height: 1.5; color: var(--ink-2); word-break: keep-all; }
+.as-text { margin-top: 2px; font-size: 13px; color: var(--ink); }
+.as-copy {
+  margin-top: 6px; padding: 6px 10px; border-radius: 9px;
+  font-size: 12px; font-weight: 700; color: var(--blue-deep);
+  background: #fff; border: 1px solid var(--blue-line);
+}
+.as-code { margin-left: 8px; font-size: 11px; color: var(--ink-3); font-feature-settings: "tnum" on; }
+/* 로그인 창을 연 뒤에는 2단계를 강조한다 */
+.apply-steps.is-step2 .as-login { opacity: .6; }
+.apply-steps.is-step2 .as-open .as-btn--go { box-shadow: 0 0 0 3px rgba(49, 130, 246, .3), 0 8px 20px rgba(49, 130, 246, .28); }
 .apply-fine {
   margin-top: 11px;
   font-size: 11px; line-height: 1.55; color: var(--ink-4);
