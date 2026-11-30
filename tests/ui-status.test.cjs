@@ -162,3 +162,21 @@ test('partial input names only the conditions still to enter', async () => {
   assert.match(html, /부합: 주택 수 · 거주지 · 예치금/);
   assert.equal(nodes.get('#eligibleCount').textContent, 1);
 });
+
+test('interest regions narrow or reorder the list', async () => {
+  const two = [
+    { ...original.listings[0], id: 'g-1', name: '경기 공고', region: '경기', applyEnd: '2026-11-30' },
+    { ...original.listings[0], id: 's-1', name: '서울 공고', region: '서울', applyEnd: '2026-12-20' }
+  ];
+  const only = await render({ status: 'not_configured' }, {}, two, { interestRegions: ['서울', '없는곳'], regionMode: 'only' });
+  assert.equal(only.nodes.get('#eligibleCount').textContent, 1);
+  assert.match(only.nodes.get('#cards').innerHTML, /서울 공고/);
+  assert.doesNotMatch(only.nodes.get('#cards').innerHTML, /경기 공고/);
+  assert.match(only.nodes.get('#regionPref').innerHTML, /rp-chip">서울</);
+  assert.doesNotMatch(only.nodes.get('#regionPref').innerHTML, /없는곳/);
+
+  const first = await render({ status: 'not_configured' }, {}, two, { interestRegions: ['서울'], regionMode: 'first' });
+  const html = first.nodes.get('#cards').innerHTML;
+  assert.equal(first.nodes.get('#eligibleCount').textContent, 2);
+  assert.ok(html.indexOf('서울 공고') < html.indexOf('경기 공고'));
+});
