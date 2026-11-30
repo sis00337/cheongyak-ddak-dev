@@ -222,8 +222,11 @@
     marriage: '',
     filter: 'all',
     sort: 'deadline',
-    favs: []
+    favs: [],
+    interestRegions: [],    /* 관심 지역(시도). 비어 있으면 전국 */
+    regionMode: 'only'      /* only: 관심 지역만 · first: 관심 지역 먼저 */
   };
+  var regionPanelOpen = false;
 
   var LISTINGS = [];
   var META = {};
@@ -318,7 +321,9 @@
         householder: state.householder,
         age: state.age,
         marriage: state.marriage,
-        favs: state.favs
+        favs: state.favs,
+        interestRegions: state.interestRegions,
+        regionMode: state.regionMode
       }));
     } catch (e) { /* 저장 실패는 무시 */ }
   }
@@ -346,6 +351,10 @@
       if (Number.isInteger(s.age) && s.age >= 0 && s.age <= 120) state.age = s.age;
       if (MARRIAGE.some(function (o) { return o.v === s.marriage; })) state.marriage = s.marriage;
       if (Array.isArray(s.favs)) state.favs = s.favs.slice(0, 20);
+      if (Array.isArray(s.interestRegions)) {
+        state.interestRegions = E.regions.filter(function (r) { return s.interestRegions.indexOf(r) !== -1; });
+      }
+      if (s.regionMode === 'only' || s.regionMode === 'first') state.regionMode = s.regionMode;
     } catch (e) { /* 무시 */ }
   }
 
@@ -431,17 +440,73 @@
       (state.marriage ? '<span class="mini-chip">' + esc(state.marriage) + '</span>' : '');
   }
 
+  /* ───────────────────────── 관심 지역 ───────────────────────── */
+  function inInterest(L) {
+    return state.interestRegions.indexOf(L.region) !== -1;
+  }
+  /* 관심 지역만 보기일 때는 개수와 목록 모두 관심 지역 안에서 센다. */
+  function scoped() {
+    if (!state.interestRegions.length || state.regionMode !== 'only') return evalCache;
+    return evalCache.filter(function (e) { return inInterest(e.l); });
+  }
+  function regionCounts() {
+    var out = {};
+    LISTINGS.forEach(function (L) { out[L.region] = (out[L.region] || 0) + 1; });
+    return out;
+  }
+  function renderRegionPref() {
+    var host = $('#regionPref');
+    if (!host) return;
+    var sel = state.interestRegions;
+    var rc = regionCounts();
+    var inCount = LISTINGS.filter(inInterest).length;
+    var summary = sel.length
+      ? sel.map(function (r) { return '<span class="rp-chip">' + esc(r) + '</span>'; }).join('') +
+        '<span class="rp-count">' + inCount + '건</span>'
+      : '<span class="rp-empty">전국 공고를 모두 보고 있어요</span>';
+    var html =
+      '<div class="rp-row">' +
+        '<span class="rp-label">관심 지역</span>' +
+        '<div class="rp-summary">' + summary + '</div>' +
+        '<button type="button" class="rp-toggle" data-region-panel aria-expanded="' + regionPanelOpen + '" aria-controls="regionPanel">' +
+          (regionPanelOpen ? '닫기' : (sel.length ? '바꾸기' : '설정')) + '</button>' +
+      '</div>';
+    if (regionPanelOpen) {
+      html += '<div class="rp-panel" id="regionPanel">' +
+        '<p class="rp-help">보고 싶은 시도를 여러 개 고를 수 있어요. 이 브라우저에 저장돼요.</p>' +
+        '<div class="rp-grid" role="group" aria-label="관심 지역 선택">' +
+          E.regions.map(function (r) {
+            var n = rc[r] || 0;
+            return '<button type="button" class="rp-btn" data-interest="' + esc(r) + '" aria-pressed="' + (sel.indexOf(r) !== -1) + '">' +
+              esc(r) + '<span class="rp-n">' + n + '</span></button>';
+          }).join('') +
+        '</div>' +
+        '<div class="rp-foot">' +
+          '<div class="seg seg-2 rp-mode" role="group" aria-label="관심 지역 보기 방식">' +
+            '<button type="button" data-region-mode="only" aria-pressed="' + (state.regionMode === 'only') + '">관심 지역만</button>' +
+            '<button type="button" data-region-mode="first" aria-pressed="' + (state.regionMode === 'first') + '">관심 지역 먼저</button>' +
+          '</div>' +
+          (state.residence && sel.indexOf(state.residence) === -1
+            ? '<button type="button" class="rp-link" data-interest-add="' + esc(state.residence) + '">거주지(' + esc(state.residence) + ') 추가</button>' : '') +
+          (sel.length ? '<button type="button" class="rp-link" data-interest-clear>전체 해제</button>' : '') +
+        '</div>' +
+      '</div>';
+    }
+    host.innerHTML = html;
+  }
+
   /* ───────────────────────── 결과 ───────────────────────── */
   function counts() {
     var ok = 0, open = 0;
-    evalCache.forEach(function (e) {
+    var list = scoped();
+    list.forEach(function (e) {
       if (e.ok) {
         ok++;
         if (e.status.key === 'open' || e.status.key === 'upcoming') open++;
       }
     });
-    var unknown = evalCache.filter(function (e) { return e.unknown; }).length;
-    return { ok: ok, excluded: evalCache.length - ok - unknown, unknown: unknown, open: open, total: evalCache.length };
+    var unknown = list.filter(function (e) { return e.unknown; }).length;
+    return { ok: ok, excluded: list.length - ok - unknown, unknown: unknown, open: open, total: list.length };
   }
 
   function conflictMap() {
@@ -459,7 +524,7 @@
 
   function filterList() {
     var cm = conflictMap();
-    return evalCache.filter(function (e) {
+    return scoped().filter(function (e) {
       if (state.filter === 'eligible') return e.ok;
       if (state.filter === 'excluded') return !e.ok && !e.unknown;
       if (state.filter === 'unknown') return e.unknown;
@@ -473,8 +538,13 @@
   function sortList(rows) {
     var s = state.sort;
     var rank = { open: 0, upcoming: 1, closed: 2, unknown: 3 };
+    var pin = state.interestRegions.length && state.regionMode === 'first';
     return rows.slice().sort(function (a, b) {
       var A = a.e, B = b.e;
+      if (pin) {
+        var ia = inInterest(A.l) ? 0 : 1, ib = inInterest(B.l) ? 0 : 1;
+        if (ia !== ib) return ia - ib;
+      }
       if (s === 'price') {
         var pa = A.l.priceMin, pb = B.l.priceMin;
         if (pa == null && pb == null) return 0;
@@ -712,7 +782,10 @@
     $('#eligibleCount').textContent = filterList().length;
     $('#resultsSub').innerHTML =
       '입력 조건 부합 <b>' + c.ok + '건</b> · 조건 미달 ' + c.excluded + '건 · 자격 확인 필요 ' + c.unknown + '건' +
-      '<br>원문 대조된 공고 ' + evalCache.filter(function (e) { return e.reviewUsable; }).length + '/' + c.total + '건 · 최종 자격은 별도 확인';
+      '<br>원문 대조된 공고 ' + scoped().filter(function (e) { return e.reviewUsable; }).length + '/' + c.total + '건 · 최종 자격은 별도 확인' +
+      (state.interestRegions.length && state.regionMode === 'only' ? ' · 관심 지역 ' + esc(state.interestRegions.join('·')) + '만' : '');
+
+    renderRegionPref();
 
     $('#segFilter').innerHTML = [
       { v: 'all', l: '전체', n: c.total },
@@ -757,13 +830,19 @@
   function maybeFocusEligible() {
     var complete = filledCount() === 4;
     if (complete && !wasComplete && !filterTouched && state.filter === 'all') {
-      var ok = evalCache.filter(function (e) { return e.ok; }).length;
+      var ok = scoped().filter(function (e) { return e.ok; }).length;
       if (ok) state.filter = 'eligible';
     }
     wasComplete = complete;
   }
 
   function emptyHTML() {
+    if (state.filter === 'all' && state.interestRegions.length && state.regionMode === 'only') {
+      return '<div class="empty"><div class="empty-emoji">📍</div>' +
+        '<p class="empty-title">관심 지역에 올라온 공고가 없어요</p>' +
+        '<p class="empty-copy">' + esc(state.interestRegions.join('·')) + ' 공고가 생기면 여기에 보여 드려요.</p>' +
+        '<button type="button" class="empty-btn" data-region-mode="first">다른 지역도 같이 보기</button></div>';
+    }
     if (state.filter === 'all' || state.filter === 'unknown') {
       return '<div class="empty"><p class="empty-title">표시할 공고가 없어요</p><p class="empty-copy">갱신 상태와 청약홈 공고를 확인해 주세요.</p></div>';
     }
@@ -1115,6 +1194,35 @@
       if (dep) {
         setDeposit(Number(dep.getAttribute('data-dep')));
         return;
+      }
+
+      var ib = ev.target.closest('[data-interest]');
+      if (ib) {
+        var r = ib.getAttribute('data-interest');
+        var at = state.interestRegions.indexOf(r);
+        var next = state.interestRegions.slice();
+        if (at === -1) next.push(r); else next.splice(at, 1);
+        state.interestRegions = E.regions.filter(function (x) { return next.indexOf(x) !== -1; });
+        save(); renderResults();
+        return;
+      }
+      var ia = ev.target.closest('[data-interest-add]');
+      if (ia) {
+        var add = ia.getAttribute('data-interest-add');
+        if (state.interestRegions.indexOf(add) === -1) {
+          var withAdd = state.interestRegions.concat([add]);
+          state.interestRegions = E.regions.filter(function (x) { return withAdd.indexOf(x) !== -1; });
+          save(); renderResults();
+        }
+        return;
+      }
+      if (ev.target.closest('[data-interest-clear]')) {
+        state.interestRegions = []; save(); renderResults(); return;
+      }
+      var rm = ev.target.closest('[data-region-mode]');
+      if (rm) { state.regionMode = rm.getAttribute('data-region-mode'); save(); renderResults(); return; }
+      if (ev.target.closest('[data-region-panel]')) {
+        regionPanelOpen = !regionPanelOpen; renderRegionPref(); return;
       }
 
       var fbtn = ev.target.closest('[data-filter]');
