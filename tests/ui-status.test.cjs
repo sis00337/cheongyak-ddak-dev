@@ -180,3 +180,22 @@ test('interest regions narrow or reorder the list', async () => {
   assert.equal(first.nodes.get('#eligibleCount').textContent, 2);
   assert.ok(html.indexOf('서울 공고') < html.indexOf('경기 공고'));
 });
+
+test('open listing drawer guides login then the matching applyhome apply menu', async () => {
+  const listing = { ...original.listings[0], id: 'r-1', name: '무순위 공고', houseSecd: '04', category: 'remndr',
+    houseManageNo: '2026910289', applyStart: '2026-01-01', applyEnd: '2099-12-31' };
+  const view = await render({ status: 'ok' }, {}, [listing]);
+  view.openCard('r-1');
+  const html = view.nodes.get('#drawer').innerHTML;
+  assert.match(html, /data-ah-login="r-1"/);
+  assert.match(html, /data-ah-open="r-1"/);
+  assert.match(html, /APT 무순위 탭/);
+  assert.match(html, /주택관리번호 2026910289/);
+});
+
+test('closed listing drawer has no apply steps', async () => {
+  const listing = { ...original.listings[0], id: 'c-1', houseSecd: '01', applyStart: '2020-01-01', applyEnd: '2020-01-02' };
+  const view = await render({ status: 'ok' }, {}, [listing]);
+  view.openCard('c-1');
+  assert.doesNotMatch(view.nodes.get('#drawer').innerHTML, /data-ah-login/);
+});
