@@ -198,6 +198,10 @@ def normalize(row, category, models):
     }
 
 
+class AllEmptyError(SyncError):
+    pass
+
+
 def collect(client, today):
     listings, seen, scanned = [], {}, {}
     for category, prefix in ENDPOINTS.items():
@@ -219,23 +223,43 @@ def collect(client, today):
                 'cond[HOUSE_MANAGE_NO::EQ]': key[0], 'cond[PBLANC_NO::EQ]': key[1]})
             listings.append(normalize(row, category, models))
     if sum(scanned.values()) == 0:
-        raise SyncError('모든 공식 목록이 비어 있어 기존 데이터를 유지합니다')
+        raise AllEmptyError('모든 공식 목록이 비어 있어 기존 데이터를 유지합니다')
     if len({x['id'] for x in listings}) != len(listings):
         raise SyncError('앱 공고 ID 충돌')
     listings.sort(key=lambda x: (x['applyEnd'] or '9999', x['id']))
     return listings, scanned
 
 
-def run(client, output, status_path, now=None, rules_path=None):
+# 공공데이터 API는 한밤중(한국시간 자정 전후) 등에 일부 목록을 잠깐 0건으로 돌려준다.
+# 바로 실패로 끝내지 않고 잠시 기다렸다가 다시 받아 본다.
+EMPTY_RETRIES = 4
+EMPTY_RETRY_WAIT = 180  # 초
+
+
+def run(client, output, status_path, now=None, rules_path=None, sleep=None):
     now = now or datetime.now(KST)
     stamp = now.isoformat(timespec='seconds')
     previous = read_json(status_path, {})
+    sleep = sleep or time.sleep
     try:
-        listings, scanned = collect(client, now.date().isoformat())
-        # 공공데이터 API가 가끔 특정 목록만 0건으로 돌려준다. 직전에 많던 목록이 통째로 비면 반영하지 않는다.
+        # 직전에 많던 목록이 통째로 비면 반영하지 않는다.
         before = (read_json(output, {}).get('meta') or {}).get('scannedCounts') or {}
-        emptied = [c for c, n in scanned.items() if n == 0 and isinstance(before.get(c), int) and before[c] >= 10]
-        if emptied:
+        for attempt in range(EMPTY_RETRIES):
+            try:
+                listings, scanned = collect(client, now.date().isoformat())
+            except AllEmptyError:
+                if attempt == EMPTY_RETRIES - 1:
+                    raise
+                emptied = ['전체']
+            else:
+                emptied = [c for c, n in scanned.items() if n == 0 and isinstance(before.get(c), int) and before[c] >= 10]
+                if not emptied:
+                    break
+            if attempt < EMPTY_RETRIES - 1:
+                print(f'일부 공식 목록({", ".join(emptied)})이 비어 {EMPTY_RETRY_WAIT}초 뒤 다시 받습니다 '
+                      f'({attempt + 1}/{EMPTY_RETRIES - 1})', file=sys.stderr, flush=True)
+                sleep(EMPTY_RETRY_WAIT)
+        else:
             raise SyncError(f'일부 공식 목록({", ".join(emptied)})이 갑자기 비어 기존 데이터를 유지합니다')
         rules = load_rules(rules_path or ROOT / 'data/eligibility-rules.json')
         counts = apply_reviews(listings, rules, client.pdf_digest if hasattr(client, 'pdf_digest') else lambda url: None, now)

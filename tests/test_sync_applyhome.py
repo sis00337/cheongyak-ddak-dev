@@ -120,10 +120,32 @@ class CollectorTests(unittest.TestCase):
             output, status = Path(folder) / 'listings.json', Path(folder) / 'status.json'
             old = {'meta': {'scannedCounts': {'apt': 2954, 'rent': 195}}, 'listings': []}
             output.write_text(json.dumps(old), encoding='utf-8')
+            waits = []
             with self.assertRaises(sync.SyncError):
-                sync.run(FakeClient(), output, status, datetime(2026, 11, 27, 0, 18, tzinfo=sync.KST))
+                sync.run(FakeClient(), output, status, datetime(2026, 11, 27, 0, 18, tzinfo=sync.KST),
+                         sleep=waits.append)
+            self.assertEqual(len(waits), sync.EMPTY_RETRIES - 1)
             self.assertEqual(json.loads(output.read_text(encoding='utf-8')), old)
             self.assertEqual(json.loads(status.read_text(encoding='utf-8'))['status'], 'error')
+
+    def test_temporarily_empty_list_recovers_after_retry(self):
+        with tempfile.TemporaryDirectory() as folder:
+            output, status = Path(folder) / 'listings.json', Path(folder) / 'status.json'
+            output.write_text(json.dumps({'meta': {'scannedCounts': {'apt': 2954}}, 'listings': []}), encoding='utf-8')
+            client, calls = FakeClient(), []
+            original = client.pages
+            def flaky(endpoint, conditions=None):
+                if endpoint == sync.ENDPOINTS['apt'] + 'Detail':
+                    calls.append(1)
+                    if len(calls) == 1:
+                        return []
+                return original(endpoint, conditions)
+            client.pages = flaky
+            waits = []
+            now = datetime(2026, 11, 25, 0, 15, tzinfo=sync.KST)
+            self.assertEqual(sync.run(client, output, status, now, sleep=waits.append), 1)
+            self.assertEqual(waits, [sync.EMPTY_RETRY_WAIT])
+            self.assertEqual(json.loads(status.read_text(encoding='utf-8'))['status'], 'ok')
 
     def test_all_empty_aborts(self):
         client = FakeClient()
