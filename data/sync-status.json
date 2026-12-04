@@ -1,6 +1,6 @@
 {
   "status": "error",
-  "attemptedAt": "2026-12-05T00:20:43+09:00",
+  "attemptedAt": "2026-12-05T00:23:19+09:00",
   "lastSuccessAt": "2026-12-04T10:23:36+09:00",
-  "message": "일부 공식 목록(apt, remndr, other)이 갑자기 비어 기존 데이터를 유지합니다"
+  "message": "일부 공식 목록(remndr, other)이 갑자기 비어 기존 데이터를 유지합니다"
 }
