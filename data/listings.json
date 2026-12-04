@@ -2,25 +2,27 @@
  "meta": {
   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
-  "collectedAt": "2026-12-03",
-  "updatedAt": "2026-12-03T06:56:37+09:00",
-  "count": 18,
+  "collectedAt": "2026-12-04",
+  "updatedAt": "2026-12-04T10:23:36+09:00",
+  "count": 21,
   "scope": "전국 · APT / 무순위·잔여세대 / 오피스텔·기타 / 공공지원민간임대 / 임의공급",
   "unit": "금액 단위: 만 원",
   "scannedCounts": {
-   "apt": 2966,
+   "apt": 2968,
    "remndr": 1774,
-   "other": 637,
+   "other": 638,
    "rent": 195,
    "optional": 718
   },
   "eligibilityCounts": {
    "reviewed": 0,
-   "needsReview": 1,
-   "auto": 17,
-   "autoSkipped": 1
+   "needsReview": 3,
+   "auto": 18,
+   "autoSkipped": 3
   },
   "unverified": [
+   "ah2026000570",
+   "ah2026000571",
    "ah2026000611"
   ]
  },
@@ -100,7 +102,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-03T06:57:46+09:00",
+    "checkedAt": "2026-12-04T10:25:20+09:00",
     "reviewedAt": "2026-11-29",
     "validUntil": "2026-12-04",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000589&pblancNo=2026000589&atchmnflSeqNo=2036074&atchmnflSn=6",
@@ -248,7 +250,7 @@
    "sourceEndpoint": "getOPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-03T06:57:46+09:00",
+    "checkedAt": "2026-12-04T10:25:20+09:00",
     "reviewedAt": "2026-12-02",
     "validUntil": "2026-12-04",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026940266&pblancNo=2026940266&atchmnflSeqNo=2025999&atchmnflSn=3",
@@ -410,7 +412,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-03T06:57:46+09:00",
+    "checkedAt": "2026-12-04T10:25:20+09:00",
     "reviewedAt": "2026-12-03",
     "validUntil": "2026-12-07",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910312&pblancNo=2026910312&atchmnflSeqNo=2039045&atchmnflSn=2",
@@ -555,7 +557,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-03T06:57:46+09:00",
+    "checkedAt": "2026-12-04T10:25:20+09:00",
     "reviewedAt": "2026-12-03",
     "validUntil": "2026-12-07",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910313&pblancNo=2026910313&atchmnflSeqNo=2039044&atchmnflSn=1",
@@ -682,7 +684,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-03T06:57:46+09:00",
+    "checkedAt": "2026-12-04T10:25:20+09:00",
     "reviewedAt": "2026-12-03",
     "validUntil": "2026-12-07",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026930049&pblancNo=2026930049&atchmnflSeqNo=2028126&atchmnflSn=3",
@@ -853,7 +855,7 @@
    "sourceEndpoint": "getUrbtyOfctlLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-03T06:57:46+09:00",
+    "checkedAt": "2026-12-04T10:25:20+09:00",
     "reviewedAt": "2026-12-03",
     "validUntil": "2026-12-07",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026950089&pblancNo=2026950089&atchmnflSeqNo=2013062&atchmnflSn=6",
@@ -1003,7 +1005,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-03T06:57:46+09:00",
+    "checkedAt": "2026-12-04T10:25:20+09:00",
     "reviewedAt": "2026-12-03",
     "validUntil": "2026-12-08",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910308&pblancNo=2026910308&atchmnflSeqNo=2043097&atchmnflSn=1",
@@ -1144,7 +1146,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-03T06:57:46+09:00",
+    "checkedAt": "2026-12-04T10:25:20+09:00",
     "reviewedAt": "2026-11-29",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000568&pblancNo=2026000568&atchmnflSeqNo=2016034&atchmnflSn=5",
@@ -1234,38 +1236,16 @@
    "supplyType": "APT",
    "housingRequirement": "확인 필요",
    "requiredDeposit": null,
-   "depositNote": "지역·면적별 예치금 기준 적용 (거주지와 가장 작은 주택형으로 계산)",
-   "residenceRequirement": "전국",
-   "eligibleRegions": [
-    "서울",
-    "경기",
-    "인천",
-    "부산",
-    "울산",
-    "경남",
-    "대구",
-    "경북",
-    "대전",
-    "세종",
-    "충북",
-    "충남",
-    "광주",
-    "전북",
-    "전남",
-    "강원",
-    "제주"
-   ],
+   "depositNote": "공고문에서 예치금·납입 요건 확인 필요",
+   "residenceRequirement": "확인 필요",
+   "eligibleRegions": [],
    "priorityRegions": [],
-   "householderOnly": false,
-   "verified": true,
-   "eligibilityStatus": "auto_review",
+   "householderOnly": null,
+   "verified": false,
+   "eligibilityStatus": "needs_review",
    "evidence": {},
    "extraRequirements": [
-    "지역 우선공급: 세종시에 2025.11.27. 이전부터 1년 이상 계속 거주한 사람에게 60%를 먼저 공급하고, 나머지 40%는 세종 1년 미만 거주자와 전국 거주자에게 공급합니다.",
-    "재당첨 제한: 당첨되면 당첨자와 그 세대원은 당첨자발표일부터 10년간 재당첨이 제한되고, 당첨에 쓴 청약통장은 다시 쓸 수 없습니다.",
-    "가점제 당첨 이력: 모집공고일 기준 과거 2년 안에 가점제로 당첨된 사람과 그 세대원은 1순위 가점제로 청약할 수 없습니다.",
-    "해외 체류: 해외에 계속 90일을 넘게 머물렀거나 1년에 183일을 넘게 머문 경우 해당지역(세종) 우선공급 대상으로 인정되지 않습니다.",
-    "중복 청약: 당첨자 발표일이 같은 L6BL(16단지)와 L7BL(24단지)에 함께 신청하면 두 건 모두 무효 처리될 수 있습니다."
+    "신청 자격은 공고문에서 확인해야 합니다"
    ],
    "priceLabel": "공급금액(주택형별 최고금액)",
    "priceMin": 65470,
@@ -1305,91 +1285,9 @@
    "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
-    "state": "auto",
-    "checkedAt": "2026-12-03T06:57:46+09:00",
-    "reviewedAt": "2026-11-29",
-    "validUntil": "2026-12-09",
-    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000570&pblancNo=2026000570&atchmnflSeqNo=2026046&atchmnflSn=5",
-    "sourceSha256": "3b2ae920f723ce0fe348dfd03b85fa51e4aaa67f56f302d42b27171f93ad86dd",
-    "checks": {
-     "residence": {
-      "kind": "regions",
-      "page": 23,
-      "quote": "입주자모집공고일 현재 세종특별자치시에 거주하거나 전국에 거주하는 만19세 이상인 분",
-      "values": [
-       "서울",
-       "경기",
-       "인천",
-       "부산",
-       "울산",
-       "경남",
-       "대구",
-       "경북",
-       "대전",
-       "세종",
-       "충북",
-       "충남",
-       "광주",
-       "전북",
-       "전남",
-       "강원",
-       "제주"
-      ]
-     },
-     "deposit": {
-      "kind": "standard_table",
-      "page": 24,
-      "quote": "③ 주택청약종합저축 : 주택청약종합저축에 가입하여 6개월이 경과하고, 지역별·면적별 예치금액 이상인 분"
-     },
-     "householder": {
-      "kind": "not_required",
-      "page": 23,
-      "quote": "입주자모집공고일 현재 세종특별자치시에 거주하거나 전국에 거주하는 만19세 이상인 분 또는 세대주인 미성년자"
-     },
-     "age": {
-      "kind": "range",
-      "page": 23,
-      "quote": "입주자모집공고일 현재 세종특별자치시에 거주하거나 전국에 거주하는 만19세 이상인 분",
-      "minAge": 19,
-      "maxAge": 0
-     },
-     "marriage": {
-      "kind": "not_required",
-      "page": 23,
-      "quote": "입주자모집공고일 현재 세종특별자치시에 거주하거나 전국에 거주하는 만19세 이상인 분 또는 세대주인 미성년자"
-     }
-    },
-    "manualChecks": [
-     {
-      "label": "지역 우선공급",
-      "note": "세종시에 2025.11.27. 이전부터 1년 이상 계속 거주한 사람에게 60%를 먼저 공급하고, 나머지 40%는 세종 1년 미만 거주자와 전국 거주자에게 공급합니다.",
-      "page": 24
-     },
-     {
-      "label": "재당첨 제한",
-      "note": "당첨되면 당첨자와 그 세대원은 당첨자발표일부터 10년간 재당첨이 제한되고, 당첨에 쓴 청약통장은 다시 쓸 수 없습니다.",
-      "page": 5
-     },
-     {
-      "label": "가점제 당첨 이력",
-      "note": "모집공고일 기준 과거 2년 안에 가점제로 당첨된 사람과 그 세대원은 1순위 가점제로 청약할 수 없습니다.",
-      "page": 27
-     },
-     {
-      "label": "해외 체류",
-      "note": "해외에 계속 90일을 넘게 머물렀거나 1년에 183일을 넘게 머문 경우 해당지역(세종) 우선공급 대상으로 인정되지 않습니다.",
-      "page": 3
-     },
-     {
-      "label": "중복 청약",
-      "note": "당첨자 발표일이 같은 L6BL(16단지)와 L7BL(24단지)에 함께 신청하면 두 건 모두 무효 처리될 수 있습니다.",
-      "page": 5
-     }
-    ],
-    "analyzedAt": "2026-11-29T16:54:27+09:00",
-    "summary": "일반공급 1순위는 세종시나 전국 어디에 살든 만19세 이상이면 신청할 수 있습니다(세대주인 미성년자도 가능). 청약통장은 가입한 지 6개월이 지나야 하고, 사는 지역과 전용면적에 따른 예치금을 채워야 합니다. 다만 세종시에 1년 이상 계속 산 사람에게 60%를 먼저 공급합니다. 주택을 가진 사람도 1순위로 신청할 수 있는지는 공고문에 직접 쓰여 있지 않아 확정할 수 없습니다."
-   },
-   "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000570&pblancNo=2026000570&atchmnflSeqNo=2026046&atchmnflSn=5"
+    "state": "needs_review",
+    "reason": "공고문 항목별 검토 전입니다."
+   }
   },
   {
    "id": "ah2026000571",
@@ -1403,40 +1301,18 @@
    "district": "세종특별자치시 합강동 산74-1번지 일원(행정중심복합도시 5-1생활권 L7BL)",
    "address": "세종특별자치시 합강동 산74-1번지 일원(행정중심복합도시 5-1생활권 L7BL)",
    "supplyType": "APT",
-   "housingRequirement": "무관",
+   "housingRequirement": "확인 필요",
    "requiredDeposit": null,
-   "depositNote": "지역·면적별 예치금 기준 적용 (거주지와 가장 작은 주택형으로 계산)",
-   "residenceRequirement": "전국",
-   "eligibleRegions": [
-    "서울",
-    "경기",
-    "인천",
-    "부산",
-    "울산",
-    "경남",
-    "대구",
-    "경북",
-    "대전",
-    "세종",
-    "충북",
-    "충남",
-    "광주",
-    "전북",
-    "전남",
-    "강원",
-    "제주"
-   ],
+   "depositNote": "공고문에서 예치금·납입 요건 확인 필요",
+   "residenceRequirement": "확인 필요",
+   "eligibleRegions": [],
    "priorityRegions": [],
-   "householderOnly": false,
-   "verified": true,
-   "eligibilityStatus": "auto_review",
+   "householderOnly": null,
+   "verified": false,
+   "eligibilityStatus": "needs_review",
    "evidence": {},
    "extraRequirements": [
-    "지역 우선공급: 세종시에 1년 넘게 계속 산 사람(2025.11.27. 이전부터 거주)에게 물량의 60%를 먼저 공급하고, 나머지 40%는 1년 미만 세종 거주자와 다른 지역 거주자에게 공급합니다.",
-    "재당첨 제한: 분양가상한제가 적용되는 주택이라 당첨되면 당첨자와 그 세대원은 10년 동안 재당첨이 제한됩니다.",
-    "해외 체류: 해외에 90일 넘게 계속 머물렀거나 1년에 183일 넘게 머문 기간이 있으면 해당지역 우선공급으로 신청할 수 없고, 공고일 현재에도 해외에 그렇게 머물고 있으면 기타지역으로도 신청할 수 없습니다.",
-    "중복 청약 금지: L6BL(16단지)과 L7BL(24단지)은 당첨자 발표일이 같아서 두 곳에 모두 신청하면 모두 무효가 될 수 있습니다.",
-    "가점제 당첨 이력: 공고일 기준 최근 2년 안에 가점제로 당첨된 본인이나 세대원은 1순위 가점제로 신청할 수 없습니다."
+    "신청 자격은 공고문에서 확인해야 합니다"
    ],
    "priceLabel": "공급금액(주택형별 최고금액)",
    "priceMin": 65660,
@@ -1476,96 +1352,9 @@
    "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
-    "state": "auto",
-    "checkedAt": "2026-12-03T06:57:46+09:00",
-    "reviewedAt": "2026-11-29",
-    "validUntil": "2026-12-09",
-    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000571&pblancNo=2026000571&atchmnflSeqNo=2026043&atchmnflSn=4",
-    "sourceSha256": "92a2728c02daef1c8e39ffe421d6b8d4f2b5d8796b8f2f5cd5d105f09896cd92",
-    "checks": {
-     "housing": {
-      "kind": "not_required",
-      "page": 22,
-      "quote": "입주자모집공고일 현재 세종특별자치시에 거주하거나 전국에 거주하는 만19세 이상인 분 또는 세대주인 미성년자(자녀양육, 형제자매부양)"
-     },
-     "residence": {
-      "kind": "regions",
-      "page": 22,
-      "quote": "입주자모집공고일 현재 세종특별자치시에 거주하거나 전국에 거주하는 만19세 이상인 분",
-      "values": [
-       "서울",
-       "경기",
-       "인천",
-       "부산",
-       "울산",
-       "경남",
-       "대구",
-       "경북",
-       "대전",
-       "세종",
-       "충북",
-       "충남",
-       "광주",
-       "전북",
-       "전남",
-       "강원",
-       "제주"
-      ]
-     },
-     "deposit": {
-      "kind": "standard_table",
-      "page": 22,
-      "quote": "주택청약종합저축 : 주택청약종합저축에 가입하여 6개월이 경과하고, 지역별·면적별 예치금액 이상인 분"
-     },
-     "householder": {
-      "kind": "not_required",
-      "page": 22,
-      "quote": "입주자모집공고일 현재 세종특별자치시에 거주하거나 전국에 거주하는 만19세 이상인 분 또는 세대주인 미성년자(자녀양육, 형제자매부양)"
-     },
-     "age": {
-      "kind": "range",
-      "page": 22,
-      "quote": "입주자모집공고일 현재 세종특별자치시에 거주하거나 전국에 거주하는 만19세 이상인 분",
-      "minAge": 19,
-      "maxAge": 0
-     },
-     "marriage": {
-      "kind": "not_required",
-      "page": 22,
-      "quote": "입주자모집공고일 현재 세종특별자치시에 거주하거나 전국에 거주하는 만19세 이상인 분 또는 세대주인 미성년자(자녀양육, 형제자매부양)"
-     }
-    },
-    "manualChecks": [
-     {
-      "label": "지역 우선공급",
-      "note": "세종시에 1년 넘게 계속 산 사람(2025.11.27. 이전부터 거주)에게 물량의 60%를 먼저 공급하고, 나머지 40%는 1년 미만 세종 거주자와 다른 지역 거주자에게 공급합니다.",
-      "page": 5
-     },
-     {
-      "label": "재당첨 제한",
-      "note": "분양가상한제가 적용되는 주택이라 당첨되면 당첨자와 그 세대원은 10년 동안 재당첨이 제한됩니다.",
-      "page": 5
-     },
-     {
-      "label": "해외 체류",
-      "note": "해외에 90일 넘게 계속 머물렀거나 1년에 183일 넘게 머문 기간이 있으면 해당지역 우선공급으로 신청할 수 없고, 공고일 현재에도 해외에 그렇게 머물고 있으면 기타지역으로도 신청할 수 없습니다.",
-      "page": 3
-     },
-     {
-      "label": "중복 청약 금지",
-      "note": "L6BL(16단지)과 L7BL(24단지)은 당첨자 발표일이 같아서 두 곳에 모두 신청하면 모두 무효가 될 수 있습니다.",
-      "page": 4
-     },
-     {
-      "label": "가점제 당첨 이력",
-      "note": "공고일 기준 최근 2년 안에 가점제로 당첨된 본인이나 세대원은 1순위 가점제로 신청할 수 없습니다.",
-      "page": 25
-     }
-    ],
-    "analyzedAt": "2026-11-29T16:54:27+09:00",
-    "summary": "이 공고는 비규제지역 공공택지에 짓는 민영주택입니다. 일반공급 1순위는 세종을 포함해 전국 어디에 살든 만 19세 이상이면(자녀를 키우거나 형제자매를 부양하는 미성년 세대주도 가능) 신청할 수 있습니다. 청약통장은 가입 후 6개월이 지나고 거주지역·면적별 예치금 기준을 채워야 합니다. 신청 자격 문장에 세대주·무주택·혼인 요건은 적혀 있지 않습니다. 다만 세종에 1년 넘게 계속 산 사람에게 물량의 60%를 먼저 공급하고, 당첨되면 10년 동안 재당첨이 제한됩니다."
-   },
-   "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000571&pblancNo=2026000571&atchmnflSeqNo=2026043&atchmnflSn=4"
+    "state": "needs_review",
+    "reason": "공고문 항목별 검토 전입니다."
+   }
   },
   {
    "id": "ah2026000572",
@@ -1649,7 +1438,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-03T06:57:46+09:00",
+    "checkedAt": "2026-12-04T10:25:20+09:00",
     "reviewedAt": "2026-11-29",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000572&pblancNo=2026000572&atchmnflSeqNo=2027058&atchmnflSn=4",
@@ -1811,7 +1600,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-03T06:57:46+09:00",
+    "checkedAt": "2026-12-04T10:25:20+09:00",
     "reviewedAt": "2026-11-29",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000573&pblancNo=2026000573&atchmnflSeqNo=2026041&atchmnflSn=6",
@@ -1977,7 +1766,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-03T06:57:46+09:00",
+    "checkedAt": "2026-12-04T10:25:20+09:00",
     "reviewedAt": "2026-11-29",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000574&pblancNo=2026000574&atchmnflSeqNo=2014088&atchmnflSn=8",
@@ -2119,7 +1908,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-03T06:57:46+09:00",
+    "checkedAt": "2026-12-04T10:25:20+09:00",
     "reviewedAt": "2026-11-29",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000588&pblancNo=2026000588&atchmnflSeqNo=2037290&atchmnflSn=1",
@@ -2281,7 +2070,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-03T06:57:46+09:00",
+    "checkedAt": "2026-12-04T10:25:20+09:00",
     "reviewedAt": "2026-11-30",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000592&pblancNo=2026000592&atchmnflSeqNo=2024049&atchmnflSn=7",
@@ -2544,7 +2333,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-03T06:57:46+09:00",
+    "checkedAt": "2026-12-04T10:25:20+09:00",
     "reviewedAt": "2026-11-30",
     "validUntil": "2026-12-10",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000612&pblancNo=2026000612&atchmnflSeqNo=2037190&atchmnflSn=3",
@@ -2611,6 +2400,490 @@
     "summary": "이 공고는 민영주택 일반공급 1순위 기준입니다. 경기도 용인시 거주자(해당지역)와 전국 거주자(기타지역) 모두 신청할 수 있습니다. 청약통장은 가입 12개월이 지나야 하고, 지역별·면적별 예치금액 이상을 넣어 두어야 합니다. 주택 소유, 세대주, 나이, 혼인 요건은 제공된 공고문 내용만으로는 확인할 수 없습니다."
    },
    "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000612&pblancNo=2026000612&atchmnflSeqNo=2037190&atchmnflSn=3"
+  },
+  {
+   "id": "ah2026950101",
+   "houseManageNo": "2026950101",
+   "pblancNo": "2026950101",
+   "category": "other",
+   "houseSecd": "02",
+   "name": "에르노 플레이스 위례",
+   "region": "경기",
+   "regionGroup": "경기",
+   "district": "경기도 성남시 수정구 복정1 공공주택지구 업무1-2BL(복정동 195, 196, 197번지 일원)",
+   "address": "경기도 성남시 수정구 복정1 공공주택지구 업무1-2BL(복정동 195, 196, 197번지 일원)",
+   "supplyType": "오피스텔",
+   "housingRequirement": "무관",
+   "requiredDeposit": 0,
+   "depositNote": "공고문에서 청약통장 불필요 확인",
+   "residenceRequirement": "전국",
+   "eligibleRegions": [
+    "서울",
+    "경기",
+    "인천",
+    "부산",
+    "울산",
+    "경남",
+    "대구",
+    "경북",
+    "대전",
+    "세종",
+    "충북",
+    "충남",
+    "광주",
+    "전북",
+    "전남",
+    "강원",
+    "제주"
+   ],
+   "priorityRegions": [],
+   "householderOnly": false,
+   "verified": true,
+   "eligibilityStatus": "auto_review",
+   "evidence": {},
+   "extraRequirements": [
+    "성남시 거주자 우선분양: 분양 호실의 20%는 분양신고일(2026.11.30.) 기준 경기도 성남시 거주자에게 우선 배정되며, 청약할 때 거주자 우선분양을 선택해야 하고 잘못 입력해 당첨되면 당첨이 취소됩니다.",
+    "중복청약 금지: 1인당 1실(건)만 청약할 수 있으며, 2건 이상 신청하면 청약신청 전부가 무효 처리됩니다.",
+    "청약신청금: 모든 타입 공통으로 청약신청금 300만원을 출금계좌에 준비해야 하며, 당첨 여부와 관계없이 전액 환불됩니다.",
+    "전매제한: 투기과열지구에서 분양하는 오피스텔이므로 계약일부터 소유권이전등기 때(최대 사용승인 후 1년)까지 전매가 제한됩니다.",
+    "법인·외국인 청약: 법인은 인터넷으로 청약할 수 없고 은행 지점을 방문해야 하며, 재외동포·외국인·법인은 중도금 대출이 제한될 수 있습니다."
+   ],
+   "priceLabel": "공급금액(주택형별 최고금액)",
+   "priceMin": 132200,
+   "priceMax": 139100,
+   "priceRange": "132,200만 원 ~ 139,100만 원",
+   "units": 142,
+   "types": [
+    {
+     "label": "84OB",
+     "price": 132500
+    },
+    {
+     "label": "84OPA",
+     "price": 139100
+    },
+    {
+     "label": "84OA1",
+     "price": 132200
+    },
+    {
+     "label": "84OA",
+     "price": 132200
+    },
+    {
+     "label": "84OPB",
+     "price": 139100
+    }
+   ],
+   "applyStart": "2026-12-09",
+   "applyEnd": "2026-12-10",
+   "applyDates": "2026-12-09 ~ 2026-12-10",
+   "announceDate": "2026-12-03",
+   "winnersDate": "2026-12-15",
+   "contractStart": "2026-12-16",
+   "moveIn": "203001",
+   "builder": "주식회사 리원개발",
+   "tel": "0222223955",
+   "detailUrl": "https://www.applyhome.co.kr/ai/aia/selectPRMOLttotPblancDetailView.do?houseManageNo=2026950101&pblancNo=2026950101&houseSecd=02",
+   "applyUrl": "",
+   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
+   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
+   "sourceEndpoint": "getUrbtyOfctlLttotPblancDetail",
+   "eligibility": {
+    "state": "auto",
+    "checkedAt": "2026-12-04T10:25:20+09:00",
+    "reviewedAt": "2026-12-04",
+    "validUntil": "2026-12-10",
+    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026950101&pblancNo=2026950101&atchmnflSeqNo=2042235&atchmnflSn=3",
+    "sourceSha256": "14ad3643b7ed93a6185aa1b59032812cc899cd97c6235763dab4b250b9e0050b",
+    "checks": {
+     "housing": {
+      "kind": "not_required",
+      "page": 6,
+      "quote": "최초 분양광고일(2026.12.03.) 현재 대한민국에 거주하는 만19세 이상인 자"
+     },
+     "residence": {
+      "kind": "regions",
+      "page": 6,
+      "quote": "거주지역 및 청약통장 가입 여부와 무관하게 신청 가능하며",
+      "values": [
+       "서울",
+       "경기",
+       "인천",
+       "부산",
+       "울산",
+       "경남",
+       "대구",
+       "경북",
+       "대전",
+       "세종",
+       "충북",
+       "충남",
+       "광주",
+       "전북",
+       "전남",
+       "강원",
+       "제주"
+      ]
+     },
+     "deposit": {
+      "kind": "not_required",
+      "page": 2,
+      "quote": "본 오피스텔은 아파트 청약통장 순위와 무관하므로, 청약통장이 필요하지 않으며"
+     },
+     "householder": {
+      "kind": "not_required",
+      "page": 6,
+      "quote": "최초 분양광고일(2026.12.03.) 현재 대한민국에 거주하는 만19세 이상인 자"
+     },
+     "age": {
+      "kind": "range",
+      "page": 6,
+      "quote": "최초 분양광고일(2026.12.03.) 현재 대한민국에 거주하는 만19세 이상인 자",
+      "minAge": 19,
+      "maxAge": 0
+     },
+     "marriage": {
+      "kind": "not_required",
+      "page": 6,
+      "quote": "최초 분양광고일(2026.12.03.) 현재 대한민국에 거주하는 만19세 이상인 자"
+     }
+    },
+    "manualChecks": [
+     {
+      "label": "성남시 거주자 우선분양",
+      "note": "분양 호실의 20%는 분양신고일(2026.11.30.) 기준 경기도 성남시 거주자에게 우선 배정되며, 청약할 때 거주자 우선분양을 선택해야 하고 잘못 입력해 당첨되면 당첨이 취소됩니다.",
+      "page": 6
+     },
+     {
+      "label": "중복청약 금지",
+      "note": "1인당 1실(건)만 청약할 수 있으며, 2건 이상 신청하면 청약신청 전부가 무효 처리됩니다.",
+      "page": 6
+     },
+     {
+      "label": "청약신청금",
+      "note": "모든 타입 공통으로 청약신청금 300만원을 출금계좌에 준비해야 하며, 당첨 여부와 관계없이 전액 환불됩니다.",
+      "page": 7
+     },
+     {
+      "label": "전매제한",
+      "note": "투기과열지구에서 분양하는 오피스텔이므로 계약일부터 소유권이전등기 때(최대 사용승인 후 1년)까지 전매가 제한됩니다.",
+      "page": 1
+     },
+     {
+      "label": "법인·외국인 청약",
+      "note": "법인은 인터넷으로 청약할 수 없고 은행 지점을 방문해야 하며, 재외동포·외국인·법인은 중도금 대출이 제한될 수 있습니다.",
+      "page": 6
+     }
+    ],
+    "analyzedAt": "2026-12-04T10:25:20+09:00",
+    "summary": "에르노 플레이스 위례 주거용 오피스텔의 신청 자격은 최초 분양광고일(2026.12.03.) 기준으로 국내에 사는 만 19세 이상인 사람(국내 거주 재외동포·외국인 포함)이나 법인입니다. 사는 지역, 청약통장 가입 여부, 주택 소유, 세대주 여부, 혼인 여부는 따지지 않습니다. 다만 호실의 20%는 성남시 거주자에게 우선 배정되고, 1인당 1실만 신청할 수 있습니다."
+   },
+   "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026950101&pblancNo=2026950101&atchmnflSeqNo=2042235&atchmnflSn=3"
+  },
+  {
+   "id": "ah2026000619",
+   "houseManageNo": "2026000619",
+   "pblancNo": "2026000619",
+   "category": "apt",
+   "houseSecd": "01",
+   "name": "용인 양지 서희스타힐스 하이뷰(조합원취소분)(2회차)",
+   "region": "경기",
+   "regionGroup": "경기",
+   "district": "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원",
+   "address": "경기도 용인시 처인구 양지읍 양지리 산105-8번지 일원",
+   "supplyType": "APT",
+   "housingRequirement": "무관",
+   "requiredDeposit": null,
+   "depositNote": "지역·면적별 예치금 기준 적용 (거주지와 가장 작은 주택형으로 계산)",
+   "residenceRequirement": "서울·경기·인천",
+   "eligibleRegions": [
+    "서울",
+    "경기",
+    "인천"
+   ],
+   "priorityRegions": [],
+   "householderOnly": false,
+   "verified": true,
+   "eligibilityStatus": "auto_review",
+   "evidence": {},
+   "extraRequirements": [
+    "용인시 거주자 우선: 경쟁이 있으면 해당 주택건설지역인 용인시 거주자가 서울·인천·경기 기타지역 거주자보다 우선 선정됩니다.",
+    "가점제 당첨 제한: 입주자모집공고일 기준 과거 2년 이내 가점제로 당첨된 분 및 그 세대원은 가점제 청약이 불가하고 추첨제로만 신청해야 합니다.",
+    "해외 체류: 계속하여 90일을 초과해 해외에 체류한 경우 해당지역 우선공급 대상자로 인정되지 않으며 기타지역 거주자로도 인정되지 않을 수 있습니다.",
+    "중복 청약 제한: 당첨자 발표일이 같은 주택에는 1인 1건만 신청할 수 있으며 2건 이상 신청하면 모두 무효 또는 부적격 처리될 수 있습니다.",
+    "미성년자 신청: 만19세 미만은 자녀를 양육하거나 형제자매를 부양하는 세대주인 경우에만 신청할 수 있습니다."
+   ],
+   "priceLabel": "공급금액(주택형별 최고금액)",
+   "priceMin": 41900,
+   "priceMax": 56200,
+   "priceRange": "41,900만 원 ~ 56,200만 원",
+   "units": 5,
+   "types": [
+    {
+     "label": "059.9671A",
+     "price": 43100
+    },
+    {
+     "label": "059.9960B",
+     "price": 41900
+    },
+    {
+     "label": "069.9865A",
+     "price": 47000
+    },
+    {
+     "label": "084.9999A",
+     "price": 56200
+    }
+   ],
+   "applyStart": "2026-12-14",
+   "applyEnd": "2026-12-15",
+   "applyDates": "2026-12-14 ~ 2026-12-15",
+   "announceDate": "2026-12-03",
+   "winnersDate": "2026-12-21",
+   "contractStart": "2027-01-04",
+   "moveIn": "203009",
+   "builder": "(주)서희건설",
+   "tel": "15447885",
+   "detailUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000619&pblancNo=2026000619",
+   "applyUrl": "",
+   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
+   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
+   "sourceEndpoint": "getAPTLttotPblancDetail",
+   "eligibility": {
+    "state": "auto",
+    "checkedAt": "2026-12-04T10:25:20+09:00",
+    "reviewedAt": "2026-12-04",
+    "validUntil": "2026-12-15",
+    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000619&pblancNo=2026000619&atchmnflSeqNo=2037220&atchmnflSn=7",
+    "sourceSha256": "7a38f3eec91e7bdcb2bbeeaa0e89c311712ca82c7d2750e0ed1adbec7635390e",
+    "checks": {
+     "housing": {
+      "kind": "not_required",
+      "page": 4,
+      "quote": "본 아파트는 「주택공급에 관한 규칙」에 따라 1주택 이상 소유한 세대에 속한 분도"
+     },
+     "residence": {
+      "kind": "regions",
+      "page": 7,
+      "quote": "경기도 용인시에 거주하거나 수도권(서울특별시, 인천광역시 및 경기도)에 거주하는 만19세 이상인 분",
+      "values": [
+       "서울",
+       "경기",
+       "인천"
+      ]
+     },
+     "deposit": {
+      "kind": "standard_table",
+      "page": 8,
+      "quote": "주택청약종합저축에 가입하여 12개월이 경과하고, 지역별·면적별 예치금액 이상인 분"
+     },
+     "householder": {
+      "kind": "not_required",
+      "page": 7,
+      "quote": "거주하는 만19세 이상인 분 또는 다음 각 목에 해당하는 세대주인 미성년자"
+     },
+     "age": {
+      "kind": "range",
+      "page": 7,
+      "quote": "수도권(서울특별시, 인천광역시 및 경기도)에 거주하는 만19세 이상인 분",
+      "minAge": 19,
+      "maxAge": 0
+     },
+     "marriage": {
+      "kind": "not_required",
+      "page": 7,
+      "quote": "경기도 용인시에 거주하거나 수도권(서울특별시, 인천광역시 및 경기도)에 거주하는 만19세 이상인 분"
+     }
+    },
+    "manualChecks": [
+     {
+      "label": "용인시 거주자 우선",
+      "note": "경쟁이 있으면 해당 주택건설지역인 용인시 거주자가 서울·인천·경기 기타지역 거주자보다 우선 선정됩니다.",
+      "page": 4
+     },
+     {
+      "label": "가점제 당첨 제한",
+      "note": "입주자모집공고일 기준 과거 2년 이내 가점제로 당첨된 분 및 그 세대원은 가점제 청약이 불가하고 추첨제로만 신청해야 합니다.",
+      "page": 10
+     },
+     {
+      "label": "해외 체류",
+      "note": "계속하여 90일을 초과해 해외에 체류한 경우 해당지역 우선공급 대상자로 인정되지 않으며 기타지역 거주자로도 인정되지 않을 수 있습니다.",
+      "page": 3
+     },
+     {
+      "label": "중복 청약 제한",
+      "note": "당첨자 발표일이 같은 주택에는 1인 1건만 신청할 수 있으며 2건 이상 신청하면 모두 무효 또는 부적격 처리될 수 있습니다.",
+      "page": 1
+     },
+     {
+      "label": "미성년자 신청",
+      "note": "만19세 미만은 자녀를 양육하거나 형제자매를 부양하는 세대주인 경우에만 신청할 수 있습니다.",
+      "page": 7
+     }
+    ],
+    "analyzedAt": "2026-12-04T10:25:20+09:00",
+    "summary": "신청 대상은 모집공고일(2026.12.03.) 현재 서울·인천·경기에 사는 만19세 이상인 분입니다. 청약통장은 가입 후 12개월이 지나고 지역별·면적별 예치금액 이상을 넣었으면 1순위이며, 경쟁이 있으면 용인시 거주자가 먼저 선정됩니다. 비규제지역이라 주택을 가진 세대도 1순위로 신청할 수 있고 재당첨 제한도 없습니다. 세대주·혼인 요건은 공고문에 따로 적혀 있지 않아, 신청 대상자 문장을 근거로 '요건 없음'으로 판단했습니다."
+   },
+   "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000619&pblancNo=2026000619&atchmnflSeqNo=2037220&atchmnflSn=7"
+  },
+  {
+   "id": "ah2026000547",
+   "houseManageNo": "2026000547",
+   "pblancNo": "2026000547",
+   "category": "apt",
+   "houseSecd": "01",
+   "name": "서초 롯데캐슬 아트팰리스",
+   "region": "서울",
+   "regionGroup": "서울",
+   "district": "서울특별시 서초구 서초동 1448번지",
+   "address": "서울특별시 서초구 서초동 1448번지",
+   "supplyType": "APT",
+   "housingRequirement": "1주택 가능",
+   "requiredDeposit": null,
+   "depositNote": "지역·면적별 예치금 기준 적용 (거주지와 가장 작은 주택형으로 계산)",
+   "residenceRequirement": "서울·경기·인천",
+   "eligibleRegions": [
+    "서울",
+    "경기",
+    "인천"
+   ],
+   "priorityRegions": [],
+   "householderOnly": true,
+   "verified": true,
+   "eligibilityStatus": "auto_review",
+   "evidence": {},
+   "extraRequirements": [
+    "과거 당첨 제한: 1순위는 과거 5년 이내 당첨된 사람의 세대에 속하지 않아야 하고, 이 주택에 당첨되면 재당첨 제한 10년이 적용됩니다.",
+    "1주택 세대의 가점제 제한: 1주택 이상 소유한 세대에 속하면 1순위 가점제로 청약할 수 없어 추첨제로만 신청할 수 있고, 추첨제 물량의 75%는 무주택세대구성원에게 먼저 공급됩니다.",
+    "해당지역 우선공급: 경쟁이 있으면 2024.12.03. 이전부터 서울에 계속 거주한 2년 이상 거주자가 우선이고, 서울 2년 미만 거주자와 경기·인천 거주자는 기타지역으로 접수합니다.",
+    "해외 체류: 계속해서 90일을 넘거나 1년에 183일을 넘게 해외에 체류한 기간은 국내 거주로 인정되지 않아 해당지역 우선공급 대상에서 빠질 수 있습니다.",
+    "미성년자 예외: 만19세 미만이라도 자녀를 키우거나 형제자매를 부양하는 세대주라면 신청할 수 있습니다."
+   ],
+   "priceLabel": "공급금액(주택형별 최고금액)",
+   "priceMin": 88350,
+   "priceMax": 117340,
+   "priceRange": "88,350만 원 ~ 117,340만 원",
+   "units": 146,
+   "types": [
+    {
+     "label": "035.3230 ",
+     "price": 88350
+    },
+    {
+     "label": "037.9190A",
+     "price": 101820
+    },
+    {
+     "label": "037.8344B",
+     "price": 101970
+    },
+    {
+     "label": "037.6645C",
+     "price": 100480
+    },
+    {
+     "label": "039.9628B",
+     "price": 109260
+    },
+    {
+     "label": "046.7159 ",
+     "price": 117340
+    }
+   ],
+   "applyStart": "2026-12-14",
+   "applyEnd": "2026-12-17",
+   "applyDates": "2026-12-14 ~ 2026-12-17",
+   "announceDate": "2026-12-03",
+   "winnersDate": "2026-12-23",
+   "contractStart": "2027-01-04",
+   "moveIn": "202702",
+   "builder": "롯데건설(주)",
+   "tel": "15518567",
+   "detailUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000547&pblancNo=2026000547",
+   "applyUrl": "",
+   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
+   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
+   "sourceEndpoint": "getAPTLttotPblancDetail",
+   "eligibility": {
+    "state": "auto",
+    "checkedAt": "2026-12-04T10:25:20+09:00",
+    "reviewedAt": "2026-12-04",
+    "validUntil": "2026-12-17",
+    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000547&pblancNo=2026000547&atchmnflSeqNo=2043083&atchmnflSn=2",
+    "sourceSha256": "81aa08c63f6f17827b8d93418974f6a2122f5099b5534431a2d93021dfb24cbf",
+    "checks": {
+     "housing": {
+      "kind": "max_one",
+      "page": 22,
+      "quote": "2주택 이상을 소유한 세대에 속하지 않을 것"
+     },
+     "residence": {
+      "kind": "regions",
+      "page": 22,
+      "quote": "입주자모집공고일 현재 서울특별시에 거주하거나 인천광역시 및 경기도에 거주하는 만19세 이상인 분",
+      "values": [
+       "서울",
+       "경기",
+       "인천"
+      ]
+     },
+     "deposit": {
+      "kind": "standard_table",
+      "page": 22,
+      "quote": "주택청약종합저축에 가입하여 24개월이 경과하고, 지역별·면적별 예치금액 이상인 분"
+     },
+     "householder": {
+      "kind": "required",
+      "page": 22,
+      "quote": "세대주일 것 (외국인은 주민등록법상 세대주로 인정되지 않으므로, 규제지역 1순위 청약 불가)"
+     },
+     "age": {
+      "kind": "range",
+      "page": 22,
+      "quote": "만19세 이상인 분 또는 세대주인 미성년자(자녀양육, 형제자매부양)",
+      "minAge": 19,
+      "maxAge": 0
+     },
+     "marriage": {
+      "kind": "not_required",
+      "page": 22,
+      "quote": "입주자모집공고일 현재 서울특별시에 거주하거나 인천광역시 및 경기도에 거주하는 만19세 이상인 분"
+     }
+    },
+    "manualChecks": [
+     {
+      "label": "과거 당첨 제한",
+      "note": "1순위는 과거 5년 이내 당첨된 사람의 세대에 속하지 않아야 하고, 이 주택에 당첨되면 재당첨 제한 10년이 적용됩니다.",
+      "page": 22
+     },
+     {
+      "label": "1주택 세대의 가점제 제한",
+      "note": "1주택 이상 소유한 세대에 속하면 1순위 가점제로 청약할 수 없어 추첨제로만 신청할 수 있고, 추첨제 물량의 75%는 무주택세대구성원에게 먼저 공급됩니다.",
+      "page": 25
+     },
+     {
+      "label": "해당지역 우선공급",
+      "note": "경쟁이 있으면 2024.12.03. 이전부터 서울에 계속 거주한 2년 이상 거주자가 우선이고, 서울 2년 미만 거주자와 경기·인천 거주자는 기타지역으로 접수합니다.",
+      "page": 28
+     },
+     {
+      "label": "해외 체류",
+      "note": "계속해서 90일을 넘거나 1년에 183일을 넘게 해외에 체류한 기간은 국내 거주로 인정되지 않아 해당지역 우선공급 대상에서 빠질 수 있습니다.",
+      "page": 3
+     },
+     {
+      "label": "미성년자 예외",
+      "note": "만19세 미만이라도 자녀를 키우거나 형제자매를 부양하는 세대주라면 신청할 수 있습니다.",
+      "page": 22
+     }
+    ],
+    "analyzedAt": "2026-12-04T10:25:20+09:00",
+    "summary": "서초 롯데캐슬 아트팰리스 일반공급 1순위는 공고일인 2026.12.03. 기준 서울·인천·경기에 사는 만19세 이상 세대주가 신청할 수 있습니다. 예외로 자녀를 키우거나 형제자매를 부양하는 미성년 세대주도 신청할 수 있습니다. 청약통장은 24개월 이상 가입하고 거주지역·면적별 예치금을 채워야 하며, 2주택 이상인 세대와 최근 5년 안에 당첨된 세대는 1순위에서 빠집니다. 1주택 세대는 추첨제로만 신청할 수 있고, 서울에 2년 이상 계속 산 사람이 우선입니다."
+   },
+   "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000547&pblancNo=2026000547&atchmnflSeqNo=2043083&atchmnflSn=2"
   },
   {
    "id": "ah2026000618",
@@ -2684,7 +2957,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-03T06:57:46+09:00",
+    "checkedAt": "2026-12-04T10:25:20+09:00",
     "reviewedAt": "2026-12-03",
     "validUntil": "2026-12-17",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000618&pblancNo=2026000618&atchmnflSeqNo=2042118&atchmnflSn=3",
