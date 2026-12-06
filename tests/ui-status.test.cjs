@@ -181,6 +181,34 @@ test('interest regions narrow or reorder the list', async () => {
   assert.ok(html.indexOf('서울 공고') < html.indexOf('경기 공고'));
 });
 
+test('listing types narrow the list and combine with interest regions', async () => {
+  const three = [
+    { ...original.listings[0], id: 'a-1', name: '아파트 공고', region: '서울', category: 'apt' },
+    { ...original.listings[0], id: 'o-1', name: '오피스텔 공고', region: '서울', category: 'other', supplyType: '오피스텔' },
+    { ...original.listings[0], id: 'r-1', name: '경기 무순위', region: '경기', supplyType: '무순위·잔여세대' }
+  ];
+  const apt = await render({ status: 'not_configured' }, {}, three, { types: ['apt', '없는유형'] });
+  assert.equal(apt.nodes.get('#eligibleCount').textContent, 1);
+  assert.match(apt.nodes.get('#cards').innerHTML, /아파트 공고/);
+  assert.match(apt.nodes.get('#typePref').innerHTML, /rp-chip">아파트</);
+  assert.doesNotMatch(apt.nodes.get('#typePref').innerHTML, /없는유형/);
+
+  // category가 없는 옛 데이터도 공급 유형 이름으로 분류한다.
+  const remndr = await render({ status: 'not_configured' }, {}, three, { types: ['remndr'] });
+  assert.match(remndr.nodes.get('#cards').innerHTML, /경기 무순위/);
+  assert.equal(remndr.nodes.get('#eligibleCount').textContent, 1);
+
+  const none = await render({ status: 'not_configured' }, {}, three,
+    { types: ['remndr'], interestRegions: ['서울'], regionMode: 'only' });
+  assert.equal(none.nodes.get('#eligibleCount').textContent, 0);
+  assert.match(none.nodes.get('#cards').innerHTML, /고른 유형의 공고가 없어요/);
+  assert.match(none.nodes.get('#cards').innerHTML, /data-type-clear/);
+
+  const all = await render({ status: 'not_configured' }, {}, three);
+  assert.equal(all.nodes.get('#eligibleCount').textContent, 3);
+  assert.match(all.nodes.get('#typePref').innerHTML, /모든 유형을 보고 있어요/);
+});
+
 test('open listing drawer guides login then the matching applyhome apply menu', async () => {
   const listing = { ...original.listings[0], id: 'r-1', name: '무순위 공고', houseSecd: '04', category: 'remndr',
     houseManageNo: '2026910289', applyStart: '2026-01-01', applyEnd: '2099-12-31' };

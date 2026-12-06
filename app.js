@@ -224,9 +224,21 @@
     sort: 'deadline',
     favs: [],
     interestRegions: [],    /* 관심 지역(시도). 비어 있으면 전국 */
-    regionMode: 'only'      /* only: 관심 지역만 · first: 관심 지역 먼저 */
+    regionMode: 'only',     /* only: 관심 지역만 · first: 관심 지역 먼저 */
+    types: []               /* 보고 싶은 공고 유형. 비어 있으면 전체 */
   };
   var regionPanelOpen = false;
+  var typePanelOpen = false;
+
+  /* 공고 유형. 수집 단계의 category(청약홈 API 종류)를 기준으로 묶는다. */
+  var TYPES = [
+    { v: 'apt', l: '아파트' },
+    { v: 'remndr', l: '무순위·잔여세대' },
+    { v: 'other', l: '오피스텔·도시형' },
+    { v: 'rent', l: '민간임대' },
+    { v: 'optional', l: '임의공급' }
+  ];
+  var TYPE_KEYS = TYPES.map(function (o) { return o.v; });
 
   var LISTINGS = [];
   var META = {};
@@ -323,7 +335,8 @@
         marriage: state.marriage,
         favs: state.favs,
         interestRegions: state.interestRegions,
-        regionMode: state.regionMode
+        regionMode: state.regionMode,
+        types: state.types
       }));
     } catch (e) { /* 저장 실패는 무시 */ }
   }
@@ -355,6 +368,9 @@
         state.interestRegions = E.regions.filter(function (r) { return s.interestRegions.indexOf(r) !== -1; });
       }
       if (s.regionMode === 'only' || s.regionMode === 'first') state.regionMode = s.regionMode;
+      if (Array.isArray(s.types)) {
+        state.types = TYPE_KEYS.filter(function (t) { return s.types.indexOf(t) !== -1; });
+      }
     } catch (e) { /* 무시 */ }
   }
 
@@ -444,10 +460,32 @@
   function inInterest(L) {
     return state.interestRegions.indexOf(L.region) !== -1;
   }
-  /* 관심 지역만 보기일 때는 개수와 목록 모두 관심 지역 안에서 센다. */
+  /* 공고 유형: category가 없던 옛 데이터는 공급 유형 이름으로 추정한다. */
+  function typeOf(L) {
+    if (TYPE_KEYS.indexOf(L.category) !== -1) return L.category;
+    var t = String(L.supplyType || '');
+    if (/^APT$|아파트/i.test(t)) return 'apt';
+    if (/무순위|잔여|재공급/.test(t)) return 'remndr';
+    if (/임대/.test(t)) return 'rent';
+    if (/임의/.test(t)) return 'optional';
+    return 'other';
+  }
+  function typeLabel(v) {
+    for (var i = 0; i < TYPES.length; i++) if (TYPES[i].v === v) return TYPES[i].l;
+    return v;
+  }
+  function inTypes(L) {
+    return !state.types.length || state.types.indexOf(typeOf(L)) !== -1;
+  }
+  function regionOnly() {
+    return !!state.interestRegions.length && state.regionMode === 'only';
+  }
+  /* 관심 지역만 보기·공고 유형을 고르면 개수와 목록 모두 그 안에서 센다. */
   function scoped() {
-    if (!state.interestRegions.length || state.regionMode !== 'only') return evalCache;
-    return evalCache.filter(function (e) { return inInterest(e.l); });
+    if (!regionOnly() && !state.types.length) return evalCache;
+    return evalCache.filter(function (e) {
+      return (!regionOnly() || inInterest(e.l)) && inTypes(e.l);
+    });
   }
   function regionCounts() {
     var out = {};
@@ -490,6 +528,44 @@
             ? '<button type="button" class="rp-link" data-interest-add="' + esc(state.residence) + '">거주지(' + esc(state.residence) + ') 추가</button>' : '') +
           (sel.length ? '<button type="button" class="rp-link" data-interest-clear>전체 해제</button>' : '') +
         '</div>' +
+      '</div>';
+    }
+    host.innerHTML = html;
+  }
+
+  function renderTypePref() {
+    var host = $('#typePref');
+    if (!host) return;
+    var sel = state.types;
+    var tc = {};
+    /* 버튼 숫자는 지역 범위 안에서 센다. 그래야 눌렀을 때 나오는 수와 같다. */
+    LISTINGS.forEach(function (L) {
+      if (regionOnly() && !inInterest(L)) return;
+      var k = typeOf(L); tc[k] = (tc[k] || 0) + 1;
+    });
+    var inCount = LISTINGS.filter(function (L) { return (!regionOnly() || inInterest(L)) && inTypes(L); }).length;
+    var summary = sel.length
+      ? sel.map(function (t) { return '<span class="rp-chip">' + esc(typeLabel(t)) + '</span>'; }).join('') +
+        '<span class="rp-count">' + inCount + '건</span>'
+      : '<span class="rp-empty">모든 유형을 보고 있어요</span>';
+    var html =
+      '<div class="rp-row">' +
+        '<span class="rp-label">공고 유형</span>' +
+        '<div class="rp-summary">' + summary + '</div>' +
+        '<button type="button" class="rp-toggle" data-type-panel aria-expanded="' + typePanelOpen + '" aria-controls="typePanel">' +
+          (typePanelOpen ? '닫기' : (sel.length ? '바꾸기' : '설정')) + '</button>' +
+      '</div>';
+    if (typePanelOpen) {
+      html += '<div class="rp-panel" id="typePanel">' +
+        '<p class="rp-help">보고 싶은 유형을 여러 개 고를 수 있어요. 고른 유형만 보여 드리고, 이 브라우저에 저장돼요.</p>' +
+        '<div class="rp-grid tp-grid" role="group" aria-label="공고 유형 선택">' +
+          TYPES.map(function (o) {
+            var n = tc[o.v] || 0;
+            return '<button type="button" class="rp-btn" data-type="' + o.v + '" aria-pressed="' + (sel.indexOf(o.v) !== -1) + '">' +
+              esc(o.l) + '<span class="rp-n">' + n + '</span></button>';
+          }).join('') +
+        '</div>' +
+        (sel.length ? '<div class="rp-foot"><button type="button" class="rp-link" data-type-clear>전체 해제</button></div>' : '') +
       '</div>';
     }
     host.innerHTML = html;
@@ -845,9 +921,11 @@
     $('#resultsSub').innerHTML =
       '입력 조건 부합 <b>' + c.ok + '건</b> · 조건 미달 ' + c.excluded + '건 · 자격 확인 필요 ' + c.unknown + '건' +
       '<br>원문 대조된 공고 ' + scoped().filter(function (e) { return e.reviewUsable; }).length + '/' + c.total + '건 · 최종 자격은 별도 확인' +
-      (state.interestRegions.length && state.regionMode === 'only' ? ' · 관심 지역 ' + esc(state.interestRegions.join('·')) + '만' : '');
+      (regionOnly() ? ' · 관심 지역 ' + esc(state.interestRegions.join('·')) + '만' : '') +
+      (state.types.length ? ' · ' + esc(state.types.map(typeLabel).join('·')) + '만' : '');
 
     renderRegionPref();
+    renderTypePref();
 
     $('#segFilter').innerHTML = [
       { v: 'all', l: '전체', n: c.total },
@@ -899,6 +977,13 @@
   }
 
   function emptyHTML() {
+    if (state.filter === 'all' && state.types.length) {
+      return '<div class="empty"><div class="empty-emoji">🏠</div>' +
+        '<p class="empty-title">고른 유형의 공고가 없어요</p>' +
+        '<p class="empty-copy">' + esc(state.types.map(typeLabel).join('·')) +
+        (regionOnly() ? ' 공고가 관심 지역에 생기면' : ' 공고가 생기면') + ' 여기에 보여 드려요.</p>' +
+        '<button type="button" class="empty-btn" data-type-clear>모든 유형 보기</button></div>';
+    }
     if (state.filter === 'all' && state.interestRegions.length && state.regionMode === 'only') {
       return '<div class="empty"><div class="empty-emoji">📍</div>' +
         '<p class="empty-title">관심 지역에 올라온 공고가 없어요</p>' +
@@ -1368,6 +1453,22 @@
       if (rm) { state.regionMode = rm.getAttribute('data-region-mode'); save(); renderResults(); return; }
       if (ev.target.closest('[data-region-panel]')) {
         regionPanelOpen = !regionPanelOpen; renderRegionPref(); return;
+      }
+      var tb = ev.target.closest('[data-type]');
+      if (tb) {
+        var tv = tb.getAttribute('data-type');
+        var tnext = state.types.slice();
+        var tat = tnext.indexOf(tv);
+        if (tat === -1) tnext.push(tv); else tnext.splice(tat, 1);
+        state.types = TYPE_KEYS.filter(function (x) { return tnext.indexOf(x) !== -1; });
+        save(); renderResults();
+        return;
+      }
+      if (ev.target.closest('[data-type-clear]')) {
+        state.types = []; save(); renderResults(); return;
+      }
+      if (ev.target.closest('[data-type-panel]')) {
+        typePanelOpen = !typePanelOpen; renderTypePref(); return;
       }
 
       var fbtn = ev.target.closest('[data-filter]');
