@@ -1501,7 +1501,11 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
 .rp-mode button { padding: 7px 12px; font-size: 12.5px; }
 .rp-link { padding: 4px 2px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); background: none; border: 0; text-decoration: underline; text-underline-offset: 2px; }
 .rp-link:hover { color: var(--ink-2); }
+/* 관심 지역 바로 아래에 붙는 공고 유형 */
+.type-pref { margin-top: -8px; }
+.tp-grid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
 @media (max-width: 639px) {
   .region-pref { padding: 11px 12px; }
   .rp-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .tp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
