@@ -2,8 +2,8 @@
  "meta": {
   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
-  "collectedAt": "2026-12-05",
-  "updatedAt": "2026-12-05T17:17:43+09:00",
+  "collectedAt": "2026-12-06",
+  "updatedAt": "2026-12-06T17:00:58+09:00",
   "count": 27,
   "scope": "전국 · APT / 무순위·잔여세대 / 오피스텔·기타 / 공공지원민간임대 / 임의공급",
   "unit": "금액 단위: 만 원",
@@ -16,13 +16,12 @@
   },
   "eligibilityCounts": {
    "reviewed": 0,
-   "needsReview": 4,
-   "auto": 23,
-   "autoSkipped": 4
+   "needsReview": 3,
+   "auto": 24,
+   "autoSkipped": 3
   },
   "unverified": [
    "ah2026000611",
-   "ah2026000618",
    "ah2026000617",
    "ah2026000621"
   ]
@@ -100,7 +99,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-12-03",
     "validUntil": "2026-12-07",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910312&pblancNo=2026910312&atchmnflSeqNo=2039045&atchmnflSn=2",
@@ -245,7 +244,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-12-03",
     "validUntil": "2026-12-07",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910313&pblancNo=2026910313&atchmnflSeqNo=2039044&atchmnflSn=1",
@@ -372,7 +371,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-12-03",
     "validUntil": "2026-12-07",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026930049&pblancNo=2026930049&atchmnflSeqNo=2028126&atchmnflSn=3",
@@ -495,36 +494,36 @@
    "units": 987,
    "types": [
     {
-     "label": "136OB",
-     "price": 139220
-    },
-    {
-     "label": "136OA",
-     "price": 140500
-    },
-    {
-     "label": "121OB",
-     "price": 120690
-    },
-    {
-     "label": "121OA",
-     "price": 123690
-    },
-    {
-     "label": "105OD",
-     "price": 104350
-    },
-    {
-     "label": "105OC",
-     "price": 99230
+     "label": "105OA",
+     "price": 98890
     },
     {
      "label": "105OB",
      "price": 104060
     },
     {
-     "label": "105OA",
-     "price": 98890
+     "label": "105OC",
+     "price": 99230
+    },
+    {
+     "label": "136OB",
+     "price": 139220
+    },
+    {
+     "label": "121OA",
+     "price": 123690
+    },
+    {
+     "label": "121OB",
+     "price": 120690
+    },
+    {
+     "label": "136OA",
+     "price": 140500
+    },
+    {
+     "label": "105OD",
+     "price": 104350
     }
    ],
    "applyStart": "2026-12-07",
@@ -543,7 +542,7 @@
    "sourceEndpoint": "getUrbtyOfctlLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-12-03",
     "validUntil": "2026-12-07",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026950089&pblancNo=2026950089&atchmnflSeqNo=2013062&atchmnflSn=6",
@@ -693,7 +692,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-12-03",
     "validUntil": "2026-12-08",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910308&pblancNo=2026910308&atchmnflSeqNo=2043097&atchmnflSn=1",
@@ -820,12 +819,12 @@
      "price": 478600
     },
     {
-     "label": "121A",
-     "price": 175170
-    },
-    {
      "label": "121B",
      "price": 183740
+    },
+    {
+     "label": "121A",
+     "price": 175170
     }
    ],
    "applyStart": "2026-12-08",
@@ -844,7 +843,7 @@
    "sourceEndpoint": "getUrbtyOfctlLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-08",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026950100&pblancNo=2026950100&atchmnflSeqNo=2046060&atchmnflSn=5",
@@ -1006,7 +1005,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-11-29",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000568&pblancNo=2026000568&atchmnflSeqNo=2016034&atchmnflSn=5",
@@ -1168,7 +1167,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000570&pblancNo=2026000570&atchmnflSeqNo=2026046&atchmnflSn=6",
@@ -1344,7 +1343,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000571&pblancNo=2026000571&atchmnflSeqNo=2026043&atchmnflSn=5",
@@ -1511,7 +1510,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-11-29",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000572&pblancNo=2026000572&atchmnflSeqNo=2027058&atchmnflSn=4",
@@ -1673,7 +1672,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-11-29",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000573&pblancNo=2026000573&atchmnflSeqNo=2026041&atchmnflSn=6",
@@ -1839,7 +1838,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-11-29",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000574&pblancNo=2026000574&atchmnflSeqNo=2014088&atchmnflSn=8",
@@ -1981,7 +1980,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-11-29",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000588&pblancNo=2026000588&atchmnflSeqNo=2037290&atchmnflSn=1",
@@ -2143,7 +2142,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-11-30",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000592&pblancNo=2026000592&atchmnflSeqNo=2024049&atchmnflSn=7",
@@ -2297,7 +2296,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910309&pblancNo=2026910309&atchmnflSeqNo=2043047&atchmnflSn=3",
@@ -2437,7 +2436,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910310&pblancNo=2026910310&atchmnflSeqNo=2043036&atchmnflSn=3",
@@ -2686,7 +2685,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-11-30",
     "validUntil": "2026-12-10",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000612&pblancNo=2026000612&atchmnflSeqNo=2037190&atchmnflSn=3",
@@ -2808,24 +2807,24 @@
    "units": 142,
    "types": [
     {
+     "label": "84OA",
+     "price": 132200
+    },
+    {
      "label": "84OPB",
      "price": 139100
-    },
-    {
-     "label": "84OPA",
-     "price": 139100
-    },
-    {
-     "label": "84OB",
-     "price": 132500
     },
     {
      "label": "84OA1",
      "price": 132200
     },
     {
-     "label": "84OA",
-     "price": 132200
+     "label": "84OB",
+     "price": 132500
+    },
+    {
+     "label": "84OPA",
+     "price": 139100
     }
    ],
    "applyStart": "2026-12-09",
@@ -2844,7 +2843,7 @@
    "sourceEndpoint": "getUrbtyOfctlLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-12-04",
     "validUntil": "2026-12-10",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026950101&pblancNo=2026950101&atchmnflSeqNo=2042235&atchmnflSn=3",
@@ -3028,7 +3027,7 @@
    "sourceEndpoint": "getOPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-11",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026940271&pblancNo=2026940271&atchmnflSeqNo=2042253&atchmnflSn=3",
@@ -3190,7 +3189,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-12-04",
     "validUntil": "2026-12-15",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000619&pblancNo=2026000619&atchmnflSeqNo=2037220&atchmnflSn=7",
@@ -3320,12 +3319,16 @@
    "units": 17,
    "types": [
     {
+     "label": "38D",
+     "price": 58999
+    },
+    {
      "label": "35A",
      "price": 59520
     },
     {
-     "label": "38D",
-     "price": 58999
+     "label": "32E",
+     "price": 57018
     },
     {
      "label": "37F",
@@ -3338,10 +3341,6 @@
     {
      "label": "36C",
      "price": 59312
-    },
-    {
-     "label": "32E",
-     "price": 57018
     }
    ],
    "applyStart": "2026-12-09",
@@ -3360,7 +3359,7 @@
    "sourceEndpoint": "getUrbtyOfctlLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-15",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026950102&pblancNo=2026950102&atchmnflSeqNo=2036010&atchmnflSn=3",
@@ -3530,7 +3529,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-12-04",
     "validUntil": "2026-12-17",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000547&pblancNo=2026000547&atchmnflSeqNo=2043083&atchmnflSn=2",
@@ -3688,7 +3687,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-05T17:18:56+09:00",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-17",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000595&pblancNo=2026000595&atchmnflSeqNo=2044045&atchmnflSn=2",
@@ -3780,18 +3779,26 @@
    "district": "경기도 의왕시 삼동 244-1번지 일원",
    "address": "경기도 의왕시 삼동 244-1번지 일원",
    "supplyType": "APT",
-   "housingRequirement": "확인 필요",
+   "housingRequirement": "1주택 가능",
    "requiredDeposit": null,
-   "depositNote": "공고문에서 예치금·납입 요건 확인 필요",
-   "residenceRequirement": "확인 필요",
-   "eligibleRegions": [],
+   "depositNote": "지역·면적별 예치금 기준 적용 (거주지와 가장 작은 주택형으로 계산)",
+   "residenceRequirement": "서울·경기·인천",
+   "eligibleRegions": [
+    "서울",
+    "경기",
+    "인천"
+   ],
    "priorityRegions": [],
-   "householderOnly": null,
-   "verified": false,
-   "eligibilityStatus": "needs_review",
+   "householderOnly": true,
+   "verified": true,
+   "eligibilityStatus": "auto_review",
    "evidence": {},
    "extraRequirements": [
-    "신청 자격은 공고문에서 확인해야 합니다"
+    "재당첨 제한: 투기과열지구 주택으로 당첨되면 재당첨 제한 10년이 적용되고, 기존 당첨으로 재당첨 제한 기간에 있는 분과 그 세대원은 청약할 수 없습니다.",
+    "과거 당첨 이력: 1순위로 신청하려면 과거 5년 이내에 당첨된 분의 세대에 속하지 않아야 합니다.",
+    "1주택 세대의 가점제 제한: 1주택 이상을 소유한 세대에 속한 분은 1순위 가점제로 청약할 수 없고 추첨제로만 신청할 수 있으며, 추첨제에서도 무주택자가 먼저 선정됩니다.",
+    "지역 우선공급: 경쟁이 있으면 의왕시에 2년 이상 계속 거주한 분(2024.12.02. 이전부터 거주)이 우선하고, 그 밖의 수도권 거주자는 기타지역으로 신청합니다.",
+    "해외 체류: 계속해서 90일 또는 연간 183일을 넘게 해외에 머문 경우 해당지역 우선공급 대상으로 인정받지 못하며, 경우에 따라 기타지역 거주자로도 인정되지 않을 수 있습니다."
    ],
    "priceLabel": "공급금액(주택형별 최고금액)",
    "priceMin": 55700,
@@ -3831,9 +3838,82 @@
    "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
-    "state": "needs_review",
-    "reason": "공고문 항목별 검토 전입니다."
-   }
+    "state": "auto",
+    "checkedAt": "2026-12-06T17:02:14+09:00",
+    "reviewedAt": "2026-12-06",
+    "validUntil": "2026-12-17",
+    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000618&pblancNo=2026000618&atchmnflSeqNo=2042118&atchmnflSn=5",
+    "sourceSha256": "cc381a6070203aae7188ca6126ef7ee45506b0fd01da0d81004615441ec395cd",
+    "checks": {
+     "housing": {
+      "kind": "max_one",
+      "page": 24,
+      "quote": "2주택 이상을 소유한 세대에 속하지 않을 것"
+     },
+     "residence": {
+      "kind": "regions",
+      "page": 24,
+      "quote": "경기도 의왕시에 거주하거나 수도권(서울특별시, 인천광역시, 경기도)에 거주하는 만19세 이상인 분",
+      "values": [
+       "서울",
+       "경기",
+       "인천"
+      ]
+     },
+     "deposit": {
+      "kind": "standard_table",
+      "page": 24,
+      "quote": "주택청약종합저축에 가입하여 24개월이 경과하고, 지역별·면적별 예치금액 이상인 분"
+     },
+     "householder": {
+      "kind": "required",
+      "page": 24,
+      "quote": "세대주일 것 (외국인은 주민등록법상 세대주로 인정되지 않으므로, 규제지역 1순위 청약 불가)"
+     },
+     "age": {
+      "kind": "range",
+      "page": 24,
+      "quote": "만19세 이상인 분 또는 세대주인 미성년자(자녀양육, 형제자매부양)",
+      "minAge": 19,
+      "maxAge": 0
+     },
+     "marriage": {
+      "kind": "not_required",
+      "page": 24,
+      "quote": "경기도 의왕시에 거주하거나 수도권(서울특별시, 인천광역시, 경기도)에 거주하는 만19세 이상인 분"
+     }
+    },
+    "manualChecks": [
+     {
+      "label": "재당첨 제한",
+      "note": "투기과열지구 주택으로 당첨되면 재당첨 제한 10년이 적용되고, 기존 당첨으로 재당첨 제한 기간에 있는 분과 그 세대원은 청약할 수 없습니다.",
+      "page": 6
+     },
+     {
+      "label": "과거 당첨 이력",
+      "note": "1순위로 신청하려면 과거 5년 이내에 당첨된 분의 세대에 속하지 않아야 합니다.",
+      "page": 24
+     },
+     {
+      "label": "1주택 세대의 가점제 제한",
+      "note": "1주택 이상을 소유한 세대에 속한 분은 1순위 가점제로 청약할 수 없고 추첨제로만 신청할 수 있으며, 추첨제에서도 무주택자가 먼저 선정됩니다.",
+      "page": 27
+     },
+     {
+      "label": "지역 우선공급",
+      "note": "경쟁이 있으면 의왕시에 2년 이상 계속 거주한 분(2024.12.02. 이전부터 거주)이 우선하고, 그 밖의 수도권 거주자는 기타지역으로 신청합니다.",
+      "page": 6
+     },
+     {
+      "label": "해외 체류",
+      "note": "계속해서 90일 또는 연간 183일을 넘게 해외에 머문 경우 해당지역 우선공급 대상으로 인정받지 못하며, 경우에 따라 기타지역 거주자로도 인정되지 않을 수 있습니다.",
+      "page": 4
+     }
+    ],
+    "analyzedAt": "2026-12-06T17:02:14+09:00",
+    "summary": "일반공급 1순위는 신청일 기준 의왕시 또는 수도권(서울·인천·경기)에 사는 만19세 이상 세대주가 신청할 수 있습니다. 세대주인 미성년자(자녀양육, 형제자매부양)도 예외적으로 신청할 수 있습니다. 청약통장은 가입 후 24개월이 지나고 지역별·면적별 예치금을 채워야 하며, 무주택이거나 1주택 세대만 신청할 수 있습니다(2주택 이상 세대는 불가). 1주택 세대는 추첨제로만 신청할 수 있습니다. 의왕시에 2년 이상 거주한 분이 우선 선정되고, 재당첨 제한 10년이 적용됩니다."
+   },
+   "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000618&pblancNo=2026000618&atchmnflSeqNo=2042118&atchmnflSn=5"
   },
   {
    "id": "ah2026000617",
