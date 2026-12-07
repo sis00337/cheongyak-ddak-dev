@@ -1511,3 +1511,82 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
   .rp-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .tp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ───────────── 신청 완료 표시 ───────────── */
+.chip-done { background: var(--ok-bg); color: var(--ok); }
+.card.is-applied { border-color: #bfe6d3; }
+.card.is-applied.is-fav { border-color: #bfe6d3; box-shadow: 0 0 0 1px rgba(11,143,95,.12), var(--sh-2); }
+.card-applied {
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--ok-bg);
+  color: var(--ok);
+  font-size: 13px; font-weight: 700;
+  font-feature-settings: "tnum" on;
+}
+.mark-applied {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12.5px; font-weight: 700;
+  color: var(--ink-2);
+  background: #f6f7f9;
+  border: 1px solid transparent;
+  padding: 7px 11px;
+  border-radius: 9px;
+  white-space: nowrap;
+  transition: all .15s;
+}
+.mark-applied:hover { background: #eef1f5; }
+.mark-applied[aria-pressed="true"] { color: var(--ok); background: var(--ok-bg); border-color: #bfe6d3; }
+
+.applied-mark {
+  margin-top: 14px;
+  padding: 14px 15px;
+  border-radius: 14px;
+  border: 1px dashed #cfd6de;
+  background: #fbfcfd;
+}
+.applied-mark.is-on { border: 1px solid #bfe6d3; background: var(--ok-bg); }
+.am-title { font-size: 14px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+.applied-mark.is-on .am-title { color: var(--ok); }
+.am-text { margin-top: 4px; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+.am-btn {
+  margin-top: 10px;
+  font-size: 13px; font-weight: 800;
+  color: #fff; background: var(--ok);
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+.am-btn--undo { color: var(--ink-2); background: #fff; border: 1px solid var(--line); }
+
+.hide-applied {
+  margin-top: 6px;
+  font-size: 12.5px; font-weight: 700;
+  color: var(--ok);
+  background: none;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hide-applied[aria-pressed="true"] { color: var(--ink-2); }
+
+.applied-ask {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  z-index: 140;
+  transform: translateX(-50%);
+  width: min(420px, calc(100% - 28px));
+  padding: 16px 16px 14px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--sh-3);
+}
+.applied-ask[hidden] { display: none; }
+.aa-title { font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+.aa-text { margin-top: 4px; font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+.aa-btns { display: flex; gap: 8px; margin-top: 12px; }
+.aa-btn { flex: 1; font-size: 14px; font-weight: 800; padding: 12px; border-radius: 12px; }
+.aa-btn--later { color: var(--ink-2); background: #f2f4f6; }
+.aa-btn--yes { flex: 1.4; color: #fff; background: var(--ok); }

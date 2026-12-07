@@ -225,7 +225,9 @@
     favs: [],
     interestRegions: [],    /* 관심 지역(시도). 비어 있으면 전국 */
     regionMode: 'only',     /* only: 관심 지역만 · first: 관심 지역 먼저 */
-    types: []               /* 보고 싶은 공고 유형. 비어 있으면 전체 */
+    types: [],              /* 보고 싶은 공고 유형. 비어 있으면 전체 */
+    applied: {},            /* 사용자가 신청 완료로 표시한 공고: id → 표시한 날짜(YYYY-MM-DD) */
+    hideApplied: false      /* 목록에서 신청 완료 공고를 숨길지 */
   };
   var regionPanelOpen = false;
   var typePanelOpen = false;
@@ -336,7 +338,9 @@
         favs: state.favs,
         interestRegions: state.interestRegions,
         regionMode: state.regionMode,
-        types: state.types
+        types: state.types,
+        applied: state.applied,
+        hideApplied: state.hideApplied
       }));
     } catch (e) { /* 저장 실패는 무시 */ }
   }
@@ -371,6 +375,13 @@
       if (Array.isArray(s.types)) {
         state.types = TYPE_KEYS.filter(function (t) { return s.types.indexOf(t) !== -1; });
       }
+      if (s.applied && typeof s.applied === 'object' && !Array.isArray(s.applied)) {
+        Object.keys(s.applied).slice(0, 200).forEach(function (id) {
+          var d = s.applied[id];
+          if (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)) state.applied[id] = d;
+        });
+      }
+      state.hideApplied = s.hideApplied === true;
     } catch (e) { /* 무시 */ }
   }
 
@@ -572,9 +583,18 @@
   }
 
   /* ───────────────────────── 결과 ───────────────────────── */
+  function isApplied(id) { return Object.prototype.hasOwnProperty.call(state.applied, id); }
+  function appliedCount() { return scoped().filter(function (e) { return isApplied(e.l.id); }).length; }
+  /* '신청 완료 숨기기'를 켜면 신청 완료 필터를 뺀 모든 목록·개수에서 뺀다. */
+  function visible() {
+    var list = scoped();
+    if (!state.hideApplied) return list;
+    return list.filter(function (e) { return !isApplied(e.l.id); });
+  }
+
   function counts() {
     var ok = 0, open = 0;
-    var list = scoped();
+    var list = visible();
     list.forEach(function (e) {
       if (e.ok) {
         ok++;
@@ -600,7 +620,11 @@
 
   function filterList() {
     var cm = conflictMap();
-    return scoped().filter(function (e) {
+    if (state.filter === 'applied') {
+      return scoped().filter(function (e) { return isApplied(e.l.id); })
+        .map(function (e) { return { e: e, conflict: !!cm.map[e.l.id] }; });
+    }
+    return visible().filter(function (e) {
       if (state.filter === 'eligible') return e.ok;
       if (state.filter === 'excluded') return !e.ok && !e.unknown;
       if (state.filter === 'unknown') return e.unknown;
@@ -744,6 +768,11 @@
   var PENDING_TTL = 30 * 60 * 1000;
   var ahWindow = null;
   var pendingApply = null;
+  /* 청약홈 로그인 창을 연 기록. 돌아왔을 때 '신청 마치셨나요?'를 물어본다. */
+  var VISIT_KEY = 'cheongyakddak:visit';
+  var VISIT_MIN_MS = 60 * 1000;          /* 1분 안에 돌아오면 아직 신청 중으로 본다 */
+  var VISIT_TTL = 12 * 3600 * 1000;
+  var applyVisit = null;
 
   function todayISO() {
     return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
@@ -838,6 +867,30 @@
     '</div>';
   }
 
+  /* 접수 중이거나, 마감했어도 당첨자 발표 전이면 신청 완료로 표시할 수 있다. */
+  function canMarkApplied(L, st) {
+    if (st.key === 'open') return true;
+    return st.key === 'closed' && !!L.winnersDate && L.winnersDate >= todayISO();
+  }
+
+  /* 청약홈 신청 결과는 밖에서 알 수 없어서, 사용자가 직접 '신청 완료'로 표시한다. */
+  function appliedMarkHTML(L, st) {
+    if (isApplied(L.id)) {
+      return '<div class="applied-mark is-on">' +
+        '<p class="am-title">✓ ' + esc(md(state.applied[L.id])) + ' 신청 완료로 표시했어요</p>' +
+        '<p class="am-text">' + (L.winnersDate ? '당첨자 발표는 <b>' + esc(mdw(L.winnersDate)) + '</b>이에요. ' : '') +
+          '결과는 청약홈 <b>청약당첨조회</b>에서 확인할 수 있어요.</p>' +
+        '<button type="button" class="am-btn am-btn--undo" data-applied="' + esc(L.id) + '">표시 취소</button>' +
+      '</div>';
+    }
+    if (!canMarkApplied(L, st)) return '';
+    return '<div class="applied-mark">' +
+      '<p class="am-title">청약홈에서 신청을 마치셨나요?</p>' +
+      '<p class="am-text">표시해 두면 목록에서 한눈에 보이고, 원하면 숨길 수도 있어요. 이 기기에만 저장돼요.</p>' +
+      '<button type="button" class="am-btn" data-applied="' + esc(L.id) + '">✓ 신청 완료로 표시</button>' +
+    '</div>';
+  }
+
   function applyBoxHTML(e) {
     var L = e.l, st = e.status;
     var cta = applyMeta(L, st, e.ok);
@@ -847,6 +900,7 @@
         (cta.note ? '<p class="apply-note">' + esc(cta.note) + '</p>' : '') +
         applyStepsHTML(L, st) +
         '<div class="apply-alt"><a class="d-link" href="' + esc(L.detailUrl || '') + '" target="_blank" rel="noopener">청약홈 공고 상세 ↗</a></div>' +
+        appliedMarkHTML(L, st) +
         '<p class="apply-fine">신청·전자서명은 청약홈에서 본인 인증(공동인증서·금융인증서) 후 직접 해야 해요. 이 앱은 신청을 대신하지 않아요.</p>' +
       '</section>';
     }
@@ -862,6 +916,7 @@
       (cta.note ? '<p class="apply-note">' + esc(cta.note) + '</p>' : '') +
       (alt.length ? '<div class="apply-alt">' + alt.join('') + '</div>' : '') +
       (st.key === 'open' ? applyStepsHTML(L, st) : '') +
+      appliedMarkHTML(L, st) +
       '<p class="apply-fine">신청·전자서명은 청약홈에서 본인 인증(공동인증서·금융인증서) 후 직접 해야 해요. 이 앱은 신청을 대신하지 않아요.</p>' +
     '</section>';
   }
@@ -878,9 +933,11 @@
   function cardHTML(row) {
     var e = row.e, L = e.l, st = e.status;
     var isFav = state.favs.indexOf(L.id) !== -1;
+    var applied = isApplied(L.id);
     var rs = reasonsFor(e);
 
-    var chips = '<span class="chip chip-region">' + esc(L.region) + '</span>' +
+    var chips = (applied ? '<span class="chip chip-done">✓ 신청 완료</span>' : '') +
+      '<span class="chip chip-region">' + esc(L.region) + '</span>' +
       '<span class="chip chip-type">' + esc(L.supplyType) + '</span>';
     if (row.conflict) chips += '<span class="chip chip-warn">발표일 중복</span>';
     if (!L.verified) chips += '<span class="chip chip-muted">원문 미확인</span>';
@@ -899,13 +956,16 @@
 
     var announce = L.winnersDate ? '발표 <b>' + mdw(L.winnersDate) + '</b>' : '발표일 미정';
     var cta = applyMeta(L, st, e.ok);
-    var applyRow = cta.kind === 'apply'
+    var applyRow = applied
+      ? '<p class="card-applied">✓ ' + esc(md(state.applied[L.id])) + ' 신청 완료로 표시했어요' +
+        (L.winnersDate ? ' · 발표 ' + esc(mdw(L.winnersDate)) : '') + '</p>'
+      : cta.kind === 'apply'
       ? '<a class="card-apply" data-apply data-ah-login="' + esc(L.id) + '" href="' + esc(cta.url) + '" target="' + AH_WIN + '"' +
         ' aria-label="' + esc(L.name) + ' — 청약홈에서 신청">청약홈에서 신청하기 <b>→</b></a>'
       : '';
 
     return '' +
-      '<article class="card' + (isFav ? ' is-fav' : '') + '" data-id="' + esc(L.id) + '" tabindex="0" role="button" ' +
+      '<article class="card' + (isFav ? ' is-fav' : '') + (applied ? ' is-applied' : '') + '" data-id="' + esc(L.id) + '" tabindex="0" role="button" ' +
       'aria-label="' + esc(L.name) + ' 상세 보기">' +
         '<div class="card-top">' +
           '<div class="card-chips">' + chips + '</div>' +
@@ -932,6 +992,11 @@
               '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5l-1.6-1.45C5.4 14.5 2.5 11.9 2.5 8.7 2.5 6.1 4.5 4 7.1 4c1.5 0 2.9.7 3.9 1.9C12 4.7 13.4 4 14.9 4 17.5 4 19.5 6.1 19.5 8.7c0 3.2-2.9 5.8-7.9 10.35L12 20.5z"/></svg>' +
               '관심' +
             '</button>' +
+            (applied || canMarkApplied(L, st)
+              ? '<button type="button" class="mark-applied" data-applied="' + esc(L.id) + '" aria-pressed="' + applied + '"' +
+                ' aria-label="' + esc(L.name) + (applied ? ' 신청 완료 표시 취소' : ' 신청 완료로 표시') + '">' +
+                (applied ? '✓ 신청함' : '신청했어요') + '</button>'
+              : '') +
             '<span class="detail-btn">자세히 →</span>' +
           '</div>' +
         '</div>' +
@@ -940,14 +1005,20 @@
 
   function renderResults() {
     var c = counts();
-    var labels = { all: '전체 공고', eligible: '입력 조건 부합', excluded: '입력 조건 미달', unknown: '자격 확인 필요', fav: '관심 공고' };
+    var labels = { all: '전체 공고', eligible: '입력 조건 부합', excluded: '입력 조건 미달', unknown: '자격 확인 필요', fav: '관심 공고', applied: '신청 완료' };
+    var nApplied = appliedCount();
+    if (state.filter === 'applied' && !nApplied) state.filter = 'all';
     $('#eligibleHead').textContent = labels[state.filter] || '전체 공고';
     $('#eligibleCount').textContent = filterList().length;
     $('#resultsSub').innerHTML =
       '입력 조건 부합 <b>' + c.ok + '건</b> · 조건 미달 ' + c.excluded + '건 · 자격 확인 필요 ' + c.unknown + '건' +
       '<br>원문 대조된 공고 ' + scoped().filter(function (e) { return e.reviewUsable; }).length + '/' + c.total + '건 · 최종 자격은 별도 확인' +
       (regionOnly() ? ' · 관심 지역 ' + esc(state.interestRegions.join('·')) + '만' : '') +
-      (state.types.length ? ' · ' + esc(state.types.map(typeLabel).join('·')) + '만' : '');
+      (state.types.length ? ' · ' + esc(state.types.map(typeLabel).join('·')) + '만' : '') +
+      (nApplied && state.filter !== 'applied'
+        ? '<br><button type="button" class="hide-applied" data-hide-applied aria-pressed="' + state.hideApplied + '">' +
+          (state.hideApplied ? '숨긴 신청 완료 ' + nApplied + '건 다시 보기' : '신청 완료 ' + nApplied + '건 목록에서 숨기기') + '</button>'
+        : '');
 
     renderRegionPref();
     renderTypePref();
@@ -958,7 +1029,7 @@
       { v: 'unknown', l: '확인 필요', n: c.unknown },
       { v: 'excluded', l: '조건 미달', n: c.excluded },
       { v: 'fav', l: '관심', n: state.favs.length }
-    ].map(function (o) {
+    ].concat(nApplied ? [{ v: 'applied', l: '신청 완료', n: nApplied }] : []).map(function (o) {
       return '<button type="button" data-filter="' + o.v + '" aria-pressed="' + (state.filter === o.v) + '">' +
         o.l + ' <span class="seg-count">' + o.n + '</span></button>';
     }).join('');
@@ -1179,6 +1250,7 @@
       '<div class="drawer-head">' +
         '<div class="drawer-head-top">' +
           '<div class="card-chips">' +
+            (isApplied(L.id) ? '<span class="chip chip-done">✓ 신청 완료</span>' : '') +
             '<span class="chip chip-region">' + esc(L.region) + '</span>' +
             '<span class="chip chip-type">' + esc(L.supplyType) + '</span>' +
             '<span class="' + ddayClass(st) + '">' + esc(st.label) + '</span>' +
@@ -1352,6 +1424,7 @@
     if (!L) return;
     pendingApply = { id: id, at: Date.now() };
     savePending();
+    if (!isApplied(id)) setVisit({ id: id, at: Date.now(), asked: 0 });
     var w = openApplyhome(AH_LOGIN);
     if ($('#drawer').getAttribute('data-id') !== id) openDrawer(id);
     markStep2();
@@ -1385,8 +1458,73 @@
       : '청약홈 신청 화면에서 ' + L.name + '을(를) 고르세요');
   }
 
+  function setVisit(v) {
+    applyVisit = v;
+    try {
+      if (v) localStorage.setItem(VISIT_KEY, JSON.stringify(v));
+      else localStorage.removeItem(VISIT_KEY);
+    } catch (e) { /* 저장 실패는 무시 */ }
+  }
+  function loadVisit() {
+    try {
+      var v = JSON.parse(localStorage.getItem(VISIT_KEY) || 'null');
+      if (v && v.id && Date.now() - v.at < VISIT_TTL && byId(v.id) && !isApplied(v.id)) return v;
+    } catch (e) { /* 무시 */ }
+    return null;
+  }
+
+  /* 청약홈에 다녀온 뒤 묻는다. '아직이에요'를 누르면 다음에 돌아올 때 다시 묻고, 세 번까지만 묻는다. */
+  function maybeAskApplied() {
+    var v = applyVisit;
+    if (!v) return;
+    if (isApplied(v.id) || !byId(v.id) || Date.now() - v.at > VISIT_TTL || (v.asked || 0) >= 3) { setVisit(null); return; }
+    if (Date.now() - v.at < VISIT_MIN_MS) return;
+    var L = byId(v.id);
+    var el = $('#appliedAsk');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'appliedAsk';
+      el.className = 'applied-ask';
+      el.setAttribute('role', 'dialog');
+      el.setAttribute('aria-label', '신청 완료 확인');
+      document.body.appendChild(el);
+    }
+    el.innerHTML = '<p class="aa-title">' + esc(L.name) + ' 신청, 마치셨나요?</p>' +
+      '<p class="aa-text">청약홈에서 신청을 끝냈다면 신청 완료로 표시해 둘게요.</p>' +
+      '<div class="aa-btns">' +
+        '<button type="button" class="aa-btn aa-btn--later" data-ask-later>아직이에요</button>' +
+        '<button type="button" class="aa-btn aa-btn--yes" data-ask-yes="' + esc(L.id) + '">네, 신청했어요</button>' +
+      '</div>';
+    el.hidden = false;
+  }
+  function hideAsk() {
+    var el = $('#appliedAsk');
+    if (el) el.hidden = true;
+  }
+
+  function setApplied(id, on) {
+    if (on) state.applied[id] = todayISO();
+    else delete state.applied[id];
+    if (on && applyVisit && applyVisit.id === id) { setVisit(null); hideAsk(); }
+    save();
+    renderResults();
+    var d = $('#drawer');
+    if (d.getAttribute('data-id') === id) {
+      var e2 = null;
+      for (var i = 0; i < evalCache.length; i++) if (evalCache[i].l.id === id) { e2 = evalCache[i]; break; }
+      if (e2) {
+        var scroll = d.scrollTop;
+        d.innerHTML = drawerHTML(e2);
+        d.scrollTop = scroll;
+      }
+    }
+    var L = byId(id);
+    toast(on ? (L ? L.name + ' 신청 완료로 표시했어요' : '신청 완료로 표시했어요') : '신청 완료 표시를 지웠어요');
+  }
+
   /* 청약홈 탭에서 돌아왔을 때: 감지가 늦었으면 바로 한 번 더 확인하고, 아직이면 2단계를 다시 보여 준다. */
   function onReturnToApp() {
+    maybeAskApplied();
     if (!pendingApply) return;
     if (loginWatch) loginTick();
     if (!pendingApply) return;
@@ -1495,6 +1633,27 @@
       if (ahOpen) { continueApply(ahOpen.getAttribute('data-ah-open')); return; }
       var ahCopy = ev.target.closest('[data-ah-copy]');
       if (ahCopy) { copyText(ahCopy.getAttribute('data-ah-copy')); return; }
+
+      var mark = ev.target.closest('[data-applied]');
+      if (mark) {
+        if (ev.stopPropagation) ev.stopPropagation();
+        var mid = mark.getAttribute('data-applied');
+        setApplied(mid, !isApplied(mid));
+        return;
+      }
+      var askYes = ev.target.closest('[data-ask-yes]');
+      if (askYes) { hideAsk(); setApplied(askYes.getAttribute('data-ask-yes'), true); return; }
+      if (ev.target.closest('[data-ask-later]')) {
+        hideAsk();
+        if (applyVisit) setVisit({ id: applyVisit.id, at: Date.now(), asked: (applyVisit.asked || 0) + 1 });
+        toast('신청을 마치면 공고 카드의 \u2018신청했어요\u2019를 눌러 주세요');
+        return;
+      }
+      if (ev.target.closest('[data-hide-applied]')) {
+        state.hideApplied = !state.hideApplied;
+        save(); renderResults();
+        return;
+      }
 
       /* 청약홈 링크는 새 창으로 열고, 카드 상세(드로어)는 열지 않는다 */
       if (ev.target.closest('[data-apply]')) return;
@@ -1691,6 +1850,7 @@
 
     load();
     state.favs = state.favs.filter(function (id) { return !!byId(id); });
+    Object.keys(state.applied).forEach(function (id) { if (!byId(id)) delete state.applied[id]; });
     renderCondition();
     evaluateAll();
     maybeFocusEligible();
@@ -1700,6 +1860,9 @@
     loadSyncStatus();
     registerServiceWorker();
     resumePending();
+    applyVisit = loadVisit();
+    if (!applyVisit) setVisit(null);
+    maybeAskApplied();
   }
 
   /* 청약딱 탭이 새로 고쳐졌어도 고르던 공고와 2단계로 돌아온다. */

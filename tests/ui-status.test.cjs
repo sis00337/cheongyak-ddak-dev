@@ -277,3 +277,54 @@ test('login window moving to the applyhome home page is sent to the apply screen
     'https://www.applyhome.co.kr/ap/aph/reqst/selectSubscrtReqstAptMainView.do?se=04&ty=10');
   assert.equal(tick, null);
 });
+
+test('a listing can be marked as applied, filtered, and hidden', async () => {
+  const open = { ...original.listings[0], id: 'o-1', name: '접수 중 공고', applyStart: '2026-01-01', applyEnd: '2099-12-31', winnersDate: '2099-12-31' };
+  const other = { ...open, id: 'o-2', name: '다른 공고' };
+  const saved = [];
+  const view = await render({ status: 'ok' }, {}, [open, other], null, {
+    context: { localStorage: { getItem() { return null; }, setItem(k, v) { saved.push([k, v]); }, removeItem() {} } }
+  });
+  assert.match(view.nodes.get('#cards').innerHTML, /data-applied="o-1"[^>]*>신청했어요/);
+  view.click('data-applied', 'o-1');
+  const cards = view.nodes.get('#cards').innerHTML;
+  assert.match(cards, /chip-done">✓ 신청 완료/);
+  assert.match(cards, /신청 완료로 표시했어요/);
+  assert.match(view.nodes.get('#segFilter').innerHTML, /data-filter="applied"/);
+  const last = JSON.parse(saved.filter(([k]) => k === 'cheongyakddak:v4').pop()[1]);
+  assert.ok(last.applied['o-1']);
+
+  view.click('data-hide-applied', '');
+  assert.equal(view.nodes.get('#eligibleCount').textContent, 1);
+  assert.doesNotMatch(view.nodes.get('#cards').innerHTML, /접수 중 공고/);
+  view.clickFilter('applied');
+  assert.equal(view.nodes.get('#eligibleCount').textContent, 1);
+  assert.match(view.nodes.get('#cards').innerHTML, /접수 중 공고/);
+
+  view.click('data-applied', 'o-1');
+  assert.doesNotMatch(view.nodes.get('#segFilter').innerHTML, /data-filter="applied"/);
+  assert.equal(view.nodes.get('#eligibleCount').textContent, 2);
+});
+
+test('returning after opening applyhome asks whether the application is done', async () => {
+  const open = { ...original.listings[0], id: 'o-1', name: '접수 중 공고', applyStart: '2026-01-01', applyEnd: '2099-12-31' };
+  const visit = JSON.stringify({ id: 'o-1', at: Date.now() - 5 * 60 * 1000, asked: 0 });
+  const view = await render({ status: 'ok' }, {}, [open], null, {
+    context: { localStorage: { getItem(k) { return k === 'cheongyakddak:visit' ? visit : null; }, setItem() {}, removeItem() {} } }
+  });
+  const ask = view.nodes.get('#appliedAsk');
+  assert.equal(ask.hidden, false);
+  assert.match(ask.innerHTML, /접수 중 공고 신청, 마치셨나요/);
+  view.click('data-ask-yes', 'o-1');
+  assert.equal(ask.hidden, true);
+  assert.match(view.nodes.get('#cards').innerHTML, /chip-done/);
+});
+
+test('a just-opened applyhome visit does not ask yet', async () => {
+  const open = { ...original.listings[0], id: 'o-1', name: '접수 중 공고', applyStart: '2026-01-01', applyEnd: '2099-12-31' };
+  const visit = JSON.stringify({ id: 'o-1', at: Date.now() - 10 * 1000, asked: 0 });
+  const view = await render({ status: 'ok' }, {}, [open], null, {
+    context: { localStorage: { getItem(k) { return k === 'cheongyakddak:visit' ? visit : null; }, setItem() {}, removeItem() {} } }
+  });
+  assert.notEqual(view.nodes.get('#appliedAsk')?.hidden, false);
+});
