@@ -188,6 +188,9 @@ def normalize(row, category, models):
         'priceRange': (' ~ '.join(f'{p:,}만 원' for p in sorted(set((min(prices), max(prices)))))) if prices else '가격 미확인',
         'units': number(row.get('TOT_SUPLY_HSHLDCO')), 'types': types,
         'applyStart': start, 'applyEnd': end, 'applyDates': f'{start or "미정"} ~ {end or "미정"}',
+        # APT 공고는 특별공급 접수일이 따로 있다. 청약홈 신청 화면에서 특별공급/1순위 탭을 고르는 데 쓴다.
+        **({'specialStart': iso(row.get('SPSPLY_RCEPT_BGNDE')), 'specialEnd': iso(row.get('SPSPLY_RCEPT_ENDDE'))}
+           if category == 'apt' else {}),
         'announceDate': iso(row.get('RCRIT_PBLANC_DE')),
         'winnersDate': iso(row.get('PRZWNER_PRESNATN_DE')),
         'contractStart': iso(row.get('CNTRCT_CNCLS_BGNDE')),

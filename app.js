@@ -733,7 +733,10 @@
   /* 청약홈은 어떤 방법으로 로그인해도 서버가 첫 화면(selectMainView)으로 보낸다.
      로그인 화면의 이동 주소(nextUrl)가 코드에 고정돼 있어 외부에서 바꿀 수 없으므로,
      로그인 창을 이름 붙인 창(AH_WIN)으로 열고 로그인이 끝나면 같은 창을 신청 화면으로 보낸다.
-     로그인 세션(쿠키)은 브라우저 전체에서 공유되므로 이후 신청 화면은 로그인된 상태로 열린다. */
+     로그인 세션(쿠키)은 브라우저 전체에서 공유되므로 이후 신청 화면은 로그인된 상태로 열린다.
+     로그인 완료는 창 안의 프레임 수(다른 사이트여도 읽을 수 있는 window.length)로 알아챈다:
+     로그인 화면에는 인증서 프레임(dscert)이 있고, 로그인 뒤 첫 화면에는 프레임이 없다.
+     신청 화면은 ?se=주택구분&ty=공급유형 으로 해당 탭을 미리 골라 준다(2026-12 확인). */
   var AH = 'https://www.applyhome.co.kr';
   var AH_LOGIN = AH + '/co/coz/selectComplexLoginView.do';
   var AH_WIN = 'cheongyak-applyhome';
@@ -742,18 +745,39 @@
   var ahWindow = null;
   var pendingApply = null;
 
-  function applyRoute(L) {
+  function todayISO() {
+    return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  }
+
+  /* APT 일반 공고는 특별공급 접수일이면 특별공급 탭, 아니면 1순위·2순위 탭을 연다.
+     특별공급 일정이 없는 예전 데이터는 접수 첫날을 특별공급일로 본다. */
+  function aptSupplyTab(L, today) {
+    if ('specialEnd' in L || 'specialStart' in L) {
+      var s = L.specialStart || L.specialEnd, e = L.specialEnd || L.specialStart;
+      return s && today >= s && today <= e ? '20' : '10';
+    }
+    return L.applyStart && today <= L.applyStart ? '20' : '10';
+  }
+
+  function applyRoute(L, today) {
+    today = today || todayISO();
     var se = L.houseSecd || '';
     var apt = AH + '/ap/aph/reqst/selectSubscrtReqstAptMainView.do';
+    function tab(seCode, ty, menu) {
+      return { url: apt + '?se=' + seCode + '&ty=' + ty, menu: menu };
+    }
     if (se === '02') return { url: AH + '/ap/apb/reqst/selectSubscrtReqstUOMainView.do',
       menu: '청약신청 › 오피스텔/생활숙박시설/도시형/민간임대 › 청약신청' };
     if (se === '03') return { url: AH + '/ap/apc/reqst/selectSubscrtReqstPRMainView.do',
       menu: '청약신청 › 공공지원민간임대 › 청약신청' };
-    if (se === '04') return { url: apt, menu: 'APT 청약신청 › APT 무순위 탭' };
-    if (se === '06') return { url: apt, menu: 'APT 청약신청 › APT 불법행위 재공급 탭' };
-    if (se === '11') return { url: apt, menu: 'APT 청약신청 › APT 임의공급 탭' };
-    if (se === '01' || L.category === 'apt') return { url: apt,
-      menu: 'APT 청약신청 › 오늘 접수 중인 탭(APT 특별공급 또는 APT 1순위·2순위)' };
+    if (se === '04') return tab('04', '10', 'APT 청약신청 › APT 무순위 탭');
+    if (se === '06') return tab('06', '20', 'APT 청약신청 › APT 불법행위 재공급 탭');
+    if (se === '11') return tab('11', '10', 'APT 청약신청 › APT 임의공급 탭');
+    if (se === '01' || L.category === 'apt') {
+      return aptSupplyTab(L, today) === '20'
+        ? tab('01', '20', 'APT 청약신청 › APT 특별공급 탭 (1순위로 신청하면 옆의 APT 1순위·2순위 탭)')
+        : tab('01', '10', 'APT 청약신청 › APT 1순위·2순위 탭');
+    }
     return null;
   }
 
@@ -798,11 +822,12 @@
       '<ol>' +
         '<li class="as-step as-login"><span class="as-num">1</span><div>' +
           '<button type="button" class="as-btn" data-ah-login="' + esc(L.id) + '">청약홈 로그인 창 열기</button>' +
-          '<p class="as-hint">로그인하면 청약홈은 항상 첫 화면으로 가요. 이 창은 그대로 두세요.</p>' +
+          '<p class="as-hint">청약홈은 로그인하면 항상 첫 화면으로 가요. 청약딱이 로그인을 알아채고 ' +
+            '몇 초 뒤 그 창을 이 공고의 신청 화면으로 옮겨 드려요. 이 탭은 닫지 말아 주세요.</p>' +
         '</div></li>' +
         '<li class="as-step as-open"><span class="as-num">2</span><div>' +
           '<button type="button" class="as-btn as-btn--go" data-ah-open="' + esc(L.id) + '">로그인했어요 · 신청 화면 열기</button>' +
-          '<p class="as-hint">같은 청약홈 창에 신청 화면이 열려요: <b>' + esc(route.menu) + '</b></p>' +
+          '<p class="as-hint">첫 화면에 그대로 있으면 이 버튼을 눌러 주세요. 같은 청약홈 창에 신청 화면이 열려요: <b>' + esc(route.menu) + '</b></p>' +
         '</div></li>' +
         '<li class="as-step"><span class="as-num">3</span><div>' +
           '<p class="as-text">주택 목록에서 <b>' + esc(L.name) + '</b>을(를) 고르세요.</p>' +
@@ -1281,6 +1306,47 @@
     if (box && box.classList) box.classList.add('is-step2');
   }
 
+  /* ── 로그인 완료 감지 ──
+     로그인 화면을 한 번이라도 봤고(프레임 1개 이상) 그 뒤 프레임 0개가 LOGIN_SETTLE_MS 동안 이어지면
+     첫 화면으로 넘어간 것(=로그인 완료)으로 본다. 로그인 화면이 잠깐 새로 고쳐지는 순간은 짧아서 걸러진다. */
+  var LOGIN_POLL_MS = 700;
+  var LOGIN_SETTLE_MS = 2500;
+  var loginWatch = null;
+
+  function stopLoginWatch() {
+    if (loginWatch && loginWatch.timer) clearInterval(loginWatch.timer);
+    loginWatch = null;
+  }
+
+  function frameCount(w) {
+    try { return w.closed ? -1 : w.length; } catch (e) { return null; }
+  }
+
+  function loginTick(now) {
+    var lw = loginWatch;
+    if (!lw) return;
+    now = now || Date.now();
+    var w = lw.win;
+    var n = w ? frameCount(w) : -1;
+    if (n === -1 || now - lw.started > PENDING_TTL) { stopLoginWatch(); return; }
+    if (n === null) return;
+    if (n > 0) { lw.sawLogin = true; lw.zeroSince = 0; return; }
+    if (!lw.sawLogin) return;
+    if (!lw.zeroSince) { lw.zeroSince = now; return; }
+    if (now - lw.zeroSince >= LOGIN_SETTLE_MS) {
+      var id = lw.id;
+      stopLoginWatch();
+      continueApply(id, { auto: true });
+    }
+  }
+
+  function startLoginWatch(id, w) {
+    stopLoginWatch();
+    if (!w) return;
+    loginWatch = { id: id, win: w, started: Date.now(), sawLogin: false, zeroSince: 0, timer: null };
+    loginWatch.timer = setInterval(function () { loginTick(); }, LOGIN_POLL_MS);
+  }
+
   function startApply(id) {
     var L = byId(id);
     if (!L) return;
@@ -1289,22 +1355,45 @@
     var w = openApplyhome(AH_LOGIN);
     if ($('#drawer').getAttribute('data-id') !== id) openDrawer(id);
     markStep2();
-    toast(w ? '청약홈에서 로그인한 뒤 이 화면의 2단계를 눌러 주세요' : '팝업이 막혔어요. 브라우저에서 팝업을 허용해 주세요');
+    startLoginWatch(id, w);
+    toast(w ? '청약홈에서 로그인하면 몇 초 뒤 신청 화면으로 옮겨 드려요' : '팝업이 막혔어요. 브라우저에서 팝업을 허용해 주세요');
   }
 
-  function continueApply(id) {
+  function continueApply(id, opts) {
+    var auto = opts && opts.auto;
     var L = byId(id);
     var route = L && applyRoute(L);
     if (!route) return;
     var url = L.applyUrl || route.url;
     var w = null;
     if (ahWindow && !ahWindow.closed) {
-      try { ahWindow.location.href = url; ahWindow.focus(); w = ahWindow; } catch (e) { w = null; }
+      try {
+        ahWindow.location.href = url;
+        w = ahWindow;
+        if (!auto) ahWindow.focus();
+      } catch (e) { w = null; }
     }
-    if (!w) w = openApplyhome(url);
+    if (!w && !auto) w = openApplyhome(url);
+    if (!w) return;
+    stopLoginWatch();
     pendingApply = null;
     savePending();
-    toast(w ? '청약홈 신청 화면에서 ' + L.name + '을(를) 고르세요' : '팝업이 막혔어요. 브라우저에서 팝업을 허용해 주세요');
+    var box = $('#applySteps');
+    if (box && box.classList) { box.classList.remove('is-step2'); box.classList.add('is-done'); }
+    toast(auto
+      ? '로그인을 확인했어요. 청약홈 창을 ' + L.name + ' 신청 화면으로 옮겼어요'
+      : '청약홈 신청 화면에서 ' + L.name + '을(를) 고르세요');
+  }
+
+  /* 청약홈 탭에서 돌아왔을 때: 감지가 늦었으면 바로 한 번 더 확인하고, 아직이면 2단계를 다시 보여 준다. */
+  function onReturnToApp() {
+    if (!pendingApply) return;
+    if (loginWatch) loginTick();
+    if (!pendingApply) return;
+    if ($('#drawer').getAttribute('data-id') !== pendingApply.id) openDrawer(pendingApply.id);
+    markStep2();
+    var box = $('#applySteps');
+    if (box && box.scrollIntoView) box.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
 
   function copyText(text) {
@@ -1389,6 +1478,11 @@
 
   /* ───────────────────────── 이벤트 ───────────────────────── */
   function bind() {
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') onReturnToApp();
+    });
+    if (window.addEventListener) window.addEventListener('focus', function () { if (loginWatch) loginTick(); });
+
     document.addEventListener('click', function (ev) {
       var ahLogin = ev.target.closest('[data-ah-login]');
       if (ahLogin) {

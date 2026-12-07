@@ -15,7 +15,7 @@ const original = { meta: { collectedAt: '2026-11-25' }, listings: [{
   detailUrl: 'https://www.applyhome.co.kr/', eligibilityStatus: 'needs_review'
 }] };
 
-async function render(report, meta = {}, listings = original.listings, stored = null) {
+async function render(report, meta = {}, listings = original.listings, stored = null, extra = {}) {
   const nodes = new Map();
   const handlers = {};
   function element() {
@@ -32,15 +32,20 @@ async function render(report, meta = {}, listings = original.listings, stored = 
   };
   const window = { __CHEONGYAK_DATA__: { meta: { ...original.meta, ...meta }, listings },
     CheongyakEligibility: require('../app.js'),
-    innerWidth: 390, innerHeight: 844, addEventListener() {} };
+    innerWidth: 390, innerHeight: 844, addEventListener() {}, ...(extra.window || {}) };
   const context = { document, window, console, Date, setTimeout, clearTimeout,
     requestAnimationFrame(fn) { fn(); }, localStorage: { getItem(key) { return key === 'cheongyakddak:v4' && stored ? JSON.stringify(stored) : null; }, setItem() {} },
     fetch: async () => { if (report === null) throw Error('network'); return { ok: true, json: async () => report }; } };
+  Object.assign(context, extra.context || {});
   vm.runInNewContext(source, context, { filename: 'app.js' });
   await new Promise(resolve => setImmediate(resolve));
   return { nodes, openCard(id) {
     handlers.click({ target: { closest(selector) {
       return selector === '.card' ? { getAttribute() { return id; } } : null;
+    } } });
+  }, click(attr, value) {
+    handlers.click({ target: { closest(selector) {
+      return selector === '[' + attr + ']' ? { getAttribute() { return value; } } : null;
     } } });
   }, clickFilter(value) {
     handlers.click({ target: { closest(selector) {
@@ -226,4 +231,49 @@ test('closed listing drawer has no apply steps', async () => {
   const view = await render({ status: 'ok' }, {}, [listing]);
   view.openCard('c-1');
   assert.doesNotMatch(view.nodes.get('#drawer').innerHTML, /data-ah-login/);
+});
+
+test('apply route preselects the matching applyhome tab', async () => {
+  const listing = { ...original.listings[0], id: 'r-1', name: '무순위 공고', houseSecd: '04', category: 'remndr',
+    applyStart: '2026-01-01', applyEnd: '2099-12-31' };
+  const view = await render({ status: 'ok' }, {}, [listing]);
+  view.openCard('r-1');
+  assert.match(view.nodes.get('#drawer').innerHTML, /이 공고의 신청 화면으로 옮겨/);
+
+  const special = { ...listing, id: 'a-1', houseSecd: '01', category: 'apt', specialStart: '2026-01-01', specialEnd: '2099-12-31' };
+  const rank1 = { ...listing, id: 'a-2', houseSecd: '01', category: 'apt', specialStart: '2020-01-01', specialEnd: '2020-01-01' };
+  const v2 = await render({ status: 'ok' }, {}, [special, rank1]);
+  v2.openCard('a-1');
+  assert.match(v2.nodes.get('#drawer').innerHTML, /APT 특별공급 탭/);
+  v2.openCard('a-2');
+  assert.match(v2.nodes.get('#drawer').innerHTML, /APT 1순위·2순위 탭/);
+});
+
+test('login window moving to the applyhome home page is sent to the apply screen', async () => {
+  const listing = { ...original.listings[0], id: 'r-1', name: '무순위 공고', houseSecd: '04', category: 'remndr',
+    verified: true, eligibilityStatus: 'verified', applyStart: '2026-01-01', applyEnd: '2099-12-31' };
+  let now = Date.now();
+  class FakeDate extends Date { static now() { return now; } }
+  const popup = { closed: false, length: 0, location: { href: '' }, focus() {} };
+  const opened = [];
+  let tick = null;
+  const view = await render({ status: 'ok' }, {}, [listing], null, {
+    window: { open(url, name) { opened.push([url, name]); return popup; } },
+    context: { Date: FakeDate, setInterval(fn) { tick = fn; return 1; }, clearInterval() { tick = null; } }
+  });
+  view.click('data-ah-login', 'r-1');
+  assert.match(opened[0][0], /selectComplexLoginView/);
+  const step = (len, ms) => { popup.length = len; now += ms; tick && tick(); };
+  step(0, 700);              // 창이 열리는 중(about:blank)
+  step(1, 700);              // 로그인 화면(인증서 프레임)
+  step(0, 700);              // 로그인 화면 새로 고침 같은 짧은 공백
+  step(1, 700);
+  assert.equal(popup.location.href, '');
+  step(0, 700);              // 로그인 후 첫 화면
+  step(0, 1500);
+  assert.equal(popup.location.href, '');
+  step(0, 1200);
+  assert.equal(popup.location.href,
+    'https://www.applyhome.co.kr/ap/aph/reqst/selectSubscrtReqstAptMainView.do?se=04&ty=10');
+  assert.equal(tick, null);
 });
