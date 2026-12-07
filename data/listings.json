@@ -3,7 +3,7 @@
   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
   "collectedAt": "2026-12-07",
-  "updatedAt": "2026-12-07T19:05:53+09:00",
+  "updatedAt": "2026-12-07T19:26:25+09:00",
   "count": 27,
   "scope": "전국 · APT / 무순위·잔여세대 / 오피스텔·기타 / 공공지원민간임대 / 임의공급",
   "unit": "금액 단위: 만 원",
@@ -99,7 +99,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-12-03",
     "validUntil": "2026-12-07",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910312&pblancNo=2026910312&atchmnflSeqNo=2039045&atchmnflSn=2",
@@ -244,7 +244,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-12-03",
     "validUntil": "2026-12-07",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910313&pblancNo=2026910313&atchmnflSeqNo=2039044&atchmnflSn=1",
@@ -371,7 +371,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-12-03",
     "validUntil": "2026-12-07",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026930049&pblancNo=2026930049&atchmnflSeqNo=2028126&atchmnflSn=3",
@@ -542,7 +542,7 @@
    "sourceEndpoint": "getUrbtyOfctlLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-12-03",
     "validUntil": "2026-12-07",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026950089&pblancNo=2026950089&atchmnflSeqNo=2013062&atchmnflSn=6",
@@ -692,7 +692,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-12-03",
     "validUntil": "2026-12-08",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910308&pblancNo=2026910308&atchmnflSeqNo=2043097&atchmnflSn=1",
@@ -843,7 +843,7 @@
    "sourceEndpoint": "getUrbtyOfctlLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-08",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026950100&pblancNo=2026950100&atchmnflSeqNo=2046060&atchmnflSn=5",
@@ -1007,7 +1007,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-11-29",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000568&pblancNo=2026000568&atchmnflSeqNo=2016034&atchmnflSn=5",
@@ -1171,7 +1171,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000570&pblancNo=2026000570&atchmnflSeqNo=2026046&atchmnflSn=6",
@@ -1349,7 +1349,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000571&pblancNo=2026000571&atchmnflSeqNo=2026043&atchmnflSn=5",
@@ -1518,7 +1518,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-11-29",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000572&pblancNo=2026000572&atchmnflSeqNo=2027058&atchmnflSn=4",
@@ -1682,7 +1682,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-11-29",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000573&pblancNo=2026000573&atchmnflSeqNo=2026041&atchmnflSn=6",
@@ -1850,7 +1850,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-11-29",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000574&pblancNo=2026000574&atchmnflSeqNo=2014088&atchmnflSn=8",
@@ -1994,7 +1994,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-11-29",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000588&pblancNo=2026000588&atchmnflSeqNo=2037290&atchmnflSn=1",
@@ -2158,7 +2158,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-11-30",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000592&pblancNo=2026000592&atchmnflSeqNo=2024049&atchmnflSn=7",
@@ -2312,7 +2312,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910309&pblancNo=2026910309&atchmnflSeqNo=2043047&atchmnflSn=3",
@@ -2452,7 +2452,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910310&pblancNo=2026910310&atchmnflSeqNo=2043036&atchmnflSn=3",
@@ -2705,7 +2705,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-11-30",
     "validUntil": "2026-12-10",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000612&pblancNo=2026000612&atchmnflSeqNo=2037190&atchmnflSn=3",
@@ -2863,7 +2863,7 @@
    "sourceEndpoint": "getUrbtyOfctlLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-12-04",
     "validUntil": "2026-12-10",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026950101&pblancNo=2026950101&atchmnflSeqNo=2042235&atchmnflSn=3",
@@ -3047,7 +3047,7 @@
    "sourceEndpoint": "getOPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-11",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026940271&pblancNo=2026940271&atchmnflSeqNo=2042253&atchmnflSn=3",
@@ -3211,7 +3211,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-12-04",
     "validUntil": "2026-12-15",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000619&pblancNo=2026000619&atchmnflSeqNo=2037220&atchmnflSn=7",
@@ -3381,7 +3381,7 @@
    "sourceEndpoint": "getUrbtyOfctlLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-15",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026950102&pblancNo=2026950102&atchmnflSeqNo=2036010&atchmnflSn=3",
@@ -3553,7 +3553,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-12-04",
     "validUntil": "2026-12-17",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000547&pblancNo=2026000547&atchmnflSeqNo=2043083&atchmnflSn=2",
@@ -3713,7 +3713,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-17",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000595&pblancNo=2026000595&atchmnflSeqNo=2044045&atchmnflSn=2",
@@ -3867,7 +3867,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-07T19:07:15+09:00",
+    "checkedAt": "2026-12-07T19:28:14+09:00",
     "reviewedAt": "2026-12-06",
     "validUntil": "2026-12-17",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000618&pblancNo=2026000618&atchmnflSeqNo=2042118&atchmnflSn=5",
