@@ -1226,6 +1226,8 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
 .as-code { margin-left: 8px; font-size: 11px; color: var(--ink-3); font-feature-settings: "tnum" on; }
 /* 로그인 창을 연 뒤에는 2단계를 강조한다 */
 .apply-steps.is-step2 .as-login { opacity: .6; }
+.apply-steps.is-done .as-login,
+.apply-steps.is-done .as-open { opacity: .6; }
 .apply-steps.is-step2 .as-open .as-btn--go { box-shadow: 0 0 0 3px rgba(49, 130, 246, .3), 0 8px 20px rgba(49, 130, 246, .28); }
 .apply-fine {
   margin-top: 11px;
