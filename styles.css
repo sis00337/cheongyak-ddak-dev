@@ -1662,3 +1662,40 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
 .sp-toggle[aria-expanded="true"] .sp-chev { transform: rotate(180deg); }
 .sp-toggle:focus-visible { outline: 2px solid #a5ccff; outline-offset: 2px; border-radius: 6px; }
 .sp-body { margin-top: 8px; }
+
+/* ───────────── 화면 다듬기 (2026-12) ───────────── */
+/* 조건을 아직 입력하지 않은 카드는 경고색 대신 차분한 회색으로 */
+.verdict-idle { background: #f2f4f6; color: var(--ink-3); }
+
+/* 카드: 같은 줄 카드 높이를 맞추고, 하단 버튼 줄을 항상 맨 아래에 */
+.card { display: flex; flex-direction: column; }
+.card > .card-foot { margin-top: auto; }
+.card > :nth-last-child(2) { margin-bottom: 13px; }
+.card-foot { flex-wrap: wrap; row-gap: 6px; }
+.card-announce { white-space: nowrap; }
+.card-actions { flex-wrap: nowrap; }
+.fav, .detail-btn { white-space: nowrap; }
+
+/* 갱신 배지가 상단 바에 붙지 않게, 히어로 위 빈 공간은 줄이기 */
+.sync-status { margin-top: 14px; }
+@media (min-width: 980px) {
+  .hero { padding-top: 18px; }
+}
+
+/* 휴대폰: 결과 제목은 한 줄 전체, 필터와 정렬은 그 아래 한 줄 */
+@media (max-width: 639px) {
+  .results-head { grid-template-columns: minmax(0, 1fr) auto; }
+  .results-title { grid-column: 1 / -1; grid-row: 1; }
+  .seg-filter {
+    grid-column: 1; grid-row: 2;
+    flex-wrap: nowrap;
+    -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
+            mask-image: linear-gradient(90deg, #000 88%, transparent);
+  }
+  .seg-filter button { flex: none; white-space: nowrap; }
+  .sort-wrap { grid-column: 2; grid-row: 2; align-self: stretch; }
+  .sort-wrap select { height: 100%; }
+  /* 손가락으로 누르기 쉬운 크기 (40px 이상) */
+  .fav, .mark-applied, .detail-btn { min-height: 40px; }
+  .seg-filter button { min-height: 36px; }
+}
