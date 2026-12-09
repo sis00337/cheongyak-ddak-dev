@@ -795,10 +795,13 @@
     function tab(seCode, ty, menu) {
       return { url: apt + '?se=' + seCode + '&ty=' + ty, menu: menu };
     }
-    if (se === '02') return { url: AH + '/ap/apb/reqst/selectSubscrtReqstUOMainView.do',
-      menu: '청약신청 › 오피스텔/생활숙박시설/도시형/민간임대 › 청약신청' };
-    if (se === '03') return { url: AH + '/ap/apc/reqst/selectSubscrtReqstPRMainView.do',
-      menu: '청약신청 › 공공지원민간임대 › 청약신청' };
+    /* 오피스텔·도시형·민간임대와 공공지원민간임대는 안내 화면('청약신청하기' 버튼)을 건너뛰고
+       공고 목록이 있는 주택선택 화면으로 바로 보낸다(GET으로 열림, 2026-12-09 확인).
+       목록의 공고 선택은 청약홈 화면 안에서만 되고 주소로 미리 고를 수는 없다. */
+    if (se === '02') return { url: AH + '/ap/apb/reqst/selectPblancHouseTyChoise.do?houseSecd=02&suplyTycd=10',
+      menu: '오피스텔/생활숙박시설/도시형/민간임대 청약신청 › 주택선택', choose: true };
+    if (se === '03') return { url: AH + '/ap/apc/reqst/selectPblancHouseTyChoise.do?houseSecd=03',
+      menu: '공공지원 민간임대 청약신청 › 주택선택', choose: true };
     if (se === '04') return tab('04', '10', 'APT 청약신청 › APT 무순위 탭');
     if (se === '06') return tab('06', '20', 'APT 청약신청 › APT 불법행위 재공급 탭');
     if (se === '11') return tab('11', '10', 'APT 청약신청 › APT 임의공급 탭');
@@ -859,7 +862,8 @@
           '<p class="as-hint">첫 화면에 그대로 있으면 이 버튼을 눌러 주세요. 같은 청약홈 창에 신청 화면이 열려요: <b>' + esc(route.menu) + '</b></p>' +
         '</div></li>' +
         '<li class="as-step"><span class="as-num">3</span><div>' +
-          '<p class="as-text">주택 목록에서 <b>' + esc(L.name) + '</b>을(를) 고르세요.</p>' +
+          '<p class="as-text">주택 목록에서 <b>' + esc(L.name) + '</b>을(를) 고르세요.' +
+            (route.choose ? ' 고르면 바로 아래에 타입(주택형)이 펼쳐져요. 타입을 고르고 <b>다음</b>을 누르면 신청이 시작돼요.' : '') + '</p>' +
           (code ? '<button type="button" class="as-copy" data-ah-copy="' + esc(L.name) + '">공고명 복사</button>' +
             '<span class="as-code">주택관리번호 ' + esc(code) + '</span>' : '') +
         '</div></li>' +
@@ -1454,7 +1458,7 @@
     var box = $('#applySteps');
     if (box && box.classList) { box.classList.remove('is-step2'); box.classList.add('is-done'); }
     toast(auto
-      ? '로그인을 확인했어요. 청약홈 창을 ' + L.name + ' 신청 화면으로 옮겼어요'
+      ? '로그인을 확인했어요. 청약홈 창에서 ' + L.name + '을(를) 골라 주세요'
       : '청약홈 신청 화면에서 ' + L.name + '을(를) 고르세요');
   }
 
