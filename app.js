@@ -346,6 +346,7 @@
     { v: '3+', l: '3명 이상' }
   ];
   /* 특별공급 대상 확인용 체크 항목. 주민번호 같은 개인정보는 받지 않는다. */
+  var SPECIAL_SHORT = { newborn: '2세 이하 자녀', firstLife: '생애최초', oldParent: '노부모 부양', institution: '기관추천', relocated: '이전기관' };
   var SPECIAL_CHECKS = [
     { k: 'newborn', l: '2세 이하 자녀가 있어요', d: '임신 중·입양 포함' },
     { k: 'firstLife', l: '세대원 모두 집을 가져 본 적이 없어요', d: '생애최초' },
@@ -379,6 +380,7 @@
     marriage: '',
     children: '',           /* 미성년 자녀 수: '0'·'1'·'2'·'3+' */
     special: {},            /* 특별공급 체크 항목: newborn·firstLife·oldParent·institution·relocated → true */
+    specialOpen: null,      /* 특별공급 조건 펼침. null이면 고른 항목이 있을 때만 펼친다 */
     filter: 'all',
     sort: 'deadline',
     favs: [],
@@ -501,6 +503,7 @@
         marriage: state.marriage,
         children: state.children,
         special: state.special,
+        specialOpen: state.specialOpen,
         favs: state.favs,
         interestRegions: state.interestRegions,
         regionMode: state.regionMode,
@@ -537,6 +540,7 @@
       if (s.special && typeof s.special === 'object') {
         SPECIAL_CHECKS.forEach(function (o) { if (s.special[o.k] === true) state.special[o.k] = true; });
       }
+      if (typeof s.specialOpen === 'boolean') state.specialOpen = s.specialOpen;
       if (Array.isArray(s.favs)) state.favs = s.favs.slice(0, 20);
       if (Array.isArray(s.interestRegions)) {
         state.interestRegions = E.regions.filter(function (r) { return s.interestRegions.indexOf(r) !== -1; });
@@ -590,6 +594,7 @@
     $('#segHouseholder').innerHTML = segHTML(HOUSEHOLDER, state.householder, 'householder');
     $('#segMarriage').innerHTML = segHTML(MARRIAGE, state.marriage, 'marriage');
     $('#segChildren').innerHTML = segHTML(CHILDREN, state.children, 'children');
+    renderSpecialToggle();
     $('#specialChecks').innerHTML = SPECIAL_CHECKS.map(function (o) {
       var on = state.special[o.k] === true;
       return '<button type="button" class="sp-check" data-sp="' + o.k + '" aria-pressed="' + on + '">' +
@@ -601,6 +606,25 @@
     $('#segResidence').innerHTML = regionHTML();
     renderDeposit(true);
     renderMini();
+  }
+
+  /* 특별공급 조건은 접었다 펼 수 있다. 접혀 있어도 고른 내용을 한 줄로 보여 준다. */
+  function specialSummary() {
+    var picked = [];
+    if (state.children) picked.push('자녀 ' + (state.children === '0' ? '없음' : state.children === '3+' ? '3명 이상' : state.children + '명'));
+    SPECIAL_CHECKS.forEach(function (o) { if (state.special[o.k]) picked.push(SPECIAL_SHORT[o.k]); });
+    return picked.length ? picked.join(' · ') : '선택 · 신혼부부·다자녀 등';
+  }
+  function specialOpen() {
+    if (state.specialOpen !== null) return state.specialOpen;
+    return !!state.children || SPECIAL_CHECKS.some(function (o) { return state.special[o.k]; });
+  }
+  function renderSpecialToggle() {
+    var open = specialOpen();
+    var btn = $('#spToggle'), body = $('#spBody'), sum = $('#spSummary');
+    if (btn) btn.setAttribute('aria-expanded', String(open));
+    if (body) body.hidden = !open;
+    if (sum) sum.textContent = specialSummary();
   }
 
   /* 예치금 표시 — 버튼(50만)·슬라이더(10만)·직접 입력(원)을 같은 값에서 그린다. */
@@ -643,7 +667,7 @@
       (state.age == null ? '' : '<span class="mini-chip">만 ' + state.age + '세</span>') +
       (state.marriage ? '<span class="mini-chip">' + esc(MARRIAGE.filter(function (o) { return o.v === state.marriage; })[0].l) + '</span>' : '') +
       SPECIAL_CHECKS.filter(function (o) { return state.special[o.k]; }).map(function (o) {
-        return '<span class="mini-chip">' + esc(o.d === '생애최초' ? '생애최초' : { newborn: '2세 이하 자녀', oldParent: '노부모 부양', institution: '기관추천', relocated: '이전기관' }[o.k]) + '</span>';
+        return '<span class="mini-chip">' + esc(SPECIAL_SHORT[o.k]) + '</span>';
       }).join('') +
       (state.children && state.children !== '0' ? '<span class="mini-chip">자녀 ' + esc(state.children === '3+' ? '3명+' : state.children + '명') + '</span>' : '');
   }
@@ -1951,6 +1975,11 @@
       }
       if (ev.target.closest('[data-term-close]')) { hideTerm(); return; }
       if (termAnchor && !ev.target.closest('#termPop')) hideTerm();
+      if (ev.target.closest('#spToggle')) {
+        state.specialOpen = !specialOpen();
+        save(); renderSpecialToggle();
+        return;
+      }
       var sp = ev.target.closest('[data-sp]');
       if (sp) {
         var spk = sp.getAttribute('data-sp');

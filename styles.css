@@ -1652,3 +1652,13 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
 .gl-row dd { margin: 3px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
 #segMarriage + .field-note, .field + .field-note { margin-top: 8px; }
 .condition-check .sp-reqs a { display: inline; margin: 0; }
+
+/* 특별공급 조건 접기·펴기 */
+.sp-head { display: flex; align-items: center; gap: 6px; }
+.sp-toggle { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 6px 0; background: none; border: 0; text-align: left; cursor: pointer; font: inherit; }
+.sp-toggle-title { flex: none; font-size: 13px; font-weight: 700; color: var(--ink); }
+.sp-toggle-sum { flex: 1; min-width: 0; font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-chev { flex: none; color: var(--ink-2); font-size: 14px; transition: transform .15s; }
+.sp-toggle[aria-expanded="true"] .sp-chev { transform: rotate(180deg); }
+.sp-toggle:focus-visible { outline: 2px solid #a5ccff; outline-offset: 2px; border-radius: 6px; }
+.sp-body { margin-top: 8px; }

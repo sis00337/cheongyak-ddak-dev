@@ -378,3 +378,14 @@ test('special supply shows on cards, in the drawer, and the filter; terms open a
   assert.match(view.nodes.get('#termPop').innerHTML, /무순위 모집까지/);
   assert.equal(view.nodes.get('#termPop').hidden, false);
 });
+
+test('special supply conditions fold: closed by default, open when something is picked, and the choice is kept', async () => {
+  let view = await render({ status: 'not_configured' });
+  assert.equal(view.nodes.get('#spBody').hidden, true);
+  assert.match(view.nodes.get('#spSummary').textContent, /신혼부부·다자녀/);
+  view = await render({ status: 'not_configured' }, {}, original.listings, { children: '2', special: { firstLife: true } });
+  assert.equal(view.nodes.get('#spBody').hidden, false);
+  assert.equal(view.nodes.get('#spSummary').textContent, '자녀 2명 · 생애최초');
+  view = await render({ status: 'not_configured' }, {}, original.listings, { children: '2', specialOpen: false });
+  assert.equal(view.nodes.get('#spBody').hidden, true);
+});
