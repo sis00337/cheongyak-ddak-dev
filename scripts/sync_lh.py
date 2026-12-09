@@ -284,7 +284,7 @@ def normalize(row, detail, today):
         'eligibility': {'state': 'needs_review',
                         'reason': ('LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요.'
                                    if category == 'lh_rent' else 'LH 공고문에서 신청 자격을 확인해 주세요.')},
-        'evidence': {}, 'extraRequirements': extra + ['신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다'],
+        'evidence': {}, 'lhRequirements': extra, 'extraRequirements': extra + ['신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다'],
         'priceLabel': '임대보증금·월임대료' if category == 'lh_rent' else '분양가',
         'priceMin': None, 'priceMax': None, 'priceRange': '공고문 확인', 'units': None, 'types': [],
         'applyStart': start, 'applyEnd': end, 'applyDates': f'{start or "미정"} ~ {end or "미정"}',

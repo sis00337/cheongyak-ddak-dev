@@ -82,6 +82,7 @@ class LhTests(unittest.TestCase):
         self.assertEqual(item['category'], 'lh_rent')
         self.assertEqual(item['pdfUrl'], 'https://apply.lh.or.kr/lhapply/lhFile.do?fileid=9')
         self.assertIn('공통신청자격: 무주택자인 미혼 청년 19세 이상 39세 이하', item['extraRequirements'])
+        self.assertEqual(item['lhRequirements'], ['공통신청자격: 무주택자인 미혼 청년 19세 이상 39세 이하'])
         self.assertTrue(item['name'].startswith('[서울지역본부]'))
         nationwide = lh.normalize(dict(r, CNP_CD_NM='전국'), {}, TODAY)
         self.assertEqual(nationwide['region'], '서울')

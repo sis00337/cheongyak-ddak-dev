@@ -35,6 +35,7 @@ MODEL = 'claude-opus-5-5'
 PROMPT_VERSION = 5
 MAX_CHARS = 90000
 MAX_NEW_PER_RUN = 15
+MAX_NEW_LH_PER_RUN = 20  # LH 청약플러스 공고(주로 임대)는 따로 센다.
 REGION_LIST = ['서울', '경기', '인천', '부산', '울산', '경남', '대구', '경북', '대전', '세종',
                '충북', '충남', '광주', '전북', '전남', '강원', '제주']
 KEYWORDS = ('신청자격', '청약자격', '신청 자격', '공급대상', '신청대상', '무주택', '세대주', '세대원',
@@ -94,7 +95,19 @@ newborn 신생아(신생아 우선공급 포함), youth 청년, institution 기�
 - requirements: 그 유형에 공고문이 정한 주요 요건 0~4개. 소득 기준(도시근로자 월평균소득 몇 % 이하, 맞벌이 기준 포함), 자산 기준(부동산·자동차 금액),
   혼인 기간, 자녀 수, 나이, 부양 기간, 청약통장 가입·납입, 소득세 납부 기간 등. label은 정해진 값 중 하나,
   note는 사용자가 알아듣기 쉬운 한 문장(숫자는 공고문 그대로), quote는 그 요건을 말하는 공고문 문장을 한 글자도 바꾸지 않고 15~80자, page는 그 쪽.
-  공고문 근거 문장이 없는 요건은 넣지 마세요."""
+  공고문 근거 문장이 없는 요건은 넣지 마세요.
+
+LH 공공임대 공고(공고 종류가 '공공임대'로 적힌 문서: 행복주택·국민임대·영구임대·공공임대·통합공공임대·매입임대·전세임대 등):
+- 기준은 그 공고로 신청할 수 있는 사람 전체입니다. 순위(1·2·3순위)나 계층(청년·신혼부부·고령자 등)이 나뉘면 공통 신청자격(모든 순위에 공통인 조건)을 기준으로 하고,
+  공통 자격이 따로 없으면 신청 가능한 범위가 가장 넓은 일반(최하위) 순위를 기준으로 합니다. 순위별 차이는 manualChecks에 적습니다.
+- housing: '무주택세대구성원'·'무주택자'이면 "none". 임대는 세대주 요건이 거의 없으니 공고문이 세대주만 신청 가능하다고 하지 않으면 householder는 "not_required"(basis "absent").
+- residence: 신청 자체를 특정 시도 거주자로 제한하면 그 시도들. 시·군·구 단위로만 신청할 수 있으면(예: '○○시 거주자만 신청') 시도 단위로 판정하면 틀리므로 "unknown"으로 두고
+  manualChecks에 '거주지역' 요건을 적으세요. 해당 지역 거주자 우선 등 우선순위만 있으면 "not_required".
+- deposit: 청약통장 요건이 없으면 "not_required". 가입만 요구하거나 납입 횟수·순위별 가점으로만 쓰면 "unknown"으로 두고 manualChecks에 적습니다.
+- age·marriage: 고령자(만65세 이상), 청년(만19~39세), 미혼 청년, 신혼부부·예비신혼부부 전용 같은 제한이 공통 자격이면 그대로 넣습니다.
+  신혼부부 전용 공고는 예비신혼부부도 신청할 수 있으면 marriage를 "not_required"로 두고 manualChecks에 혼인 요건을 적습니다.
+- 소득·자산·자동차 기준은 반드시 manualChecks에 숫자 그대로 넣으세요(예: '도시근로자 가구원수별 월평균소득 70% 이하', '총자산 3억 4,500만 원 이하').
+- 임대 공고에는 분양 특별공급이 없으므로 specialSupply는 모두 offered "no", basis "absent"로 둡니다."""
 
 
 def _check_schema(kinds, with_values=False, with_amount=False, with_age=False):
@@ -232,7 +245,8 @@ def select_pages(pages, limit=MAX_CHARS):
 
 
 def build_document(listing, pages):
-    head = (f"공고명: {listing.get('name')}\n공급유형: {listing.get('supplyType')}\n지역: {listing.get('region')}\n"
+    kind = 'LH 청약플러스 ' + ('공공임대' if listing.get('category') == 'lh_rent' else '공공분양') if listing.get('origin') == 'lh' else '청약홈 분양'
+    head = (f"공고명: {listing.get('name')}\n공고 종류: {kind}\n공급유형: {listing.get('supplyType')}\n지역: {listing.get('region')}\n"
             f"공고일: {listing.get('announceDate')}\n\n아래는 공고문 PDF에서 추출한 텍스트입니다 (자격 관련 쪽 위주).\n")
     body = '\n\n'.join(f'[p.{i + 1}]\n{pages[i]}' for i in select_pages(pages))
     return head + body
@@ -430,6 +444,7 @@ def build_rule(listing, url, digest, checks, manual, today):
             pass
     rule = {
         'houseManageNo': listing['houseManageNo'], 'pblancNo': listing['pblancNo'],
+        **({'lhPanId': listing['lhPanId']} if listing.get('origin') == 'lh' else {}),
         'announceDate': listing.get('announceDate') or today.isoformat(),
         'reviewedAt': today.isoformat(), 'validUntil': until.isoformat(),
         'source': {'url': url, 'sha256': digest}, 'checks': checks, 'manualChecks': manual,
@@ -451,20 +466,26 @@ class Fetcher:
         return pdf_bytes(url, urlopen)
 
 
-def run(listings, cache, fetcher, client, now, max_new=MAX_NEW_PER_RUN, log=print):
+def run(listings, cache, fetcher, client, now, max_new=MAX_NEW_PER_RUN, log=print, max_new_lh=MAX_NEW_LH_PER_RUN):
     """listings를 제자리에서 갱신하고 (새 캐시, 집계)를 돌려준다."""
     today = now.date()
     entries = cache.get('entries', {}) if cache.get('schemaVersion') == 1 else {}
-    fresh, counts, analyzed = {}, {'auto': 0, 'autoSkipped': 0}, 0
+    fresh, counts, used = {}, {'auto': 0, 'autoSkipped': 0}, {False: 0, True: 0}
     for listing in listings:
         if listing.get('eligibility', {}).get('state') == 'reviewed':
             continue  # 사람이 검토한 근거가 우선한다.
-        if listing.get('origin') == 'lh':
-            continue  # LH에서만 받은 공고(주로 임대)는 소득·자산 기준이 달라 아직 자동 분석하지 않는다.
-        key = listing['houseManageNo'] + '-' + listing['pblancNo']
+        lh_only = listing.get('origin') == 'lh'
+        # LH에서만 받은 공고는 청약홈 번호가 없어 LH 공고 ID로 구분하고, LH 첨부 공고문 PDF로 분석한다.
+        key = 'lh-' + str(listing.get('lhPanId')) if lh_only else listing['houseManageNo'] + '-' + listing['pblancNo']
+        budget = max_new_lh if lh_only else max_new
         try:
             cached = entries.get(key)
-            url = cached['sourceUrl'] if cached else find_pdf_url(fetcher.html(listing['detailUrl']), listing['houseManageNo'], listing['pblancNo'])
+            if cached:
+                url = cached['sourceUrl']
+            elif lh_only:
+                url = listing.get('pdfUrl') if is_lh_pdf(listing.get('pdfUrl')) else None
+            else:
+                url = find_pdf_url(fetcher.html(listing['detailUrl']), listing['houseManageNo'], listing['pblancNo'])
             if not url and is_lh_pdf(listing.get('lhPdfUrl')):
                 url = listing['lhPdfUrl']  # 청약홈에 공고문 링크가 없는 LH 공공분양은 LH 첨부 PDF로 분석한다.
             if not url:
@@ -477,13 +498,13 @@ def run(listings, cache, fetcher, client, now, max_new=MAX_NEW_PER_RUN, log=prin
                       and date.fromisoformat(cached['analyzedAt'][:10]) >= today - timedelta(days=31))
             same_notice = (cached and cached['sha256'] == digest and cached.get('announceDate') == listing.get('announceDate')
                            and date.fromisoformat(cached['analyzedAt'][:10]) >= today - timedelta(days=31))
-            if not usable and (client is None or analyzed >= max_new) and same_notice:
+            if not usable and (client is None or used[lh_only] >= budget) and same_notice:
                 usable = True  # 지침만 바뀐 경우 다시 분석할 차례가 올 때까지 이전 분석을 계속 보여 준다.
             if not usable:
-                if client is None or analyzed >= max_new:
+                if client is None or used[lh_only] >= budget:
                     counts['autoSkipped'] += 1
                     continue
-                analyzed += 1
+                used[lh_only] += 1
                 pages = extract_pages(body)
                 if sum(len(p) for p in pages) < 500:
                     log(f'{key}: 텍스트를 추출할 수 없는 공고문 (스캔본)')
