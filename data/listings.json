@@ -2,14 +2,14 @@
  "meta": {
   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
-  "collectedAt": "2026-12-08",
-  "updatedAt": "2026-12-08T20:10:45+09:00",
+  "collectedAt": "2026-12-09",
+  "updatedAt": "2026-12-09T14:28:55+09:00",
   "count": 23,
   "scope": "전국 · APT / 무순위·잔여세대 / 오피스텔·기타 / 공공지원민간임대 / 임의공급",
   "unit": "금액 단위: 만 원",
   "scannedCounts": {
    "apt": 2971,
-   "remndr": 1776,
+   "remndr": 1778,
    "other": 640,
    "rent": 195,
    "optional": 719
@@ -27,307 +27,6 @@
   ]
  },
  "listings": [
-  {
-   "id": "ah2026910308",
-   "houseManageNo": "2026910308",
-   "pblancNo": "2026910308",
-   "category": "remndr",
-   "houseSecd": "04",
-   "name": "화성 향남 롯데캐슬 시그니처",
-   "region": "경기",
-   "regionGroup": "경기",
-   "district": "경기도 화성시 만세구 향남읍 상신리 산 13-13 일원",
-   "address": "경기도 화성시 만세구 향남읍 상신리 산 13-13 일원",
-   "supplyType": "무순위·잔여세대",
-   "housingRequirement": "무주택 전용",
-   "requiredDeposit": 0,
-   "depositNote": "공고문에서 청약통장 불필요 확인",
-   "residenceRequirement": "서울·경기·인천",
-   "eligibleRegions": [
-    "서울",
-    "경기",
-    "인천"
-   ],
-   "priorityRegions": [],
-   "householderOnly": false,
-   "verified": true,
-   "eligibilityStatus": "auto_review",
-   "evidence": {},
-   "extraRequirements": [
-    "해외 체류: 장기해외체류자(계속 90일 초과 해외 체류)는 무순위(사후) 청약을 신청할 수 없고, 신청해서 당첨되면 부적격 처리될 수 있습니다.",
-    "중복 신청: 한 사람이 한 건만 신청할 수 있으며, 두 건 이상 신청하면 모두 무효 처리됩니다.",
-    "청약 신청 제한: 이 주택에 이미 당첨된 사람(계약 여부와 무관), 부적격 당첨자나 공급질서교란자로서 제한기간 중인 사람은 신청할 수 없습니다.",
-    "외국인 불가: 외국인은 무주택세대구성원으로 인정되지 않아 신청할 수 없습니다.",
-    "분양권 주택 소유 간주: 당첨돼 분양권을 갖게 되면 이후 청약에서 주택을 소유한 것으로 보며, 최초 당첨자발표일부터 6개월 동안 전매가 제한됩니다."
-   ],
-   "priceLabel": "공급금액(주택형별 최고금액)",
-   "priceMin": 53900,
-   "priceMax": 53900,
-   "priceRange": "53,900만 원",
-   "units": 37,
-   "types": [
-    {
-     "label": "084.4447D",
-     "price": 53900
-    }
-   ],
-   "applyStart": "2026-12-08",
-   "applyEnd": "2026-12-08",
-   "applyDates": "2026-12-08 ~ 2026-12-08",
-   "announceDate": "2026-12-02",
-   "winnersDate": "2026-12-11",
-   "contractStart": "2026-12-12",
-   "moveIn": "202912",
-   "builder": "신영부동산신탁 주식회사",
-   "tel": "15511542",
-   "detailUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910308&pblancNo=2026910308",
-   "applyUrl": "",
-   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
-   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
-   "sourceEndpoint": "getRemndrLttotPblancDetail",
-   "eligibility": {
-    "state": "auto",
-    "checkedAt": "2026-12-08T20:12:34+09:00",
-    "reviewedAt": "2026-12-03",
-    "validUntil": "2026-12-08",
-    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910308&pblancNo=2026910308&atchmnflSeqNo=2043097&atchmnflSn=1",
-    "sourceSha256": "e083c064a55029f870c535e814db7ce38baf2a86c1033b73bf3afc884e38d82a",
-    "checks": {
-     "housing": {
-      "kind": "none",
-      "page": 1,
-      "quote": "무순위(사후) 입주자모집공고일 현재 수도권(경기도·서울·인천)에 거주하는 무주택세대구성원"
-     },
-     "residence": {
-      "kind": "regions",
-      "page": 1,
-      "quote": "무순위(사후) 입주자모집공고일 현재 수도권(경기도·서울·인천)에 거주하는 무주택세대구성원",
-      "values": [
-       "서울",
-       "경기",
-       "인천"
-      ]
-     },
-     "deposit": {
-      "kind": "not_required",
-      "page": 4,
-      "quote": "청약통장 가입여부와 무관하게 신청가능"
-     },
-     "householder": {
-      "kind": "not_required",
-      "page": 1,
-      "quote": "무순위(사후) 입주자모집공고일 현재 수도권(경기도·서울·인천)에 거주하는 무주택세대구성원"
-     },
-     "marriage": {
-      "kind": "not_required",
-      "page": 1,
-      "quote": "무순위(사후) 입주자모집공고일 현재 수도권(경기도·서울·인천)에 거주하는 무주택세대구성원"
-     }
-    },
-    "manualChecks": [
-     {
-      "label": "해외 체류",
-      "note": "장기해외체류자(계속 90일 초과 해외 체류)는 무순위(사후) 청약을 신청할 수 없고, 신청해서 당첨되면 부적격 처리될 수 있습니다.",
-      "page": 1
-     },
-     {
-      "label": "중복 신청",
-      "note": "한 사람이 한 건만 신청할 수 있으며, 두 건 이상 신청하면 모두 무효 처리됩니다.",
-      "page": 2
-     },
-     {
-      "label": "청약 신청 제한",
-      "note": "이 주택에 이미 당첨된 사람(계약 여부와 무관), 부적격 당첨자나 공급질서교란자로서 제한기간 중인 사람은 신청할 수 없습니다.",
-      "page": 4
-     },
-     {
-      "label": "외국인 불가",
-      "note": "외국인은 무주택세대구성원으로 인정되지 않아 신청할 수 없습니다.",
-      "page": 4
-     },
-     {
-      "label": "분양권 주택 소유 간주",
-      "note": "당첨돼 분양권을 갖게 되면 이후 청약에서 주택을 소유한 것으로 보며, 최초 당첨자발표일부터 6개월 동안 전매가 제한됩니다.",
-      "page": 2
-     }
-    ],
-    "analyzedAt": "2026-12-03T06:57:46+09:00",
-    "summary": "무순위(사후) 공고일(2026.12.02.) 현재 수도권(서울·경기·인천)에 사는 무주택세대구성원이면 청약통장이 없어도 신청할 수 있습니다. 세대주가 아니어도 되고 혼인 여부는 따지지 않습니다. 나이 요건은 공고문에 명시되어 있지 않아 확정할 수 없으며, 외국인과 장기해외체류자는 신청할 수 없습니다."
-   },
-   "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910308&pblancNo=2026910308&atchmnflSeqNo=2043097&atchmnflSn=1"
-  },
-  {
-   "id": "ah2026950100",
-   "houseManageNo": "2026950100",
-   "pblancNo": "2026950100",
-   "category": "other",
-   "houseSecd": "02",
-   "name": "호반써밋 에디션 위례",
-   "region": "경기",
-   "regionGroup": "경기",
-   "district": "경기도 하남시 학암동 648, 648-1 일원 (위례택지개발지구 일반상업용지 9-1, 9-2BL)",
-   "address": "경기도 하남시 학암동 648, 648-1 일원 (위례택지개발지구 일반상업용지 9-1, 9-2BL)",
-   "supplyType": "오피스텔",
-   "housingRequirement": "무관",
-   "requiredDeposit": 0,
-   "depositNote": "공고문에서 청약통장 불필요 확인",
-   "residenceRequirement": "전국",
-   "eligibleRegions": [
-    "서울",
-    "경기",
-    "인천",
-    "부산",
-    "울산",
-    "경남",
-    "대구",
-    "경북",
-    "대전",
-    "세종",
-    "충북",
-    "충남",
-    "광주",
-    "전북",
-    "전남",
-    "강원",
-    "제주"
-   ],
-   "priorityRegions": [],
-   "householderOnly": false,
-   "verified": true,
-   "eligibilityStatus": "auto_review",
-   "evidence": {},
-   "extraRequirements": [
-    "하남시 거주자 우선분양: 분양 호실의 20%는 분양신고일(2026.12.03) 기준 경기도 하남시 거주자에게 우선 배정되고, 하남시 거주자가 아닌데 우선분양으로 당첨되면 취소됩니다.",
-    "중복 청약 금지: 1인당 1실(건)만 신청할 수 있고, 2실(건) 이상 중복 신청하면 신청 전부가 무효 처리됩니다.",
-    "청약신청금: 청약할 때 신청금 300만원을 은행 계좌에 넣어 두어야 하며, 이 돈은 당첨 여부와 관계없이 환불됩니다.",
-    "전매제한: 투기과열지구라서 계약일부터 사용승인 후 소유권이전등기 때까지 분양권과 오피스텔을 전매할 수 없습니다.",
-    "인증서 및 법인 청약: 청약통장이 없으면 공동인증서나 금융인증서로만 인터넷 청약을 할 수 있고, 법인은 은행 지점을 방문해야만 청약할 수 있습니다."
-   ],
-   "priceLabel": "공급금액(주택형별 최고금액)",
-   "priceMin": 175170,
-   "priceMax": 478600,
-   "priceRange": "175,170만 원 ~ 478,600만 원",
-   "units": 576,
-   "types": [
-    {
-     "label": "186",
-     "price": 478600
-    },
-    {
-     "label": "121A",
-     "price": 175170
-    },
-    {
-     "label": "121B",
-     "price": 183740
-    }
-   ],
-   "applyStart": "2026-12-08",
-   "applyEnd": "2026-12-08",
-   "applyDates": "2026-12-08 ~ 2026-12-08",
-   "announceDate": "2026-12-03",
-   "winnersDate": "2026-12-11",
-   "contractStart": "2026-12-12",
-   "moveIn": "203102",
-   "builder": "(주)호반건설",
-   "tel": "0260107900",
-   "detailUrl": "https://www.applyhome.co.kr/ai/aia/selectPRMOLttotPblancDetailView.do?houseManageNo=2026950100&pblancNo=2026950100&houseSecd=02",
-   "applyUrl": "",
-   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
-   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
-   "sourceEndpoint": "getUrbtyOfctlLttotPblancDetail",
-   "eligibility": {
-    "state": "auto",
-    "checkedAt": "2026-12-08T20:12:34+09:00",
-    "reviewedAt": "2026-12-05",
-    "validUntil": "2026-12-08",
-    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026950100&pblancNo=2026950100&atchmnflSeqNo=2046060&atchmnflSn=5",
-    "sourceSha256": "42cd9b7008c984fd94083ce31b8a60a33aaafb713cffe408a7b1b45718fc2992",
-    "checks": {
-     "housing": {
-      "kind": "not_required",
-      "page": 5,
-      "quote": "최초 분양광고일(2026.12.03.) 현재 대한민국에 거주하는 만19세 이상인 자"
-     },
-     "residence": {
-      "kind": "regions",
-      "page": 1,
-      "quote": "본 오피스텔은 거주지역 및 청약통장 가입여부와 무관하게 청약 신청 가능합니다.",
-      "values": [
-       "서울",
-       "경기",
-       "인천",
-       "부산",
-       "울산",
-       "경남",
-       "대구",
-       "경북",
-       "대전",
-       "세종",
-       "충북",
-       "충남",
-       "광주",
-       "전북",
-       "전남",
-       "강원",
-       "제주"
-      ]
-     },
-     "deposit": {
-      "kind": "not_required",
-      "page": 2,
-      "quote": "본 오피스텔은 아파트 청약통장 순위와 무관하므로, 청약통장이 필요하지 않으며"
-     },
-     "householder": {
-      "kind": "not_required",
-      "page": 5,
-      "quote": "최초 분양광고일(2026.12.03.) 현재 대한민국에 거주하는 만19세 이상인 자"
-     },
-     "age": {
-      "kind": "range",
-      "page": 5,
-      "quote": "최초 분양광고일(2026.12.03.) 현재 대한민국에 거주하는 만19세 이상인 자",
-      "minAge": 19,
-      "maxAge": 0
-     },
-     "marriage": {
-      "kind": "not_required",
-      "page": 5,
-      "quote": "최초 분양광고일(2026.12.03.) 현재 대한민국에 거주하는 만19세 이상인 자"
-     }
-    },
-    "manualChecks": [
-     {
-      "label": "하남시 거주자 우선분양",
-      "note": "분양 호실의 20%는 분양신고일(2026.12.03) 기준 경기도 하남시 거주자에게 우선 배정되고, 하남시 거주자가 아닌데 우선분양으로 당첨되면 취소됩니다.",
-      "page": 5
-     },
-     {
-      "label": "중복 청약 금지",
-      "note": "1인당 1실(건)만 신청할 수 있고, 2실(건) 이상 중복 신청하면 신청 전부가 무효 처리됩니다.",
-      "page": 5
-     },
-     {
-      "label": "청약신청금",
-      "note": "청약할 때 신청금 300만원을 은행 계좌에 넣어 두어야 하며, 이 돈은 당첨 여부와 관계없이 환불됩니다.",
-      "page": 7
-     },
-     {
-      "label": "전매제한",
-      "note": "투기과열지구라서 계약일부터 사용승인 후 소유권이전등기 때까지 분양권과 오피스텔을 전매할 수 없습니다.",
-      "page": 16
-     },
-     {
-      "label": "인증서 및 법인 청약",
-      "note": "청약통장이 없으면 공동인증서나 금융인증서로만 인터넷 청약을 할 수 있고, 법인은 은행 지점을 방문해야만 청약할 수 있습니다.",
-      "page": 2
-     }
-    ],
-    "analyzedAt": "2026-12-05T11:32:29+09:00",
-    "summary": "분양광고일(2026.12.03.) 기준으로 국내에 거주하는 만 19세 이상(재외동포·외국인 포함)이거나 국내 법인이면 거주지역과 청약통장 가입 여부에 관계없이 신청할 수 있습니다. 다만 물량의 20%는 하남시 거주자에게 우선 배정됩니다. 공고문에는 주택 소유, 세대주, 혼인 여부 요건이 없지만, 이 조건들이 없다고 명시한 문장도 없습니다. 그래서 자격 요건 문장에 나오지 않는다는 점을 근거로 '요건 없음'으로 판단했습니다."
-   },
-   "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026950100&pblancNo=2026950100&atchmnflSeqNo=2046060&atchmnflSn=5"
-  },
   {
    "id": "ah2026000568",
    "houseManageNo": "2026000568",
@@ -402,7 +101,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-08T20:12:34+09:00",
+    "checkedAt": "2026-12-09T14:30:07+09:00",
     "reviewedAt": "2026-11-29",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000568&pblancNo=2026000568&atchmnflSeqNo=2016034&atchmnflSn=5",
@@ -566,7 +265,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-08T20:12:34+09:00",
+    "checkedAt": "2026-12-09T14:30:07+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000570&pblancNo=2026000570&atchmnflSeqNo=2026046&atchmnflSn=6",
@@ -744,7 +443,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-08T20:12:34+09:00",
+    "checkedAt": "2026-12-09T14:30:07+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000571&pblancNo=2026000571&atchmnflSeqNo=2026043&atchmnflSn=5",
@@ -913,7 +612,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-08T20:12:34+09:00",
+    "checkedAt": "2026-12-09T14:30:07+09:00",
     "reviewedAt": "2026-11-29",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000572&pblancNo=2026000572&atchmnflSeqNo=2027058&atchmnflSn=4",
@@ -1077,7 +776,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-08T20:12:34+09:00",
+    "checkedAt": "2026-12-09T14:30:07+09:00",
     "reviewedAt": "2026-11-29",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000573&pblancNo=2026000573&atchmnflSeqNo=2026041&atchmnflSn=6",
@@ -1245,7 +944,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-08T20:12:34+09:00",
+    "checkedAt": "2026-12-09T14:30:07+09:00",
     "reviewedAt": "2026-11-29",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000574&pblancNo=2026000574&atchmnflSeqNo=2014088&atchmnflSn=8",
@@ -1389,7 +1088,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-08T20:12:34+09:00",
+    "checkedAt": "2026-12-09T14:30:07+09:00",
     "reviewedAt": "2026-11-29",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000588&pblancNo=2026000588&atchmnflSeqNo=2037290&atchmnflSn=1",
@@ -1553,7 +1252,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-08T20:12:34+09:00",
+    "checkedAt": "2026-12-09T14:30:07+09:00",
     "reviewedAt": "2026-11-30",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000592&pblancNo=2026000592&atchmnflSeqNo=2024049&atchmnflSn=7",
@@ -1707,7 +1406,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-08T20:12:34+09:00",
+    "checkedAt": "2026-12-09T14:30:07+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910309&pblancNo=2026910309&atchmnflSeqNo=2043047&atchmnflSn=3",
@@ -1847,7 +1546,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-08T20:12:34+09:00",
+    "checkedAt": "2026-12-09T14:30:07+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910310&pblancNo=2026910310&atchmnflSeqNo=2043036&atchmnflSn=3",
@@ -2100,7 +1799,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-08T20:12:34+09:00",
+    "checkedAt": "2026-12-09T14:30:07+09:00",
     "reviewedAt": "2026-11-30",
     "validUntil": "2026-12-10",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000612&pblancNo=2026000612&atchmnflSeqNo=2037190&atchmnflSn=3",
@@ -2258,7 +1957,7 @@
    "sourceEndpoint": "getUrbtyOfctlLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-08T20:12:34+09:00",
+    "checkedAt": "2026-12-09T14:30:07+09:00",
     "reviewedAt": "2026-12-04",
     "validUntil": "2026-12-10",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026950101&pblancNo=2026950101&atchmnflSeqNo=2042235&atchmnflSn=3",
@@ -2442,7 +2141,7 @@
    "sourceEndpoint": "getOPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-08T20:12:34+09:00",
+    "checkedAt": "2026-12-09T14:30:07+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-11",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026940271&pblancNo=2026940271&atchmnflSeqNo=2042253&atchmnflSn=3",
@@ -2533,6 +2232,341 @@
    "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026940271&pblancNo=2026940271&atchmnflSeqNo=2042253&atchmnflSn=3"
   },
   {
+   "id": "ah2026910320",
+   "houseManageNo": "2026910320",
+   "pblancNo": "2026910320",
+   "category": "remndr",
+   "houseSecd": "04",
+   "name": "평택 고덕 우미 린 더 프리미어",
+   "region": "경기",
+   "regionGroup": "경기",
+   "district": "경기도 평택시 고덕 국제화계획지구 내 Abc-33블록",
+   "address": "경기도 평택시 고덕 국제화계획지구 내 Abc-33블록",
+   "supplyType": "무순위·잔여세대",
+   "housingRequirement": "무주택 전용",
+   "requiredDeposit": 0,
+   "depositNote": "공고문에서 청약통장 불필요 확인",
+   "residenceRequirement": "전국",
+   "eligibleRegions": [
+    "서울",
+    "경기",
+    "인천",
+    "부산",
+    "울산",
+    "경남",
+    "대구",
+    "경북",
+    "대전",
+    "세종",
+    "충북",
+    "충남",
+    "광주",
+    "전북",
+    "전남",
+    "강원",
+    "제주"
+   ],
+   "priorityRegions": [],
+   "householderOnly": false,
+   "verified": true,
+   "eligibilityStatus": "auto_review",
+   "evidence": {},
+   "extraRequirements": [
+    "해외 체류: 장기해외체류자(계속 90일 초과 해외 체류)는 무순위 청약을 신청할 수 없으며, 이를 어기고 당첨되면 부적격으로 처리될 수 있습니다.",
+    "청약신청 제한: 이 주택에 당첨되어 계약했거나 계약하지 않은 사람, 예비입주자 중 추가입주자로 선정된 사람, 부적격 당첨이나 공급질서교란으로 제한기간 중인 사람은 신청할 수 없습니다.",
+    "중복 청약: 이 공고에는 1인 1건만 신청할 수 있으며, 2건 이상 신청하면 모두 무효가 됩니다.",
+    "분양권 주택 간주: 당첨되어 분양권을 소유하면 이후 청약에서 주택을 소유한 것으로 간주됩니다.",
+    "외국인 불가: 외국인은 무주택세대구성원으로 인정되지 않아 신청할 수 없습니다."
+   ],
+   "priceLabel": "공급금액(주택형별 최고금액)",
+   "priceMin": 66760,
+   "priceMax": 66760,
+   "priceRange": "66,760만 원",
+   "units": 5,
+   "types": [
+    {
+     "label": "111.5911A",
+     "price": 66760
+    }
+   ],
+   "applyStart": "2026-12-14",
+   "applyEnd": "2026-12-14",
+   "applyDates": "2026-12-14 ~ 2026-12-14",
+   "announceDate": "2026-12-08",
+   "winnersDate": "2026-12-17",
+   "contractStart": "2026-12-22",
+   "moveIn": "202905",
+   "builder": "우미건설(주),지에스건설(주),이에스아이주식회사",
+   "tel": "0316661003",
+   "detailUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910320&pblancNo=2026910320",
+   "applyUrl": "",
+   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
+   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
+   "sourceEndpoint": "getRemndrLttotPblancDetail",
+   "eligibility": {
+    "state": "auto",
+    "checkedAt": "2026-12-09T14:30:07+09:00",
+    "reviewedAt": "2026-12-09",
+    "validUntil": "2026-12-14",
+    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910320&pblancNo=2026910320&atchmnflSeqNo=2049992&atchmnflSn=5",
+    "sourceSha256": "4fd3ab86a81c025a2a2b4c1101a01a7112fab05c2f3b41bcb36f167244070514",
+    "checks": {
+     "housing": {
+      "kind": "none",
+      "page": 2,
+      "quote": "본 주택은 무순위(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원을 대상으로 공급합니다(외국인 청약불가)."
+     },
+     "residence": {
+      "kind": "regions",
+      "page": 6,
+      "quote": "무순위(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원",
+      "values": [
+       "서울",
+       "경기",
+       "인천",
+       "부산",
+       "울산",
+       "경남",
+       "대구",
+       "경북",
+       "대전",
+       "세종",
+       "충북",
+       "충남",
+       "광주",
+       "전북",
+       "전남",
+       "강원",
+       "제주"
+      ]
+     },
+     "deposit": {
+      "kind": "not_required",
+      "page": 6,
+      "quote": "청약통장 가입여부와 무관하게 신청가능"
+     },
+     "householder": {
+      "kind": "not_required",
+      "page": 6,
+      "quote": "무순위(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원"
+     },
+     "age": {
+      "kind": "not_required",
+      "page": 6,
+      "quote": "무순위(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원"
+     },
+     "marriage": {
+      "kind": "not_required",
+      "page": 6,
+      "quote": "무순위(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원"
+     }
+    },
+    "manualChecks": [
+     {
+      "label": "해외 체류",
+      "note": "장기해외체류자(계속 90일 초과 해외 체류)는 무순위 청약을 신청할 수 없으며, 이를 어기고 당첨되면 부적격으로 처리될 수 있습니다.",
+      "page": 1
+     },
+     {
+      "label": "청약신청 제한",
+      "note": "이 주택에 당첨되어 계약했거나 계약하지 않은 사람, 예비입주자 중 추가입주자로 선정된 사람, 부적격 당첨이나 공급질서교란으로 제한기간 중인 사람은 신청할 수 없습니다.",
+      "page": 6
+     },
+     {
+      "label": "중복 청약",
+      "note": "이 공고에는 1인 1건만 신청할 수 있으며, 2건 이상 신청하면 모두 무효가 됩니다.",
+      "page": 2
+     },
+     {
+      "label": "분양권 주택 간주",
+      "note": "당첨되어 분양권을 소유하면 이후 청약에서 주택을 소유한 것으로 간주됩니다.",
+      "page": 10
+     },
+     {
+      "label": "외국인 불가",
+      "note": "외국인은 무주택세대구성원으로 인정되지 않아 신청할 수 없습니다.",
+      "page": 6
+     }
+    ],
+    "analyzedAt": "2026-12-09T14:30:07+09:00",
+    "summary": "평택 고덕 우미 린 더 프리미어 무순위(사후) 잔여 5세대는 공고일(2026.12.08.) 현재 전국에 거주하는 무주택세대구성원이면 청약통장 없이 신청할 수 있고, 세대주가 아니어도 됩니다. 공고문의 신청 대상 항목에는 나이·혼인 요건이 따로 적혀 있지 않습니다. 외국인과 장기해외체류자는 신청할 수 없습니다."
+   },
+   "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910320&pblancNo=2026910320&atchmnflSeqNo=2049992&atchmnflSn=5"
+  },
+  {
+   "id": "ah2026910321",
+   "houseManageNo": "2026910321",
+   "pblancNo": "2026910321",
+   "category": "remndr",
+   "houseSecd": "04",
+   "name": "청라 아크원 푸르지오",
+   "region": "인천",
+   "regionGroup": "인천",
+   "district": "인천광역시 서해구 청라동 86-1번지 (청라국제업무단지 M5BL)",
+   "address": "인천광역시 서해구 청라동 86-1번지 (청라국제업무단지 M5BL)",
+   "supplyType": "무순위·잔여세대",
+   "housingRequirement": "무주택 전용",
+   "requiredDeposit": 0,
+   "depositNote": "공고문에서 청약통장 불필요 확인",
+   "residenceRequirement": "전국",
+   "eligibleRegions": [
+    "서울",
+    "경기",
+    "인천",
+    "부산",
+    "울산",
+    "경남",
+    "대구",
+    "경북",
+    "대전",
+    "세종",
+    "충북",
+    "충남",
+    "광주",
+    "전북",
+    "전남",
+    "강원",
+    "제주"
+   ],
+   "priorityRegions": [],
+   "householderOnly": false,
+   "verified": true,
+   "eligibilityStatus": "auto_review",
+   "evidence": {},
+   "extraRequirements": [
+    "해외 체류: 해외에 계속해서 90일을 넘게 머문 장기해외체류자는 신청할 수 없습니다(생업 때문에 신청자 본인만 국외에 있는 경우는 예외).",
+    "청약신청 제한: 이 주택에 당첨되어 계약했거나 계약하지 않은 사람, 추가입주자로 뽑힌 사람, 부적격 당첨이나 공급질서교란으로 제한기간 중인 사람은 신청할 수 없습니다.",
+    "외국인 불가: 외국인은 무주택세대구성원으로 인정되지 않아 신청할 수 없습니다.",
+    "중복 청약: 1인 1건만 신청할 수 있고, 2건 이상 신청하면 모두 무효 처리됩니다.",
+    "당첨 후 주택 소유 간주: 당첨되어 계약하고 분양권을 갖게 되면 이후 청약에서는 주택을 가진 것으로 봅니다."
+   ],
+   "priceLabel": "공급금액(주택형별 최고금액)",
+   "priceMin": 88210,
+   "priceMax": 117100,
+   "priceRange": "88,210만 원 ~ 117,100만 원",
+   "units": 324,
+   "types": [
+    {
+     "label": "084.9443A",
+     "price": 92070
+    },
+    {
+     "label": "084.9210B",
+     "price": 89920
+    },
+    {
+     "label": "084.8592C",
+     "price": 88210
+    },
+    {
+     "label": "084.9540D",
+     "price": 90350
+    },
+    {
+     "label": "103.8518A",
+     "price": 117100
+    }
+   ],
+   "applyStart": "2026-12-14",
+   "applyEnd": "2026-12-14",
+   "applyDates": "2026-12-14 ~ 2026-12-14",
+   "announceDate": "2026-12-08",
+   "winnersDate": "2026-12-17",
+   "contractStart": "2026-12-23",
+   "moveIn": "203108",
+   "builder": "(주)청라스마트시티",
+   "tel": "15516881",
+   "detailUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910321&pblancNo=2026910321",
+   "applyUrl": "",
+   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
+   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
+   "sourceEndpoint": "getRemndrLttotPblancDetail",
+   "eligibility": {
+    "state": "auto",
+    "checkedAt": "2026-12-09T14:30:07+09:00",
+    "reviewedAt": "2026-12-09",
+    "validUntil": "2026-12-14",
+    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910321&pblancNo=2026910321&atchmnflSeqNo=2050056&atchmnflSn=2",
+    "sourceSha256": "24e1abb4b203dc70e35260302b23ac85ba00bf6c3df198c9cd7f575c5a418764",
+    "checks": {
+     "housing": {
+      "kind": "none",
+      "page": 9,
+      "quote": "무순위(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원"
+     },
+     "residence": {
+      "kind": "regions",
+      "page": 2,
+      "quote": "본 주택은 무순위(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원을 대상으로 공급합니다(외국인 청약불가).",
+      "values": [
+       "서울",
+       "경기",
+       "인천",
+       "부산",
+       "울산",
+       "경남",
+       "대구",
+       "경북",
+       "대전",
+       "세종",
+       "충북",
+       "충남",
+       "광주",
+       "전북",
+       "전남",
+       "강원",
+       "제주"
+      ]
+     },
+     "deposit": {
+      "kind": "not_required",
+      "page": 9,
+      "quote": "청약통장 가입여부와 무관하게 신청가능"
+     },
+     "householder": {
+      "kind": "not_required",
+      "page": 9,
+      "quote": "무순위(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원"
+     },
+     "marriage": {
+      "kind": "not_required",
+      "page": 9,
+      "quote": "무순위(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원"
+     }
+    },
+    "manualChecks": [
+     {
+      "label": "해외 체류",
+      "note": "해외에 계속해서 90일을 넘게 머문 장기해외체류자는 신청할 수 없습니다(생업 때문에 신청자 본인만 국외에 있는 경우는 예외).",
+      "page": 1
+     },
+     {
+      "label": "청약신청 제한",
+      "note": "이 주택에 당첨되어 계약했거나 계약하지 않은 사람, 추가입주자로 뽑힌 사람, 부적격 당첨이나 공급질서교란으로 제한기간 중인 사람은 신청할 수 없습니다.",
+      "page": 9
+     },
+     {
+      "label": "외국인 불가",
+      "note": "외국인은 무주택세대구성원으로 인정되지 않아 신청할 수 없습니다.",
+      "page": 9
+     },
+     {
+      "label": "중복 청약",
+      "note": "1인 1건만 신청할 수 있고, 2건 이상 신청하면 모두 무효 처리됩니다.",
+      "page": 2
+     },
+     {
+      "label": "당첨 후 주택 소유 간주",
+      "note": "당첨되어 계약하고 분양권을 갖게 되면 이후 청약에서는 주택을 가진 것으로 봅니다.",
+      "page": 2
+     }
+    ],
+    "analyzedAt": "2026-12-09T14:30:07+09:00",
+    "summary": "공고일(2026.12.08.) 현재 전국에 사는 무주택세대구성원이면 세대주가 아니어도, 청약통장이 없어도 신청할 수 있는 무순위(사후) 공고이며 당첨자는 주택형별 추첨으로 뽑습니다. 혼인 여부는 상관없고, 나이 요건은 공고문에 따로 적혀 있지 않아 확인할 수 없습니다."
+   },
+   "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910321&pblancNo=2026910321&atchmnflSeqNo=2050056&atchmnflSn=2"
+  },
+  {
    "id": "ah2026000619",
    "houseManageNo": "2026000619",
    "pblancNo": "2026000619",
@@ -2606,7 +2640,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-08T20:12:34+09:00",
+    "checkedAt": "2026-12-09T14:30:07+09:00",
     "reviewedAt": "2026-12-04",
     "validUntil": "2026-12-15",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000619&pblancNo=2026000619&atchmnflSeqNo=2037220&atchmnflSn=7",
@@ -2776,7 +2810,7 @@
    "sourceEndpoint": "getUrbtyOfctlLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-08T20:12:34+09:00",
+    "checkedAt": "2026-12-09T14:30:07+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-15",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026950102&pblancNo=2026950102&atchmnflSeqNo=2036010&atchmnflSn=3",
@@ -2948,7 +2982,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-08T20:12:34+09:00",
+    "checkedAt": "2026-12-09T14:30:07+09:00",
     "reviewedAt": "2026-12-04",
     "validUntil": "2026-12-17",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000547&pblancNo=2026000547&atchmnflSeqNo=2043083&atchmnflSn=2",
@@ -3108,7 +3142,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-08T20:12:34+09:00",
+    "checkedAt": "2026-12-09T14:30:07+09:00",
     "reviewedAt": "2026-12-05",
     "validUntil": "2026-12-17",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000595&pblancNo=2026000595&atchmnflSeqNo=2044045&atchmnflSn=2",
@@ -3262,7 +3296,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-08T20:12:34+09:00",
+    "checkedAt": "2026-12-09T14:30:07+09:00",
     "reviewedAt": "2026-12-06",
     "validUntil": "2026-12-17",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000618&pblancNo=2026000618&atchmnflSeqNo=2042118&atchmnflSn=5",
