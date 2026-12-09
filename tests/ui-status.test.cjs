@@ -278,6 +278,29 @@ test('login window moving to the applyhome home page is sent to the apply screen
   assert.equal(tick, null);
 });
 
+test('officetel and private rent listings open the house-choice list directly', async () => {
+  const base = { ...original.listings[0], verified: true, eligibilityStatus: 'verified',
+    applyStart: '2026-01-01', applyEnd: '2099-12-31', category: 'other' };
+  const uo = { ...base, id: 'u-1', name: '오피스텔 공고', houseSecd: '02' };
+  const pr = { ...base, id: 'p-1', name: '민간임대 공고', houseSecd: '03' };
+  const popup = { closed: false, length: 0, location: { href: '' }, focus() {} };
+  const view = await render({ status: 'ok' }, {}, [uo, pr], null, {
+    window: { open() { return popup; } },
+    context: { setInterval() { return 1; }, clearInterval() {} }
+  });
+  view.openCard('u-1');
+  assert.match(view.nodes.get('#drawer').innerHTML, /타입\(주택형\)/);
+  view.click('data-ah-login', 'u-1');
+  view.click('data-ah-open', 'u-1');
+  assert.equal(popup.location.href,
+    'https://www.applyhome.co.kr/ap/apb/reqst/selectPblancHouseTyChoise.do?houseSecd=02&suplyTycd=10');
+  view.openCard('p-1');
+  view.click('data-ah-login', 'p-1');
+  view.click('data-ah-open', 'p-1');
+  assert.equal(popup.location.href,
+    'https://www.applyhome.co.kr/ap/apc/reqst/selectPblancHouseTyChoise.do?houseSecd=03');
+});
+
 test('a listing can be marked as applied, filtered, and hidden', async () => {
   const open = { ...original.listings[0], id: 'o-1', name: '접수 중 공고', applyStart: '2026-01-01', applyEnd: '2099-12-31', winnersDate: '2099-12-31' };
   const other = { ...open, id: 'o-2', name: '다른 공고' };
