@@ -304,3 +304,61 @@ class AutoEligibilityTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+LH_URL = 'https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69762607'
+
+
+def lh_listing(pan='2015122300021160'):
+    return {'id': 'lh' + pan, 'origin': 'lh', 'lhPanId': pan, 'houseManageNo': '', 'pblancNo': '',
+            'category': 'lh_rent', 'name': '[서울지역본부] 청년 매입임대주택 예비입주자 모집공고', 'supplyType': '매입임대',
+            'region': '서울', 'announceDate': '2026-12-03', 'applyEnd': '2026-12-16', 'pdfUrl': LH_URL,
+            'detailUrl': 'https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=' + pan,
+            'verified': False, 'eligibility': {'state': 'needs_review'}}
+
+
+class LhFetcher(Fetcher):
+    def html(self, url):
+        raise AssertionError('LH 공고는 청약홈 상세 페이지를 읽지 않는다')
+
+    def pdf(self, url):
+        assert url == LH_URL
+        return PDF
+
+
+class LhRentalTests(unittest.TestCase):
+    def setUp(self):
+        PAGES[0] = PAGES[0] + ' 안내' * 300
+
+    def test_lh_rental_is_analysed_from_lh_pdf(self):
+        item = lh_listing()
+        client = FakeClient(raw())
+        with mock.patch.object(auto, 'extract_pages', return_value=PAGES):
+            cache, counts = auto.run([item], {}, LhFetcher(), client, NOW, log=lambda m: None)
+        self.assertEqual(counts['auto'], 1)
+        self.assertEqual(item['eligibility']['state'], 'auto')
+        self.assertEqual(item['pdfUrl'], LH_URL)
+        self.assertIn('lh-2015122300021160', cache['entries'])
+        self.assertEqual(cache['entries']['lh-2015122300021160']['sourceUrl'], LH_URL)
+
+    def test_lh_document_says_it_is_a_rental(self):
+        doc = auto.build_document(lh_listing(), PAGES)
+        self.assertIn('공고 종류: LH 청약플러스 공공임대', doc)
+        self.assertIn('LH 공공임대 공고', auto.SYSTEM)
+
+    def test_lh_budget_is_separate_from_applyhome(self):
+        client = FakeClient(raw())
+        items = [lh_listing(str(n)) for n in range(3)] + [listing()]
+        with mock.patch.object(auto, 'extract_pages', return_value=PAGES):
+            fetcher = LhFetcher()
+            fetcher.html = lambda url: Fetcher().html(url)
+            fetcher.pdf = lambda url: PDF
+            auto.run(items, {}, fetcher, client, NOW, max_new=1, max_new_lh=2, log=lambda m: None)
+        self.assertEqual(client.calls, 3)
+        self.assertEqual(sum(1 for x in items if x['eligibility']['state'] == 'auto'), 3)
+
+    def test_lh_without_pdf_is_skipped(self):
+        item = dict(lh_listing(), pdfUrl='')
+        cache, counts = auto.run([item], {}, LhFetcher(), FakeClient(raw()), NOW, log=lambda m: None)
+        self.assertEqual(counts['autoSkipped'], 1)
+        self.assertEqual(item['eligibility']['state'], 'needs_review')

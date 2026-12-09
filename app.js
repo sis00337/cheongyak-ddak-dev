@@ -1098,7 +1098,7 @@
   /* LH 공고: LH가 공고 정보로 올린 신청 자격 요약(공통 자격·순위)을 그대로 보여 준다. 판정에는 쓰지 않는다. */
   function lhSummaryHTML(L) {
     if (!isLh(L)) return '';
-    var items = (L.extraRequirements || []).filter(function (t) { return !/공고문에서 확인해야/.test(t); });
+    var items = L.lhRequirements || [];  /* AI 분석이 붙으면 extraRequirements는 분석 결과로 바뀌므로 LH 원문 요약은 따로 둔다. */
     if (!items.length) return '';
     return '<section class="d-sec">' +
       '<h3 class="d-sec-title">LH가 안내한 신청 자격 요약</h3>' +

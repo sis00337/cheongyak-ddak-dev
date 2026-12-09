@@ -15,8 +15,9 @@ KINDS = {'housing': {'none', 'max_one', 'not_required'}, 'residence': {'regions'
 
 
 def validate_rule(rule):
-    if not all(str(rule.get(k, '')).isdigit() for k in ('houseManageNo', 'pblancNo')):
-        raise ValueError('검토 공고 식별자 오류')
+    lh_only = bool(rule.get('lhPanId')) and is_lh_pdf(rule.get('source', {}).get('url'))
+    if not lh_only and not all(str(rule.get(k, '')).isdigit() for k in ('houseManageNo', 'pblancNo')):
+        raise ValueError('검토 공고 식별자 오류')  # LH에서만 받은 공고는 청약홈 번호 대신 LH 공고 ID를 쓴다.
     source = rule['source']
     url = urlparse(source['url'])
     query = parse_qs(url.query)
