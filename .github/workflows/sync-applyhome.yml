@@ -26,7 +26,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # 푸시 커밋이 아니라 main 최신 상태에서 시작한다. 앞선 실행이 올린 데이터 커밋 위에서 작업해야 충돌이 없다.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -72,7 +75,9 @@ jobs:
             # 실행 중에 다른 커밋이 main에 올라왔으면 그 위로 다시 쌓은 뒤 push한다.
             pushed=0
             for attempt in 1 2 3; do
-              if git pull --rebase origin main && git push origin HEAD:main; then pushed=1; break; fi
+              # 데이터 파일은 이번 실행 결과가 가장 최신이므로, 겹치면 이번 결과를 남긴다(rebase에서 theirs = 이번 커밋).
+              if git pull --rebase -X theirs origin main && git push origin HEAD:main; then pushed=1; break; fi
+              git rebase --abort 2>/dev/null || true
               echo "push 재시도 ${attempt}"; sleep 5
             done
             if [ "$pushed" -ne 1 ]; then echo '::error::Data commit could not be pushed.'; exit 1; fi
