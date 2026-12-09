@@ -10970,6 +10970,131 @@
      "basis": "absent"
     }
    }
+  },
+  "lh-2015122300021169": {
+   "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69762874",
+   "sha256": "0fa349b5fead452cf066c42b0c9b726b8bdec4f150caea4763c9b9d267434ae4",
+   "announceDate": "2026-12-04",
+   "analyzedAt": "2026-12-09T21:58:49+09:00",
+   "model": "claude-opus-5-5",
+   "promptVersion": 5,
+   "checks": {
+    "housing": {
+     "kind": "not_required",
+     "page": 3,
+     "quote": "주택 소유 여부, 소득 및 자산 요건, 거주지역, 신청자의 입주자저축 가입 여부, 과거 당첨 사실 여부를 불문하며"
+    },
+    "residence": {
+     "kind": "regions",
+     "page": 3,
+     "quote": "분양계약 체결일 기준 국내(전국) 거주 19세 이상의 성년자(주민등록표 기준) 및 기관·법인",
+     "values": [
+      "서울",
+      "경기",
+      "인천",
+      "부산",
+      "울산",
+      "경남",
+      "대구",
+      "경북",
+      "대전",
+      "세종",
+      "충북",
+      "충남",
+      "광주",
+      "전북",
+      "전남",
+      "강원",
+      "제주"
+     ]
+    },
+    "deposit": {
+     "kind": "not_required",
+     "page": 3,
+     "quote": "주택 소유 여부, 소득 및 자산 요건, 거주지역, 신청자의 입주자저축 가입 여부, 과거 당첨 사실 여부를 불문하며"
+    },
+    "householder": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    },
+    "age": {
+     "kind": "range",
+     "page": 3,
+     "quote": "분양계약 체결일 기준 국내(전국) 거주 19세 이상의 성년자(주민등록표 기준) 및 기관·법인",
+     "minAge": 19,
+     "maxAge": 0
+    },
+    "marriage": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    }
+   },
+   "manualChecks": [
+    {
+     "label": "법인 계약 시기",
+     "note": "법인은 현장 선착순 계약 후 2027. 1. 15.(금)부터 남은 주택에 한해 계약할 수 있습니다.",
+     "page": 4
+    },
+    {
+     "label": "현 상태 공급",
+     "note": "보수 공사 없이 현 상태 그대로 공급되어 하자보수를 요구할 수 없으므로, 사전 주택개방일(2026. 12. 23.)에 세대 내부를 꼭 확인해야 합니다.",
+     "page": 1
+    },
+    {
+     "label": "위약금",
+     "note": "계약 후 해약하면 총 주택가격의 10%가 위약금으로 부과(계약금 공제)됩니다.",
+     "page": 4
+    },
+    {
+     "label": "명의 제한",
+     "note": "계약자 명의변경이나 공동명의 계약은 불가하며, 순번을 받은 신청자 본인 명의로만 계약할 수 있습니다.",
+     "page": 1
+    },
+    {
+     "label": "LH 임대주택 거주자",
+     "note": "LH 임대주택에 살면서 계약하면 이 주택 입주일까지 임대주택을 LH에 돌려줘야 합니다.",
+     "page": 1
+    }
+   ],
+   "summary": "포항 미분양매입 주택(37세대)의 선착순 일반매각 공고입니다. 계약일 기준 국내에 거주하는 만 19세 이상이면 누구나, 그리고 기관·법인도 계약할 수 있습니다. 주택 소유 여부, 소득·자산, 거주지역, 청약통장 가입 여부, 과거 당첨 이력과 상관없고 재당첨 제한도 적용되지 않습니다.",
+   "specialSupply": {
+    "multiChild": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "newlywed": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "firstLife": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "oldParent": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "newborn": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "youth": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "institution": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "relocated": {
+     "offered": "no",
+     "basis": "absent"
+    }
+   }
   }
  }
 }
