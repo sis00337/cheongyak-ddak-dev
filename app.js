@@ -923,7 +923,7 @@
         return { shown: [{ t: 'warn', text: '공고문 원문과 아직 대조하지 않았어요. 자격은 공고문에서 직접 확인해 주세요.' }], extra: 0 };
       }
       if (filledCount() === 0) {
-        return { shown: [{ t: 'warn', text: '내 조건을 입력하면 주택 수·거주지·예치금·세대주 요건을 공고문과 비교해 드려요.' }], extra: 0 };
+        return { idle: true, shown: [{ t: 'info', text: '내 조건을 입력하면 주택 수·거주지·예치금·세대주 요건을 공고문과 비교해 드려요.' }], extra: 0 };
       }
       var shown = [];
       e.checks.forEach(function (r) { if (r.status === 'fail') shown.push({ t: 'no', text: r.label + ': ' + r.text }); });
@@ -1273,8 +1273,8 @@
           '<div class="card-fact"><span>예치금</span><b>' + esc(dep) + '</b></div>' +
         '</div>' +
         '<div class="card-verdict">' +
-          '<span class="verdict ' + (e.unknown ? 'verdict-review' : e.ok ? 'verdict-ok' : 'verdict-no') + '">' +
-            (e.unknown ? '! 자격 확인 필요' : e.ok ? '✓ 입력 조건 부합' : '✕ 입력 조건 미달') +
+          '<span class="verdict ' + (rs.idle ? 'verdict-idle' : e.unknown ? 'verdict-review' : e.ok ? 'verdict-ok' : 'verdict-no') + '">' +
+            (rs.idle ? '조건 입력 전' : e.unknown ? '! 자격 확인 필요' : e.ok ? '✓ 입력 조건 부합' : '✕ 입력 조건 미달') +
           '</span>' +
         '</div>' +
         '<ul class="reasons">' + reasonsHTML + '</ul>' +
@@ -1291,7 +1291,7 @@
                 ' aria-label="' + esc(L.name) + (applied ? ' 신청 완료 표시 취소' : ' 신청 완료로 표시') + '">' +
                 (applied ? '✓ 신청함' : '신청했어요') + '</button>'
               : '') +
-            '<span class="detail-btn">자세히 →</span>' +
+            '<span class="detail-btn" aria-hidden="true">자세히 →</span>' +
           '</div>' +
         '</div>' +
       '</article>';
