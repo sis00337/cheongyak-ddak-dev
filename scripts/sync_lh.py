@@ -40,6 +40,7 @@ REGIONS = {
     '경상북도': '경북', '경상남도': '경남', '제주특별자치도': '제주',
 }
 SHORT_REGIONS = set(REGIONS.values())
+SKIP_KINDS = ('가정어린이집', '상가', '토지')  # 집이 아닌 모집(어린이집 운영자 등)은 뺀다.
 KEEP_IF_EMPTY = 5  # 직전에 이만큼 이상 있던 LH 공고가 갑자기 0건이면 이상 응답으로 본다.
 
 
@@ -62,12 +63,15 @@ def lh_date(value):
         return None
 
 
-def region_of(name):
+def region_of(name, address=''):
     text = str(name or '').strip()
     if not text:
         return '확인 필요'
     if '전국' in text:
         return '전국'
+    if text.startswith('전남광주'):
+        # 2026년 통합특별시. 옛 광주광역시 자치구 주소면 광주, 아니면 전남으로 본다.
+        return '광주' if re.search(r'(광산구|동구|서구|남구|북구)', address or '') else '전남'
     first = re.split(r'[\s,·/]', text)[0]
     if first in REGIONS:
         return REGIONS[first]
@@ -94,13 +98,13 @@ def safe_url(value, hosts=('lh.or.kr',)):
 
 def blocks(payload):
     """LH API는 [{dsSch:[...]}, {dsList:[...], resHeader:[...]}] 꼴로 준다. 이름별 목록을 모은다."""
-    out = {}
+    out = {}  # 'dsSplScdlNm'처럼 Nm으로 끝나는 블록은 열 제목 줄이라 뺀다.
     items = payload if isinstance(payload, list) else [payload] if isinstance(payload, dict) else []
     for item in items:
         if not isinstance(item, dict):
             continue
         for name, value in item.items():
-            if isinstance(value, list):
+            if isinstance(value, list) and not name.endswith('Nm'):
                 out.setdefault(name, []).extend(v for v in value if isinstance(v, dict))
     return out
 
@@ -140,9 +144,10 @@ class Client:
     def notices(self, upper, start, end):
         rows, seen = [], set()
         for page in range(1, 51):
+            # PAN_ST_DT~PAN_ED_DT: 공고 게시일 범위(빼면 최근 2개월). 장기 접수 공고까지 1년치를 본다.
             data = blocks(self.request(LIST_PATH, {
                 'PG_SZ': 100, 'PAGE': page, 'UPP_AIS_TP_CD': upper,
-                'PAN_NT_ST_DT': start.strftime('%Y.%m.%d'), 'CLSG_DT': end.strftime('%Y.%m.%d')}))
+                'PAN_ST_DT': start.strftime('%Y%m%d'), 'PAN_ED_DT': end.strftime('%Y%m%d')}))
             header = (data.get('resHeader') or [{}])[0]
             if header.get('SS_CODE') not in (None, 'Y'):
                 raise LhError('LH API 결과 코드 오류')
@@ -170,76 +175,62 @@ class Client:
 
 
 def schedule(detail):
-    """상세정보의 접수 일정(dsSplScdl 등)에서 접수 시작·마감, 당첨자 발표일을 고른다."""
+    """접수 일정(dsSplScdl)에서 접수 시작·마감일과 당첨자 발표일을 고른다.
+    임대는 SBSC_ACP_ST_DT·SBSC_ACP_CLSG_DT, 분양은 공급 유형별 ACP_DTTM('2026.12.15 10:00 ~ 2026.12.16 17:00')."""
     starts, ends, winners = [], [], []
-    for name, rows in detail.items():
-        for row in rows:
-            for key, value in row.items():
-                d = lh_date(value)
-                if not d or not isinstance(key, str):
-                    continue
-                k = key.upper()
-                if 'ACP' in k and ('ST_DT' in k or 'BGN' in k):
-                    starts.append(d)
-                elif 'ACP' in k and ('CLSG' in k or 'END' in k or 'ED_DT' in k):
-                    ends.append(d)
-                elif 'PZWR' in k or 'WNR' in k:
-                    winners.append(d)
+    for row in detail.get('dsSplScdl', []):
+        s, e = lh_date(row.get('SBSC_ACP_ST_DT')), lh_date(row.get('SBSC_ACP_CLSG_DT'))
+        if not (s or e):
+            parts = str(row.get('ACP_DTTM') or '').split('~')
+            if len(parts) == 2:
+                s, e = lh_date(parts[0]), lh_date(parts[1])
+        if s:
+            starts.append(s)
+        if e:
+            ends.append(e)
+        w = lh_date(row.get('PZWR_ANC_DT'))
+        if w:
+            winners.append(w)
     return (min(starts) if starts else None, max(ends) if ends else None, min(winners) if winners else None)
 
 
-def attachments(detail):
-    files = []
-    for rows in detail.values():
-        for row in rows:
-            url = next((row[k] for k in row if isinstance(k, str) and 'AHFL_URL' in k.upper()), None)
-            url = safe_url(url)
-            if not url:
-                continue
-            label = ' '.join(str(row[k]) for k in row if isinstance(k, str) and ('NM' in k.upper()) and row[k])
-            files.append((label, url))
-    return files
-
-
 def notice_pdf(detail):
-    """첨부 중 '공고문' PDF를 고른다. 없으면 이름이 .pdf인 첫 첨부."""
-    files = attachments(detail)
-    for label, url in files:
-        if '공고' in label and 'pdf' in label.lower() and '정정' not in label:
+    """첨부(dsAhflInfo) 중 '공고문(PDF)'을 고른다. 없으면 이름이 .pdf이고 '공고문'이 들어간 첨부."""
+    files = []
+    for row in detail.get('dsAhflInfo', []):
+        url = safe_url(row.get('AHFL_URL'))
+        if url:
+            files.append((str(row.get('SL_PAN_AHFL_DS_CD_NM') or ''), str(row.get('CMN_AHFL_NM') or ''), url))
+    for kind, name, url in files:
+        if kind.replace(' ', '') == '공고문(PDF)':
             return url
-    for label, url in files:
-        if '공고' in label and 'pdf' in label.lower():
-            return url
-    for label, url in files:
-        if label.lower().endswith('.pdf') or '.pdf' in label.lower():
+    for kind, name, url in files:
+        if name.lower().endswith('.pdf') and '공고' in name:
             return url
     return None
 
 
 def address_of(detail):
-    for rows in detail.values():
-        for row in rows:
-            for key in ('LCT_ARA_ADR', 'LGDN_ADR', 'LGDN_DTL_ADR', 'SBD_LGO_ADR', 'ADR'):
-                if str(row.get(key) or '').strip():
-                    return ' '.join(str(row[key]).split())
+    for row in detail.get('dsSbd', []):
+        for main, sub in (('LGDN_ADR', 'LGDN_DTL_ADR'), ('LCT_ARA_ADR', 'LCT_ARA_DTL_ADR')):
+            if str(row.get(main) or '').strip():
+                return ' '.join((str(row[main]) + ' ' + str(row.get(sub) or '')).split())
     return ''
 
 
-def units_of(detail):
-    total = 0
-    for rows in detail.values():
-        for row in rows:
-            for key in ('HSH_CNT', 'SPL_HSH_CNT', 'TOT_HSH_CNT'):
-                try:
-                    total += int(str(row.get(key) or '').replace(',', '').strip())
-                    break
-                except ValueError:
-                    continue
-    return total or None
+def requirements_of(detail):
+    """임대 공고의 '공통신청자격'·순위 설명(dsEtcList)을 짧게 옮긴다. 판정에는 쓰지 않는다."""
+    out = []
+    for row in detail.get('dsEtcList', []):
+        label = ' '.join(str(row.get('PAN_ETC_INF_CD_NM') or '').split())
+        text = ' '.join(str(row.get('ETC_CTS') or '').split())
+        if label and text:
+            out.append(f'{label}: {text[:180]}' + ('…' if len(text) > 180 else ''))
+    return out[:4]
 
 
 def clean_name(name):
-    name = re.sub(r'\[[^\]]*\]', ' ', str(name or ''))
+    name = re.sub(r'\[[^\]]*정정[^\]]*\]', ' ', str(name or ''))  # [정정공고] 표시는 뺀다.
     return ' '.join(name.split())
 
 
@@ -257,19 +248,25 @@ def normalize(row, detail, today):
     if start and end and start > end:
         start = None
     kind = str(row.get('AIS_TP_CD_NM') or '').strip() or str(row.get('UPP_AIS_TP_NM') or '').strip()
+    if any(word in kind for word in SKIP_KINDS):
+        return None
     if upper == '39':
-        kind = '신혼희망타운'
+        # 신혼희망타운은 '공공분양(신혼희망)'과 '행복주택(신혼희망)'(임대)이 섞여 있다.
+        category = 'lh_rent' if '행복' in kind else 'lh_sale'
+        kind = '신혼희망타운(' + ('행복주택' if category == 'lh_rent' else '공공분양') + ')'
     elif category == 'lh_sale' and kind in ('', '분양주택'):
         kind = '공공분양'
     detail_url = safe_url(row.get('DTL_URL')) or LH_HOME
     pdf = notice_pdf(detail)
     address = address_of(detail)
+    region = region_of(row.get('CNP_CD_NM'), address)
+    extra = requirements_of(detail)
     status = str(row.get('PAN_SS') or '').strip()
     return {
         'id': 'lh' + re.sub(r'\D', '', pan) if re.sub(r'\D', '', pan) else 'lh' + pan,
         'origin': 'lh', 'lhPanId': pan, 'houseManageNo': '', 'pblancNo': '',
         'category': category, 'houseSecd': None, 'name': name,
-        'region': region_of(row.get('CNP_CD_NM')), 'regionGroup': region_of(row.get('CNP_CD_NM')),
+        'region': region, 'regionGroup': region,
         'district': address, 'address': address, 'supplyType': kind or ('공공임대' if category == 'lh_rent' else '공공분양'),
         'lhStatus': status,
         'housingRequirement': '확인 필요', 'requiredDeposit': None,
@@ -279,9 +276,9 @@ def normalize(row, detail, today):
         'eligibility': {'state': 'needs_review',
                         'reason': ('LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요.'
                                    if category == 'lh_rent' else 'LH 공고문에서 신청 자격을 확인해 주세요.')},
-        'evidence': {}, 'extraRequirements': ['신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다'],
+        'evidence': {}, 'extraRequirements': extra + ['신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다'],
         'priceLabel': '임대보증금·월임대료' if category == 'lh_rent' else '분양가',
-        'priceMin': None, 'priceMax': None, 'priceRange': '공고문 확인', 'units': units_of(detail), 'types': [],
+        'priceMin': None, 'priceMax': None, 'priceRange': '공고문 확인', 'units': None, 'types': [],
         'applyStart': start, 'applyEnd': end, 'applyDates': f'{start or "미정"} ~ {end or "미정"}',
         'announceDate': lh_date(row.get('PAN_NT_ST_DT')) or lh_date(row.get('PAN_DT')),
         'winnersDate': winners, 'contractStart': None, 'moveIn': None,
@@ -292,7 +289,7 @@ def normalize(row, detail, today):
 
 
 def collect(client, today, log=print):
-    start, end = today - timedelta(days=365), today + timedelta(days=365)
+    start, end = today - timedelta(days=365), today
     listings, scanned, details_failed = [], {}, 0
     for upper in UPPER_TYPES:
         rows = client.notices(upper, start, end)
@@ -304,9 +301,6 @@ def collect(client, today, log=print):
                 continue
             try:
                 detail = client.detail(row)
-            except NotRegistered:
-                detail = {}
-                details_failed += 1
             except LhError:
                 detail = {}
                 details_failed += 1
@@ -315,9 +309,10 @@ def collect(client, today, log=print):
                 listings.append(item)
     if details_failed:
         log(f'LH 상세정보 {details_failed}건을 받지 못해 목록 정보만 씁니다.')
+    # 정정공고가 원래 공고와 함께 열려 있으면 이름이 같은 공고 중 최근 것만 남긴다.
     unique = {}
-    for item in listings:
-        unique.setdefault(item['id'], item)
+    for item in sorted(listings, key=lambda x: (x.get('announceDate') or '', x['id']), reverse=True):
+        unique.setdefault(name_key(item['name']) + '|' + item['region'], item)
     return sorted(unique.values(), key=lambda x: (x['applyEnd'] or '9999', x['id'])), scanned
 
 
@@ -417,10 +412,11 @@ def run(client, listings_path, cache_path, now=None, log=print):
     try:
         if client is None:
             raise LhError('APPLYHOME_SERVICE_KEY가 없어 LH 공고를 받지 않았습니다')
-        fresh, scanned = collect(client, today, log)
+        got, scanned = collect(client, today, log)
         before = len(cache.get('listings', []))
-        if not fresh and sum(scanned.values()) == 0 and before >= KEEP_IF_EMPTY:
+        if not got and sum(scanned.values()) == 0 and before >= KEEP_IF_EMPTY:
             raise LhError('LH 공고 목록이 갑자기 비어 이전 LH 공고를 유지합니다')
+        fresh = got
         cache = {'meta': {'updatedAt': stamp, 'lastSuccessAt': stamp, 'status': 'ok', 'count': len(fresh),
                           'scannedCounts': scanned, 'source': SOURCE_NAME, 'sourceUrl': SOURCE},
                  'listings': fresh}

@@ -578,6 +578,7 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
 .chip-warn { background: var(--warn-bg); color: var(--warn); }
 .chip-muted { background: var(--line-soft); color: var(--ink-3); }
 .chip-auto { background: #eef4ff; color: #2563eb; }
+.chip-src { background: #eaf6ef; color: #1f7a4a; font-weight: 700; }
 .review-summary { margin-top: 4px; font-size: 14px; line-height: 1.65; color: var(--ink); font-weight: 600; }
 
 .dday {

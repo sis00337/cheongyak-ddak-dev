@@ -45,6 +45,13 @@ jobs:
         env:
           APPLYHOME_SERVICE_KEY: ${{ secrets.APPLYHOME_SERVICE_KEY }}
         run: python scripts/sync_applyhome.py
+      # LH 청약플러스 분양·임대 공고를 합친다. 실패하면 이전 LH 공고를 유지하고 청약홈 갱신은 계속한다.
+      - name: Fetch LH notices
+        id: lh
+        continue-on-error: true
+        env:
+          APPLYHOME_SERVICE_KEY: ${{ secrets.APPLYHOME_SERVICE_KEY }}
+        run: python scripts/sync_lh.py
       # 공고문 PDF를 Claude로 분석해 조건별 근거를 붙인다. 실패해도 공고 데이터 갱신·배포는 계속한다.
       - name: Install Claude Code CLI (subscription analysis)
         continue-on-error: true
@@ -59,7 +66,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/listings.json data/sync-status.json data/auto-eligibility.json
+          git add data/listings.json data/sync-status.json data/auto-eligibility.json data/lh-listings.json
           if ! git diff --cached --quiet; then
             git commit -m 'chore: refresh official listings and sync status'
             # 실행 중에 다른 커밋이 main에 올라왔으면 그 위로 다시 쌓은 뒤 push한다.

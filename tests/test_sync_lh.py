@@ -1,0 +1,156 @@
+import importlib.util
+import json
+import tempfile
+import unittest
+from datetime import date, datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location('sync_lh', ROOT / 'scripts/sync_lh.py')
+lh = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(lh)
+TODAY = date(2026, 12, 9)
+
+
+def row(**changes):
+    value = {'PAN_NT_ST_DT': '2026.12.04', 'PAN_ID': '0000061222', 'AIS_TP_CD_NM': '분양주택', 'CNP_CD_NM': '경기도',
+             'ALL_CNT': '1', 'SPL_INF_TP_CD': '050', 'AIS_TP_CD': '05', 'PAN_DT': '20261204', 'CCR_CNNT_SYS_DS_CD': '02',
+             'DTL_URL': 'https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061222&mi=1027',
+             'CLSG_DT': '2026.12.18', 'UPP_AIS_TP_CD': '05', 'PAN_NM': '의정부법조타운 S1블록 공공분양주택 입주자모집공고',
+             'UPP_AIS_TP_NM': '분양주택', 'PAN_SS': '공고중'}
+    return dict(value, **changes)
+
+
+SALE_DETAIL = [{'dsSch': [{}]}, {
+    'dsSplScdl': [{'HS_SBSC_ACP_TRG_CD_NM': '신혼부부특별', 'ACP_DTTM': '2026.12.15 10:00 ~ 2026.12.16 17:00', 'PZWR_ANC_DT': '20270106'},
+                  {'HS_SBSC_ACP_TRG_CD_NM': '일반공급', 'ACP_DTTM': '2026.12.17 10:00 ~ 2026.12.18 17:00', 'PZWR_ANC_DT': '20270106'}],
+    'dsSplScdlNm': [{'ACP_DTTM': '접수일시', 'PZWR_ANC_DT': '당첨자발표일'}],
+    'dsSbd': [{'LCT_ARA_ADR': '경기도 의정부시 고산동', 'LCT_ARA_DTL_ADR': '698번지 일원'}],
+    'dsAhflInfoNm': [{'AHFL_URL': '다운로드', 'SL_PAN_AHFL_DS_CD_NM': '파일구분명'}],
+    'dsAhflInfo': [{'AHFL_URL': 'https://apply.lh.or.kr/lhapply/lhFile.do?fileid=1', 'SL_PAN_AHFL_DS_CD_NM': '공고문(hwp)', 'CMN_AHFL_NM': 'a.hwpx'},
+                   {'AHFL_URL': 'https://apply.lh.or.kr/lhapply/lhFile.do?fileid=2', 'SL_PAN_AHFL_DS_CD_NM': '공고문(PDF)', 'CMN_AHFL_NM': 'a.pdf'}],
+    'resHeader': [{'SS_CODE': 'Y'}]}]
+RENT_DETAIL = [{'dsSch': [{}]}, {
+    'dsSplScdl': [{'SBSC_ACP_ST_DT': '2026.12.14', 'SBSC_ACP_CLSG_DT': '2026.12.16', 'ACP_DTTM': '~', 'PZWR_ANC_DT': '2027.04.14'}],
+    'dsEtcList': [{'PAN_ETC_INF_CD_NM': '공통신청자격', 'ETC_CTS': '무주택자인 미혼 청년\n19세 이상 39세 이하'}],
+    'dsAhflInfo': [{'AHFL_URL': 'http://apply.lh.or.kr/lhapply/lhFile.do?fileid=9', 'SL_PAN_AHFL_DS_CD_NM': '공고문(PDF)', 'CMN_AHFL_NM': 'b.pdf'}]}]
+
+
+class FakeClient:
+    def __init__(self, lists, details):
+        self.lists, self.details = lists, details
+
+    def notices(self, upper, start, end):
+        return self.lists.get(upper, [])
+
+    def detail(self, r):
+        return lh.blocks(self.details.get(r['PAN_ID'], []))
+
+
+def applyhome(**changes):
+    value = {'id': 'ah2026000621', 'houseManageNo': '2026000621', 'pblancNo': '2026000621', 'category': 'apt',
+             'name': '의정부법조타운지구 S1블록 공공분양주택', 'region': '경기', 'announceDate': '2026-12-04',
+             'applyEnd': '2026-12-18', 'verified': False}
+    return dict(value, **changes)
+
+
+class LhTests(unittest.TestCase):
+    def test_dates_and_regions(self):
+        self.assertEqual(lh.lh_date('2026.12.04'), '2026-12-04')
+        self.assertEqual(lh.lh_date('20261204'), '2026-12-04')
+        self.assertIsNone(lh.lh_date('~'))
+        self.assertEqual(lh.region_of('경기도'), '경기')
+        self.assertEqual(lh.region_of('전국'), '전국')
+        self.assertEqual(lh.region_of('전남광주통합특별시', '전남광주통합특별시 영암군 영암읍'), '전남')
+        self.assertEqual(lh.region_of('전남광주통합특별시', '전남광주통합특별시 광산구 수완동'), '광주')
+
+    def test_sale_notice_schedule_and_pdf(self):
+        item = lh.normalize(row(), lh.blocks(SALE_DETAIL), TODAY)
+        self.assertEqual((item['applyStart'], item['applyEnd'], item['winnersDate']), ('2026-12-15', '2026-12-18', '2027-01-06'))
+        self.assertEqual(item['pdfUrl'], 'https://apply.lh.or.kr/lhapply/lhFile.do?fileid=2')
+        self.assertEqual(item['category'], 'lh_sale')
+        self.assertEqual(item['supplyType'], '공공분양')
+        self.assertEqual(item['address'], '경기도 의정부시 고산동 698번지 일원')
+        self.assertFalse(item['verified'])
+
+    def test_rent_notice_uses_subscription_dates_and_requirements(self):
+        r = row(PAN_ID='2015122300021183', UPP_AIS_TP_CD='13', AIS_TP_CD_NM='매입임대', CNP_CD_NM='서울특별시',
+                PAN_NM='[서울지역본부] 청년 매입임대주택 예비입주자 모집공고')
+        item = lh.normalize(r, lh.blocks(RENT_DETAIL), TODAY)
+        self.assertEqual((item['applyStart'], item['applyEnd']), ('2026-12-14', '2026-12-16'))
+        self.assertEqual(item['category'], 'lh_rent')
+        self.assertEqual(item['pdfUrl'], 'https://apply.lh.or.kr/lhapply/lhFile.do?fileid=9')
+        self.assertIn('공통신청자격: 무주택자인 미혼 청년 19세 이상 39세 이하', item['extraRequirements'])
+        self.assertTrue(item['name'].startswith('[서울지역본부]'))
+
+    def test_non_housing_and_foreign_links_are_dropped(self):
+        self.assertIsNone(lh.normalize(row(UPP_AIS_TP_CD='06', AIS_TP_CD_NM='가정어린이집'), {}, TODAY))
+        self.assertIsNone(lh.normalize(row(UPP_AIS_TP_CD='22'), {}, TODAY))
+        item = lh.normalize(row(DTL_URL='https://evil.example/lh.or.kr'), {}, TODAY)
+        self.assertEqual(item['detailUrl'], lh.LH_HOME)
+
+    def test_newlywed_town_rent_vs_sale(self):
+        rent = lh.normalize(row(UPP_AIS_TP_CD='39', AIS_TP_CD_NM='행복주택(신혼희망)'), {}, TODAY)
+        sale = lh.normalize(row(UPP_AIS_TP_CD='39', AIS_TP_CD_NM='공공분양(신혼희망)'), {}, TODAY)
+        self.assertEqual((rent['category'], sale['category']), ('lh_rent', 'lh_sale'))
+
+    def test_collect_skips_closed_and_keeps_latest_correction(self):
+        lists = {'05': [row(), row(PAN_ID='1', PAN_SS='접수마감'), row(PAN_ID='2', CLSG_DT='2026.12.01')],
+                 '06': [row(PAN_ID='3', UPP_AIS_TP_CD='06', AIS_TP_CD_NM='행복주택', PAN_NM='부천 행복주택 모집', PAN_NT_ST_DT='2026.11.01'),
+                        row(PAN_ID='4', UPP_AIS_TP_CD='06', AIS_TP_CD_NM='행복주택', PAN_NM='[정정공고]부천 행복주택 모집', PAN_NT_ST_DT='2026.11.20')]}
+        items, scanned = lh.collect(FakeClient(lists, {'0000061222': SALE_DETAIL}), TODAY, log=lambda *_: None)
+        self.assertEqual(sorted(x['lhPanId'] for x in items), ['0000061222', '4'])
+        self.assertEqual(scanned['05'], 3)
+
+    def test_same_notice_links_instead_of_duplicating(self):
+        sale = lh.normalize(row(), lh.blocks(SALE_DETAIL), TODAY)
+        other_block = applyhome(id='ah2', name='의정부법조타운지구 S3블록 공공분양주택')
+        merged, counts = lh.merge([applyhome(), other_block], [sale])
+        self.assertEqual(counts, {'lhAdded': 0, 'lhLinked': 1})
+        linked = next(x for x in merged if x['id'] == 'ah2026000621')
+        self.assertEqual(linked['lhPdfUrl'], sale['pdfUrl'])
+        self.assertEqual(linked['pdfUrl'], sale['pdfUrl'])
+        self.assertNotIn('lhUrl', next(x for x in merged if x['id'] == 'ah2'))
+        # 다시 합쳐도 LH 링크가 겹치거나 남지 않는다.
+        again, counts = lh.merge(merged, [])
+        self.assertEqual(counts, {'lhAdded': 0, 'lhLinked': 0})
+        self.assertNotIn('pdfUrl', again[0])
+
+    def test_byeongjeom_matches(self):
+        sale = lh.normalize(row(PAN_NM='병점복합타운 주복1블록 공공분양주택 입주자모집공고', PAN_NT_ST_DT='2026.11.26'), {}, TODAY)
+        ah = applyhome(name='병점복합타운 주복1블록 공공분양', announceDate='2026-11-26')
+        self.assertTrue(lh.same_notice(sale, ah))
+        self.assertFalse(lh.same_notice(sale, applyhome(name='병점역 아이파크 캐슬', announceDate='2026-11-26')))
+
+    def test_run_keeps_previous_lh_on_failure_and_unregistered(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            listings, cache = Path(tmp) / 'listings.json', Path(tmp) / 'lh.json'
+            listings.write_text(json.dumps({'meta': {'count': 1}, 'listings': [applyhome(name='다른 단지')]}), encoding='utf-8')
+            rent = lh.normalize(row(PAN_ID='5', UPP_AIS_TP_CD='06', AIS_TP_CD_NM='국민임대', PAN_NM='김제 국민임대'), {}, TODAY)
+            cache.write_text(json.dumps({'meta': {'lastSuccessAt': 'x'}, 'listings': [rent] * 1}), encoding='utf-8')
+
+            class Broken:
+                def notices(self, *a):
+                    raise lh.NotRegistered('LH API 활용신청이 필요합니다')
+            now = datetime(2026, 12, 9, 10, tzinfo=lh.KST)
+            status, _ = lh.run(Broken(), listings, cache, now=now, log=lambda *_: None)
+            doc = json.loads(listings.read_text(encoding='utf-8'))
+            self.assertEqual(status, 'not_registered')
+            self.assertEqual([x['id'] for x in doc['listings']], ['ah2026000621', 'lh5'])
+            self.assertEqual(doc['meta']['lh']['status'], 'not_registered')
+            self.assertIn('LH', doc['meta']['scope'])
+
+    def test_run_refuses_sudden_empty(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            listings, cache = Path(tmp) / 'listings.json', Path(tmp) / 'lh.json'
+            listings.write_text(json.dumps({'meta': {}, 'listings': []}), encoding='utf-8')
+            rents = [lh.normalize(row(PAN_ID=str(i), UPP_AIS_TP_CD='06', AIS_TP_CD_NM='국민임대', PAN_NM=f'단지{i} 국민임대'), {}, TODAY) for i in range(6)]
+            cache.write_text(json.dumps({'meta': {}, 'listings': rents}), encoding='utf-8')
+            status, _ = lh.run(FakeClient({}, {}), listings, cache, now=datetime(2026, 12, 9, tzinfo=lh.KST), log=lambda *_: None)
+            self.assertEqual(status, 'error')
+            self.assertEqual(len(json.loads(listings.read_text(encoding='utf-8'))['listings']), 6)
+            self.assertEqual(len(json.loads(cache.read_text(encoding='utf-8'))['listings']), 6)
+
+
+if __name__ == '__main__':
+    unittest.main()
