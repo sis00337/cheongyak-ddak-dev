@@ -389,3 +389,18 @@ test('special supply conditions fold: closed by default, open when something is 
   view = await render({ status: 'not_configured' }, {}, original.listings, { children: '2', specialOpen: false });
   assert.equal(view.nodes.get('#spBody').hidden, true);
 });
+
+test('the before-input prompt appears once above the list, not on every card', async () => {
+  const listings = [autoListing('a', '서울 공고', '서울'), autoListing('b', '부산 공고', '부산')];
+  const { nodes } = await render({ status: 'not_configured' }, {}, listings);
+  const html = nodes.get('#cards').innerHTML;
+  assert.equal(html.match(/내 조건을 입력하면/g).length, 1);
+  assert.equal(html.match(/조건 입력 전/g).length, 2);
+});
+
+test('on a phone the condition form starts folded with a clear call to action', async () => {
+  const { nodes } = await render({ status: 'not_configured' }, {}, [autoListing('a', '서울 공고', '서울')]);
+  assert.match(nodes.get('#condGo').innerHTML, /data-cond-open/);
+  assert.match(nodes.get('#condGo').innerHTML, /내 조건 입력하고 맞는 공고 찾기/);
+  assert.equal(nodes.get('#condToggle').textContent, '펼치기');
+});

@@ -89,8 +89,10 @@
             <h2 id="condTitle">내 조건</h2>
             <p class="cond-sub">공고일 기준 정보를 입력해 주세요. 입력값은 이 브라우저에 저장돼요.</p>
           </div>
+          <button type="button" class="cond-toggle" id="condToggle" aria-expanded="true" aria-controls="condBody">접기</button>
         </div>
 
+        <div class="cond-body" id="condBody">
         <div class="field">
           <div class="field-label">주택 수 <span class="field-hint">세대 기준</span></div>
           <div class="seg" id="segHousing" role="group" aria-label="주택 수"></div>
@@ -161,6 +163,7 @@
         <p class="cond-foot">
           기본값으로 자격을 판단하지 않습니다. <b>각 공고일 당시</b> 정보를 입력하고, 통장 종류·납입 기간·예치 기준은 원문에서 확인하세요.
         </p>
+        </div>
         <div class="cond-go" id="condGo" aria-live="polite"></div>
       </section>
     </div>
@@ -186,6 +189,12 @@
             </select>
           </label>
         </div>
+      </div>
+
+      <div class="search-box" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" enterkeyhint="search" autocomplete="off" placeholder="단지 이름·지역으로 찾기" aria-label="공고 검색">
+        <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기" hidden>✕</button>
       </div>
 
       <div id="regionPref" class="region-pref"></div>
