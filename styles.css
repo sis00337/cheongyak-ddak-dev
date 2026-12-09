@@ -1591,3 +1591,5 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
 .aa-btn { flex: 1; font-size: 14px; font-weight: 800; padding: 12px; border-radius: 12px; }
 .aa-btn--later { color: var(--ink-2); background: #f2f4f6; }
 .aa-btn--yes { flex: 1.4; color: #fff; background: var(--ok); }
+.lh-summary { margin: 0 0 8px; padding-left: 18px; font-size: 14px; line-height: 1.6; color: var(--ink, #222); }
+.lh-summary li + li { margin-top: 6px; }

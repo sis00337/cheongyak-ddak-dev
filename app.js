@@ -908,6 +908,18 @@
     '</div>';
   }
 
+  /* LH 공고: LH가 공고 정보로 올린 신청 자격 요약(공통 자격·순위)을 그대로 보여 준다. 판정에는 쓰지 않는다. */
+  function lhSummaryHTML(L) {
+    if (!isLh(L)) return '';
+    var items = (L.extraRequirements || []).filter(function (t) { return !/공고문에서 확인해야/.test(t); });
+    if (!items.length) return '';
+    return '<section class="d-sec">' +
+      '<h3 class="d-sec-title">LH가 안내한 신청 자격 요약</h3>' +
+      '<ul class="lh-summary">' + items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+      '<p class="d-source">소득·자산 기준과 순위별 세부 조건은 공고문에서 꼭 확인하세요.</p>' +
+    '</section>';
+  }
+
   function applyBoxHTML(e) {
     var L = e.l, st = e.status;
     var cta = applyMeta(L, st, e.ok);
@@ -961,7 +973,7 @@
     if (!L.verified) chips += '<span class="chip chip-muted">원문 미확인</span>';
     else if (L.eligibility && L.eligibility.state === 'auto' && e.reviewUsable) chips += '<span class="chip chip-auto">AI 공고문 분석</span>';
 
-    var price = L.priceMin == null ? '가격 미확인' : (E.formatPriceRange(L.priceMin, L.priceMax) || L.priceRange);
+    var price = L.priceMin == null ? (isLh(L) ? '공고문 확인' : '가격 미확인') : (E.formatPriceRange(L.priceMin, L.priceMax) || L.priceRange);
     var priceLabel = L.priceLabel || '분양가';
     var units = L.units == null ? '물량 미확인' : num(L.units) + '세대';
     var dep = depositLabel(e) || (L.requiredDeposit == null ? '확인 필요' : L.requiredDeposit > 0 ? num(L.requiredDeposit) + '만' : '없음');
@@ -1291,6 +1303,7 @@
       '</div>' +
       '<div class="drawer-body-inner">' +
         applyBoxHTML(e) +
+        lhSummaryHTML(L) +
         '<section class="d-sec">' +
           '<h3 class="d-sec-title">입력 조건별 확인 결과</h3>' +
           conditionChecksHTML(e) +
