@@ -18,3 +18,4 @@ for x in d['listings']:
         body = pdf_bytes(x['lhPdfUrl'], urlopen)
         print('PDFOK', x['id'], len(body), hashlib.sha256(body).hexdigest()[:12])
         break
+import shutil; shutil.copy('data/listings.json', 'probe-listings.json')

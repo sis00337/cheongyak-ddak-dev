@@ -59,6 +59,7 @@ class LhTests(unittest.TestCase):
         self.assertEqual(lh.lh_date('2026.12.04'), '2026-12-04')
         self.assertEqual(lh.lh_date('20261204'), '2026-12-04')
         self.assertIsNone(lh.lh_date('~'))
+        self.assertIsNone(lh.lh_date('9999.12.31'))
         self.assertEqual(lh.region_of('경기도'), '경기')
         self.assertEqual(lh.region_of('전국'), '전국')
         self.assertEqual(lh.region_of('전남광주통합특별시', '전남광주통합특별시 영암군 영암읍'), '전남')
@@ -82,6 +83,9 @@ class LhTests(unittest.TestCase):
         self.assertEqual(item['pdfUrl'], 'https://apply.lh.or.kr/lhapply/lhFile.do?fileid=9')
         self.assertIn('공통신청자격: 무주택자인 미혼 청년 19세 이상 39세 이하', item['extraRequirements'])
         self.assertTrue(item['name'].startswith('[서울지역본부]'))
+        nationwide = lh.normalize(dict(r, CNP_CD_NM='전국'), {}, TODAY)
+        self.assertEqual(nationwide['region'], '서울')
+        self.assertEqual(lh.normalize(dict(r, CNP_CD_NM='전국', PAN_NM='[광주전남지역본부] 고령자 매입임대'), {}, TODAY)['region'], '전국')
 
     def test_non_housing_and_foreign_links_are_dropped(self):
         self.assertIsNone(lh.normalize(row(UPP_AIS_TP_CD='06', AIS_TP_CD_NM='가정어린이집'), {}, TODAY))

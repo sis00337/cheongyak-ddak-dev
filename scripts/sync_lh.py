@@ -57,6 +57,8 @@ def lh_date(value):
     digits = ''.join(c for c in str(value or '') if c.isdigit())[:8]
     if len(digits) != 8:
         return None
+    if digits.startswith('9999'):
+        return None  # 상시 모집 등 '미정'을 9999-12-31로 적어 둔 값
     try:
         return date(int(digits[:4]), int(digits[4:6]), int(digits[6:])).isoformat()
     except ValueError:
@@ -260,6 +262,12 @@ def normalize(row, detail, today):
     pdf = notice_pdf(detail)
     address = address_of(detail)
     region = region_of(row.get('CNP_CD_NM'), address)
+    if region == '전국':
+        # '[서울지역본부] … 매입임대'처럼 지역본부가 한 시도만 맡으면 그 시도로 본다.
+        office = re.match(r'\s*\[([^\]]+)\]', name)
+        hits = [r for r in SHORT_REGIONS if office and r in office.group(1)]
+        if len(hits) == 1:
+            region = hits[0]
     extra = requirements_of(detail)
     status = str(row.get('PAN_SS') or '').strip()
     return {
