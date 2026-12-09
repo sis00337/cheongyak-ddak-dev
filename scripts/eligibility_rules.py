@@ -20,7 +20,9 @@ def validate_rule(rule):
     source = rule['source']
     url = urlparse(source['url'])
     query = parse_qs(url.query)
-    if (url.scheme != 'https' or url.hostname != 'static.applyhome.co.kr' or url.port or
+    if is_lh_pdf(source['url']):
+        pass  # 청약홈에 공고문이 없는 LH 공공분양은 LH 청약플러스 첨부파일을 원문으로 쓴다.
+    elif (url.scheme != 'https' or url.hostname != 'static.applyhome.co.kr' or url.port or
             url.username or url.fragment or url.path != '/ai/aia/getAtchmnfl.do' or
             query.get('houseManageNo') != [rule['houseManageNo']] or query.get('pblancNo') != [rule['pblancNo']]):
         raise ValueError('검토 공고와 원문 URL 불일치')
@@ -56,6 +58,13 @@ def validate_rule(rule):
     for item in rule['manualChecks']:
         if not item.get('label') or not item.get('note') or type(item.get('page')) is not int or item['page'] < 1:
             raise ValueError('추가 확인 사항의 근거 누락')
+
+
+LH_PDF = re.compile(r'https://apply\.lh\.or\.kr/lhapply/lhFile\.do\?fileid=\d{1,20}')
+
+
+def is_lh_pdf(url):
+    return bool(LH_PDF.fullmatch(str(url or '')))
 
 
 def load_rules(path):
@@ -144,7 +153,7 @@ def attach_review(listing, rule, digest, now, state='reviewed', extra=None):
 def pdf_bytes(url, opener):
     with opener(url, timeout=25) as response:
         final = urlparse(response.geturl())
-        if final.scheme != 'https' or final.hostname != 'static.applyhome.co.kr':
+        if final.scheme != 'https' or final.hostname not in ('static.applyhome.co.kr', 'apply.lh.or.kr'):
             raise ValueError('허용하지 않는 공고문 리디렉션')
         body = response.read(10 * 1024 * 1024 + 1)
     if not body.startswith(b'%PDF-') or len(body) > 10 * 1024 * 1024:

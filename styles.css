@@ -578,6 +578,7 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
 .chip-warn { background: var(--warn-bg); color: var(--warn); }
 .chip-muted { background: var(--line-soft); color: var(--ink-3); }
 .chip-auto { background: #eef4ff; color: #2563eb; }
+.chip-src { background: #eaf6ef; color: #1f7a4a; font-weight: 700; }
 .review-summary { margin-top: 4px; font-size: 14px; line-height: 1.65; color: var(--ink); font-weight: 600; }
 
 .dday {
@@ -1590,6 +1591,8 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
 .aa-btn { flex: 1; font-size: 14px; font-weight: 800; padding: 12px; border-radius: 12px; }
 .aa-btn--later { color: var(--ink-2); background: #f2f4f6; }
 .aa-btn--yes { flex: 1.4; color: #fff; background: var(--ok); }
+.lh-summary { margin: 0 0 8px; padding-left: 18px; font-size: 14px; line-height: 1.6; color: var(--ink, #222); }
+.lh-summary li + li { margin-top: 6px; }
 
 /* ── 혼인 4단계·특별공급 조건 ── */
 .seg-4 { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); }

@@ -25,9 +25,9 @@ from urllib.parse import parse_qs, urlparse
 from urllib.request import Request, urlopen
 
 try:
-    from scripts.eligibility_rules import KINDS, REGIONS, attach_review, pdf_bytes, validate_rule
+    from scripts.eligibility_rules import KINDS, REGIONS, attach_review, is_lh_pdf, pdf_bytes, validate_rule
 except ImportError:
-    from eligibility_rules import KINDS, REGIONS, attach_review, pdf_bytes, validate_rule
+    from eligibility_rules import KINDS, REGIONS, attach_review, is_lh_pdf, pdf_bytes, validate_rule
 
 ROOT = Path(__file__).resolve().parents[1]
 KST = timezone(timedelta(hours=9))
@@ -459,10 +459,14 @@ def run(listings, cache, fetcher, client, now, max_new=MAX_NEW_PER_RUN, log=prin
     for listing in listings:
         if listing.get('eligibility', {}).get('state') == 'reviewed':
             continue  # 사람이 검토한 근거가 우선한다.
+        if listing.get('origin') == 'lh':
+            continue  # LH에서만 받은 공고(주로 임대)는 소득·자산 기준이 달라 아직 자동 분석하지 않는다.
         key = listing['houseManageNo'] + '-' + listing['pblancNo']
         try:
             cached = entries.get(key)
             url = cached['sourceUrl'] if cached else find_pdf_url(fetcher.html(listing['detailUrl']), listing['houseManageNo'], listing['pblancNo'])
+            if not url and is_lh_pdf(listing.get('lhPdfUrl')):
+                url = listing['lhPdfUrl']  # 청약홈에 공고문 링크가 없는 LH 공공분양은 LH 첨부 PDF로 분석한다.
             if not url:
                 counts['autoSkipped'] += 1
                 continue

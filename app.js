@@ -397,8 +397,13 @@
     { v: 'remndr', l: '무순위·잔여세대' },
     { v: 'other', l: '오피스텔·도시형' },
     { v: 'rent', l: '민간임대' },
-    { v: 'optional', l: '임의공급' }
+    { v: 'optional', l: '임의공급' },
+    { v: 'lh_sale', l: 'LH 공공분양' },
+    { v: 'lh_rent', l: 'LH 공공임대' }
   ];
+  /* 공고를 올린 곳. LH 청약플러스에서만 받은 공고는 신청도 LH에서 한다. */
+  function isLh(L) { return L.origin === 'lh'; }
+  function siteName(L) { return isLh(L) ? 'LH 청약플러스' : '청약홈'; }
   var TYPE_KEYS = TYPES.map(function (o) { return o.v; });
 
   var LISTINGS = [];
@@ -645,7 +650,8 @@
 
   /* ───────────────────────── 관심 지역 ───────────────────────── */
   function inInterest(L) {
-    return state.interestRegions.indexOf(L.region) !== -1;
+    /* '전국' 공고(전국 단위 매입임대 등)는 어느 지역을 골라도 보여 준다. */
+    return L.region === '전국' || state.interestRegions.indexOf(L.region) !== -1;
   }
   /* 공고 유형: category가 없던 옛 데이터는 공급 유형 이름으로 추정한다. */
   function typeOf(L) {
@@ -943,7 +949,7 @@
       bits.push('접수 ' + range);
       if (st.key === 'open' && st.days === 0) bits.push('오늘 17:30까지');
     }
-    bits.push('청약홈 로그인 후 신청');
+    bits.push(siteName(L) + ' 로그인 후 신청');
     return bits.join(' · ');
   }
 
@@ -1011,7 +1017,7 @@
     var route = applyRoute(L);
     var applyUrl = L.applyUrl || (route ? route.url : '');
     var detailUrl = L.detailUrl || L.applyhomeUrl || '';
-    var path = L.applyPath || '청약홈 청약신청';
+    var path = L.applyPath || siteName(L) + ' 청약신청';
     if (!L.verified || L.eligibilityStatus === 'needs_review') {
       return { kind: 'review', label: '자격 확인 필요 · 공고 보기', short: '공고 보기',
         url: detailUrl, path: path, tone: 'wait', note: '신청 자격과 접수 시간을 공고문에서 확인해 주세요.' };
@@ -1033,7 +1039,7 @@
       return { kind: 'no', label: '입력 조건 확인 · 공고 보기', short: '공고 보기',
         url: detailUrl, path: path, tone: 'muted', note: '' };
     }
-    return { kind: 'detail', label: '청약홈 공고 보기', short: '공고 보기',
+    return { kind: 'detail', label: siteName(L) + ' 공고 보기', short: '공고 보기',
       url: detailUrl, path: path, tone: 'muted', note: applyNote(L, st) };
   }
 
@@ -1076,16 +1082,29 @@
       return '<div class="applied-mark is-on">' +
         '<p class="am-title">✓ ' + esc(md(state.applied[L.id])) + ' 신청 완료로 표시했어요</p>' +
         '<p class="am-text">' + (L.winnersDate ? '당첨자 발표는 <b>' + esc(mdw(L.winnersDate)) + '</b>이에요. ' : '') +
-          '결과는 청약홈 <b>청약당첨조회</b>에서 확인할 수 있어요.</p>' +
+          (isLh(L) ? '결과는 LH 청약플러스 <b>당첨·계약 조회</b>에서 확인할 수 있어요.</p>'
+            : '결과는 청약홈 <b>청약당첨조회</b>에서 확인할 수 있어요.</p>') +
         '<button type="button" class="am-btn am-btn--undo" data-applied="' + esc(L.id) + '">표시 취소</button>' +
       '</div>';
     }
     if (!canMarkApplied(L, st)) return '';
     return '<div class="applied-mark">' +
-      '<p class="am-title">청약홈에서 신청을 마치셨나요?</p>' +
+      '<p class="am-title">' + siteName(L) + '에서 신청을 마치셨나요?</p>' +
       '<p class="am-text">표시해 두면 목록에서 한눈에 보이고, 원하면 숨길 수도 있어요. 이 기기에만 저장돼요.</p>' +
       '<button type="button" class="am-btn" data-applied="' + esc(L.id) + '">✓ 신청 완료로 표시</button>' +
     '</div>';
+  }
+
+  /* LH 공고: LH가 공고 정보로 올린 신청 자격 요약(공통 자격·순위)을 그대로 보여 준다. 판정에는 쓰지 않는다. */
+  function lhSummaryHTML(L) {
+    if (!isLh(L)) return '';
+    var items = (L.extraRequirements || []).filter(function (t) { return !/공고문에서 확인해야/.test(t); });
+    if (!items.length) return '';
+    return '<section class="d-sec">' +
+      '<h3 class="d-sec-title">LH가 안내한 신청 자격 요약</h3>' +
+      '<ul class="lh-summary">' + items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+      '<p class="d-source">소득·자산 기준과 순위별 세부 조건은 공고문에서 꼭 확인하세요.</p>' +
+    '</section>';
   }
 
   function applyBoxHTML(e) {
@@ -1098,7 +1117,7 @@
         applyStepsHTML(L, st) +
         '<div class="apply-alt"><a class="d-link" href="' + esc(L.detailUrl || '') + '" target="_blank" rel="noopener">청약홈 공고 상세 ↗</a></div>' +
         appliedMarkHTML(L, st) +
-        '<p class="apply-fine">신청·전자서명은 청약홈에서 본인 인증(공동인증서·금융인증서) 후 직접 해야 해요. 이 앱은 신청을 대신하지 않아요.</p>' +
+        '<p class="apply-fine">신청·전자서명은 ' + siteName(L) + '에서 본인 인증 후 직접 해야 해요. 이 앱은 신청을 대신하지 않아요.</p>' +
       '</section>';
     }
     if (L.applyUrl && L.applyUrl !== cta.url) {
@@ -1114,7 +1133,7 @@
       (alt.length ? '<div class="apply-alt">' + alt.join('') + '</div>' : '') +
       (st.key === 'open' ? applyStepsHTML(L, st) : '') +
       appliedMarkHTML(L, st) +
-      '<p class="apply-fine">신청·전자서명은 청약홈에서 본인 인증(공동인증서·금융인증서) 후 직접 해야 해요. 이 앱은 신청을 대신하지 않아요.</p>' +
+      '<p class="apply-fine">신청·전자서명은 ' + siteName(L) + '에서 본인 인증 후 직접 해야 해요. 이 앱은 신청을 대신하지 않아요.</p>' +
     '</section>';
   }
 
@@ -1188,12 +1207,13 @@
 
     var chips = (applied ? '<span class="chip chip-done">✓ 신청 완료</span>' : '') +
       '<span class="chip chip-region">' + esc(L.region) + '</span>' +
-      typeChipHTML(L);
+      typeChipHTML(L) +
+      (isLh(L) || L.lhUrl ? '<span class="chip chip-src">LH</span>' : '');
     if (row.conflict) chips += '<span class="chip chip-warn">발표일 중복</span>';
     if (!L.verified) chips += '<span class="chip chip-muted">원문 미확인</span>';
     else if (L.eligibility && L.eligibility.state === 'auto' && e.reviewUsable) chips += '<span class="chip chip-auto">AI 공고문 분석</span>';
 
-    var price = L.priceMin == null ? '가격 미확인' : (E.formatPriceRange(L.priceMin, L.priceMax) || L.priceRange);
+    var price = L.priceMin == null ? (isLh(L) ? '공고문 확인' : '가격 미확인') : (E.formatPriceRange(L.priceMin, L.priceMax) || L.priceRange);
     var priceLabel = L.priceLabel || '분양가';
     var units = L.units == null ? '물량 미확인' : num(L.units) + '세대';
     var dep = depositLabel(e) || (L.requiredDeposit == null ? '확인 필요' : L.requiredDeposit > 0 ? num(L.requiredDeposit) + '만' : '없음');
@@ -1528,9 +1548,15 @@
     var sourceLinks = '';
     if (L.pdfUrl) sourceLinks += '<a class="d-link" href="' + esc(L.pdfUrl) + '" target="_blank" rel="noopener">입주자모집공고문 PDF 열기 ↗</a>';
     if (L.detailUrl) {
-      sourceLinks += '<a class="d-link" href="' + esc(L.detailUrl) + '" target="_blank" rel="noopener">청약홈 공고 상세 ↗</a>';
+      sourceLinks += '<a class="d-link" href="' + esc(L.detailUrl) + '" target="_blank" rel="noopener">' + siteName(L) + ' 공고 상세 ↗</a>';
+    } else if (isLh(L)) {
+      sourceLinks += '<a class="d-link" href="https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026" target="_blank" rel="noopener">LH 청약플러스에서 공고 검색 ↗</a>';
     } else {
       sourceLinks += '<a class="d-link" href="https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancListView.do" target="_blank" rel="noopener">청약홈에서 공고 검색 ↗</a>';
+    }
+    /* 청약홈 공고와 같은 LH 공고가 있으면 LH 쪽 공고 페이지도 함께 건다. */
+    if (L.lhUrl) {
+      sourceLinks += '<a class="d-link" href="' + esc(L.lhUrl) + '" target="_blank" rel="noopener">LH 청약플러스 공고 ↗</a>';
     }
     if (L.applyUrl) {
       sourceLinks += '<a class="d-link" href="' + esc(L.applyUrl) + '" target="_blank" rel="noopener">청약신청 화면 ↗</a>';
@@ -1557,6 +1583,7 @@
       '</div>' +
       '<div class="drawer-body-inner">' +
         applyBoxHTML(e) +
+        lhSummaryHTML(L) +
         '<section class="d-sec">' +
           '<h3 class="d-sec-title">입력 조건별 확인 결과</h3>' +
           conditionChecksHTML(e) +
@@ -1596,7 +1623,9 @@
         '<section class="d-sec">' +
           '<h3 class="d-sec-title">원문 보기</h3>' +
           '<div class="d-links">' + sourceLinks + '</div>' +
-          '<p class="d-source">출처 · 청약홈(applyhome.co.kr) ' + esc(L.source) + '<br>최종 자격과 일정은 공고문 원문으로 확인하세요.</p>' +
+          '<p class="d-source">출처 · ' + (isLh(L) ? 'LH 청약플러스(apply.lh.or.kr) · ' + esc(L.source)
+            : '청약홈(applyhome.co.kr) ' + esc(L.source) + (L.lhUrl ? ' · LH 청약플러스 공고와 같은 단지' : '')) +
+            '<br>최종 자격과 일정은 공고문 원문으로 확인하세요.</p>' +
         '</section>' +
       '</div>' +
       '<div class="drawer-actions">' +
@@ -2216,7 +2245,8 @@
       ? message + ' 마지막 데이터 갱신: ' + time + ' (한국시간)'
       : '✓ ' + message + ' · ' + shortTime(parsed);
     var source = $('#dataSourceNote');
-    if (source) source.textContent = (META.source || '청약홈 입주자모집공고') + ' · 데이터 기준일 ' + (META.collectedAt || '확인 불가') + ' · 최종 자격과 일정은 공고문 원문으로 확인하세요.';
+    var lhNote = META.lh && (META.lh.lhAdded || META.lh.lhLinked) ? ' + LH 청약플러스 분양·임대 공고' : '';
+    if (source) source.textContent = (META.source || '청약홈 입주자모집공고') + lhNote + ' · 데이터 기준일 ' + (META.collectedAt || '확인 불가') + ' · 최종 자격과 일정은 공고문 원문으로 확인하세요.';
   }
 
   function loadSyncStatus() {
