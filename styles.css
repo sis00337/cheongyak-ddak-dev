@@ -1699,3 +1699,80 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
   .fav, .mark-applied, .detail-btn { min-height: 40px; }
   .seg-filter button { min-height: 36px; }
 }
+
+/* ───────────── 공고 검색 ───────────── */
+.search-box {
+  position: relative;
+  display: flex; align-items: center;
+  margin-bottom: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.search-box:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(49,130,246,.14); }
+.search-box svg {
+  position: absolute; left: 14px; width: 17px; height: 17px;
+  fill: none; stroke: var(--ink-4); stroke-width: 2.2; stroke-linecap: round; pointer-events: none;
+}
+.search-box input {
+  flex: 1; min-width: 0;
+  height: 46px; padding: 0 44px 0 40px;
+  border: 0; background: none; outline: none;
+  font: inherit; font-size: 14.5px; color: var(--ink);
+  -webkit-appearance: none; appearance: none;
+}
+.search-box input::placeholder { color: var(--ink-4); }
+.search-box input::-webkit-search-cancel-button { display: none; }
+.search-clear {
+  position: absolute; right: 6px;
+  width: 36px; height: 36px; border-radius: 10px;
+  border: 0; background: none; color: var(--ink-3); font-size: 13px; cursor: pointer;
+}
+.search-clear:hover { background: #f2f4f6; }
+.search-clear[hidden] { display: none; }
+
+/* 입력 전 안내: 카드마다 반복하지 않고 목록 맨 위에 한 번만 */
+.cards-hint {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-line);
+  color: var(--ink-2);
+  font-size: 13px; line-height: 1.55;
+}
+.cards-hint p { flex: 1; margin: 0; }
+.cards-hint .ch-ico {
+  flex: none; width: 18px; height: 18px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--blue); color: #fff; font-size: 11px; font-weight: 800;
+}
+.mini-empty { font-size: 13px; font-weight: 600; color: var(--ink-2); line-height: 1.4; }
+/* 휴대폰은 접힌 내 조건 카드가 같은 안내를 하므로 PC에서만 보여 준다 */
+@media (max-width: 979px) { .cards-hint { display: none; } }
+
+/* ───────────── 휴대폰: 내 조건 접기 ───────────── */
+.cond-toggle { display: none; }
+.cg-row { display: grid; gap: 8px; }
+.cg-btn--ghost { background: #f2f4f6; color: var(--ink-2); }
+.cg-btn--ghost:hover { background: #e9ecef; }
+@media (max-width: 979px) {
+  .cond-toggle {
+    display: inline-flex; align-items: center; flex: none;
+    min-height: 36px; padding: 0 12px;
+    border: 0; border-radius: 10px;
+    background: #f2f4f6; color: var(--ink-2);
+    font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .cond-card.is-collapsed .cond-body { display: none; }
+  .cond-card.is-collapsed .cond-head { margin-bottom: 0; }
+  .cond-card.is-collapsed .cond-sub { display: none; }
+  .cond-card.is-collapsed .cond-go { margin-top: 12px; }
+}
+@media (max-width: 639px) {
+  .hero-sub { display: none; }
+  .hero { padding-bottom: 14px; }
+  .search-box input { font-size: 16px; } /* iOS 확대 방지 */
+}

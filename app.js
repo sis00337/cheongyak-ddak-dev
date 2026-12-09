@@ -388,8 +388,11 @@
     regionMode: 'only',     /* only: 관심 지역만 · first: 관심 지역 먼저 */
     types: [],              /* 보고 싶은 공고 유형. 비어 있으면 전체 */
     applied: {},            /* 사용자가 신청 완료로 표시한 공고: id → 표시한 날짜(YYYY-MM-DD) */
-    hideApplied: false      /* 목록에서 신청 완료 공고를 숨길지 */
+    hideApplied: false,     /* 목록에서 신청 완료 공고를 숨길지 */
+    query: ''               /* 공고 검색어. 저장하지 않는다 */
   };
+  /* 휴대폰에서는 내 조건을 접어 두고 공고 목록을 먼저 보여 준다. PC는 늘 펼친다. */
+  var condOpen = false;
   var regionPanelOpen = false;
   var typePanelOpen = false;
 
@@ -659,6 +662,12 @@
   }
 
   function renderMini() {
+    var edit = $('#miniEdit');
+    if (edit) edit.textContent = filledCount() ? '조건 수정' : '조건 입력';
+    if (!filledCount() && state.age == null && !state.marriage) {
+      $('#miniChips').innerHTML = '<span class="mini-empty">조건을 넣으면 맞는 공고만 골라 드려요</span>';
+      return;
+    }
     $('#miniChips').innerHTML =
       '<span class="mini-chip"><b>' + esc(state.residence || '거주지 미입력') + '</b></span>' +
       '<span class="mini-chip"><b>' + esc(state.housing || '주택 수 미입력') + '</b></span>' +
@@ -824,7 +833,17 @@
     return { groups: groups, map: map };
   }
 
+  /* 검색: 띄어쓰기·대소문자와 상관없이 공고 이름·지역·주소·관리번호에서 찾는다. */
+  function norm(s) { return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ''); }
+  function matchesQuery(L) {
+    var q = norm(state.query);
+    if (!q) return true;
+    return norm([L.name, L.region, L.district, L.houseManageNo, L.id].join(' ')).indexOf(q) !== -1;
+  }
   function filterList() {
+    return filterListAll().filter(function (row) { return matchesQuery(row.e.l); });
+  }
+  function filterListAll() {
     var cm = conflictMap();
     if (state.filter === 'applied') {
       return scoped().filter(function (e) { return isApplied(e.l.id); })
@@ -904,12 +923,10 @@
   /* 카드 한 줄: 이 공고의 특별공급 중 내가 지원할 수 있어 보이는 유형 */
   function specialLine(e) {
     var sp = e.special;
-    if (!sp || !sp.offered.length) return null;
+    if (!sp || !sp.eligible.length) return null;
     var names = function (list) { return list.map(function (o) { return o.label; }).join('·'); };
-    if (sp.eligible.length) return { t: 'ok', text: '특별공급 지원 가능: ' + names(sp.eligible) };
-    var open = sp.offered.filter(function (o) { return o.status === 'unknown'; });
-    if (!sp.touched || open.length) return { t: 'info', text: '특별공급 ' + names(sp.offered) + ' · 내 조건에서 특별공급 항목을 고르면 확인돼요' };
-    return { t: 'info', text: '특별공급 ' + names(sp.offered) + ' · 입력한 조건으로는 해당 없음' };
+    /* 카드는 짧게: 지원 가능한 특별공급만 카드에 적고, 나머지 안내는 상세 화면에서 보여 준다. */
+    return sp.eligible.length ? { t: 'ok', text: '특별공급 지원 가능: ' + names(sp.eligible) } : null;
   }
   function reasonsFor(e) {
     var r = baseReasons(e);
@@ -923,7 +940,8 @@
         return { shown: [{ t: 'warn', text: '공고문 원문과 아직 대조하지 않았어요. 자격은 공고문에서 직접 확인해 주세요.' }], extra: 0 };
       }
       if (filledCount() === 0) {
-        return { idle: true, shown: [{ t: 'info', text: '내 조건을 입력하면 주택 수·거주지·예치금·세대주 요건을 공고문과 비교해 드려요.' }], extra: 0 };
+        /* 입력 전 안내는 카드마다 반복하지 않고 목록 위에 한 번만 보여 준다(cardsHint). */
+        return { idle: true, shown: [], extra: 0 };
       }
       var shown = [];
       e.checks.forEach(function (r) { if (r.status === 'fail') shown.push({ t: 'no', text: r.label + ': ' + r.text }); });
@@ -1277,7 +1295,7 @@
             (rs.idle ? '조건 입력 전' : e.unknown ? '! 자격 확인 필요' : e.ok ? '✓ 입력 조건 부합' : '✕ 입력 조건 미달') +
           '</span>' +
         '</div>' +
-        '<ul class="reasons">' + reasonsHTML + '</ul>' +
+        (reasonsHTML ? '<ul class="reasons">' + reasonsHTML + '</ul>' : '') +
         applyRow +
         '<div class="card-foot">' +
           '<span class="card-announce">' + announce + '</span>' +
@@ -1334,27 +1352,68 @@
     var rows = sortList(filterList());
     var host = $('#cards');
     if (!rows.length) {
-      host.innerHTML = emptyHTML();
+      host.innerHTML = state.query ? searchEmptyHTML() : emptyHTML();
     } else {
-      host.innerHTML = rows.map(cardHTML).join('');
+      host.innerHTML = cardsHintHTML(rows) + rows.map(cardHTML).join('');
     }
+    var clr = $('#searchClear');
+    if (clr) clr.hidden = !state.query;
 
     renderOverlap();
     renderInterestBar();
     renderCondGo(c);
   }
 
+  /* 입력 전에는 카드마다 같은 안내를 붙이지 않고 목록 맨 위에 한 번만 */
+  function cardsHintHTML(rows) {
+    if (filledCount() !== 0) return '';
+    if (!rows.some(function (r) { return r.e.checks && r.e.reviewUsable; })) return '';
+    return '<div class="cards-hint"><span class="ch-ico" aria-hidden="true">i</span>' +
+      '<p>내 조건을 입력하면 주택 수·거주지·예치금·세대주 요건을 공고마다 공고문과 비교해 드려요.</p></div>';
+  }
+  function searchEmptyHTML() {
+    return '<div class="empty"><div class="empty-emoji">🔍</div>' +
+      '<p class="empty-title">‘' + esc(state.query) + '’ 검색 결과가 없어요</p>' +
+      '<p class="empty-copy">단지 이름의 일부나 시·도 이름(예: 세종, 경기)으로 찾아보세요.' +
+      (state.filter !== 'all' ? '<br>지금은 위에서 고른 탭 안에서만 찾고 있어요.' : '') + '</p>' +
+      '<button type="button" class="empty-btn" data-search-clear>검색어 지우기</button></div>';
+  }
+
+  function isMobile() { return (window.innerWidth || 1200) < 980; }
+  function condCollapsed() { return isMobile() && !condOpen; }
+  function renderCondFold() {
+    var card = $('#condCard'), btn = $('#condToggle');
+    var collapsed = condCollapsed();
+    if (card) card.classList.toggle('is-collapsed', collapsed);
+    if (btn) { btn.setAttribute('aria-expanded', String(!collapsed)); btn.textContent = collapsed ? '펼치기' : '접기'; }
+  }
+  function openCond() {
+    condOpen = true;
+    renderCondFold();
+    renderCondGo(counts());
+    $('#condCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   /* 조건 카드 아래: 몇 개를 입력했는지와 결과로 바로 가는 버튼 */
   function renderCondGo(c) {
     var host = $('#condGo');
     if (!host) return;
+    renderCondFold();
     var miss = missingInputs();
     var text = miss.length
       ? '<span class="cg-step">' + (4 - miss.length) + '/4 입력</span> 남은 조건: ' + esc(miss.join(', '))
       : '<span class="cg-step cg-done">4/4 입력</span> 조건 부합 ' + c.ok + '건 · 확인 필요 ' + c.unknown + '건';
     var btn = miss.length || !c.ok ? '공고 보기 ↓' : '맞는 공고 ' + c.ok + '건 보기 ↓';
-    host.innerHTML = '<p class="cg-text">' + text + '</p>' +
-      '<button type="button" class="cg-btn" data-go-results="' + (miss.length || !c.ok ? 'all' : 'eligible') + '">' + btn + '</button>';
+    var goBtn = '<button type="button" class="cg-btn" data-go-results="' + (miss.length || !c.ok ? 'all' : 'eligible') + '">' + btn + '</button>';
+    if (condCollapsed()) {
+      /* 접혀 있을 때: 입력 전이면 '조건 입력하기'가 주 버튼, 다 넣었으면 맞는 공고 보기가 주 버튼 */
+      var openBtn = '<button type="button" class="' + (miss.length === 4 ? 'cg-btn' : 'cg-btn cg-btn--ghost') + '" data-cond-open>' +
+        (miss.length === 4 ? '내 조건 입력하고 맞는 공고 찾기' : '조건 수정하기') + '</button>';
+      host.innerHTML = '<p class="cg-text">' + text + '</p>' +
+        '<div class="cg-row">' + (miss.length === 4 ? openBtn : (miss.length || !c.ok ? openBtn : goBtn + openBtn)) + '</div>';
+      return;
+    }
+    host.innerHTML = '<p class="cg-text">' + text + '</p>' + goBtn;
   }
 
   /* 4가지 조건을 처음 다 채운 순간, 사용자가 필터를 고른 적이 없으면 부합 공고부터 보여 준다 */
@@ -2092,10 +2151,24 @@
       var fbtn = ev.target.closest('[data-filter]');
       if (fbtn) { filterTouched = true; state.filter = fbtn.getAttribute('data-filter'); renderResults(); return; }
 
+      if (ev.target.closest('[data-cond-open]')) { openCond(); return; }
+      if (ev.target.closest('#condToggle')) {
+        condOpen = condCollapsed();
+        renderCondGo(counts());
+        return;
+      }
+      if (ev.target.closest('[data-search-clear]') || ev.target.closest('#searchClear')) {
+        state.query = '';
+        var si0 = $('#searchInput'); if (si0) { si0.value = ''; if (si0.focus) si0.focus(); }
+        renderResults();
+        return;
+      }
+
       var go = ev.target.closest('[data-go-results]');
       if (go) {
         filterTouched = true;
         state.filter = go.getAttribute('data-go-results');
+        if (isMobile()) condOpen = false;   /* 휴대폰: 조건을 접어 목록이 바로 아래 오게 */
         renderResults();
         $('.results-head').scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
@@ -2112,14 +2185,8 @@
       var card = ev.target.closest('.card');
       if (card) { openDrawer(card.getAttribute('data-id')); return; }
 
-      if (ev.target.closest('[data-edit-cond]')) {
-        $('#condCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
-      if (ev.target.id === 'miniEdit' || ev.target.closest('#miniEdit')) {
-        $('#condCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
+      if (ev.target.closest('[data-edit-cond]')) { openCond(); return; }
+      if (ev.target.id === 'miniEdit' || ev.target.closest('#miniEdit')) { openCond(); return; }
       if (ev.target.id === 'drawerClose' || ev.target.id === 'drawerClose2' || ev.target.id === 'backdrop') {
         closeDrawer();
         return;
@@ -2185,6 +2252,22 @@
       var age = digits === '' ? null : Number(digits);
       state.age = age != null && age <= 120 ? age : null;
       save(); refresh();
+    });
+
+    var sInput = $('#searchInput');
+    var searchTimer = null;
+    sInput.addEventListener('input', function (ev) {
+      var v = ev.target.value;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () { state.query = v.trim(); renderResults(); }, 120);
+    });
+    sInput.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); sInput.blur(); }
+    });
+
+    var wasMobile = isMobile();
+    window.addEventListener('resize', function () {
+      if (isMobile() !== wasMobile) { wasMobile = isMobile(); renderCondGo(counts()); }
     });
 
     $('#sortSel').addEventListener('change', function (ev) {
