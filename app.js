@@ -726,6 +726,7 @@
   function renderRegionPref() {
     var host = $('#regionPref');
     if (!host) return;
+    if (host.classList) host.classList.toggle('is-open', regionPanelOpen);
     var sel = state.interestRegions;
     var rc = regionCounts();
     var inCount = LISTINGS.filter(inInterest).length;
@@ -767,6 +768,7 @@
   function renderTypePref() {
     var host = $('#typePref');
     if (!host) return;
+    if (host.classList) host.classList.toggle('is-open', typePanelOpen);
     var sel = state.types;
     var tc = {};
     /* 버튼 숫자는 지역 범위 안에서 센다. 그래야 눌렀을 때 나오는 수와 같다. */
@@ -1359,8 +1361,8 @@
     $('#eligibleHead').textContent = labels[state.filter] || '전체 공고';
     $('#eligibleCount').textContent = filterList().length;
     $('#resultsSub').innerHTML =
-      '입력 조건 부합 <b>' + c.ok + '건</b> · 조건 미달 ' + c.excluded + '건 · 자격 확인 필요 ' + c.unknown + '건' +
-      '<br>원문 대조된 공고 ' + scoped().filter(function (e) { return e.reviewUsable; }).length + '/' + c.total + '건 · 최종 자격은 별도 확인' +
+      /* 건수는 바로 아래 탭에 있으니 여기서는 범위와 주의만 한 줄로 */
+      '공고문 대조 ' + scoped().filter(function (e) { return e.reviewUsable; }).length + '/' + c.total + '건 · 최종 자격은 공고문에서 확인' +
       (regionOnly() ? ' · 관심 지역 ' + esc(state.interestRegions.join('·')) + '만' : '') +
       (state.types.length ? ' · ' + esc(state.types.map(typeLabel).join('·')) + '만' : '') +
       (nApplied && state.filter !== 'applied'
@@ -1414,6 +1416,11 @@
       '<button type="button" class="empty-btn" data-search-clear>검색어 지우기</button></div>';
   }
 
+  function condSummary() {
+    var out = [state.housing, state.residence, state.deposit == null ? '' : '예치금 ' + moneyChip(state.deposit), state.householder];
+    if (state.age != null) out.push('만 ' + state.age + '세');
+    return out.filter(Boolean).join(' · ');
+  }
   function isMobile() { return (window.innerWidth || 1200) < 980; }
   function condCollapsed() { return isMobile() && !condOpen; }
   function renderCondFold() {
@@ -1444,8 +1451,13 @@
       /* 접혀 있을 때: 입력 전이면 '조건 입력하기'가 주 버튼, 다 넣었으면 맞는 공고 보기가 주 버튼 */
       var openBtn = '<button type="button" class="' + (miss.length === 4 ? 'cg-btn' : 'cg-btn cg-btn--ghost') + '" data-cond-open>' +
         (miss.length === 4 ? '내 조건 입력하고 맞는 공고 찾기' : '조건 수정하기') + '</button>';
-      host.innerHTML = '<p class="cg-text">' + text + '</p>' +
-        '<div class="cg-row">' + (miss.length === 4 ? openBtn : (miss.length || !c.ok ? openBtn : goBtn + openBtn)) + '</div>';
+      if (!miss.length) {
+        /* 다 입력했으면 접힌 카드는 한 줄 요약만. 목록이 바로 아래에 있고, 고칠 땐 '펼치기' */
+        host.innerHTML = '<p class="cg-text cg-summary"><span class="cg-step cg-done">4/4</span> ' + esc(condSummary()) + '</p>' +
+          '<p class="cg-text">조건 부합 <b>' + c.ok + '건</b> · 확인 필요 ' + c.unknown + '건</p>';
+        return;
+      }
+      host.innerHTML = '<p class="cg-text">' + text + '</p>' + '<div class="cg-row">' + openBtn + '</div>';
       return;
     }
     host.innerHTML = '<p class="cg-text">' + text + '</p>' + goBtn;
@@ -1525,7 +1537,7 @@
         }).join('') +
         (items.length > 3 ? '<p class="ab-item ab-more">외 ' + (items.length - 3) + '건</p>' : '') +
         '</div>' +
-        '<button type="button" class="ab-btn" data-filter="fav">관심 공고 보기</button></div>';
+        '<button type="button" class="ab-btn" data-filter="fav">보기</button></div>';
     } else if (state.favs.length) {
       html += '<div class="alert-band alert-band--cal">' +
         '<span class="ab-ico" aria-hidden="true">🔔</span>' +
@@ -1537,7 +1549,7 @@
       html += '<div class="alert-band alert-band--new">' +
         '<span class="ab-ico" aria-hidden="true">✨</span>' +
         '<div class="ab-body"><p class="ab-title">지난번에 들어온 뒤 새 공고 ' + nNew + '건이 올라왔어요</p></div>' +
-        '<button type="button" class="ab-btn" data-filter="new">새 공고 보기</button></div>';
+        '<button type="button" class="ab-btn" data-filter="new">보기</button></div>';
     }
     host.innerHTML = html;
   }
@@ -2387,7 +2399,11 @@
     }
 
     load();
+    var returning = false;
+    try { returning = !!localStorage.getItem(SEEN_KEY); } catch (e) { /* 저장소를 못 쓰면 처음 온 사람으로 본다 */ }
     loadSeen();
+    /* 다시 온 사람에게는 소개 문구 대신 공고를 먼저 보여 준다 */
+    if (returning && document.body && document.body.classList) document.body.classList.add('is-returning');
     state.favs = state.favs.filter(function (id) { return !!byId(id); });
     Object.keys(state.applied).forEach(function (id) { if (!byId(id)) delete state.applied[id]; });
     renderCondition();

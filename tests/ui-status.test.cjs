@@ -149,7 +149,7 @@ test('cards show one prompt instead of repeated missing-input lines before any i
 test('a complete saved profile opens on matching listings with a one-line summary', async () => {
   const listings = [autoListing('a', '서울 공고', '서울'), autoListing('b', '부산 공고', '부산')];
   const profile = { housing: '무주택', residence: '서울', depositWon: 3000000, householder: '세대주', favs: [] };
-  const view = await render({ status: 'not_configured' }, {}, listings, profile);
+  const view = await render({ status: 'not_configured' }, {}, listings, profile, { window: { innerWidth: 1440 } });
   assert.equal(view.nodes.get('#eligibleCount').textContent, 1);
   const html = view.nodes.get('#cards').innerHTML;
   assert.match(html, /4가지 조건 모두 부합/);
@@ -438,4 +438,12 @@ test('a favourite with no urgent dates offers calendar reminders instead', async
   const later = { ...original.listings[0], id: 'later-1', applyStart: kstToday(10), applyEnd: kstToday(12), winnersDate: kstToday(20) };
   const v = await render({ status: 'not_configured' }, {}, [later], { favs: ['later-1'] });
   assert.match(v.nodes.get('#alertBanner').innerHTML, /data-cal-favs/);
+});
+
+test('on a phone a complete profile folds into a one-line summary above the list', async () => {
+  const profile = { housing: '무주택', residence: '서울', depositWon: 3000000, householder: '세대주', favs: [] };
+  const { nodes } = await render({ status: 'not_configured' }, {}, [autoListing('a', '서울 공고', '서울')], profile);
+  const html = nodes.get('#condGo').innerHTML;
+  assert.match(html, /무주택 · 서울 · 예치금/);
+  assert.doesNotMatch(html, /data-go-results/);
 });
