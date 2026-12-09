@@ -3,7 +3,7 @@
   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
   "collectedAt": "2026-12-09",
-  "updatedAt": "2026-12-09T22:05:56+09:00",
+  "updatedAt": "2026-12-09T22:16:53+09:00",
   "count": 85,
   "scope": "전국 · APT / 무순위·잔여세대 / 오피스텔·기타 / 공공지원민간임대 / 임의공급 · LH 공공분양·공공임대",
   "unit": "금액 단위: 만 원",
@@ -28,9 +28,9 @@
    "lhAdded": 62,
    "lhLinked": 3,
    "status": "ok",
-   "attemptedAt": "2026-12-09T22:07:13+09:00",
+   "attemptedAt": "2026-12-09T22:18:01+09:00",
    "message": "LH 공고 65건 수집",
-   "lastSuccessAt": "2026-12-09T22:07:13+09:00",
+   "lastSuccessAt": "2026-12-09T22:18:01+09:00",
    "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
    "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do"
   }
@@ -121,7 +121,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000568&pblancNo=2026000568&atchmnflSeqNo=2016034&atchmnflSn=5",
@@ -469,7 +469,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000570&pblancNo=2026000570&atchmnflSeqNo=2026046&atchmnflSn=6",
@@ -825,7 +825,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000571&pblancNo=2026000571&atchmnflSeqNo=2026043&atchmnflSn=5",
@@ -1189,7 +1189,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000572&pblancNo=2026000572&atchmnflSeqNo=2027058&atchmnflSn=4",
@@ -1541,7 +1541,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000573&pblancNo=2026000573&atchmnflSeqNo=2026041&atchmnflSn=6",
@@ -1887,7 +1887,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000574&pblancNo=2026000574&atchmnflSeqNo=2014088&atchmnflSn=8",
@@ -2215,7 +2215,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000588&pblancNo=2026000588&atchmnflSeqNo=2037290&atchmnflSn=1",
@@ -2569,7 +2569,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000592&pblancNo=2026000592&atchmnflSeqNo=2024049&atchmnflSn=7",
@@ -2893,7 +2893,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910309&pblancNo=2026910309&atchmnflSeqNo=2043047&atchmnflSn=3",
@@ -3072,7 +3072,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910310&pblancNo=2026910310&atchmnflSeqNo=2043036&atchmnflSn=3",
@@ -3210,7 +3210,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-09",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69386326",
@@ -3450,7 +3450,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-10",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69618419",
@@ -3807,7 +3807,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-10",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000612&pblancNo=2026000612&atchmnflSeqNo=2037190&atchmnflSn=3",
@@ -4050,7 +4050,7 @@
    "sourceEndpoint": "getUrbtyOfctlLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-10",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026950101&pblancNo=2026950101&atchmnflSeqNo=2042235&atchmnflSn=3",
@@ -4202,7 +4202,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-10",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69429454",
@@ -4387,7 +4387,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-10",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69558849",
@@ -4608,7 +4608,7 @@
    "sourceEndpoint": "getOPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-11",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026940271&pblancNo=2026940271&atchmnflSeqNo=2042253&atchmnflSn=3",
@@ -4761,7 +4761,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-11",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69514656",
@@ -4921,7 +4921,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-11",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69514750",
@@ -5087,7 +5087,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-11",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69565488",
@@ -5306,7 +5306,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-14",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910320&pblancNo=2026910320&atchmnflSeqNo=2049992&atchmnflSn=5",
@@ -5524,7 +5524,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-14",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910321&pblancNo=2026910321&atchmnflSeqNo=2050056&atchmnflSn=2",
@@ -5675,7 +5675,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-14",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69590528",
@@ -5895,7 +5895,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-15",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000619&pblancNo=2026000619&atchmnflSeqNo=2037220&atchmnflSn=7",
@@ -6101,7 +6101,7 @@
    "sourceEndpoint": "getUrbtyOfctlLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-15",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026950102&pblancNo=2026950102&atchmnflSeqNo=2036010&atchmnflSn=3",
@@ -6254,7 +6254,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-15",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69619489",
@@ -6409,7 +6409,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-15",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69765584",
@@ -6573,7 +6573,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-16",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69684609",
@@ -6741,7 +6741,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-16",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69162258",
@@ -6902,7 +6902,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-16",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69549848",
@@ -7070,7 +7070,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-16",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69608138",
@@ -7231,7 +7231,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-16",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69739152",
@@ -7396,7 +7396,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-16",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69762607",
@@ -7554,7 +7554,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-16",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69763955",
@@ -7715,7 +7715,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-16",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69722192",
@@ -7882,7 +7882,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-16",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69742189",
@@ -8119,7 +8119,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-17",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000547&pblancNo=2026000547&atchmnflSeqNo=2043083&atchmnflSn=2",
@@ -8427,7 +8427,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-17",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000595&pblancNo=2026000595&atchmnflSeqNo=2044045&atchmnflSn=2",
@@ -8688,7 +8688,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-17",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000618&pblancNo=2026000618&atchmnflSeqNo=2042118&atchmnflSn=5",
@@ -9022,7 +9022,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-18",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69778277",
@@ -9371,7 +9371,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-18",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69779174",
@@ -9655,7 +9655,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-18",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=66170861",
@@ -9840,7 +9840,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-18",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69736575",
@@ -10005,7 +10005,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-22",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69731857",
@@ -10170,7 +10170,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-22",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69761239",
@@ -10359,7 +10359,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-23",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67610820",
@@ -10562,7 +10562,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-23",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68108157",
@@ -10806,7 +10806,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-23",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69507232",
@@ -10966,7 +10966,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-23",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69515805",
@@ -11132,7 +11132,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-23",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69740110",
@@ -11300,7 +11300,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-23",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69791421",
@@ -11460,7 +11460,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-23",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69822583",
@@ -11622,7 +11622,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-23",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69849844",
@@ -11788,7 +11788,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67181881",
@@ -11956,7 +11956,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69761258",
@@ -12117,7 +12117,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69827696",
@@ -12303,7 +12303,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=64791644",
@@ -12506,7 +12506,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=64791818",
@@ -12691,7 +12691,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65558441",
@@ -12853,7 +12853,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65464835",
@@ -13020,7 +13020,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65499745",
@@ -13187,7 +13187,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68869885",
@@ -13349,7 +13349,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65965106",
@@ -13511,7 +13511,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68868379",
@@ -13683,7 +13683,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68868733",
@@ -13855,7 +13855,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68869337",
@@ -14103,7 +14103,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67196486",
@@ -14288,7 +14288,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68561929",
@@ -14473,7 +14473,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68655119",
@@ -14676,7 +14676,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68963717",
@@ -14861,7 +14861,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69191063",
@@ -15023,7 +15023,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69520333",
@@ -15167,7 +15167,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2027-01-09",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69670449",
@@ -15329,7 +15329,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2027-01-09",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68195754",
@@ -15514,7 +15514,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2027-01-09",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=66508277",
@@ -15717,7 +15717,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2027-01-09",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67470761",
@@ -15920,7 +15920,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2027-01-09",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=66970504",
@@ -16123,7 +16123,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2027-01-09",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67129412",
@@ -16326,7 +16326,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2027-01-09",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67727303",
@@ -16510,7 +16510,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2027-01-09",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67837147",
@@ -16690,7 +16690,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2027-01-09",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68731064",
@@ -16893,7 +16893,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2027-01-09",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69476027",
@@ -17096,7 +17096,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-09T22:13:50+09:00",
+    "checkedAt": "2026-12-09T22:21:15+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2027-01-09",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69762874",
