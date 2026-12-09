@@ -132,7 +132,7 @@ test('rental notice without residence limit, with age and marriage rules', () =>
   assert.ok(result.checks.find(r => r.key === 'age').needsInput);
   result = evaluate(listing(rental), { ...base, age: 30, marriage: '미혼' }, {}, now);
   assert.equal(result.ok, true);
-  result = evaluate(listing(rental), { ...base, age: 40, marriage: '기혼' }, {}, now);
+  result = evaluate(listing(rental), { ...base, age: 40, marriage: '신혼' }, {}, now);
   assert.equal(result.fails.length, 2);
   assert.match(result.fails[0].text, /만 19~39세/);
 });
@@ -156,4 +156,66 @@ test('a limit the notice does not mention (or the law waives) counts as no limit
 test('a quoteless not_required without a basis is still unknown', () => {
   const result = evaluate(listing({ ...checks, housing: { kind: 'not_required', page: 0, quote: '' } }), profile, {}, now);
   assert.equal(result.checks[0].status, 'unknown');
+});
+
+/* ── 특별공급 ── */
+const special = (units, info = {}, extra = {}) => ({ ...listing(checks, { specialSupply: info }), category: 'apt', specialUnits: units, ...extra });
+const kinds = (r) => Object.fromEntries(r.special.offered.map((o) => [o.key, o.status]));
+test('special supply types come from unit counts; zero means the type is absent', () => {
+  const r = evaluate(special({ newlywed: 10, multiChild: 0, firstLife: 5, total: 15 }), profile, {}, now);
+  assert.deepEqual(r.special.offered.map((o) => o.key), ['newlywed', 'firstLife']);
+  assert.ok(r.special.absent.includes('다자녀가구'));
+  assert.equal(r.special.offered[0].units, 10);
+});
+test('engaged and newly married people can apply for newlywed supply; long marriages and singles cannot', () => {
+  const L = special({ newlywed: 10 });
+  assert.equal(kinds(evaluate(L, { ...profile, marriage: '예비' }, {}, now)).newlywed, 'pass');
+  assert.equal(kinds(evaluate(L, { ...profile, marriage: '신혼' }, {}, now)).newlywed, 'pass');
+  assert.equal(kinds(evaluate(L, { ...profile, marriage: '기혼7+' }, {}, now)).newlywed, 'fail');
+  assert.equal(kinds(evaluate(L, { ...profile, marriage: '미혼' }, {}, now)).newlywed, 'fail');
+  assert.equal(kinds(evaluate(L, profile, {}, now)).newlywed, 'unknown');
+  // 특별공급은 무주택세대구성원만: 집이 있으면 결혼 예정이어도 해당 없음
+  assert.equal(kinds(evaluate(L, { ...profile, housing: '1주택', marriage: '예비' }, {}, now)).newlywed, 'fail');
+});
+test('multi-child needs two minor children; checkbox types are unknown until the user starts the section', () => {
+  const L = special({ multiChild: 3, firstLife: 4, oldParent: 2, newborn: 1 });
+  let r = evaluate(L, profile, {}, now);
+  assert.deepEqual(kinds(r), { newborn: 'unknown', firstLife: 'unknown', multiChild: 'unknown', oldParent: 'unknown' });
+  r = evaluate(L, { ...profile, children: '1' }, {}, now);
+  assert.deepEqual(kinds(r), { newborn: 'fail', firstLife: 'fail', multiChild: 'fail', oldParent: 'fail' });
+  r = evaluate(L, { ...profile, children: '2', special: { firstLife: true, oldParent: true } }, {}, now);
+  assert.deepEqual(kinds(r), { newborn: 'fail', firstLife: 'pass', multiChild: 'pass', oldParent: 'pass' });
+  assert.deepEqual(r.special.eligible.map((o) => o.key), ['firstLife', 'multiChild', 'oldParent']);
+  // 노부모 부양은 세대주만
+  r = evaluate(L, { ...profile, householder: '세대원', children: '0', special: { oldParent: true } }, {}, now);
+  assert.equal(kinds(r).oldParent, 'fail');
+});
+test('youth supply needs age 19-39 and unmarried', () => {
+  const L = special({ youth: 20 });
+  assert.equal(kinds(evaluate(L, { ...profile, age: 30, marriage: '미혼' }, {}, now)).youth, 'pass');
+  assert.equal(kinds(evaluate(L, { ...profile, age: 41, marriage: '미혼' }, {}, now)).youth, 'fail');
+  assert.equal(kinds(evaluate(L, { ...profile, age: 30, marriage: '신혼' }, {}, now)).youth, 'fail');
+  assert.equal(kinds(evaluate(L, { ...profile, marriage: '미혼' }, {}, now)).youth, 'unknown');
+});
+test('notice analysis can add types, requirements and evidence when unit counts are missing', () => {
+  const info = { newborn: { offered: 'yes', page: 7, quote: '신생아 특별공급 30세대', housing: 'none',
+    requirements: [{ label: '소득', note: '월평균소득 140% 이하', page: 8, quote: '월평균소득 140% 이하' }] },
+    youth: { offered: 'no', basis: 'absent' } };
+  const r = evaluate(special(undefined, info), { ...profile, special: { newborn: true } }, {}, now);
+  assert.deepEqual(kinds(r), { newborn: 'pass' });
+  assert.equal(r.special.offered[0].requirements[0].label, '소득');
+  assert.equal(r.special.offered[0].page, 7);
+  assert.ok(r.special.absent.includes('청년'));
+  assert.ok(r.special.unknown.includes('신혼부부'));
+});
+test('analysis from an expired review is ignored for special supply too', () => {
+  const info = { newborn: { offered: 'yes', page: 7, quote: '신생아 특별공급 30세대' } };
+  const r = evaluate({ ...special(undefined, info), eligibility: { ...special(undefined, info).eligibility, validUntil: '2020-01-01' } }, profile, {}, now);
+  assert.equal(r.special.offered.length, 0);
+});
+test('glossary explains supply types the app shows', () => {
+  const { glossary } = require('../app.js');
+  for (const term of ['특별공급', '일반공급', '무순위·잔여세대', '임의공급', '불법행위 재공급', '신혼부부', '이전기관']) {
+    assert.ok(glossary.some((g) => g.term === term && g.text.length > 20), term);
+  }
 });
