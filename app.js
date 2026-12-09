@@ -65,8 +65,9 @@
         pass = input >= rule.minAge && (!rule.maxAge || input <= rule.maxAge);
         row.text = pass ? '입력한 나이가 ' + range + ' 기준에 부합합니다.' : range + ' 기준에 맞지 않습니다.';
       } else if (key === 'marriage' && (rule.kind === 'married' || rule.kind === 'single')) {
-        if (['기혼', '미혼'].indexOf(input) === -1) { row.text = '혼인 여부를 선택해 주세요.'; row.needsInput = true; return row; }
-        pass = rule.kind === 'married' ? input === '기혼' : input === '미혼';
+        if (['미혼', '예비', '신혼', '기혼7+'].indexOf(input) === -1) { row.text = '혼인 여부를 선택해 주세요.'; row.needsInput = true; return row; }
+        /* 결혼 예정(예비신혼부부)은 아직 혼인신고 전이라 미혼으로 본다. */
+        pass = rule.kind === 'married' ? MARRIED.indexOf(input) !== -1 : MARRIED.indexOf(input) === -1;
         row.text = pass ? '입력한 혼인 여부가 조건에 부합합니다.' : (rule.kind === 'married' ? '혼인한 분만 신청할 수 있습니다.' : '미혼인 분만 신청할 수 있습니다.');
       } else return row;
       row.status = pass ? 'pass' : 'fail';
@@ -79,9 +80,113 @@
     if (!usable) warnings.unshift(review.reason || '현재 공고문과 대조된 자격 근거가 아직 없습니다.');
     if (usable) (review.manualChecks || []).forEach(function (r) { warnings.push(r.label + ': ' + r.note); });
     warnings.push('비교 결과는 입력한 조건에 한정됩니다. 최종 자격·예외·신청 제한은 공고문과 청약홈에서 확인하세요.');
+    var residenceRow = rows.filter(function (r) { return r.key === 'residence'; })[0];
     return { l: listing, status: status, checks: rows, fails: fails, passes: passes, warns: warnings,
       ok: !fails.length && !missing.length, unknown: !fails.length && !!missing.length,
-      reviewUsable: usable, reviewedCount: Object.keys(definitions).length };
+      reviewUsable: usable, reviewedCount: Object.keys(definitions).length,
+      special: evaluateSpecial(listing, profile, usable, residenceRow) };
+  }
+
+  /* ── 특별공급 ──
+     공급 여부는 청약홈 주택형 정보의 유형별 세대수(specialUnits)와 공고문 분석(eligibility.specialSupply)으로 정한다.
+     개인 조건(혼인·자녀·부양 등)은 법령의 기본 자격으로, 주택 소유·세대주 요건은 공고문 분석이 있으면 그것을, 없으면 법령 기본값을 쓴다.
+     소득·자산 기준은 비교하지 않고 공고문 근거와 함께 보여만 준다. */
+  var SPECIAL = [
+    { key: 'newlywed', label: '신혼부부' },
+    { key: 'newborn', label: '신생아' },
+    { key: 'firstLife', label: '생애최초' },
+    { key: 'multiChild', label: '다자녀가구' },
+    { key: 'oldParent', label: '노부모 부양' },
+    { key: 'youth', label: '청년' },
+    { key: 'institution', label: '기관추천' },
+    { key: 'relocated', label: '이전기관' }
+  ];
+  var SPECIAL_FLAGS = ['newborn', 'firstLife', 'oldParent', 'institution', 'relocated'];
+  var MARRIED = ['신혼', '기혼7+'];
+
+  function specialFlags(profile) { return profile.special || {}; }
+  /* 특별공급 조건을 하나라도 고르면, 체크하지 않은 항목은 '해당 없음'으로 본다. */
+  function specialTouched(profile) {
+    var f = specialFlags(profile);
+    return !!profile.children || SPECIAL_FLAGS.some(function (k) { return f[k] === true; });
+  }
+
+  function personalCheck(key, profile, touched) {
+    var m = profile.marriage, f = specialFlags(profile), c = profile.children;
+    function need(text) { return { status: 'unknown', needsInput: true, text: text }; }
+    function flag(name, yes, no, ask) {
+      if (f[name] === true) return { status: 'pass', text: yes };
+      return touched ? { status: 'fail', text: no } : need(ask);
+    }
+    if (key === 'newlywed') {
+      if (!m) return need('혼인 상태를 선택하면 확인돼요.');
+      if (m === '신혼') return { status: 'pass', text: '혼인 7년 이내 부부예요.' };
+      if (m === '예비') return { status: 'pass', text: '결혼 예정이면 예비신혼부부로 신청할 수 있어요. 입주 전까지 혼인신고를 해야 해요.' };
+      if (m === '기혼7+') return { status: 'fail', text: '혼인 7년이 지나면 대상이 아니에요. 6세 이하 자녀가 있으면 공고문을 확인해 보세요.' };
+      return { status: 'fail', text: '혼인 7년 이내 부부, 결혼 예정인 예비신혼부부, 6세 이하 자녀를 둔 한부모가족이 대상이에요.' };
+    }
+    if (key === 'multiChild') {
+      if (!c) return need('미성년 자녀 수를 고르면 확인돼요.');
+      return c === '2' || c === '3+' ? { status: 'pass', text: '미성년 자녀가 2명 이상이에요.' }
+        : { status: 'fail', text: '미성년 자녀(태아 포함)가 2명 이상이어야 해요.' };
+    }
+    if (key === 'newborn') return flag('newborn', '2세 이하 자녀(임신 중 포함)가 있어요.', '2세 이하 자녀(임신·입양 포함)가 있어야 해요.', '2세 이하 자녀가 있는지 체크하면 확인돼요.');
+    if (key === 'firstLife') return flag('firstLife', '세대원 모두 집을 가져 본 적이 없어요.', '세대원 모두 지금까지 집을 가져 본 적이 없어야 해요.', '생애최초 항목을 체크하면 확인돼요.');
+    if (key === 'oldParent') return flag('oldParent', '만 65세 이상 부모님을 3년 넘게 모시고 있어요.', '만 65세 이상 직계존속을 3년 이상 계속 부양해야 해요.', '노부모 부양 항목을 체크하면 확인돼요.');
+    if (key === 'institution') return flag('institution', '기관 추천 대상이에요. 신청 전에 해당 기관의 추천을 받아야 해요.', '장애인·국가유공자·중소기업 근로자 등 기관의 추천을 받은 분이 대상이에요.', '기관추천 항목을 체크하면 확인돼요.');
+    if (key === 'relocated') return flag('relocated', '이전 공공기관 종사자예요. 소속 기관 확인을 받아야 해요.', '혁신도시 등으로 옮긴 공공기관 종사자가 대상이에요.', '이전기관 항목을 체크하면 확인돼요.');
+    if (key === 'youth') {
+      var age = profile.age;
+      if (!Number.isInteger(age)) return need('만 나이를 입력하면 확인돼요.');
+      if (age < 19 || age > 39) return { status: 'fail', text: '만 19~39세만 신청할 수 있어요.' };
+      if (!m) return need('혼인 상태를 선택하면 확인돼요.');
+      if (MARRIED.indexOf(m) !== -1) return { status: 'fail', text: '미혼인 청년만 신청할 수 있어요.' };
+      return { status: 'pass', text: '만 19~39세 미혼이에요.' };
+    }
+    return need('공고문에서 확인해 주세요.');
+  }
+
+  function evaluateSpecial(listing, profile, usable, residenceRow) {
+    var units = listing.specialUnits && typeof listing.specialUnits === 'object' ? listing.specialUnits : null;
+    var info = usable && listing.eligibility && listing.eligibility.specialSupply || {};
+    var sourceUrl = listing.eligibility && listing.eligibility.sourceUrl;
+    var touched = specialTouched(profile);
+    var offered = [], absent = [], unknown = [];
+    SPECIAL.forEach(function (t) {
+      var a = info[t.key] && typeof info[t.key] === 'object' ? info[t.key] : null;
+      var n = units && Number.isInteger(units[t.key]) ? units[t.key] : null;
+      var yes = (n != null && n > 0) || (a && a.offered === 'yes');
+      var no = !yes && ((n != null && n === 0) || (a && a.offered === 'no'));
+      if (no) { absent.push(t.label); return; }
+      if (!yes) { unknown.push(t.label); return; }
+      var rows = [];
+      var p = personalCheck(t.key, profile, touched);
+      rows.push({ label: '대상', status: p.status, text: p.text, needsInput: p.needsInput });
+      var housing = a && a.housing ? a.housing : t.key === 'relocated' ? null : 'none';
+      if (housing === 'none') {
+        var h = profile.housing;
+        rows.push(!h ? { label: '주택 수', status: 'unknown', needsInput: true, text: '무주택세대구성원만 신청할 수 있어요. 주택 수를 입력해 주세요.' }
+          : h === '무주택' ? { label: '주택 수', status: 'pass', text: '무주택세대구성원 요건에 맞아요.' }
+          : { label: '주택 수', status: 'fail', text: '세대원 모두 집이 없어야(무주택) 신청할 수 있어요.' });
+      }
+      var head = a && a.householder ? a.householder : t.key === 'oldParent' ? 'required' : null;
+      if (head === 'required') {
+        var hh = profile.householder;
+        rows.push(!hh ? { label: '세대주', status: 'unknown', needsInput: true, text: '세대주만 신청할 수 있어요. 세대주 여부를 선택해 주세요.' }
+          : hh === '세대주' ? { label: '세대주', status: 'pass', text: '세대주 요건에 맞아요.' }
+          : { label: '세대주', status: 'fail', text: '세대주만 신청할 수 있어요.' });
+      }
+      if (residenceRow && residenceRow.status === 'fail' && t.key !== 'institution' && t.key !== 'relocated') {
+        rows.push({ label: '거주지', status: 'fail', text: '일반공급과 같은 거주지 요건에 맞지 않아요.' });
+      }
+      var status = rows.some(function (r) { return r.status === 'fail'; }) ? 'fail'
+        : rows.some(function (r) { return r.status === 'unknown'; }) ? 'unknown' : 'pass';
+      offered.push({ key: t.key, label: t.label, units: n, status: status, rows: rows,
+        requirements: a && Array.isArray(a.requirements) ? a.requirements : [],
+        quote: a && a.quote || '', page: a && a.page || 0, sourceUrl: sourceUrl });
+    });
+    return { offered: offered, absent: absent, unknown: unknown, touched: touched,
+      eligible: offered.filter(function (o) { return o.status === 'pass'; }) };
   }
   /* 주택공급에 관한 규칙 별표 2의 민영주택 청약 예치기준금액(원). 주민등록 거주지 기준. */
   var DEPOSIT_TABLE = {
@@ -173,7 +278,36 @@
     return lines.join('\r\n') + '\r\n';
   }
 
-  return { evaluate: evaluate, regions: regions, standardDeposit: standardDeposit, smallestArea: smallestArea, formatManwon: formatManwon, formatPriceRange: formatPriceRange, buildICS: buildICS };
+  /* 청약 용어 풀이. 화면의 ? 버튼과 '청약 용어 풀이' 목록이 같은 글을 쓴다. 세부 기준은 공고마다 다를 수 있다. */
+  var GLOSSARY = [
+    { term: '아파트 분양(APT)', group: '공급 방식', text: '정식 아파트 청약이에요. 특별공급을 먼저 받고, 그다음 일반공급 1순위·2순위를 받아요. 그래도 남은 집은 나중에 무순위로 다시 나와요.' },
+    { term: '일반공급', group: '공급 방식', text: '특별공급을 뺀 나머지 집을 청약통장이 있는 누구나 신청하게 하는 방식이에요. 1순위·2순위로 나눠 1순위부터 뽑아요.' },
+    { term: '1순위·2순위', group: '공급 방식', text: '청약통장 가입 기간과 예치금(또는 납입 횟수)을 채우면 1순위예요. 보통 수도권은 가입 1년, 그 밖의 지역은 6개월이 기준이고, 규제지역은 더 길어요. 1순위가 아닌 통장 가입자는 2순위예요.' },
+    { term: '가점제·추첨제', group: '공급 방식', text: '가점제는 무주택 기간·부양가족 수·통장 가입 기간을 점수(84점 만점)로 매겨 높은 순으로 뽑고, 추첨제는 자격만 되면 무작위로 뽑아요.' },
+    { term: '특별공급', group: '공급 방식', text: '신혼부부·다자녀·생애최초처럼 나라가 도와주려는 사람에게 일반공급과 따로 떼어 둔 물량이에요. 일반 경쟁보다 당첨 기회가 크지만, 원칙적으로 한 세대가 평생 한 번만 당첨될 수 있어요.' },
+    { term: '무순위·잔여세대', group: '공급 방식', text: '정식 청약이 끝난 뒤 계약 포기·부적격 당첨 등으로 남은 집을 다시 모집하는 거예요(흔히 줍줍). 순위 없이 추첨하고, 청약통장이 필요 없는 경우가 많아요. 무주택·거주지 조건은 공고마다 달라요.' },
+    { term: '임의공급', group: '공급 방식', text: '무순위 모집까지 했는데도 남은 집을 사업주체가 자율적으로 파는 거예요. 자격 조건을 사업주체가 정해서 통장·주택 수 제한이 거의 없는 경우가 많아요. 선착순이나 추첨으로 정해요.' },
+    { term: '불법행위 재공급', group: '공급 방식', text: '위장전입·청약통장 매매 같은 불법으로 당첨된 집의 계약이 취소되어 다시 공급하는 거예요. 보통 무주택 세대구성원 등 공고에서 정한 사람만 신청할 수 있어요.' },
+    { term: '오피스텔·도시형생활주택', group: '주택 종류', text: '아파트 청약 규칙(주택공급에 관한 규칙)이 아닌 다른 법을 따라서 청약통장이 필요 없고, 집이 있어도 신청할 수 있는 경우가 많아요.' },
+    { term: '공공지원민간임대', group: '주택 종류', text: '민간 회사가 짓고 나라의 지원을 받아 시세보다 싼 임대료로 오래(보통 8~10년) 살 수 있는 임대주택이에요. 내 집이 되는 분양과는 달라요.' },
+    { term: '신혼부부', group: '특별공급 유형', text: '혼인 7년 이내 부부, 결혼 예정인 예비신혼부부(입주 전까지 혼인신고), 6세 이하 자녀를 둔 한부모가족이 대상이에요. 무주택이어야 하고 소득·자산 기준이 있어요.' },
+    { term: '신생아', group: '특별공급 유형', text: '공고일 기준 2년 안에 태어난 자녀(임신·입양 포함)가 있는 무주택 가구가 대상이에요. 소득·자산 기준이 있어요.' },
+    { term: '생애최초', group: '특별공급 유형', text: '세대원 모두 지금까지 집을 가져 본 적이 없는 무주택 가구가 대상이에요. 5년 이상 소득세 납부, 혼인·자녀 등 조건과 소득·자산 기준이 함께 붙어요.' },
+    { term: '다자녀가구', group: '특별공급 유형', text: '미성년 자녀(태아 포함)가 2명 이상인 무주택 가구가 대상이에요. 자녀 수·무주택 기간 등으로 점수를 매겨요.' },
+    { term: '노부모 부양', group: '특별공급 유형', text: '만 65세 이상 부모님(조부모 포함)을 3년 넘게 같은 등본에서 모신 무주택 세대주가 대상이에요.' },
+    { term: '청년', group: '특별공급 유형', text: '만 19~39세 미혼 무주택자가 대상이에요. 주로 공공분양(뉴홈)에 있고, 소득·자산 기준이 있어요.' },
+    { term: '기관추천', group: '특별공급 유형', text: '장애인·국가유공자·중소기업 근로자·장기복무 군인 등 해당 기관의 추천을 받은 무주택자가 대상이에요. 추천 신청 마감이 청약일보다 빨라요.' },
+    { term: '이전기관', group: '특별공급 유형', text: '혁신도시 등으로 옮겨 간 공공기관 종사자에게 주는 물량이에요. 소속 기관의 확인을 받아야 해요.' },
+    { term: '무주택세대구성원', group: '자격 용어', text: '나와 같은 주민등록등본에 있는 세대원 모두가 집을 가지고 있지 않은 상태예요. 배우자는 따로 살아도 세대원으로 봐요.' },
+    { term: '세대주', group: '자격 용어', text: '주민등록등본 맨 위에 이름이 있는 사람이에요. 세대주만 신청할 수 있는 공고도 있어요.' },
+    { term: '예치금', group: '자격 용어', text: '청약통장에 넣어 둔 금액이에요. 민영주택은 사는 지역과 집 크기(전용면적)에 따라 1순위에 필요한 금액이 정해져 있어요.' },
+    { term: '해당지역·기타지역', group: '자격 용어', text: '해당지역은 집을 짓는 시·군에 사는 사람, 기타지역은 그 밖의 신청 가능한 지역에 사는 사람이에요. 경쟁이 있으면 해당지역이 먼저 뽑혀요.' },
+    { term: '규제지역', group: '자격 용어', text: '투기과열지구·청약과열지역을 말해요. 여기서는 1순위 조건(세대주·무주택 등)과 재당첨 제한이 더 엄격해요.' },
+    { term: '재당첨 제한', group: '자격 용어', text: '한 번 당첨되면 정해진 기간(공고마다 다름) 동안 다른 청약에 당첨될 수 없는 규칙이에요.' },
+    { term: '도시근로자 월평균소득', group: '자격 용어', text: '특별공급 소득 기준을 정할 때 쓰는 통계 금액이에요. 공고문에 "월평균소득 140% 이하"처럼 나오면, 가구원 수별 표의 금액과 우리 집 월 소득을 비교하면 돼요.' }
+  ];
+
+  return { evaluate: evaluate, regions: regions, special: SPECIAL, glossary: GLOSSARY, standardDeposit: standardDeposit, smallestArea: smallestArea, formatManwon: formatManwon, formatPriceRange: formatPriceRange, buildICS: buildICS };
 });
 
 /* =========================================================
@@ -198,9 +332,26 @@
     { v: '세대주', l: '세대주' },
     { v: '세대원', l: '세대원' }
   ];
+  /* 결혼 예정(예비신혼부부)과 혼인 7년 이내(신혼부부 특별공급 기준)를 구분한다. */
   var MARRIAGE = [
     { v: '미혼', l: '미혼' },
-    { v: '기혼', l: '기혼' }
+    { v: '예비', l: '결혼 예정' },
+    { v: '신혼', l: '기혼 7년 이내' },
+    { v: '기혼7+', l: '기혼 7년 넘음' }
+  ];
+  var CHILDREN = [
+    { v: '0', l: '없음' },
+    { v: '1', l: '1명' },
+    { v: '2', l: '2명' },
+    { v: '3+', l: '3명 이상' }
+  ];
+  /* 특별공급 대상 확인용 체크 항목. 주민번호 같은 개인정보는 받지 않는다. */
+  var SPECIAL_CHECKS = [
+    { k: 'newborn', l: '2세 이하 자녀가 있어요', d: '임신 중·입양 포함' },
+    { k: 'firstLife', l: '세대원 모두 집을 가져 본 적이 없어요', d: '생애최초' },
+    { k: 'oldParent', l: '만 65세 이상 부모님을 3년 넘게 모셔요', d: '같은 주민등록등본' },
+    { k: 'institution', l: '기관 추천 대상이에요', d: '장애인·국가유공자·중소기업 근로자 등' },
+    { k: 'relocated', l: '이전 공공기관에 다녀요', d: '혁신도시 등' }
   ];
   var DEPOSIT_CHIPS = [
     { v: 0, l: '없음' },
@@ -226,6 +377,8 @@
     householder: '',
     age: null,              /* 만 나이. 미입력은 null */
     marriage: '',
+    children: '',           /* 미성년 자녀 수: '0'·'1'·'2'·'3+' */
+    special: {},            /* 특별공급 체크 항목: newborn·firstLife·oldParent·institution·relocated → true */
     filter: 'all',
     sort: 'deadline',
     favs: [],
@@ -346,6 +499,8 @@
         householder: state.householder,
         age: state.age,
         marriage: state.marriage,
+        children: state.children,
+        special: state.special,
         favs: state.favs,
         interestRegions: state.interestRegions,
         regionMode: state.regionMode,
@@ -378,6 +533,10 @@
       if (HOUSEHOLDER.some(function (o) { return o.v === s.householder; })) state.householder = s.householder;
       if (Number.isInteger(s.age) && s.age >= 0 && s.age <= 120) state.age = s.age;
       if (MARRIAGE.some(function (o) { return o.v === s.marriage; })) state.marriage = s.marriage;
+      if (CHILDREN.some(function (o) { return o.v === s.children; })) state.children = s.children;
+      if (s.special && typeof s.special === 'object') {
+        SPECIAL_CHECKS.forEach(function (o) { if (s.special[o.k] === true) state.special[o.k] = true; });
+      }
       if (Array.isArray(s.favs)) state.favs = s.favs.slice(0, 20);
       if (Array.isArray(s.interestRegions)) {
         state.interestRegions = E.regions.filter(function (r) { return s.interestRegions.indexOf(r) !== -1; });
@@ -430,6 +589,13 @@
     $('#segHousing').innerHTML = segHTML(HOUSING, state.housing, 'housing');
     $('#segHouseholder').innerHTML = segHTML(HOUSEHOLDER, state.householder, 'householder');
     $('#segMarriage').innerHTML = segHTML(MARRIAGE, state.marriage, 'marriage');
+    $('#segChildren').innerHTML = segHTML(CHILDREN, state.children, 'children');
+    $('#specialChecks').innerHTML = SPECIAL_CHECKS.map(function (o) {
+      var on = state.special[o.k] === true;
+      return '<button type="button" class="sp-check" data-sp="' + o.k + '" aria-pressed="' + on + '">' +
+        '<span class="sp-box" aria-hidden="true">' + (on ? '✓' : '') + '</span>' +
+        '<span class="sp-text"><b>' + esc(o.l) + '</b><small>' + esc(o.d) + '</small></span></button>';
+    }).join('');
     var ageInput = $('#ageInput');
     if (ageInput && document.activeElement !== ageInput) ageInput.value = state.age == null ? '' : String(state.age);
     $('#segResidence').innerHTML = regionHTML();
@@ -475,7 +641,11 @@
       '<span class="mini-chip"><b>' + (state.deposit == null ? '예치금 미입력' : '예치금 ' + moneyChip(state.deposit)) + '</b></span>' +
       '<span class="mini-chip">' + esc(state.householder || '세대주 여부 미입력') + '</span>' +
       (state.age == null ? '' : '<span class="mini-chip">만 ' + state.age + '세</span>') +
-      (state.marriage ? '<span class="mini-chip">' + esc(state.marriage) + '</span>' : '');
+      (state.marriage ? '<span class="mini-chip">' + esc(MARRIAGE.filter(function (o) { return o.v === state.marriage; })[0].l) + '</span>' : '') +
+      SPECIAL_CHECKS.filter(function (o) { return state.special[o.k]; }).map(function (o) {
+        return '<span class="mini-chip">' + esc(o.d === '생애최초' ? '생애최초' : { newborn: '2세 이하 자녀', oldParent: '노부모 부양', institution: '기관추천', relocated: '이전기관' }[o.k]) + '</span>';
+      }).join('') +
+      (state.children && state.children !== '0' ? '<span class="mini-chip">자녀 ' + esc(state.children === '3+' ? '3명+' : state.children + '명') + '</span>' : '');
   }
 
   /* ───────────────────────── 관심 지역 ───────────────────────── */
@@ -640,6 +810,7 @@
       if (state.filter === 'eligible') return e.ok;
       if (state.filter === 'excluded') return !e.ok && !e.unknown;
       if (state.filter === 'unknown') return e.unknown;
+      if (state.filter === 'special') return e.special.eligible.length > 0;
       if (state.filter === 'fav') return state.favs.indexOf(e.l.id) !== -1;
       return true;
     }).map(function (e) {
@@ -706,7 +877,23 @@
     if (!state.householder) out.push('세대주 여부');
     return out;
   }
+  /* 카드 한 줄: 이 공고의 특별공급 중 내가 지원할 수 있어 보이는 유형 */
+  function specialLine(e) {
+    var sp = e.special;
+    if (!sp || !sp.offered.length) return null;
+    var names = function (list) { return list.map(function (o) { return o.label; }).join('·'); };
+    if (sp.eligible.length) return { t: 'ok', text: '특별공급 지원 가능: ' + names(sp.eligible) };
+    var open = sp.offered.filter(function (o) { return o.status === 'unknown'; });
+    if (!sp.touched || open.length) return { t: 'info', text: '특별공급 ' + names(sp.offered) + ' · 내 조건에서 특별공급 항목을 고르면 확인돼요' };
+    return { t: 'info', text: '특별공급 ' + names(sp.offered) + ' · 입력한 조건으로는 해당 없음' };
+  }
   function reasonsFor(e) {
+    var r = baseReasons(e);
+    var line = specialLine(e);
+    if (line) r.shown.push(line);
+    return r;
+  }
+  function baseReasons(e) {
     if (e.checks) {
       if (!e.reviewUsable) {
         return { shown: [{ t: 'warn', text: '공고문 원문과 아직 대조하지 않았어요. 자격은 공고문에서 직접 확인해 주세요.' }], extra: 0 };
@@ -959,6 +1146,59 @@
     return num(E.standardDeposit(state.residence, area) / 10000) + '만';
   }
 
+  /* ── 용어 풀이 ── */
+  var TERMS = {};
+  E.glossary.forEach(function (g) { TERMS[g.term] = g; });
+  function typeTerm(L) {
+    if (L.category === 'other') return '오피스텔·도시형생활주택';
+    return { APT: '아파트 분양(APT)', '무순위·잔여세대': '무순위·잔여세대', '불법행위재공급': '불법행위 재공급',
+      '임의공급': '임의공급', '공공지원민간임대': '공공지원민간임대' }[L.supplyType] || '';
+  }
+  function termBtn(term, label) {
+    if (!TERMS[term]) return '';
+    return '<button type="button" class="term-q" data-term="' + esc(term) + '" aria-label="' + esc((label || term) + ' 뜻 보기') + '">?</button>';
+  }
+  function typeChipHTML(L) {
+    return '<span class="chip chip-type">' + esc(L.supplyType) + termBtn(typeTerm(L), L.supplyType) + '</span>';
+  }
+  function glossaryHTML() {
+    var groups = [];
+    E.glossary.forEach(function (g) { if (groups.indexOf(g.group) === -1) groups.push(g.group); });
+    return groups.map(function (name) {
+      return '<h4 class="gl-group">' + esc(name) + '</h4><dl class="gl-list">' +
+        E.glossary.filter(function (g) { return g.group === name; }).map(function (g) {
+          return '<div class="gl-row"><dt>' + esc(g.term) + '</dt><dd>' + esc(g.text) + '</dd></div>';
+        }).join('') + '</dl>';
+    }).join('');
+  }
+  var termAnchor = null;
+  function showTerm(btn) {
+    var g = TERMS[btn.getAttribute('data-term')];
+    var pop = $('#termPop');
+    if (!g || !pop) return;
+    if (termAnchor === btn && !pop.hidden) { hideTerm(); return; }
+    termAnchor = btn;
+    pop.innerHTML = '<b class="tp-term">' + esc(g.term) + '</b><p class="tp-text">' + esc(g.text) + '</p>' +
+      '<button type="button" class="tp-close" data-term-close aria-label="닫기">✕</button>';
+    pop.hidden = false;
+    var r = btn.getBoundingClientRect ? btn.getBoundingClientRect() : null;
+    var vw = window.innerWidth || 390, vh = window.innerHeight || 844;
+    var w = Math.min(320, vw - 24);
+    pop.style.width = w + 'px';
+    if (r) {
+      var left = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, vw - w - 12));
+      var below = r.bottom + 8;
+      pop.style.left = left + 'px';
+      if (below + 170 > vh && r.top > 190) { pop.style.top = 'auto'; pop.style.bottom = (vh - r.top + 8) + 'px'; }
+      else { pop.style.bottom = 'auto'; pop.style.top = below + 'px'; }
+    }
+  }
+  function hideTerm() {
+    var pop = $('#termPop');
+    if (pop) pop.hidden = true;
+    termAnchor = null;
+  }
+
   function cardHTML(row) {
     var e = row.e, L = e.l, st = e.status;
     var isFav = state.favs.indexOf(L.id) !== -1;
@@ -967,7 +1207,7 @@
 
     var chips = (applied ? '<span class="chip chip-done">✓ 신청 완료</span>' : '') +
       '<span class="chip chip-region">' + esc(L.region) + '</span>' +
-      '<span class="chip chip-type">' + esc(L.supplyType) + '</span>' +
+      typeChipHTML(L) +
       (isLh(L) || L.lhUrl ? '<span class="chip chip-src">LH</span>' : '');
     if (row.conflict) chips += '<span class="chip chip-warn">발표일 중복</span>';
     if (!L.verified) chips += '<span class="chip chip-muted">원문 미확인</span>';
@@ -979,7 +1219,7 @@
     var dep = depositLabel(e) || (L.requiredDeposit == null ? '확인 필요' : L.requiredDeposit > 0 ? num(L.requiredDeposit) + '만' : '없음');
 
     var reasonsHTML = rs.shown.map(function (r) {
-      var ico = r.t === 'no' ? '✕' : r.t === 'warn' ? '!' : '✓';
+      var ico = r.t === 'no' ? '✕' : r.t === 'warn' ? '!' : r.t === 'info' ? 'i' : '✓';
       return '<li class="r-' + r.t + '"><span class="r-ico">' + ico + '</span><span>' + esc(r.text) + '</span></li>';
     }).join('');
     if (rs.extra > 0) reasonsHTML += '<li class="r-more">외 ' + rs.extra + '가지 조건</li>';
@@ -1035,7 +1275,9 @@
 
   function renderResults() {
     var c = counts();
-    var labels = { all: '전체 공고', eligible: '입력 조건 부합', excluded: '입력 조건 미달', unknown: '자격 확인 필요', fav: '관심 공고', applied: '신청 완료' };
+    var labels = { all: '전체 공고', eligible: '입력 조건 부합', excluded: '입력 조건 미달', unknown: '자격 확인 필요', special: '특별공급 지원 가능', fav: '관심 공고', applied: '신청 완료' };
+    var nSpecial = visible().filter(function (e) { return e.special.eligible.length > 0; }).length;
+    if (state.filter === 'special' && !nSpecial) state.filter = 'all';
     var nApplied = appliedCount();
     if (state.filter === 'applied' && !nApplied) state.filter = 'all';
     $('#eligibleHead').textContent = labels[state.filter] || '전체 공고';
@@ -1057,9 +1299,10 @@
       { v: 'all', l: '전체', n: c.total },
       { v: 'eligible', l: '조건 부합', n: c.ok },
       { v: 'unknown', l: '확인 필요', n: c.unknown },
-      { v: 'excluded', l: '조건 미달', n: c.excluded },
+      { v: 'excluded', l: '조건 미달', n: c.excluded }
+    ].concat(nSpecial ? [{ v: 'special', l: '특공 가능', n: nSpecial }] : []).concat([
       { v: 'fav', l: '관심', n: state.favs.length }
-    ].concat(nApplied ? [{ v: 'applied', l: '신청 완료', n: nApplied }] : []).map(function (o) {
+    ]).concat(nApplied ? [{ v: 'applied', l: '신청 완료', n: nApplied }] : []).map(function (o) {
       return '<button type="button" data-filter="' + o.v + '" aria-pressed="' + (state.filter === o.v) + '">' +
         o.l + ' <span class="seg-count">' + o.n + '</span></button>';
     }).join('');
@@ -1248,6 +1491,43 @@
     }).join('') + '</ul>';
   }
 
+  function specialHTML(e) {
+    var sp = e.special;
+    var labels = { pass: '지원 가능해 보여요', fail: '해당 안 됨', unknown: '확인 필요' };
+    var intro = '<p class="sp-intro">특별공급' + termBtn('특별공급') + '은 신혼부부·다자녀처럼 정해진 사람만 따로 신청하는 물량이에요. ' +
+      '아래는 내 조건으로 본 결과이고, 소득·자산 기준은 공고문에 적힌 대로 보여 드려요.</p>';
+    if (!sp.offered.length) {
+      var msg = sp.absent.length && !sp.unknown.length ? '이 공고에는 특별공급이 없어요.'
+        : '이 공고의 특별공급 정보를 아직 확인하지 못했어요. 공고문에서 특별공급 유형을 확인해 주세요.';
+      if (e.l.category && e.l.category !== 'apt' && !e.l.specialUnits && !sp.absent.length) msg = '이 공고 유형은 보통 특별공급 없이 한 번에 모집해요. 자세한 건 공고문을 확인해 주세요.';
+      return '<section class="d-sec"><h3 class="d-sec-title">특별공급</h3><p class="sp-none">' + esc(msg) + '</p></section>';
+    }
+    var items = sp.offered.map(function (o) {
+      var rows = o.rows.map(function (r) {
+        return '<li class="sp-row sp-row--' + r.status + '"><b>' + esc(r.label) + '</b> ' + esc(r.text) + '</li>';
+      }).join('');
+      var reqs = o.requirements.map(function (q) {
+        var link = q.page && o.sourceUrl ? ' <a href="' + esc(o.sourceUrl + '#page=' + q.page) + '" target="_blank" rel="noopener">' + q.page + '쪽 ↗</a>' : '';
+        return '<li><b>' + esc(q.label) + '</b> ' + esc(q.note) + link + '</li>';
+      }).join('');
+      var source = o.page && o.sourceUrl ? '<a class="sp-src" href="' + esc(o.sourceUrl + '#page=' + o.page) + '" target="_blank" rel="noopener">공고문 ' + o.page + '쪽에서 확인 ↗</a>' : '';
+      return '<li class="condition-check condition-check--' + o.status + '">' +
+        '<div class="check-heading"><b>' + esc(o.label) + termBtn(o.label) + (o.units ? ' <small class="sp-units">' + num(o.units) + '세대</small>' : '') + '</b>' +
+        '<span>' + labels[o.status] + '</span></div>' +
+        '<ul class="sp-rows">' + rows + '</ul>' +
+        (reqs ? '<p class="sp-req-title">공고문 요건</p><ul class="sp-reqs">' + reqs + '</ul>'
+          : '<p class="sp-req-none">소득·자산 기준은 공고문에서 확인해 주세요.</p>') +
+        source + '</li>';
+    }).join('');
+    var extra = '';
+    if (sp.absent.length) extra += '<p class="sp-none">이 공고에 없는 유형: ' + esc(sp.absent.join('·')) + '</p>';
+    return '<section class="d-sec">' +
+      '<h3 class="d-sec-title">특별공급</h3>' + intro +
+      '<ul class="condition-checks">' + items + '</ul>' + extra +
+      '<p class="sp-none">특별공급은 원칙적으로 한 세대가 평생 한 번만 당첨될 수 있어요. 최종 자격은 공고문과 청약홈에서 확인하세요.</p>' +
+    '</section>';
+  }
+
   function drawerHTML(e) {
     var L = e.l, st = e.status;
     var isFav = state.favs.indexOf(L.id) !== -1;
@@ -1288,7 +1568,7 @@
           '<div class="card-chips">' +
             (isApplied(L.id) ? '<span class="chip chip-done">✓ 신청 완료</span>' : '') +
             '<span class="chip chip-region">' + esc(L.region) + '</span>' +
-            '<span class="chip chip-type">' + esc(L.supplyType) + '</span>' +
+            typeChipHTML(L) +
             '<span class="' + ddayClass(st) + '">' + esc(st.label) + '</span>' +
           '</div>' +
           '<button type="button" class="drawer-close" id="drawerClose" aria-label="닫기">✕</button>' +
@@ -1308,6 +1588,7 @@
           '<h3 class="d-sec-title">입력 조건별 확인 결과</h3>' +
           conditionChecksHTML(e) +
         '</section>' +
+        specialHTML(e) +
         '<section class="d-sec">' +
           '<h3 class="d-sec-title">공고문 원문 근거</h3>' +
           evidenceHTML(L) +
@@ -1661,6 +1942,22 @@
     if (window.addEventListener) window.addEventListener('focus', function () { if (loginWatch) loginTick(); });
 
     document.addEventListener('click', function (ev) {
+      var term = ev.target.closest('[data-term]');
+      if (term) {
+        if (ev.preventDefault) ev.preventDefault();
+        if (ev.stopPropagation) ev.stopPropagation();
+        showTerm(term);
+        return;
+      }
+      if (ev.target.closest('[data-term-close]')) { hideTerm(); return; }
+      if (termAnchor && !ev.target.closest('#termPop')) hideTerm();
+      var sp = ev.target.closest('[data-sp]');
+      if (sp) {
+        var spk = sp.getAttribute('data-sp');
+        if (state.special[spk]) delete state.special[spk]; else state.special[spk] = true;
+        save(); refresh();
+        return;
+      }
       var ahLogin = ev.target.closest('[data-ah-login]');
       if (ahLogin) {
         if (ev.preventDefault) ev.preventDefault();
@@ -1867,7 +2164,7 @@
     });
 
     document.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape') closeDrawer();
+      if (ev.key === 'Escape') { if (termAnchor) hideTerm(); else closeDrawer(); }
       if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList && ev.target.classList.contains('card')) {
         ev.preventDefault();
         openDrawer(ev.target.getAttribute('data-id'));
@@ -1891,6 +2188,8 @@
     state.favs = state.favs.filter(function (id) { return !!byId(id); });
     Object.keys(state.applied).forEach(function (id) { if (!byId(id)) delete state.applied[id]; });
     renderCondition();
+    var gl = $('#glossary');
+    if (gl) gl.innerHTML = glossaryHTML();
     evaluateAll();
     maybeFocusEligible();
     renderResults();

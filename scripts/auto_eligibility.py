@@ -32,7 +32,7 @@ except ImportError:
 ROOT = Path(__file__).resolve().parents[1]
 KST = timezone(timedelta(hours=9))
 MODEL = 'claude-opus-5-5'
-PROMPT_VERSION = 4
+PROMPT_VERSION = 5
 MAX_CHARS = 90000
 MAX_NEW_PER_RUN = 15
 REGION_LIST = ['서울', '경기', '인천', '부산', '울산', '경남', '대구', '경북', '대전', '세종',
@@ -80,7 +80,21 @@ SYSTEM = """당신은 한국 아파트·오피스텔 청약 입주자모집공�
 - kind가 "unknown"이면 page는 0, quote는 빈 문자열로 둡니다. basis는 근거 문장이 있으면 "quote", 공고문에 제한이 없어 "not_required"로 둔 경우에만 "absent"입니다.
 - manualChecks: 위 조건 외에 신청 전에 꼭 확인해야 할 제한(재당첨 제한, 소득·자산 기준, 거주기간, 나이, 해외 체류, 중복 청약 제한 등)을
   공고문에 있는 것만 1~5개, 각각 한 문장으로. page는 근거가 있는 쪽.
-- summary: 이 공고의 신청 자격을 사용자에게 한두 문장으로 설명. 확정할 수 없는 부분은 그렇다고 쓰세요."""
+- summary: 이 공고의 신청 자격을 사용자에게 한두 문장으로 설명. 확정할 수 없는 부분은 그렇다고 쓰세요.
+
+특별공급(specialSupply):
+일반공급과 별도로, 공고문에 나온 특별공급 유형마다 공급 여부와 주요 요건을 적습니다. 유형 키는 다음과 같습니다.
+multiChild 다자녀가구, newlywed 신혼부부(예비신혼부부·한부모가족 포함), firstLife 생애최초, oldParent 노부모부양,
+newborn 신생아(신생아 우선공급 포함), youth 청년, institution 기관추천(장애인·국가유공자·중소기업 근로자 등), relocated 이전기관 종사자.
+- offered: 공고문이 그 유형의 특별공급 세대를 공급하면 "yes", 특별공급이 없거나 그 유형이 없으면 "no", 판단할 수 없으면 "unknown".
+  "yes"는 공급 세대수 표나 문장을 quote로 옮기세요(표라면 "행 제목 | 열 제목: 값" 줄 그대로). basis "quote".
+  공고에 특별공급 자체가 없거나(무순위·잔여세대·오피스텔 등) 특별공급 유형 목록에 그 유형이 빠져 있으면 "no", basis "absent", quote "", page 0.
+- housing: 그 유형의 주택 소유 요건. 무주택세대구성원만이면 "none", 주택 소유와 무관하면 "not_required", 공고문에서 못 찾으면 "unknown".
+- householder: 세대주만 신청 가능하면 "required"(노부모부양 등), 세대원도 가능하면 "not_required", 공고문에서 못 찾으면 "unknown".
+- requirements: 그 유형에 공고문이 정한 주요 요건 0~4개. 소득 기준(도시근로자 월평균소득 몇 % 이하, 맞벌이 기준 포함), 자산 기준(부동산·자동차 금액),
+  혼인 기간, 자녀 수, 나이, 부양 기간, 청약통장 가입·납입, 소득세 납부 기간 등. label은 정해진 값 중 하나,
+  note는 사용자가 알아듣기 쉬운 한 문장(숫자는 공고문 그대로), quote는 그 요건을 말하는 공고문 문장을 한 글자도 바꾸지 않고 15~80자, page는 그 쪽.
+  공고문 근거 문장이 없는 요건은 넣지 마세요."""
 
 
 def _check_schema(kinds, with_values=False, with_amount=False, with_age=False):
@@ -94,6 +108,26 @@ def _check_schema(kinds, with_values=False, with_amount=False, with_age=False):
     if with_amount:
         props['amountWon'] = {'type': 'integer'}
     return {'type': 'object', 'properties': props, 'required': list(props), 'additionalProperties': False}
+
+
+SPECIAL_KEYS = ['multiChild', 'newlywed', 'firstLife', 'oldParent', 'newborn', 'youth', 'institution', 'relocated']
+REQUIREMENT_LABELS = ['소득', '자산', '혼인', '자녀', '나이', '세대주', '부양', '청약통장', '소득세', '거주', '기타']
+
+
+def _special_schema():
+    def obj(props):
+        return {'type': 'object', 'properties': props, 'required': list(props), 'additionalProperties': False}
+    requirement = obj({'label': {'type': 'string', 'enum': REQUIREMENT_LABELS}, 'note': {'type': 'string'},
+                       'page': {'type': 'integer'}, 'quote': {'type': 'string'}})
+    one = obj({
+        'offered': {'type': 'string', 'enum': ['yes', 'no', 'unknown']},
+        'basis': {'type': 'string', 'enum': ['quote', 'absent']},
+        'page': {'type': 'integer'}, 'quote': {'type': 'string'},
+        'housing': {'type': 'string', 'enum': ['none', 'not_required', 'unknown']},
+        'householder': {'type': 'string', 'enum': ['required', 'not_required', 'unknown']},
+        'requirements': {'type': 'array', 'items': requirement},
+    })
+    return obj({k: one for k in SPECIAL_KEYS})
 
 
 SCHEMA = {
@@ -121,8 +155,9 @@ SCHEMA = {
             },
         },
         'summary': {'type': 'string'},
+        'specialSupply': _special_schema(),
     },
-    'required': ['checks', 'manualChecks', 'summary'],
+    'required': ['checks', 'manualChecks', 'summary', 'specialSupply'],
     'additionalProperties': False,
 }
 
@@ -338,9 +373,52 @@ def verify(raw, pages):
     for item in raw.get('manualChecks') or []:
         if item.get('label') and item.get('note') and type(item.get('page')) is int and 1 <= item['page'] <= len(pages):
             manual.append({'label': item['label'].strip()[:40], 'note': item['note'].strip()[:200], 'page': item['page']})
+    special = verify_special(raw.get('specialSupply'), locate, readable)
     if not manual:
         manual = [{'label': '추가 자격', 'note': '나이·소득·자산·재당첨 제한 등은 공고문에서 확인하세요.', 'page': 1}]
-    return checks, manual[:5]
+    return checks, manual[:5], special
+
+
+def verify_special(raw, locate, readable):
+    """특별공급 유형별 공급 여부와 요건. 공고문에서 근거 문장을 찾은 것만 남긴다.
+    공급 여부 근거를 못 찾은 유형은 '모름'(키 없음)으로 두고, 요건 문장도 원문에 있는 것만 쓴다."""
+    out = {}
+    if not isinstance(raw, dict):
+        return out
+    for key in SPECIAL_KEYS:
+        item = raw.get(key)
+        if not isinstance(item, dict):
+            continue
+        offered = item.get('offered')
+        if offered == 'no' and item.get('basis') == 'absent':
+            if readable:
+                out[key] = {'offered': 'no', 'basis': 'absent'}
+            continue
+        if offered not in ('yes', 'no') or not str(item.get('quote') or '').strip():
+            continue
+        page = locate(item['quote'], item.get('page', 0))
+        if not page:
+            continue
+        entry = {'offered': offered, 'page': page, 'quote': item['quote'].strip()}
+        if offered == 'yes':
+            if item.get('housing') in ('none', 'not_required'):
+                entry['housing'] = item['housing']
+            if item.get('householder') in ('required', 'not_required'):
+                entry['householder'] = item['householder']
+            reqs = []
+            for req in item.get('requirements') or []:
+                if not isinstance(req, dict) or req.get('label') not in REQUIREMENT_LABELS or not req.get('note'):
+                    continue
+                if not is_sentence(req.get('quote')):
+                    continue
+                at = locate(req.get('quote', ''), req.get('page', 0))
+                if not at:
+                    continue
+                reqs.append({'label': req['label'], 'note': str(req['note']).strip()[:160],
+                             'page': at, 'quote': req['quote'].strip()[:160]})
+            entry['requirements'] = reqs[:4]
+        out[key] = entry
+    return out
 
 
 def build_rule(listing, url, digest, checks, manual, today):
@@ -416,11 +494,11 @@ def run(listings, cache, fetcher, client, now, max_new=MAX_NEW_PER_RUN, log=prin
                     log(f'{key}: 분석 응답을 받지 못함')
                     counts['autoSkipped'] += 1
                     continue
-                checks, manual = verify(raw, pages)
+                checks, manual, special = verify(raw, pages)
                 cached = {'sourceUrl': url, 'sha256': digest, 'announceDate': listing.get('announceDate'),
                           'analyzedAt': now.isoformat(timespec='seconds'), 'model': MODEL,
                           'promptVersion': PROMPT_VERSION, 'checks': checks, 'manualChecks': manual,
-                          'summary': str(raw.get('summary') or '')[:300]}
+                          'summary': str(raw.get('summary') or '')[:300], 'specialSupply': special}
             # 예전 기준으로 저장된 분석에도 같은 근거 기준을 적용한다.
             cached['checks'] = {k: v for k, v in cached['checks'].items()
                                 if is_sentence(v.get('quote')) or is_absent(v)}
@@ -432,7 +510,8 @@ def run(listings, cache, fetcher, client, now, max_new=MAX_NEW_PER_RUN, log=prin
             rule = build_rule(listing, url, digest, cached['checks'], cached['manualChecks'],
                               date.fromisoformat(cached['analyzedAt'][:10]))
             attach_review(listing, rule, digest, now, state='auto',
-                          extra={'analyzedAt': cached['analyzedAt'], 'summary': cached.get('summary', '')})
+                          extra={'analyzedAt': cached['analyzedAt'], 'summary': cached.get('summary', ''),
+                                 **({'specialSupply': cached['specialSupply']} if cached.get('specialSupply') else {})})
             counts['auto'] += 1
         except Exception as exc:  # 한 공고의 실패가 나머지를 막지 않는다.
             log(f'{key}: 자동 분석 건너뜀 ({type(exc).__name__})')

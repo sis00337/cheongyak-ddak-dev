@@ -56,3 +56,11 @@ node --check app.js
 - `ANTHROPIC_API_KEY`: Anthropic Console에서 발급한 API 키. 사용량만큼 과금된다.
 
 Anthropic 안내에 따르면 구독 인증은 개인의 일반적인 Claude Code 사용을 위한 것이고, 다른 사람에게 제공하는 제품·서비스에는 API 키를 쓰도록 되어 있다([Legal and compliance](https://code.claude.com/docs/en/legal-and-compliance)). 개발·테스트 단계에서는 구독 토큰으로 돌리고, 공개 출시·유료화 전에는 API 키로 바꾼다.
+
+## 특별공급
+
+- 공급 여부: 수집 단계에서 청약홈 주택형 정보의 유형별 세대수(`MNYCH_HSHLDCO` 다자녀, `NWWDS_HSHLDCO` 신혼부부, `LFE_FRST_HSHLDCO` 생애최초, `OLD_PARNTS_SUPORT_HSHLDCO` 노부모, `NWBB_HSHLDCO` 신생아, `YGMN_HSHLDCO` 청년, `INSTT_RECOMEND_HSHLDCO` 기관추천, `TRANSR_INSTT_ENFSN_HSHLDCO` 이전기관, `SPSPLY_HSHLDCO` 합계)를 더해 `specialUnits`에 둔다. 칸이 없으면 키를 만들지 않고, 형식이 이상한 칸은 0으로 보며 수집을 멈추지 않는다.
+- 공고문 분석(PROMPT_VERSION 5)은 유형별 `offered`(yes/no), 주택 소유·세대주 요건, 주요 요건(소득·자산·혼인 기간·자녀 수 등 최대 4개)을 근거 문장·쪽과 함께 `eligibility.specialSupply`에 남긴다. 근거 문장이 원문에 없으면 버린다. 공고문에 그 유형이 없으면 `basis: absent`(신청자격 부분이 읽혔을 때만).
+- 입력: 혼인(미혼·결혼 예정·기혼 7년 이내·기혼 7년 넘음), 미성년 자녀 수, 체크 항목 5개(2세 이하 자녀, 생애최초, 노부모 부양, 기관추천, 이전기관). 주민번호 등 개인정보는 받지 않는다. 특별공급 항목을 하나라도 고르면 체크하지 않은 항목은 '해당 없음'으로 본다.
+- 판정: 법령 기본 자격(신혼부부 혼인 7년 이내·예비신혼부부, 다자녀 미성년 자녀 2명 이상, 청년 만 19~39세 미혼, 노부모 부양 세대주)과 무주택세대구성원(이전기관 제외)을 비교한다. 일반공급 거주지 요건에 맞지 않으면 특별공급도 해당 없음으로 본다(기관추천·이전기관 제외). 소득·자산 기준은 비교하지 않고 공고문 요건으로 보여 준다.
+- 화면: 카드에 '특별공급 지원 가능: …' 한 줄, '특공 가능' 필터, 상세에 유형별 결과·세대수·공고문 요건과 쪽 링크. 용어 풀이(`glossary`)는 ? 버튼 말풍선과 목록에서 같은 글을 쓴다.

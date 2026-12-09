@@ -1593,3 +1593,62 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
 .aa-btn--yes { flex: 1.4; color: #fff; background: var(--ok); }
 .lh-summary { margin: 0 0 8px; padding-left: 18px; font-size: 14px; line-height: 1.6; color: var(--ink, #222); }
 .lh-summary li + li { margin-top: 6px; }
+
+/* ── 혼인 4단계·특별공급 조건 ── */
+.seg-4 { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); }
+.seg-4 button { white-space: normal; line-height: 1.25; padding: 8px 3px; font-size: 12.5px; word-break: keep-all; }
+.field-special { padding-top: 18px; border-top: 1px dashed var(--line); }
+.field-special .field-label { flex-wrap: wrap; align-items: center; }
+.sp-sub { display: flex; align-items: baseline; gap: 6px; margin: 2px 0 8px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+.sp-checks { display: grid; gap: 6px; margin-top: 12px; }
+.sp-check { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; transition: border-color .15s, background .15s; }
+.sp-check:hover { border-color: #d3d9df; }
+.sp-check[aria-pressed="true"] { border-color: var(--blue-line); background: var(--blue-soft); }
+.sp-box { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid #c9d0d8; background: #fff; color: #fff; font-size: 13px; font-weight: 800; }
+.sp-check[aria-pressed="true"] .sp-box { background: var(--blue); border-color: var(--blue); }
+.sp-text { display: flex; flex-direction: column; min-width: 0; }
+.sp-text b { font-size: 13px; font-weight: 700; color: var(--ink); }
+.sp-text small { font-size: 11.5px; color: var(--ink-3); }
+.sp-note { margin: 10px 0 0; }
+
+/* 카드의 특별공급 안내 줄 */
+.reasons .r-info { color: var(--ink-2); }
+.reasons .r-info .r-ico { background: #8b95a1; }
+
+/* 상세의 특별공급 */
+.sp-intro, .sp-none { margin: 0 0 10px; font-size: 13px; line-height: 1.65; color: var(--ink-2); }
+.sp-none { margin-top: 10px; font-size: 12.5px; color: var(--ink-3); }
+.sp-units { font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.sp-rows, .sp-reqs { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 13px; line-height: 1.55; }
+.sp-row b, .sp-reqs b { display: inline-block; min-width: 44px; margin-right: 4px; font-size: 12px; color: var(--ink-3); }
+.sp-row--pass::before { content: '✓ '; color: var(--ok); font-weight: 800; }
+.sp-row--fail::before { content: '✕ '; color: var(--no); font-weight: 800; }
+.sp-row--unknown::before { content: '! '; color: var(--warn); font-weight: 800; }
+.sp-req-title { margin: 10px 0 0; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.sp-req-none { font-size: 12.5px; color: var(--ink-3); }
+.sp-reqs a, .sp-src { font-size: 12px; }
+.condition-check--unknown .check-heading span { color: #805400; }
+
+/* 용어 ? 버튼과 말풍선 */
+.term-q { display: inline-grid; place-items: center; width: 17px; height: 17px; margin-left: 4px; padding: 0; border-radius: 50%; border: 0; background: #e5ecf5; color: #4a6584; font-size: 11px; font-weight: 800; line-height: 1; vertical-align: 1px; cursor: help; }
+.term-q:hover { background: var(--blue-soft); color: var(--blue-deep); }
+.term-q:focus-visible { outline: 2px solid #a5ccff; outline-offset: 1px; }
+.chip-type { display: inline-flex; align-items: center; }
+.term-pop { position: fixed; z-index: 1000; padding: 14px 36px 14px 16px; border-radius: 14px; background: #1f2937; color: #f5f7fa; box-shadow: var(--sh-3); font-size: 13px; line-height: 1.6; }
+.tp-term { display: block; margin-bottom: 4px; font-size: 14px; }
+.tp-text { margin: 0; }
+.tp-close { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border: 0; border-radius: 8px; background: transparent; color: #c5ccd6; font-size: 13px; cursor: pointer; }
+
+/* 청약 용어 풀이 */
+.glossary-box details > summary { list-style: none; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+.glossary-box details > summary::-webkit-details-marker { display: none; }
+.glossary-box details > summary h3::after { content: ' ▾'; color: var(--ink-3); font-size: 12px; }
+.glossary-box details[open] > summary h3::after { content: ' ▴'; }
+.gl-sub { font-size: 12.5px; color: var(--ink-3); }
+.gl-group { margin: 16px 0 6px; font-size: 12.5px; font-weight: 800; color: var(--blue-deep); }
+.gl-list { margin: 0; display: grid; gap: 8px; }
+.gl-row { padding: 10px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--line-soft); }
+.gl-row dt { font-size: 13px; font-weight: 800; color: var(--ink); }
+.gl-row dd { margin: 3px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+#segMarriage + .field-note, .field + .field-note { margin-top: 8px; }
+.condition-check .sp-reqs a { display: inline; margin: 0; }

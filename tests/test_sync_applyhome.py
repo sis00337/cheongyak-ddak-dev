@@ -51,6 +51,16 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(data['priceMin'], 80000)
         self.assertIn('최고금액', data['priceLabel'])
 
+    def test_special_supply_units_are_summed_per_type(self):
+        a = dict(row(), MODEL_NO='01', SPSPLY_HSHLDCO='30', NWWDS_HSHLDCO='10', MNYCH_HSHLDCO='5', YGMN_HSHLDCO='0')
+        b = dict(row(), MODEL_NO='02', SPSPLY_HSHLDCO='12', NWWDS_HSHLDCO='4', MNYCH_HSHLDCO='x')
+        data = sync.normalize(row(), 'apt', [a, b])
+        self.assertEqual(data['specialUnits']['newlywed'], 14)
+        self.assertEqual(data['specialUnits']['multiChild'], 5)  # 형식이 이상한 칸은 0으로 보고 수집은 계속한다.
+        self.assertEqual(data['specialUnits']['youth'], 0)
+        self.assertEqual(data['specialUnits']['total'], 42)
+        self.assertNotIn('specialUnits', sync.normalize(row(), 'apt', [dict(row(), MODEL_NO='01')]))
+
     def test_cross_notice_model_is_rejected(self):
         with self.assertRaises(sync.SyncError):
             sync.normalize(row(), 'apt', [row(PBLANC_NO='999')])

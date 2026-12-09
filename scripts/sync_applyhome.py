@@ -146,6 +146,36 @@ class Client:
         return pdf_digest(url, urlopen)
 
 
+# 주택형(Mdl) 응답의 특별공급 유형별 세대수 칸. 앱의 특별공급 키와 짝지어 둔다.
+SPECIAL_FIELDS = {
+    'multiChild': 'MNYCH_HSHLDCO', 'newlywed': 'NWWDS_HSHLDCO', 'firstLife': 'LFE_FRST_HSHLDCO',
+    'oldParent': 'OLD_PARNTS_SUPORT_HSHLDCO', 'newborn': 'NWBB_HSHLDCO', 'youth': 'YGMN_HSHLDCO',
+    'institution': 'INSTT_RECOMEND_HSHLDCO', 'relocated': 'TRANSR_INSTT_ENFSN_HSHLDCO',
+}
+
+
+def _count(value):
+    """세대수 칸 하나. 형식이 이상해도 공고 수집 전체를 멈추지 않고 0으로 본다."""
+    try:
+        return number(value) or 0
+    except SyncError:
+        return 0
+
+
+def special_units(models):
+    """주택형별 특별공급 세대수를 공고 단위로 더한다. 응답에 칸이 없으면 None(모름)으로 둔다."""
+    if not any(field in model for model in models for field in (*SPECIAL_FIELDS.values(), 'SPSPLY_HSHLDCO')):
+        return None
+    out = {}
+    for key, field in SPECIAL_FIELDS.items():
+        values = [_count(model.get(field)) for model in models if field in model]
+        if values:
+            out[key] = sum(values)
+    totals = [_count(model.get('SPSPLY_HSHLDCO')) for model in models if 'SPSPLY_HSHLDCO' in model]
+    out['total'] = sum(totals) if totals else sum(out.values())
+    return out
+
+
 def normalize(row, category, models):
     manage, notice = identity(row)
     name = str(row.get('HOUSE_NM') or '').strip()
@@ -191,6 +221,8 @@ def normalize(row, category, models):
         # APT 공고는 특별공급 접수일이 따로 있다. 청약홈 신청 화면에서 특별공급/1순위 탭을 고르는 데 쓴다.
         **({'specialStart': iso(row.get('SPSPLY_RCEPT_BGNDE')), 'specialEnd': iso(row.get('SPSPLY_RCEPT_ENDDE'))}
            if category == 'apt' else {}),
+        # 특별공급 유형별 세대수(청약홈 주택형 정보). 0이면 그 유형은 이 공고에 없다.
+        **({'specialUnits': special} if (special := special_units(models)) is not None else {}),
         'announceDate': iso(row.get('RCRIT_PBLANC_DE')),
         'winnersDate': iso(row.get('PRZWNER_PRESNATN_DE')),
         'contractStart': iso(row.get('CNTRCT_CNCLS_BGNDE')),

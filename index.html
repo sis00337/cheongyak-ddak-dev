@@ -125,22 +125,31 @@
           <div class="seg seg-2" id="segHouseholder" role="group" aria-label="세대주 여부"></div>
         </div>
 
-        <div class="field field-pair">
-          <div>
-            <div class="field-label">만 나이 <span class="field-hint">공고일 기준</span></div>
-            <div class="deposit-input age-input">
-              <span class="di-field">
-                <input id="ageInput" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="미입력" aria-label="공고일 기준 만 나이">
-                <span class="di-unit">세</span>
-              </span>
-            </div>
-          </div>
-          <div>
-            <div class="field-label">혼인 여부</div>
-            <div class="seg seg-2" id="segMarriage" role="group" aria-label="혼인 여부"></div>
+        <div class="field">
+          <div class="field-label">만 나이 <span class="field-hint">공고일 기준</span></div>
+          <div class="deposit-input age-input">
+            <span class="di-field">
+              <input id="ageInput" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="미입력" aria-label="공고일 기준 만 나이">
+              <span class="di-unit">세</span>
+            </span>
           </div>
         </div>
-        <p class="field-note">나이·혼인 기준이 있는 공고에서만 비교해요.</p>
+
+        <div class="field">
+          <div class="field-label">혼인 여부 <span class="field-hint">결혼 예정이면 예비신혼부부</span></div>
+          <div class="seg seg-4" id="segMarriage" role="group" aria-label="혼인 여부"></div>
+        </div>
+        <p class="field-note">나이·혼인 기준이 있는 공고와 특별공급에서 비교해요.</p>
+
+        <div class="field field-special">
+          <div class="field-label">특별공급 조건 <span class="field-hint">해당하는 것만 골라 주세요 · 선택</span>
+            <button type="button" class="term-q" data-term="특별공급" aria-label="특별공급 뜻 보기">?</button>
+          </div>
+          <div class="sp-sub">미성년 자녀 수 <span class="field-hint">태아 포함</span></div>
+          <div class="seg seg-4" id="segChildren" role="group" aria-label="미성년 자녀 수"></div>
+          <div class="sp-checks" id="specialChecks" role="group" aria-label="특별공급 해당 항목"></div>
+          <p class="field-note sp-note">고르면 공고마다 신혼부부·생애최초·다자녀 등 어떤 특별공급에 지원할 수 있는지 알려 드려요. 소득·자산 기준은 공고문 기준을 함께 보여 드려요.</p>
+        </div>
 
         <p class="cond-foot">
           기본값으로 자격을 판단하지 않습니다. <b>각 공고일 당시</b> 정보를 입력하고, 통장 종류·납입 기간·예치 기준은 원문에서 확인하세요.
@@ -183,6 +192,7 @@
         <h3>이 앱이 보는 것</h3>
         <ul>
           <li><b>조건별 확인</b> — 공고문에서 검토한 주택 수·거주 시도·예치금·세대주 조건만 입력값과 비교합니다. 근거가 없으면 확인 필요로 남깁니다.</li>
+          <li><b>특별공급</b> — 공고에 있는 특별공급 유형(청약홈 주택형 정보와 공고문 분석)과 내가 고른 항목을 비교해 지원할 수 있어 보이는 유형을 알려 드려요. 소득·자산 기준은 비교하지 않고 공고문 기준을 보여 드려요.</li>
           <li><b>검토 범위</b> — 입력 조건 부합은 최종 신청 가능을 뜻하지 않습니다. 나이·국적·세대 범위·해외 체류·소득·자산·재당첨 제한과 예외를 별도 확인해야 합니다.</li>
           <li><b>예치금</b> — 공급 유형과 주택형별 기준을 원문에서 확인합니다. 청약통장 예치금과 별도 청약신청금은 다릅니다.</li>
           <li><b>발표일 중복</b> — 날짜가 겹치는지 알려드리며, 실제 중복신청 제한과 예외는 각 공고문에서 확인해야 합니다.</li>
@@ -194,6 +204,13 @@
           조건별 비교는 공고문 원문을 검토한 일부 공고에만 적용되며,
           검토하지 않은 공고는 카드에 <b>원문 미확인</b>으로 표시합니다.
         </p>
+      </section>
+
+      <section class="notice glossary-box">
+        <details>
+          <summary><h3>청약 용어 풀이</h3><span class="gl-sub">특별공급·일반공급·무순위·임의공급이 뭔지 쉽게 정리했어요</span></summary>
+          <div id="glossary" class="glossary"></div>
+        </details>
       </section>
 
       <footer class="foot">
@@ -227,6 +244,9 @@
 <!-- 상세 드로어 -->
 <div class="backdrop" id="backdrop" hidden></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden></aside>
+
+<!-- 용어 풀이 말풍선 -->
+<div class="term-pop" id="termPop" role="dialog" aria-live="polite" hidden></div>
 
 <script src="app.js"></script>
 </body>
