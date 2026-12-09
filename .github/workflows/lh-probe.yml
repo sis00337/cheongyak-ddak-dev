@@ -16,7 +16,3 @@ jobs:
       - env:
           APPLYHOME_SERVICE_KEY: ${{ secrets.APPLYHOME_SERVICE_KEY }}
         run: python scripts/probe_lh.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: probe-listings
-          path: probe-listings.json
