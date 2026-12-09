@@ -142,3 +142,18 @@ test('age and marriage rows only appear when the notice defines them', () => {
   assert.equal(adult.checks[4].status, 'fail');
   assert.match(adult.checks[4].text, /만 19세 이상/);
 });
+test('a limit the notice does not mention (or the law waives) counts as no limit, without a quote', () => {
+  const absent = { kind: 'not_required', basis: 'absent', page: 0, quote: '' };
+  const law = { kind: 'not_required', basis: 'law', page: 0, quote: '' };
+  const result = evaluate(listing({ ...checks, housing: absent, householder: absent, deposit: law }),
+    { ...profile, housing: '2주택+', householder: '세대원' }, {}, now);
+  assert.deepEqual(result.checks.map((r) => r.status), ['not_applicable', 'pass', 'not_applicable', 'not_applicable']);
+  assert.match(result.checks[0].text, /제한이 없습니다/);
+  assert.match(result.checks[2].text, /법령상/);
+  assert.equal(result.ok, true);
+  assert.equal(result.unknown, false);
+});
+test('a quoteless not_required without a basis is still unknown', () => {
+  const result = evaluate(listing({ ...checks, housing: { kind: 'not_required', page: 0, quote: '' } }), profile, {}, now);
+  assert.equal(result.checks[0].status, 'unknown');
+});

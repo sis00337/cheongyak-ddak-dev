@@ -36,7 +36,11 @@ def validate_rule(rule):
     for key, check in rule['checks'].items():
         if key not in KINDS or check.get('kind') not in KINDS[key]:
             raise ValueError('지원하지 않는 검토 조건')
-        if type(check.get('page')) is not int or check['page'] < 1 or not check.get('quote', '').strip():
+        if check['kind'] == 'not_required' and check.get('basis') in ('absent', 'law'):
+            # 공고문에 제한이 없거나(absent) 법령상 요구되지 않는(law) 조건은 인용 문장이 없다.
+            if check.get('quote') or check.get('page'):
+                raise ValueError('근거 종류 오류')
+        elif type(check.get('page')) is not int or check['page'] < 1 or not check.get('quote', '').strip():
             raise ValueError('페이지·근거 누락')
         if key == 'residence' and check['kind'] == 'regions' and (not check.get('values') or not set(check['values']) <= REGIONS):
             raise ValueError('거주 시도 오류')
@@ -128,7 +132,7 @@ def attach_review(listing, rule, digest, now, state='reviewed', extra=None):
     kind = deposit.get('kind')
     listing['requiredDeposit'] = 0 if kind == 'not_required' else (deposit['amountWon'] / 10000 if kind == 'minimum' else None)
     listing['depositNote'] = {
-        'not_required': '공고문에서 청약통장 불필요 확인',
+        'not_required': '청약통장 불필요' + (' (법령 기준)' if deposit.get('basis') == 'law' else ' (공고문 기준)'),
         'minimum': '공고문에서 확인한 기준. 추가 조건은 원문 확인',
         'standard_table': '지역·면적별 예치금 기준 적용 (거주지와 가장 작은 주택형으로 계산)',
     }.get(kind, '공고문에서 예치금·납입 요건 확인 필요')

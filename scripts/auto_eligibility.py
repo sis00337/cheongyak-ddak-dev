@@ -32,7 +32,7 @@ except ImportError:
 ROOT = Path(__file__).resolve().parents[1]
 KST = timezone(timedelta(hours=9))
 MODEL = 'claude-opus-5-5'
-PROMPT_VERSION = 3
+PROMPT_VERSION = 4
 MAX_CHARS = 90000
 MAX_NEW_PER_RUN = 15
 REGION_LIST = ['서울', '경기', '인천', '부산', '울산', '경남', '대구', '경북', '대전', '세종',
@@ -43,8 +43,19 @@ PDF_LINK = re.compile(r'https://static\.applyhome\.co\.kr/ai/aia/getAtchmnfl\.do
 
 SYSTEM = """당신은 한국 아파트·오피스텔 청약 입주자모집공고문을 읽고 신청 자격을 구조화하는 분석가입니다.
 결과는 청약 준비자가 공고문을 직접 읽지 않고도 자기 조건과 비교하는 데 쓰입니다.
-틀린 '부합' 판정은 사용자에게 실제 피해를 주므로, 공고문 문장으로 확실히 뒷받침되는 조건만 채우고
-나머지는 kind를 "unknown"으로 두세요. 추측하지 마세요.
+틀린 '부합' 판정은 사용자에게 실제 피해를 주므로, 공고문 문장으로 확실히 뒷받침되는 조건만 채우세요. 추측하지 마세요.
+
+공고문에 적혀 있지 않은 제한은 없는 것입니다:
+- 공고문은 신청 자격을 빠짐없이 적어야 하는 문서입니다. 기준이 되는 공급의 신청자격(1순위 자격 등)을 설명한 부분을 읽었는데
+  어떤 조건(주택 소유·세대주·나이·혼인·거주지역·청약통장)이 요건으로 나오지 않으면, 그 조건은 kind를 "not_required"로 두세요.
+  공고문 어디에도 그 제한이 없다는 뜻이므로 basis를 "absent"로, quote는 빈 문자열, page는 0으로 둡니다.
+- 제한이 없다는 문장(예: "세대주 및 무주택 여부와 관계없이", "비투기과열지구 및 비청약과열지역")이 있으면 basis "quote"로 그 문장을 옮기세요.
+- 민영주택 일반공급 1순위의 세대주·주택 소유 제한은 투기과열지구·청약과열지역(규제지역)에서만 적용됩니다(주택공급에 관한 규칙).
+  공고문이 규제지역이라고 밝히지 않았고 1순위 자격에 세대주·무주택(1주택) 요건이 없으면 housing과 householder는 "not_required"입니다.
+  반대로 공고문이 규제지역이라고 밝히면 그에 맞는 요건(세대주 "required", 무주택 "none" 또는 1주택 "max_one")을 근거 문장과 함께 넣으세요.
+- 국민주택(공공분양)은 법령상 무주택세대구성원만 신청할 수 있으므로, 공고문 문장이 있으면 그 문장으로 housing "none"을 채우세요.
+- "unknown"은 정말 판단할 수 없을 때만 씁니다: 신청자격 부분이 텍스트에 없거나(추출 실패·누락), 공고문 표현이 모호해 두 가지로 읽히거나,
+  공급 유형마다 달라 기준 공급을 정할 수 없을 때. 이때 summary에 왜 판단할 수 없는지 짧게 적으세요.
 
 판정 기준:
 - 순위가 있는 일반공급(APT)은 '일반공급 1순위' 신청 자격을 기준으로 합니다. 특별공급은 제외합니다.
@@ -66,14 +77,15 @@ SYSTEM = """당신은 한국 아파트·오피스텔 청약 입주자모집공�
 - 표는 각 쪽 끝 [표] 아래에 "행 제목 | 열 제목: 값" 꼴로 다시 적혀 있습니다. 표가 근거라면 그 줄에서 해당 칸("세대주 요건 | 생애최초: 필요" 등)을 그대로 옮기고, 열 제목을 보고 어느 공급 유형에 해당하는지 판단하세요. 1순위 일반공급에 해당하는 칸이 아니면 그 조건의 근거로 쓰지 마세요.
 - quote는 반드시 조건을 직접 말하는 문장이어야 합니다. 열 제목 없이 뭉개진 표 조각("세대주 요건 - - 필요 -")이나 다른 조건을 설명하는 문장은 근거가 아니니, 그런 것밖에 없으면 kind를 "unknown"으로 두세요.
 - page: quote가 있는 쪽 번호. 텍스트의 [p.N] 표시를 따릅니다.
-- kind가 "unknown"이면 page는 0, quote는 빈 문자열로 둡니다.
+- kind가 "unknown"이면 page는 0, quote는 빈 문자열로 둡니다. basis는 근거 문장이 있으면 "quote", 공고문에 제한이 없어 "not_required"로 둔 경우에만 "absent"입니다.
 - manualChecks: 위 조건 외에 신청 전에 꼭 확인해야 할 제한(재당첨 제한, 소득·자산 기준, 거주기간, 나이, 해외 체류, 중복 청약 제한 등)을
   공고문에 있는 것만 1~5개, 각각 한 문장으로. page는 근거가 있는 쪽.
 - summary: 이 공고의 신청 자격을 사용자에게 한두 문장으로 설명. 확정할 수 없는 부분은 그렇다고 쓰세요."""
 
 
 def _check_schema(kinds, with_values=False, with_amount=False, with_age=False):
-    props = {'kind': {'type': 'string', 'enum': kinds}, 'page': {'type': 'integer'}, 'quote': {'type': 'string'}}
+    props = {'kind': {'type': 'string', 'enum': kinds}, 'basis': {'type': 'string', 'enum': ['quote', 'absent']},
+             'page': {'type': 'integer'}, 'quote': {'type': 'string'}}
     if with_age:
         props['minAge'] = {'type': 'integer'}
         props['maxAge'] = {'type': 'integer'}
@@ -233,6 +245,20 @@ class CliClient:
         return output if isinstance(output, dict) else None
 
 
+def is_absent(check):
+    return check.get('kind') == 'not_required' and check.get('basis') in ('absent', 'law')
+
+
+# 법령으로 정해진 기본 요건. 공고문 분석이 비어 있을 때만 채운다.
+# 오피스텔·도시형생활주택·민간임대(houseSecd 02)는 주택공급에 관한 규칙의 청약통장 요건을 적용받지 않는다.
+LAW_DEFAULTS = {'02': {'deposit': 'not_required'}}
+
+
+def apply_law_defaults(listing, checks):
+    for key, kind in LAW_DEFAULTS.get(listing.get('houseSecd'), {}).items():
+        checks.setdefault(key, {'kind': kind, 'basis': 'law', 'page': 0, 'quote': ''})
+
+
 def is_sentence(quote):
     """표 칸 조각(대시·빈칸 위주)은 근거 문장으로 인정하지 않는다."""
     text = str(quote or '')
@@ -241,9 +267,17 @@ def is_sentence(quote):
     return hangul >= 8 and dashes < 2
 
 
+def readable_eligibility(pages):
+    """신청자격을 설명하는 부분이 추출된 텍스트에 있는지 본다. 없으면 '제한 없음'을 인정하지 않는다."""
+    text = normalize_text('\n'.join(pages[i] for i in select_pages(pages)))
+    return any(normalize_text(k) in text for k in ('신청자격', '청약자격', '신청 자격', '청약신청자격', '공급대상', '신청대상'))
+
+
 def verify(raw, pages):
-    """근거 문장이 원문에 있는 조건만 남긴다. 쪽 번호가 틀리면 실제로 나온 쪽으로 고친다."""
+    """근거 문장이 원문에 있는 조건만 남긴다. 쪽 번호가 틀리면 실제로 나온 쪽으로 고친다.
+    공고문에 제한이 없다는 판정(basis 'absent')은 신청자격 부분이 읽힌 경우에만 남긴다."""
     normalized = [normalize_text(p) for p in pages]
+    readable = readable_eligibility(pages)
 
     table_lines = [[(normalize_text(l.split(' | ', 1)[0]), normalize_text(l))
                     for l in p.split('\n[표]\n', 1)[1].splitlines() if ' | ' in l] if '\n[표]\n' in p else []
@@ -271,6 +305,11 @@ def verify(raw, pages):
     checks = {}
     for key, check in (raw.get('checks') or {}).items():
         if key not in KINDS or not isinstance(check, dict) or check.get('kind') not in KINDS[key]:
+            continue
+        if check['kind'] == 'not_required' and check.get('basis') == 'absent':
+            # 공고문 신청자격에 없는 제한은 없는 것이다. 다만 원문이 제대로 읽힌 경우에만 인정한다.
+            if readable:
+                checks[key] = {'kind': 'not_required', 'basis': 'absent', 'page': 0, 'quote': ''}
             continue
         if not is_sentence(check.get('quote')):
             continue
@@ -379,7 +418,9 @@ def run(listings, cache, fetcher, client, now, max_new=MAX_NEW_PER_RUN, log=prin
                           'promptVersion': PROMPT_VERSION, 'checks': checks, 'manualChecks': manual,
                           'summary': str(raw.get('summary') or '')[:300]}
             # 예전 기준으로 저장된 분석에도 같은 근거 기준을 적용한다.
-            cached['checks'] = {k: v for k, v in cached['checks'].items() if is_sentence(v.get('quote'))}
+            cached['checks'] = {k: v for k, v in cached['checks'].items()
+                                if is_sentence(v.get('quote')) or is_absent(v)}
+            apply_law_defaults(listing, cached['checks'])
             fresh[key] = cached
             if not cached['checks']:
                 counts['autoSkipped'] += 1
