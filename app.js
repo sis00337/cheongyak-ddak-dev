@@ -21,6 +21,12 @@
     var rows = keys.map(function (key) {
       var rule = definitions[key];
       var row = { key: key, label: labels[key] || extraLabels[key], status: 'unknown', text: '공고문에서 이 조건을 확인해야 합니다.' };
+      if (rule && rule.kind === 'not_required' && (rule.basis === 'absent' || rule.basis === 'law')) {
+        /* 공고문에 없는 제한은 없는 것이다. 법령상 요구되지 않는 조건도 같다. */
+        row.status = 'not_applicable'; row.sourceUrl = review.sourceUrl;
+        row.text = rule.basis === 'law' ? '법령상 이 유형의 공고는 해당 요건을 요구하지 않습니다.' : '공고문 신청 자격에 이 제한이 없습니다.';
+        return row;
+      }
       if (!rule || !rule.quote || !Number.isInteger(rule.page) || rule.page < 1) return row;
       row.quote = rule.quote;
       row.page = rule.page;

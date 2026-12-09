@@ -231,6 +231,45 @@ class AutoEligibilityTests(unittest.TestCase):
             self.assertEqual(counts['auto'], 0)
             self.assertFalse(items[0]['verified'])
 
+    def test_limit_absent_from_notice_is_not_required(self):
+        payload = raw()
+        payload['checks']['housing'] = {'kind': 'not_required', 'basis': 'absent', 'page': 0, 'quote': ''}
+        payload['checks']['householder'] = {'kind': 'not_required', 'basis': 'absent', 'page': 0, 'quote': ''}
+        items, cache, _ = run(FakeClient(payload))
+        checks = items[0]['eligibility']['checks']
+        self.assertEqual(checks['housing'], {'kind': 'not_required', 'basis': 'absent', 'page': 0, 'quote': ''})
+        self.assertEqual(checks['householder']['kind'], 'not_required')
+        self.assertEqual(items[0]['housingRequirement'], '무관')
+        self.assertIs(items[0]['householderOnly'], False)
+        # 저장된 분석을 다시 쓸 때도 '제한 없음'이 유지된다.
+        again, _, _ = run(None, cache)
+        self.assertEqual(again[0]['eligibility']['checks']['housing']['basis'], 'absent')
+
+    def test_absent_is_not_trusted_when_eligibility_section_was_not_read(self):
+        payload = raw()
+        payload['checks']['housing'] = {'kind': 'not_required', 'basis': 'absent', 'page': 0, 'quote': ''}
+        pages = ['공급 개요 ' + '안내 ' * 300, '청약통장 지역별·면적별 예치금액 이상 예치한 분']
+        checks, _ = auto.verify(payload, pages)
+        self.assertNotIn('housing', checks)
+
+    def test_officetel_deposit_defaults_to_not_required_by_law(self):
+        payload = raw()
+        del payload['checks']['deposit']
+        item = dict(listing(), houseSecd='02')
+        items, _, _ = run(FakeClient(payload), items=[item])
+        deposit = items[0]['eligibility']['checks']['deposit']
+        self.assertEqual((deposit['kind'], deposit['basis']), ('not_required', 'law'))
+        self.assertEqual(items[0]['requiredDeposit'], 0)
+        self.assertIn('법령', items[0]['depositNote'])
+
+    def test_quoteless_not_required_needs_a_basis(self):
+        from scripts.eligibility_rules import validate_rule
+        rule = auto.build_rule(listing(), URL, DIGEST, {'housing': {'kind': 'not_required', 'basis': 'absent', 'page': 0, 'quote': ''}},
+                               [{'label': 'a', 'note': 'b', 'page': 1}], NOW.date())
+        rule['checks']['householder'] = {'kind': 'not_required', 'page': 0, 'quote': ''}
+        with self.assertRaises(ValueError):
+            validate_rule(rule)
+
 
 if __name__ == '__main__':
     unittest.main()
