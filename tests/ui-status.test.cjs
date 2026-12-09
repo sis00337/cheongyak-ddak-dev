@@ -404,3 +404,38 @@ test('on a phone the condition form starts folded with a clear call to action', 
   assert.match(nodes.get('#condGo').innerHTML, /내 조건 입력하고 맞는 공고 찾기/);
   assert.equal(nodes.get('#condToggle').textContent, '펼치기');
 });
+
+function storage(items) {
+  const data = { ...items };
+  return { getItem(k) { return k in data ? data[k] : null; }, setItem(k, v) { data[k] = String(v); }, removeItem(k) { delete data[k]; }, data };
+}
+function kstToday(offset = 0) { return new Date(Date.now() + 9 * 3600000 + offset * 86400000).toISOString().slice(0, 10); }
+
+test('first visit marks nothing as new; a listing that appears later gets NEW and a tab', async () => {
+  const a = { ...original.listings[0], id: 'n-a', name: '원래 공고' };
+  const b = { ...original.listings[0], id: 'n-b', name: '새로 올라온 공고' };
+  const first = storage({});
+  const v1 = await render({ status: 'not_configured' }, {}, [a], null, { context: { localStorage: first } });
+  assert.doesNotMatch(v1.nodes.get('#cards').innerHTML, /chip-new/);
+  const v2 = await render({ status: 'not_configured' }, {}, [a, b], null, { context: { localStorage: storage(first.data) } });
+  const html = v2.nodes.get('#cards').innerHTML;
+  assert.equal((html.match(/chip-new/g) || []).length, 1);
+  assert.match(v2.nodes.get('#segFilter').innerHTML, /data-filter="new"/);
+  assert.match(v2.nodes.get('#alertBanner').innerHTML, /새 공고 1건/);
+  v2.clickFilter('new');
+  assert.equal(v2.nodes.get('#eligibleCount').textContent, 1);
+});
+
+test('a favourite closing today is called out at the top of the list', async () => {
+  const due = { ...original.listings[0], id: 'due-1', name: '오늘 마감 공고', applyStart: kstToday(-2), applyEnd: kstToday(0), winnersDate: kstToday(5) };
+  const v = await render({ status: 'not_configured' }, {}, [due], { favs: ['due-1'] });
+  const banner = v.nodes.get('#alertBanner').innerHTML;
+  assert.match(banner, /오늘 마감/);
+  assert.match(banner, /오늘 마감 공고/);
+});
+
+test('a favourite with no urgent dates offers calendar reminders instead', async () => {
+  const later = { ...original.listings[0], id: 'later-1', applyStart: kstToday(10), applyEnd: kstToday(12), winnersDate: kstToday(20) };
+  const v = await render({ status: 'not_configured' }, {}, [later], { favs: ['later-1'] });
+  assert.match(v.nodes.get('#alertBanner').innerHTML, /data-cal-favs/);
+});

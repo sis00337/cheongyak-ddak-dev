@@ -1776,3 +1776,41 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
   .hero { padding-bottom: 14px; }
   .search-box input { font-size: 16px; } /* iOS 확대 방지 */
 }
+
+/* ───────────── 다시 찾아올 이유: 새 공고·관심 공고 일정 알림 ───────────── */
+.chip-new { background: #ff5a5f; color: #fff; letter-spacing: .02em; }
+.alert-wrap { display: grid; gap: 8px; }
+.alert-wrap:not(:empty) { margin-bottom: 14px; }
+.alert-band {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.alert-band--due { background: #fff6f5; border-color: #ffd5d2; }
+.alert-band--new { background: #fff9ec; border-color: #f6e2b3; }
+.alert-band--cal { background: var(--blue-soft); border-color: var(--blue-line); }
+.ab-ico { flex: none; font-size: 20px; line-height: 1; }
+.ab-body { flex: 1; min-width: 0; }
+.ab-title { margin: 0; font-size: 14px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+.ab-item { margin: 3px 0 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.alert-band--cal .ab-item { white-space: normal; }
+.alert-band--due .ab-item b { color: var(--no); }
+.ab-more { color: var(--ink-3); }
+.ab-btn {
+  flex: none; min-height: 38px; padding: 0 13px;
+  border: 0; border-radius: 10px;
+  background: var(--ink); color: #fff;
+  font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.alert-band--cal .ab-btn { background: var(--blue); }
+.alert-band--due .ab-btn { background: var(--no); }
+@media (max-width: 639px) {
+  .alert-band { flex-wrap: wrap; }
+  .ab-btn { width: 100%; min-height: 42px; }
+}
+@media (min-width: 980px) {
+  .alert-wrap { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+  .alert-wrap:not(:empty) { margin-bottom: 22px; }
+}
