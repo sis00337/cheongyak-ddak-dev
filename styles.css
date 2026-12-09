@@ -1779,7 +1779,8 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
 
 /* ───────────── 다시 찾아올 이유: 새 공고·관심 공고 일정 알림 ───────────── */
 .chip-new { background: #ff5a5f; color: #fff; letter-spacing: .02em; }
-.alert-wrap { display: grid; gap: 8px; }
+.alert-wrap { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+.alert-band { min-width: 0; }
 .alert-wrap:not(:empty) { margin-bottom: 14px; }
 .alert-band {
   display: flex; align-items: center; gap: 12px;
@@ -1807,10 +1808,29 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
 .alert-band--cal .ab-btn { background: var(--blue); }
 .alert-band--due .ab-btn { background: var(--no); }
 @media (max-width: 639px) {
-  .alert-band { flex-wrap: wrap; }
-  .ab-btn { width: 100%; min-height: 42px; }
+  .alert-band { gap: 10px; padding: 12px; align-items: flex-start; }
+  .ab-ico { font-size: 18px; margin-top: 1px; }
+  .ab-title { font-size: 13.5px; }
+  .ab-btn { min-height: 40px; padding: 0 11px; align-self: center; }
 }
 @media (min-width: 980px) {
   .alert-wrap { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
   .alert-wrap:not(:empty) { margin-bottom: 22px; }
+}
+
+/* ───────────── 다시 온 사람: 소개 대신 공고 먼저 ───────────── */
+.is-returning .hero { display: none; }
+.is-returning .sync-status { margin-bottom: 14px; }
+@media (min-width: 980px) { .is-returning .sync-status { margin-bottom: 18px; } }
+
+/* 관심 지역·공고 유형: 접혀 있을 땐 한 줄에 나란히(PC·태블릿), 펼치면 전체 폭 */
+.prefs { display: grid; gap: 8px; margin-bottom: 14px; }
+.prefs .region-pref { margin: 0; }
+@media (min-width: 640px) {
+  .prefs { grid-template-columns: 1fr 1fr; }
+  .prefs .is-open { grid-column: 1 / -1; }
+  .prefs .rp-summary { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (max-width: 639px) {
+  .prefs .region-pref { padding: 9px 12px; }
 }
