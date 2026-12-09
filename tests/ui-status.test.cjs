@@ -351,3 +351,30 @@ test('a just-opened applyhome visit does not ask yet', async () => {
   });
   assert.notEqual(view.nodes.get('#appliedAsk')?.hidden, false);
 });
+
+test('special supply shows on cards, in the drawer, and the filter; terms open a popover', async () => {
+  const stamp = new Date().toISOString();
+  const listing = { ...original.listings[0], category: 'apt', verified: true, specialUnits: { newlywed: 12, multiChild: 0, total: 12 },
+    eligibility: { state: 'auto', checkedAt: stamp, reviewedAt: stamp.slice(0, 10), validUntil: '2099-01-01',
+      sourceUrl: 'https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?test=1', checks: {}, manualChecks: [],
+      specialSupply: { newlywed: { offered: 'yes', page: 9, quote: '신혼부부 특별공급', housing: 'none',
+        requirements: [{ label: '소득', note: '월평균소득 140% 이하', page: 10, quote: '월평균소득 140% 이하' }] } } } };
+  const view = await render({ status: 'not_configured' }, {}, [listing], { housing: '무주택', marriage: '예비' });
+  assert.match(view.nodes.get('#cards').innerHTML, /특별공급 지원 가능: 신혼부부/);
+  assert.match(view.nodes.get('#segFilter').innerHTML, /특공 가능/);
+  assert.match(view.nodes.get('#segMarriage').innerHTML, /결혼 예정/);
+  assert.match(view.nodes.get('#segChildren').innerHTML, /3명 이상/);
+  assert.match(view.nodes.get('#specialChecks').innerHTML, /data-sp="firstLife"/);
+  assert.match(view.nodes.get('#glossary').innerHTML, /임의공급/);
+  assert.match(view.nodes.get('#cards').innerHTML, /data-term="아파트 분양\(APT\)"/);
+  view.openCard(listing.id);
+  const html = view.nodes.get('#drawer').innerHTML;
+  assert.match(html, /지원 가능해 보여요/);
+  assert.match(html, /12세대/);
+  assert.match(html, /월평균소득 140% 이하/);
+  assert.match(html, /#page=10/);
+  assert.match(html, /이 공고에 없는 유형: 다자녀가구/);
+  view.click('data-term', '임의공급');
+  assert.match(view.nodes.get('#termPop').innerHTML, /무순위 모집까지/);
+  assert.equal(view.nodes.get('#termPop').hidden, false);
+});

@@ -123,7 +123,7 @@ class AutoEligibilityTests(unittest.TestCase):
         self.assertIn('세대주 요건 | 기관추천: -, 다자녀: -, 신혼부부: -, 생애최초: 필요, 일반공급: -', pages[0])
 
         def accepted(quote):
-            checks, _ = auto.verify({'checks': {'householder': {'kind': 'required', 'page': 1, 'quote': quote}}}, pages)
+            checks, _, _ = auto.verify({'checks': {'householder': {'kind': 'required', 'page': 1, 'quote': quote}}}, pages)
             return 'householder' in checks
 
         self.assertTrue(accepted('세대주 요건 | 생애최초: 필요'))
@@ -249,7 +249,7 @@ class AutoEligibilityTests(unittest.TestCase):
         payload = raw()
         payload['checks']['housing'] = {'kind': 'not_required', 'basis': 'absent', 'page': 0, 'quote': ''}
         pages = ['공급 개요 ' + '안내 ' * 300, '청약통장 지역별·면적별 예치금액 이상 예치한 분']
-        checks, _ = auto.verify(payload, pages)
+        checks, _, _ = auto.verify(payload, pages)
         self.assertNotIn('housing', checks)
 
     def test_officetel_deposit_defaults_to_not_required_by_law(self):
@@ -269,6 +269,37 @@ class AutoEligibilityTests(unittest.TestCase):
         rule['checks']['householder'] = {'kind': 'not_required', 'page': 0, 'quote': ''}
         with self.assertRaises(ValueError):
             validate_rule(rule)
+
+
+    def test_special_supply_keeps_only_quoted_types_and_requirements(self):
+        pages = PAGES + ['■ 특별공급 신청자격\n신혼부부 특별공급: 혼인기간 7년 이내 무주택세대구성원\n'
+                         '전년도 도시근로자 가구원수별 월평균소득 140% 이하인 분\n노부모부양 특별공급 없음']
+        payload = raw()
+        payload['specialSupply'] = {
+            'newlywed': {'offered': 'yes', 'basis': 'quote', 'page': 4, 'quote': '신혼부부 특별공급: 혼인기간 7년 이내 무주택세대구성원',
+                         'housing': 'none', 'householder': 'unknown', 'requirements': [
+                             {'label': '소득', 'note': '월평균소득 140% 이하', 'page': 4, 'quote': '가구원수별 월평균소득 140% 이하인 분'},
+                             {'label': '자산', 'note': '지어낸 기준', 'page': 4, 'quote': '자산 3억 3,100만원 이하인 분에 한함'}]},
+            'youth': {'offered': 'no', 'basis': 'absent', 'page': 0, 'quote': '', 'housing': 'unknown', 'householder': 'unknown', 'requirements': []},
+            'multiChild': {'offered': 'yes', 'basis': 'quote', 'page': 4, 'quote': '다자녀가구 특별공급 120세대를 공급합니다', 'housing': 'none',
+                           'householder': 'unknown', 'requirements': []},
+        }
+        _, _, special = auto.verify(payload, pages)
+        self.assertEqual(special['newlywed']['offered'], 'yes')
+        self.assertEqual(special['newlywed']['housing'], 'none')
+        self.assertNotIn('householder', special['newlywed'])
+        self.assertEqual([r['label'] for r in special['newlywed']['requirements']], ['소득'])
+        self.assertEqual(special['youth'], {'offered': 'no', 'basis': 'absent'})
+        self.assertNotIn('multiChild', special)  # 원문에 없는 문장은 버린다.
+
+    def test_special_supply_is_attached_to_listing_and_cache(self):
+        payload = raw()
+        payload['specialSupply'] = {'newlywed': {'offered': 'yes', 'basis': 'quote', 'page': 2, 'quote': '만19세 이상 무주택세대구성원 중 세대주',
+                                                 'housing': 'none', 'householder': 'required', 'requirements': []}}
+        items, cache, _ = run(FakeClient(payload))
+        self.assertEqual(items[0]['eligibility']['specialSupply']['newlywed']['offered'], 'yes')
+        again, _, _ = run(None, cache)
+        self.assertIn('newlywed', again[0]['eligibility']['specialSupply'])
 
 
 if __name__ == '__main__':
