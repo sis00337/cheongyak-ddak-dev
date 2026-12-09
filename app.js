@@ -255,6 +255,7 @@
     var today = new Date(now.getTime() + 9 * 3600000).toISOString().slice(0, 10); /* 지난 일정은 넣지 않는다 */
     (listings || []).forEach(function (L) {
       var events = [];
+      if (dateRe.test(L.specialStart || '') && L.specialStart !== L.applyStart) events.push({ key: 'special', date: L.specialStart, title: '특별공급 접수' });
       if (dateRe.test(L.applyStart || '')) events.push({ key: 'start', date: L.applyStart, title: '접수 시작' });
       if (dateRe.test(L.applyEnd || '') && L.applyEnd !== L.applyStart) events.push({ key: 'end', date: L.applyEnd, title: '접수 마감' });
       else if (dateRe.test(L.applyEnd || '') && !events.length) events.push({ key: 'end', date: L.applyEnd, title: '접수 마감' });
@@ -269,7 +270,11 @@
         lines.push(fold('DESCRIPTION:' + icsText('청약딱에서 담은 공고입니다. 일정과 자격은 공고문 원문에서 확인하세요.')));
         if (L.detailUrl) lines.push(fold('URL:' + L.detailUrl));
         if (ev.key !== 'winners') {
+          /* 종일 일정 기준 -15시간 = 전날 오전 9시 */
           lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText(ev.title), 'TRIGGER:-PT15H', 'END:VALARM');
+        } else {
+          /* 발표 당일 오전 9시 */
+          lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText(ev.title), 'TRIGGER:PT9H', 'END:VALARM');
         }
         lines.push('END:VEVENT');
       });
@@ -855,6 +860,7 @@
       if (state.filter === 'unknown') return e.unknown;
       if (state.filter === 'special') return e.special.eligible.length > 0;
       if (state.filter === 'fav') return state.favs.indexOf(e.l.id) !== -1;
+      if (state.filter === 'new') return isNew(e.l.id);
       return true;
     }).map(function (e) {
       return { e: e, conflict: !!cm.map[e.l.id] };
@@ -1010,6 +1016,31 @@
   var ahWindow = null;
   var pendingApply = null;
   /* 청약홈 로그인 창을 연 기록. 돌아왔을 때 '신청 마치셨나요?'를 물어본다. */
+  /* 새 공고 표시: 공고를 처음 본 날을 기억해 두고, 지난 방문 뒤 새로 올라온 공고에 3일 동안 NEW를 붙인다.
+     맨 처음 방문에서는 모든 공고를 '처음부터 있던 공고(0)'로 적어 두어 전부 NEW가 되지 않게 한다. */
+  var SEEN_KEY = 'cheongyakddak:seen';
+  var NEW_DAYS = 3;
+  var seen = {};
+  function loadSeen() {
+    var stored = null;
+    try { stored = JSON.parse(localStorage.getItem(SEEN_KEY) || 'null'); } catch (e) { stored = null; }
+    var first = !stored || typeof stored !== 'object' || Array.isArray(stored);
+    var today = todayISO();
+    seen = {};
+    LISTINGS.forEach(function (L) {
+      var d = first ? null : stored[L.id];
+      seen[L.id] = typeof d === 'string' && (d === '0' || /^\d{4}-\d{2}-\d{2}$/.test(d)) ? d : (first ? '0' : today);
+    });
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (e) { /* 저장 실패는 무시 */ }
+  }
+  function isNew(id) {
+    var d = seen[id];
+    if (!d || d === '0') return false;
+    var a = parseDate(d), b = parseDate(todayISO());
+    return !!a && !!b && diffDays(b, a) < NEW_DAYS;
+  }
+  function newCount() { return visible().filter(function (e) { return isNew(e.l.id); }).length; }
+
   var VISIT_KEY = 'cheongyakddak:visit';
   var VISIT_MIN_MS = 60 * 1000;          /* 1분 안에 돌아오면 아직 신청 중으로 본다 */
   var VISIT_TTL = 12 * 3600 * 1000;
@@ -1248,6 +1279,7 @@
     var rs = reasonsFor(e);
 
     var chips = (applied ? '<span class="chip chip-done">✓ 신청 완료</span>' : '') +
+      (isNew(L.id) && !applied ? '<span class="chip chip-new">NEW</span>' : '') +
       '<span class="chip chip-region">' + esc(L.region) + '</span>' +
       typeChipHTML(L) +
       (isLh(L) || L.lhUrl ? '<span class="chip chip-src">LH</span>' : '');
@@ -1317,11 +1349,13 @@
 
   function renderResults() {
     var c = counts();
-    var labels = { all: '전체 공고', eligible: '입력 조건 부합', excluded: '입력 조건 미달', unknown: '자격 확인 필요', special: '특별공급 지원 가능', fav: '관심 공고', applied: '신청 완료' };
+    var labels = { new: '새 공고', all: '전체 공고', eligible: '입력 조건 부합', excluded: '입력 조건 미달', unknown: '자격 확인 필요', special: '특별공급 지원 가능', fav: '관심 공고', applied: '신청 완료' };
     var nSpecial = visible().filter(function (e) { return e.special.eligible.length > 0; }).length;
     if (state.filter === 'special' && !nSpecial) state.filter = 'all';
     var nApplied = appliedCount();
     if (state.filter === 'applied' && !nApplied) state.filter = 'all';
+    var nNew = newCount();
+    if (state.filter === 'new' && !nNew) state.filter = 'all';
     $('#eligibleHead').textContent = labels[state.filter] || '전체 공고';
     $('#eligibleCount').textContent = filterList().length;
     $('#resultsSub').innerHTML =
@@ -1342,7 +1376,7 @@
       { v: 'eligible', l: '조건 부합', n: c.ok },
       { v: 'unknown', l: '확인 필요', n: c.unknown },
       { v: 'excluded', l: '조건 미달', n: c.excluded }
-    ].concat(nSpecial ? [{ v: 'special', l: '특공 가능', n: nSpecial }] : []).concat([
+    ].concat(nNew ? [{ v: 'new', l: '새 공고', n: nNew }] : []).concat(nSpecial ? [{ v: 'special', l: '특공 가능', n: nSpecial }] : []).concat([
       { v: 'fav', l: '관심', n: state.favs.length }
     ]).concat(nApplied ? [{ v: 'applied', l: '신청 완료', n: nApplied }] : []).map(function (o) {
       return '<button type="button" data-filter="' + o.v + '" aria-pressed="' + (state.filter === o.v) + '">' +
@@ -1359,6 +1393,7 @@
     var clr = $('#searchClear');
     if (clr) clr.hidden = !state.query;
 
+    renderAlerts(nNew);
     renderOverlap();
     renderInterestBar();
     renderCondGo(c);
@@ -1459,6 +1494,52 @@
       '<p class="empty-title">지금 조건에 맞는 공고가 없어요</p>' +
       '<p class="empty-copy">입력값과 원문 검토 범위를 확인해 주세요.<br>확인 필요 탭에서 미확인 조건을 볼 수 있어요.</p>' +
       '<button type="button" class="empty-btn" data-edit-cond>조건 바꾸기</button></div>';
+  }
+
+  /* 다시 찾아올 이유: 관심 공고의 오늘·내일 일정과 지난 방문 뒤 새 공고를 목록 맨 위에 알려 준다. */
+  function favAlerts() {
+    var out = [];
+    var today = startOfToday();
+    state.favs.forEach(function (id) {
+      var L = byId(id);
+      if (!L || isApplied(id)) return;
+      var st = statusOf(L);
+      if (st.key === 'open' && st.days <= 1) out.push({ L: L, when: st.days === 0 ? '오늘 마감' : '내일 마감', rank: st.days });
+      else if (st.key === 'upcoming' && st.days <= 1) out.push({ L: L, when: st.days === 0 ? '오늘 접수 시작' : '내일 접수 시작', rank: st.days + 0.5 });
+      var wd = L.winnersDate ? parseDate(L.winnersDate) : null;
+      if (wd && diffDays(wd, today) === 0) out.push({ L: L, when: '오늘 당첨자 발표', rank: 0.2 });
+    });
+    return out.sort(function (a, b) { return a.rank - b.rank; });
+  }
+  function renderAlerts(nNew) {
+    var host = $('#alertBanner');
+    if (!host) return;
+    var html = '';
+    var items = favAlerts();
+    if (items.length) {
+      html += '<div class="alert-band alert-band--due" role="status">' +
+        '<span class="ab-ico" aria-hidden="true">⏰</span>' +
+        '<div class="ab-body"><p class="ab-title">관심 공고 일정이 코앞이에요</p>' +
+        items.slice(0, 3).map(function (it) {
+          return '<p class="ab-item"><b>' + esc(it.when) + '</b> ' + esc(it.L.name) + '</p>';
+        }).join('') +
+        (items.length > 3 ? '<p class="ab-item ab-more">외 ' + (items.length - 3) + '건</p>' : '') +
+        '</div>' +
+        '<button type="button" class="ab-btn" data-filter="fav">관심 공고 보기</button></div>';
+    } else if (state.favs.length) {
+      html += '<div class="alert-band alert-band--cal">' +
+        '<span class="ab-ico" aria-hidden="true">🔔</span>' +
+        '<div class="ab-body"><p class="ab-title">관심 공고 ' + state.favs.length + '건, 마감 전날 알림 받기</p>' +
+        '<p class="ab-item">캘린더에 넣으면 접수 시작·마감 전날 오전 9시에 휴대폰 알림이 와요.</p></div>' +
+        '<button type="button" class="ab-btn" data-cal-favs>캘린더에 넣기</button></div>';
+    }
+    if (nNew && state.filter !== 'new') {
+      html += '<div class="alert-band alert-band--new">' +
+        '<span class="ab-ico" aria-hidden="true">✨</span>' +
+        '<div class="ab-body"><p class="ab-title">지난번에 들어온 뒤 새 공고 ' + nNew + '건이 올라왔어요</p></div>' +
+        '<button type="button" class="ab-btn" data-filter="new">새 공고 보기</button></div>';
+    }
+    host.innerHTML = html;
   }
 
   function renderOverlap() {
@@ -2149,7 +2230,12 @@
       }
 
       var fbtn = ev.target.closest('[data-filter]');
-      if (fbtn) { filterTouched = true; state.filter = fbtn.getAttribute('data-filter'); renderResults(); return; }
+      if (fbtn) {
+        filterTouched = true; state.filter = fbtn.getAttribute('data-filter'); renderResults();
+        /* 맨 위 알림 띠에서 눌렀으면 목록으로 내려간다 */
+        if (fbtn.closest && fbtn.closest('#alertBanner')) $('.results-head').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
 
       if (ev.target.closest('[data-cond-open]')) { openCond(); return; }
       if (ev.target.closest('#condToggle')) {
@@ -2213,6 +2299,10 @@
         var cid = $('#drawer').getAttribute('data-id');
         var one = byId(cid);
         if (one) exportCalendar([one], 'cheongyak-' + cid + '.ics');
+        return;
+      }
+      if (ev.target.closest('[data-cal-favs]')) {
+        exportCalendar(state.favs.map(byId).filter(Boolean), 'cheongyak-favorites.ics');
         return;
       }
       if (ev.target.id === 'ibCal') {
@@ -2297,6 +2387,7 @@
     }
 
     load();
+    loadSeen();
     state.favs = state.favs.filter(function (id) { return !!byId(id); });
     Object.keys(state.applied).forEach(function (id) { if (!byId(id)) delete state.applied[id]; });
     renderCondition();

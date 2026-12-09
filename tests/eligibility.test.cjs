@@ -219,3 +219,12 @@ test('glossary explains supply types the app shows', () => {
     assert.ok(glossary.some((g) => g.term === term && g.text.length > 20), term);
   }
 });
+
+test('calendar export adds the special-supply day and reminders before each date', () => {
+  const ics = buildICS([{ id: 'x4', name: '알림 공고', specialStart: '2026-11-29', applyStart: '2026-11-30', applyEnd: '2026-12-02',
+    winnersDate: '2026-12-09' }], new Date('2026-11-26T00:00:00Z'));
+  assert.equal((ics.match(/BEGIN:VEVENT/g) || []).length, 4);
+  assert.match(ics, /UID:x4-special@cheongyak-ddak/);
+  assert.equal((ics.match(/TRIGGER:-PT15H/g) || []).length, 3);
+  assert.equal((ics.match(/TRIGGER:PT9H/g) || []).length, 1);
+});
