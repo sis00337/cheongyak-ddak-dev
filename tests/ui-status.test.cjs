@@ -263,19 +263,56 @@ test('login window moving to the applyhome home page is sent to the apply screen
   });
   view.click('data-ah-login', 'r-1');
   assert.match(opened[0][0], /selectComplexLoginView/);
-  const step = (len, ms) => { popup.length = len; now += ms; tick && tick(); };
-  step(0, 700);              // 창이 열리는 중(about:blank)
-  step(1, 700);              // 로그인 화면(인증서 프레임)
-  step(0, 700);              // 로그인 화면 새로 고침 같은 짧은 공백
-  step(1, 700);
+  const APT = 'https://www.applyhome.co.kr/ap/aph/reqst/selectSubscrtReqstAptMainView.do?se=04&ty=10';
+  // 로그인 화면 = 이름이 dscert인 프레임이 있는 창. 다른 화면은 이름으로 읽으면 오류가 난다.
+  const show = (login) => {
+    popup.length = login ? 1 : 0;
+    if (login) popup.dscert = {}; else delete popup.dscert;
+  };
+  const step = (login, ms) => { show(login); now += ms; tick && tick(); };
+  step(false, 250);          // 창이 열리는 중(about:blank)
+  step(true, 250);           // 로그인 화면
+  step(true, 5000);          // 인증하는 동안
   assert.equal(popup.location.href, '');
-  step(0, 700);              // 로그인 후 첫 화면
-  step(0, 1500);
+  step(false, 250);          // 로그인 후 첫 화면이 뜸
   assert.equal(popup.location.href, '');
-  step(0, 1200);
-  assert.equal(popup.location.href,
-    'https://www.applyhome.co.kr/ap/aph/reqst/selectSubscrtReqstAptMainView.do?se=04&ty=10');
+  step(false, 250);          // 0.25초 만에 바로 옮김
+  assert.equal(popup.location.href, APT);
+  assert.ok(tick, 'keeps watching briefly in case the move came too early');
+
+  // 너무 일찍 옮겨서 다시 로그인 화면이 나오면, 로그인이 끝난 뒤 한 번 더 옮긴다.
+  popup.location.href = '';
+  step(true, 250);
+  step(true, 3000);
+  step(false, 250);
+  step(false, 250);
+  assert.equal(popup.location.href, APT);
+
+  // 옮긴 뒤 한동안 로그인 화면이 다시 안 보이면 지켜보기를 멈춘다(신청 중인 화면은 건드리지 않음).
+  popup.location.href = '';
+  step(false, 16000);
   assert.equal(tick, null);
+  assert.equal(popup.location.href, '');
+});
+
+test('login detection falls back to frame count when the named frame cannot be read', async () => {
+  const listing = { ...original.listings[0], id: 'r-2', name: '무순위 공고', houseSecd: '04', category: 'remndr',
+    verified: true, eligibilityStatus: 'verified', applyStart: '2026-01-01', applyEnd: '2099-12-31' };
+  let now = Date.now();
+  class FakeDate extends Date { static now() { return now; } }
+  const popup = { closed: false, length: 0, location: { href: '' }, focus() {} };
+  Object.defineProperty(popup, 'dscert', { get() { throw new Error('blocked'); } });
+  let tick = null;
+  const view = await render({ status: 'ok' }, {}, [listing], null, {
+    window: { open() { return popup; } },
+    context: { Date: FakeDate, setInterval(fn) { tick = fn; return 1; }, clearInterval() { tick = null; } }
+  });
+  view.click('data-ah-login', 'r-2');
+  const step = (len, ms) => { popup.length = len; now += ms; tick && tick(); };
+  step(1, 250);
+  step(0, 250);
+  step(0, 250);
+  assert.match(popup.location.href, /selectSubscrtReqstAptMainView/);
 });
 
 test('officetel and private rent listings open the house-choice list directly', async () => {
