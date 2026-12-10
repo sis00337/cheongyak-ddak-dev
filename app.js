@@ -1129,7 +1129,7 @@
         '<li class="as-step as-login"><span class="as-num">1</span><div>' +
           '<button type="button" class="as-btn" data-ah-login="' + esc(L.id) + '">청약홈 로그인 창 열기</button>' +
           '<p class="as-hint">청약홈은 로그인하면 항상 첫 화면으로 가요. 청약딱이 로그인을 알아채고 ' +
-            '몇 초 뒤 그 창을 이 공고의 신청 화면으로 옮겨 드려요. 이 탭은 닫지 말아 주세요.</p>' +
+            '곧바로 그 창을 이 공고의 신청 화면으로 옮겨 드려요. 이 탭은 닫지 말아 주세요.</p>' +
         '</div></li>' +
         '<li class="as-step as-open"><span class="as-num">2</span><div>' +
           '<button type="button" class="as-btn as-btn--go" data-ah-open="' + esc(L.id) + '">로그인했어요 · 신청 화면 열기</button>' +
@@ -1875,10 +1875,17 @@
   }
 
   /* ── 로그인 완료 감지 ──
-     로그인 화면을 한 번이라도 봤고(프레임 1개 이상) 그 뒤 프레임 0개가 LOGIN_SETTLE_MS 동안 이어지면
-     첫 화면으로 넘어간 것(=로그인 완료)으로 본다. 로그인 화면이 잠깐 새로 고쳐지는 순간은 짧아서 걸러진다. */
-  var LOGIN_POLL_MS = 700;
-  var LOGIN_SETTLE_MS = 2500;
+     청약홈 로그인은 화면 안에서 서버 확인(AJAX)을 마친 뒤에야 첫 화면으로 넘어가므로,
+     로그인 화면이 다른 화면으로 바뀐 순간 이미 로그인된 상태다. 그래서 오래 기다리지 않고 곧바로 옮긴다.
+     로그인 화면 판별: 인증서 프레임 이름(dscert)은 다른 사이트 창이어도 이름으로 있는지만 알 수 있다
+     (없으면 읽다가 오류). 그 방법이 안 되는 브라우저는 프레임 수(window.length)로 본다.
+     로그인 화면이 잠깐 새로 고쳐지는 순간에 잘못 옮겼다면, 옮긴 화면이 다시 로그인 화면으로 바뀌므로
+     옮긴 뒤 LOGIN_RECHECK_MS 동안만 더 지켜보다가 로그인이 끝나면 한 번 더 옮긴다(최대 LOGIN_MAX_MOVES번).
+     그 뒤에는 신청을 진행하는 화면을 건드리지 않도록 지켜보기를 멈춘다. */
+  var LOGIN_POLL_MS = 250;
+  var LOGIN_SETTLE_MS = 250;
+  var LOGIN_MAX_MOVES = 3;
+  var LOGIN_RECHECK_MS = 15000;
   var loginWatch = null;
 
   function stopLoginWatch() {
@@ -1890,28 +1897,39 @@
     try { return w.closed ? -1 : w.length; } catch (e) { return null; }
   }
 
+  /* true: 로그인 화면, false: 다른 화면, null: 아직 알 수 없음(빈 창 등) */
+  function onLoginScreen(w) {
+    var n = frameCount(w);
+    if (n === -1 || n === null) return n === -1 ? -1 : null;
+    try { if (w.dscert) return true; } catch (e) { /* 이름 있는 프레임이 없음 */ }
+    return n > 0;
+  }
+
   function loginTick(now) {
     var lw = loginWatch;
     if (!lw) return;
     now = now || Date.now();
     var w = lw.win;
-    var n = w ? frameCount(w) : -1;
-    if (n === -1 || now - lw.started > PENDING_TTL) { stopLoginWatch(); return; }
-    if (n === null) return;
-    if (n > 0) { lw.sawLogin = true; lw.zeroSince = 0; return; }
+    var on = w ? onLoginScreen(w) : -1;
+    if (on === -1 || now - lw.started > PENDING_TTL) { stopLoginWatch(); return; }
+    if (on === null) return;
+    if (lw.movedAt && !lw.sawLogin && !on && now - lw.movedAt > LOGIN_RECHECK_MS) { stopLoginWatch(); return; }
+    if (on) { lw.sawLogin = true; lw.offSince = 0; return; }
     if (!lw.sawLogin) return;
-    if (!lw.zeroSince) { lw.zeroSince = now; return; }
-    if (now - lw.zeroSince >= LOGIN_SETTLE_MS) {
-      var id = lw.id;
-      stopLoginWatch();
-      continueApply(id, { auto: true });
+    if (!lw.offSince) { lw.offSince = now; return; }
+    if (now - lw.offSince >= LOGIN_SETTLE_MS) {
+      lw.sawLogin = false;
+      lw.offSince = 0;
+      lw.moves++;
+      lw.movedAt = now;
+      continueApply(lw.id, { auto: true, keepWatch: lw.moves < LOGIN_MAX_MOVES });
     }
   }
 
   function startLoginWatch(id, w) {
     stopLoginWatch();
     if (!w) return;
-    loginWatch = { id: id, win: w, started: Date.now(), sawLogin: false, zeroSince: 0, timer: null };
+    loginWatch = { id: id, win: w, started: Date.now(), sawLogin: false, offSince: 0, moves: 0, movedAt: 0, timer: null };
     loginWatch.timer = setInterval(function () { loginTick(); }, LOGIN_POLL_MS);
   }
 
@@ -1925,7 +1943,7 @@
     if ($('#drawer').getAttribute('data-id') !== id) openDrawer(id);
     markStep2();
     startLoginWatch(id, w);
-    toast(w ? '청약홈에서 로그인하면 몇 초 뒤 신청 화면으로 옮겨 드려요' : '팝업이 막혔어요. 브라우저에서 팝업을 허용해 주세요');
+    toast(w ? '청약홈에서 로그인하면 바로 신청 화면으로 옮겨 드려요' : '팝업이 막혔어요. 브라우저에서 팝업을 허용해 주세요');
   }
 
   function continueApply(id, opts) {
@@ -1944,7 +1962,7 @@
     }
     if (!w && !auto) w = openApplyhome(url);
     if (!w) return;
-    stopLoginWatch();
+    if (!(opts && opts.keepWatch)) stopLoginWatch();
     pendingApply = null;
     savePending();
     var box = $('#applySteps');
