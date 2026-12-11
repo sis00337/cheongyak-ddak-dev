@@ -125,16 +125,38 @@ class CollectorTests(unittest.TestCase):
         listings, _ = sync.collect(client, '2026-11-25')
         self.assertEqual([x['pblancNo'] for x in listings], ['3'])
 
-    def test_list_that_suddenly_empties_keeps_last_snapshot(self):
+    def test_list_that_stays_empty_keeps_only_that_list_and_still_succeeds(self):
+        # 2026-12-12 00:38 KST: remndr·other만 0건. 나머지 목록은 새로 반영하고 빈 목록만 직전 공고를 유지한다.
         with tempfile.TemporaryDirectory() as folder:
             output, status = Path(folder) / 'listings.json', Path(folder) / 'status.json'
-            old = {'meta': {'scannedCounts': {'apt': 2954, 'rent': 195}}, 'listings': []}
+            rent = sync.normalize(row(PBLANC_NO='9', RCEPT_ENDDE='2026-12-20'), 'rent', [])
+            expired = sync.normalize(row(PBLANC_NO='8', RCEPT_BGNDE='2026-10-30', RCEPT_ENDDE='2026-11-01'), 'rent', [])
+            lh = {'id': 'lh1', 'origin': 'lh', 'category': 'rent', 'applyEnd': None}
+            old_apt = sync.normalize(row(PBLANC_NO='7'), 'apt', [])
+            old = {'meta': {'scannedCounts': {'apt': 2954, 'rent': 195}},
+                   'listings': [rent, expired, lh, old_apt]}
             output.write_text(json.dumps(old), encoding='utf-8')
             waits = []
+            now = datetime(2026, 11, 27, 0, 18, tzinfo=sync.KST)
+            self.assertEqual(sync.run(FakeClient(), output, status, now, sleep=waits.append), 2)
+            self.assertEqual(len(waits), sync.EMPTY_RETRIES - 1)
+            saved = json.loads(output.read_text(encoding='utf-8'))
+            self.assertEqual(sorted(x['pblancNo'] for x in saved['listings']), ['2026000002', '9'])
+            self.assertEqual(saved['meta']['scannedCounts']['rent'], 195)
+            self.assertEqual(saved['meta']['heldCategories'], {'rent': now.isoformat(timespec='seconds')})
+            result = json.loads(status.read_text(encoding='utf-8'))
+            self.assertEqual(result['status'], 'ok')
+            self.assertIn('공공지원민간임대', result['message'])
+
+    def test_list_empty_for_more_than_two_days_fails(self):
+        with tempfile.TemporaryDirectory() as folder:
+            output, status = Path(folder) / 'listings.json', Path(folder) / 'status.json'
+            old = {'meta': {'scannedCounts': {'apt': 2954, 'rent': 195},
+                            'heldCategories': {'rent': '2026-11-24T00:18:00+09:00'}}, 'listings': []}
+            output.write_text(json.dumps(old), encoding='utf-8')
             with self.assertRaises(sync.SyncError):
                 sync.run(FakeClient(), output, status, datetime(2026, 11, 27, 0, 18, tzinfo=sync.KST),
-                         sleep=waits.append)
-            self.assertEqual(len(waits), sync.EMPTY_RETRIES - 1)
+                         sleep=lambda s: None)
             self.assertEqual(json.loads(output.read_text(encoding='utf-8')), old)
             self.assertEqual(json.loads(status.read_text(encoding='utf-8'))['status'], 'error')
 
