@@ -1,7 +1,6 @@
 {
-  "status": "ok",
-  "attemptedAt": "2026-12-10T23:47:33+09:00",
+  "status": "error",
+  "attemptedAt": "2026-12-12T00:38:47+09:00",
   "lastSuccessAt": "2026-12-10T23:47:33+09:00",
-  "count": 15,
-  "message": "공식 공고 갱신 완료"
+  "message": "일부 공식 목록(remndr, other)이 갑자기 비어 기존 데이터를 유지합니다"
 }
