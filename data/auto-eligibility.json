@@ -1,658 +1,6 @@
 {
  "schemaVersion": 1,
  "entries": {
-  "2026000611-2026000611": {
-   "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69618419",
-   "sha256": "6ec8095d63bb7823ccc6e7c1ac28fddbcb2608bfe7fb370ff5c21adce33f81f8",
-   "announceDate": "2026-11-26",
-   "analyzedAt": "2026-12-09T19:48:32+09:00",
-   "model": "claude-opus-5-5",
-   "promptVersion": 5,
-   "checks": {
-    "housing": {
-     "kind": "none",
-     "page": 30,
-     "quote": "입주자모집공고일 현재 무주택세대구성원으로서 입주자저축에 가입한 분"
-    },
-    "residence": {
-     "kind": "regions",
-     "page": 30,
-     "quote": "입주자모집공고일(2026.11.26.) 현재 수도권[서울특별시, 경기도, 인천광역시]에 거주하면서 아래 조건을 모두 갖춘 분",
-     "values": [
-      "서울",
-      "경기",
-      "인천"
-     ]
-    },
-    "householder": {
-     "kind": "not_required",
-     "page": 2,
-     "quote": "일반공급: [1순위자] 해당 없음 [2순위자] 해당없음"
-    },
-    "age": {
-     "kind": "range",
-     "page": 1,
-     "quote": "성년자인 무주택세대구성원에게 1세대 1주택 기준으로 공급",
-     "minAge": 19,
-     "maxAge": 0
-    },
-    "marriage": {
-     "kind": "not_required",
-     "basis": "absent",
-     "page": 0,
-     "quote": ""
-    }
-   },
-   "manualChecks": [
-    {
-     "label": "1순위 청약통장",
-     "note": "일반공급 1순위는 입주자저축 가입 1년(12개월) 경과 및 월 납입금 12회 이상 납입이 필요합니다.",
-     "page": 30
-    },
-    {
-     "label": "지역 우선공급",
-     "note": "동일 순위 경쟁 시 화성시 거주자에게 100% 우선공급하고, 미달 물량만 기타 수도권 거주자에게 공급합니다.",
-     "page": 17
-    },
-    {
-     "label": "해외 체류",
-     "note": "공고일 현재 국외에 계속 90일을 초과해 거주한 경우 청약신청이 불가합니다.",
-     "page": 2
-    },
-    {
-     "label": "재당첨 제한·전매·거주의무",
-     "note": "재당첨제한 10년, 전매제한 3년, 거주의무 3년이 적용되며, 재당첨제한 기간 내인 분은 입주자로 선정될 수 없습니다.",
-     "page": 2
-    },
-    {
-     "label": "미성년자 신청",
-     "note": "민법상 미성년자는 형제자매나 자녀를 부양하는 세대주인 경우에만 신청할 수 있습니다.",
-     "page": 18
-    }
-   ],
-   "summary": "이 공고는 LH 공공분양(국민주택)입니다. 공고일(2026.11.26.) 현재 수도권(서울·경기·인천)에 사는 성년 무주택세대구성원이면 세대주가 아니어도 일반공급에 신청할 수 있습니다. 1순위가 되려면 청약통장 가입 12개월과 12회 이상 납입이 필요하고, 화성시 거주자가 먼저 공급받습니다. 청약통장 기준은 예치금이 아니라 납입횟수라서 금액 기준으로는 판단할 수 없습니다.",
-   "specialSupply": {
-    "multiChild": {
-     "offered": "yes",
-     "page": 32,
-     "quote": "• 다자녀가구 특별공급 • 노부모부양 특별공급",
-     "housing": "none",
-     "householder": "not_required",
-     "requirements": [
-      {
-       "label": "자녀",
-       "note": "19세 미만 자녀(태아·입양아 포함) 2명 이상이 있어야 합니다.",
-       "page": 24,
-       "quote": "자녀(태아나 입양아 포함) 2명 이상을 둔 무주택세대구성원"
-      },
-      {
-       "label": "청약통장",
-       "note": "청약통장 가입 6개월 경과, 6회 이상 납입이 필요합니다.",
-       "page": 24,
-       "quote": "입주자저축에 가입하여 6개월이 경과되고 매월 약정납입일에 월납입금을 6회 이상 납입한 분"
-      },
-      {
-       "label": "소득",
-       "note": "세대 월평균소득이 120% 이하(맞벌이 200%)여야 합니다.",
-       "page": 2,
-       "quote": "(세대) 월평균소득 120% 이하 (맞벌이*** 200%)"
-      },
-      {
-       "label": "자산",
-       "note": "부동산 215,500천원 이하, 자동차 45,420천원 이하여야 합니다.",
-       "page": 2,
-       "quote": "(세대) 부동산 215,500천원 이하 자동차 45,420천원 이하"
-      }
-     ]
-    },
-    "newlywed": {
-     "offered": "yes",
-     "page": 32,
-     "quote": "• 생애최초 특별공급 • 신혼부부 특별공급 • 신생아 특별공급",
-     "housing": "none",
-     "householder": "not_required",
-     "requirements": [
-      {
-       "label": "혼인",
-       "note": "혼인기간 7년 이내이거나 6세 이하 자녀가 있는 신혼부부, 예비신혼부부, 한부모가족이 대상입니다.",
-       "page": 25,
-       "quote": "혼인기간이 7년 이내(2019.11.26.~2026.11.26.에 속한 자)"
-      },
-      {
-       "label": "소득",
-       "note": "세대 월평균소득이 130% 이하(맞벌이 200%)여야 합니다.",
-       "page": 2,
-       "quote": "(세대) 월평균소득 130% 이하 (맞벌이 200%)"
-      },
-      {
-       "label": "청약통장",
-       "note": "청약통장 가입 6개월 경과, 6회 이상 납입이 필요합니다.",
-       "page": 25,
-       "quote": "입주자저축에 가입하여 6개월이 경과되고 매월 약정납입일에 월납입금을 6회 이상 납입한 분"
-      }
-     ]
-    },
-    "firstLife": {
-     "offered": "yes",
-     "page": 32,
-     "quote": "• 생애최초 특별공급 • 신혼부부 특별공급 • 신생아 특별공급",
-     "housing": "none",
-     "householder": "not_required",
-     "requirements": [
-      {
-       "label": "청약통장",
-       "note": "1순위이면서 저축액이 선납금 포함 600만원 이상이어야 합니다.",
-       "page": 27,
-       "quote": "저축액이 선납금을 포함하여 600만원 이상인 분"
-      },
-      {
-       "label": "소득세",
-       "note": "신청자 본인이 5년 이상 소득세를 냈어야 합니다.",
-       "page": 27,
-       "quote": "신청자 본인이 5년 이상 소득세를 납부한 분"
-      },
-      {
-       "label": "혼인",
-       "note": "혼인 중이거나 미혼 자녀가 있어야 하며, 1인 가구는 신청할 수 없습니다.",
-       "page": 28,
-       "quote": "1인 가구의 경우 생애최초 특별공급 청약신청이 불가합니다"
-      },
-      {
-       "label": "소득",
-       "note": "세대 월평균소득이 130% 이하(맞벌이 200%)여야 합니다.",
-       "page": 2,
-       "quote": "(세대) 월평균소득 130% 이하 (맞벌이 200%)"
-      }
-     ]
-    },
-    "oldParent": {
-     "offered": "yes",
-     "page": 32,
-     "quote": "• 다자녀가구 특별공급 • 노부모부양 특별공급",
-     "housing": "none",
-     "householder": "required",
-     "requirements": [
-      {
-       "label": "부양",
-       "note": "65세 이상 직계존속을 3년 이상 계속 부양하고 있어야 합니다.",
-       "page": 28,
-       "quote": "65세 이상의 직계존속(배우자의 직계존속 포함)을 3년 이상 계속하여 부양"
-      },
-      {
-       "label": "세대주",
-       "note": "세대주만 신청할 수 있습니다.",
-       "page": 17,
-       "quote": "단, 노부모부양 특별공급을 신청하는 경우 세대주만 가능합니다."
-      },
-      {
-       "label": "청약통장",
-       "note": "청약통장 1순위(가입 1년 경과, 12회 이상 납입)여야 합니다.",
-       "page": 28,
-       "quote": "입주자저축에 가입하여 1년이 경과한 자로서 매월 약정납입일에 월 납입금을 12회 이상 납입한 분"
-      },
-      {
-       "label": "소득",
-       "note": "세대 월평균소득이 120% 이하(맞벌이 200%)여야 합니다.",
-       "page": 2,
-       "quote": "(세대) 월평균소득 120% 이하 (맞벌이 200%)"
-      }
-     ]
-    },
-    "newborn": {
-     "offered": "yes",
-     "page": 32,
-     "quote": "• 생애최초 특별공급 • 신혼부부 특별공급 • 신생아 특별공급",
-     "housing": "none",
-     "householder": "not_required",
-     "requirements": [
-      {
-       "label": "자녀",
-       "note": "2세 미만 자녀(태아 포함)가 있어야 합니다.",
-       "page": 29,
-       "quote": "2세 미만의 자녀(2세가 되는 날을 포함, 태아포함)가 있는 무주택세대구성원"
-      },
-      {
-       "label": "소득",
-       "note": "세대 월평균소득이 140% 이하(맞벌이 200%)여야 합니다.",
-       "page": 2,
-       "quote": "(세대) 월평균소득 140% 이하 (맞벌이 200%)"
-      },
-      {
-       "label": "청약통장",
-       "note": "청약통장 가입 6개월 경과, 6회 이상 납입이 필요합니다.",
-       "page": 29,
-       "quote": "입주자저축에 가입하여 6개월이 경과되고 매월 약정납입일에 월납입금을 6회 이상 납입한 분"
-      }
-     ]
-    },
-    "youth": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "institution": {
-     "offered": "yes",
-     "page": 33,
-     "quote": "공급유형(기관추천 ․ 국가유공자 ․ 다자녀가구 ․ 노부모부양 ․ 생애최초 ․ 신혼부부 ․ 신생아 특별공급 및 일반공급)",
-     "housing": "none",
-     "householder": "not_required",
-     "requirements": [
-      {
-       "label": "청약통장",
-       "note": "청약통장 6개월·6회 이상 납입이 필요하지만 국가유공자·장애인·철거민 등은 필요 없습니다.",
-       "page": 2,
-       "quote": "신청자 본인 (6개월, 6회 이상) ※ 국가유공자, 장애인, 철거민, 등 불필요"
-      }
-     ]
-    },
-    "relocated": {
-     "offered": "no",
-     "basis": "absent"
-    }
-   }
-  },
-  "2026000612-2026000612": {
-   "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000612&pblancNo=2026000612&atchmnflSeqNo=2037190&atchmnflSn=3",
-   "sha256": "3077b73afcd7a2923edd71588f044e3a6e1ff50b70b86cb29e8858a92c370570",
-   "announceDate": "2026-11-27",
-   "analyzedAt": "2026-12-09T19:26:59+09:00",
-   "model": "claude-opus-5-5",
-   "promptVersion": 5,
-   "checks": {
-    "housing": {
-     "kind": "not_required",
-     "page": 1,
-     "quote": "규제지역여부: 비규제지역"
-    },
-    "residence": {
-     "kind": "regions",
-     "page": 1,
-     "quote": "민영 | 해당지역: 경기도 용인시 거주자, 기타지역: 전국 거주자",
-     "values": [
-      "서울",
-      "경기",
-      "인천",
-      "부산",
-      "울산",
-      "경남",
-      "대구",
-      "경북",
-      "대전",
-      "세종",
-      "충북",
-      "충남",
-      "광주",
-      "전북",
-      "전남",
-      "강원",
-      "제주"
-     ]
-    },
-    "deposit": {
-     "kind": "standard_table",
-     "page": 1,
-     "quote": "1순위(12개월 이상, 지역별·면적별 예치금 충족)"
-    },
-    "householder": {
-     "kind": "not_required",
-     "page": 1,
-     "quote": "규제지역여부: 비규제지역"
-    },
-    "age": {
-     "kind": "not_required",
-     "basis": "absent",
-     "page": 0,
-     "quote": ""
-    },
-    "marriage": {
-     "kind": "not_required",
-     "basis": "absent",
-     "page": 0,
-     "quote": ""
-    }
-   },
-   "manualChecks": [
-    {
-     "label": "재당첨·전매제한",
-     "note": "당첨되면 재당첨제한 10년, 전매제한 3년이 적용되고 분양가상한제 적용 단지입니다.",
-     "page": 1
-    },
-    {
-     "label": "지역우선공급",
-     "note": "용인시 거주자(해당지역)가 기타지역(전국) 거주자보다 우선 선정되므로 거주지에 따라 당첨 가능성이 달라집니다.",
-     "page": 1
-    },
-    {
-     "label": "중복청약 제한",
-     "note": "당첨자 발표일이 같은 주택은 1인 1건만 신청할 수 있고, 2건 이상 신청하면 모두 무효 처리될 수 있습니다.",
-     "page": 2
-    },
-    {
-     "label": "해외체류",
-     "note": "해외에 계속 90일을 초과해 체류한 경우 해당지역 우선공급 대상으로 청약할 수 없습니다.",
-     "page": 3
-    },
-    {
-     "label": "당첨 후 1순위 제한",
-     "note": "당첨자와 그 세대원은 5년간 투기과열지구·청약과열지역 주택의 1순위 청약이 제한됩니다.",
-     "page": 2
-    }
-   ],
-   "summary": "비규제지역의 민영주택입니다. 일반공급 1순위는 청약통장 가입 12개월 이상이고 지역별·면적별 예치금을 채운 사람이면 주택 소유 여부나 세대주 여부와 관계없이 전국 어디에 살든 신청할 수 있습니다. 다만 용인시 거주자가 우선 선정됩니다.",
-   "specialSupply": {
-    "multiChild": {
-     "offered": "yes",
-     "page": 1,
-     "quote": "-: 다자녀가구, -: 신혼부부, -: 노부모부양",
-     "requirements": []
-    },
-    "newlywed": {
-     "offered": "yes",
-     "page": 1,
-     "quote": "-: 다자녀가구, -: 신혼부부, -: 노부모부양",
-     "requirements": []
-    },
-    "firstLife": {
-     "offered": "yes",
-     "page": 1,
-     "quote": "-: 노부모부양, -: 생애최초, -: 신생아",
-     "requirements": []
-    },
-    "oldParent": {
-     "offered": "yes",
-     "page": 1,
-     "quote": "-: 신혼부부, -: 노부모부양, -: 생애최초",
-     "requirements": []
-    },
-    "newborn": {
-     "offered": "yes",
-     "page": 1,
-     "quote": "-: 생애최초, -: 신생아, 일반공급: 1순위",
-     "housing": "none",
-     "requirements": [
-      {
-       "label": "자녀",
-       "note": "모집공고일 현재 2세 미만의 자녀가 있어야 하며, 임신 중이거나 입양한 경우도 포함됩니다.",
-       "page": 22,
-       "quote": "입주자모집공고일 현재 2세 미만(2세가 되는 날을 포함한다)의 자녀(임신중이거나 입양한 경우 포함)가 있는 분"
-      },
-      {
-       "label": "청약통장",
-       "note": "청약통장 가입기간이 12개월 이상이고 지역별·면적별 예치금액 이상을 넣어 두어야 합니다.",
-       "page": 22,
-       "quote": "청약통장 가입기간 12개월 경과(지역별·면적별 예치금액 이상)"
-      },
-      {
-       "label": "소득",
-       "note": "우선공급(50%) 대상은 월평균소득이 전년도 도시근로자 월평균소득의 130% 이하인 가구입니다.",
-       "page": 22,
-       "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 130% 이하인 분"
-      },
-      {
-       "label": "기타",
-       "note": "무주택세대구성원이면서 용인시나 전국에 거주하는 사람이 대상입니다.",
-       "page": 22,
-       "quote": "최초 입주자모집공고일 현재 경기도 용인시에 거주하거나 전국에 거주하는 무주택세대구성원"
-      }
-     ]
-    },
-    "youth": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "institution": {
-     "offered": "yes",
-     "page": 1,
-     "quote": "특별공급: 이전기관 (산업단지), -: 기관추천, -: 다자녀가구",
-     "requirements": []
-    },
-    "relocated": {
-     "offered": "yes",
-     "page": 1,
-     "quote": "특별공급: 이전기관 (산업단지), -: 기관추천",
-     "requirements": [
-      {
-       "label": "청약통장",
-       "note": "이전기관(산업단지) 종사자 특별공급은 청약통장이 필요 없습니다.",
-       "page": 2,
-       "quote": "종사자 특별공급 신청자는 청약통장 불필요"
-      }
-     ]
-    }
-   }
-  },
-  "2026950101-2026950101": {
-   "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026950101&pblancNo=2026950101&atchmnflSeqNo=2042235&atchmnflSn=3",
-   "sha256": "14ad3643b7ed93a6185aa1b59032812cc899cd97c6235763dab4b250b9e0050b",
-   "announceDate": "2026-12-03",
-   "analyzedAt": "2026-12-09T19:26:59+09:00",
-   "model": "claude-opus-5-5",
-   "promptVersion": 5,
-   "checks": {
-    "housing": {
-     "kind": "not_required",
-     "basis": "absent",
-     "page": 0,
-     "quote": ""
-    },
-    "residence": {
-     "kind": "not_required",
-     "page": 6,
-     "quote": "거주지역 및 청약통장 가입 여부와 무관하게 신청 가능하며"
-    },
-    "deposit": {
-     "kind": "not_required",
-     "page": 2,
-     "quote": "본 오피스텔은 아파트 청약통장 순위와 무관하므로, 청약통장이 필요하지 않으며"
-    },
-    "householder": {
-     "kind": "not_required",
-     "basis": "absent",
-     "page": 0,
-     "quote": ""
-    },
-    "age": {
-     "kind": "range",
-     "page": 6,
-     "quote": "최초 분양광고일(2026.12.03.) 현재 대한민국에 거주하는 만19세 이상인 자",
-     "minAge": 19,
-     "maxAge": 0
-    },
-    "marriage": {
-     "kind": "not_required",
-     "basis": "absent",
-     "page": 0,
-     "quote": ""
-    }
-   },
-   "manualChecks": [
-    {
-     "label": "성남시 거주자 우선분양",
-     "note": "분양 호실의 20%는 분양신고일(2026.11.30.) 현재 경기도 성남시 거주자에게 우선 배정되며, 청약할 때 거주자 우선분양을 선택해야 하고 성남시 거주자가 아닌데 잘못 입력해 당첨되면 당첨이 취소됩니다.",
-     "page": 6
-    },
-    {
-     "label": "중복청약 금지",
-     "note": "1인당 1실(건)만 청약할 수 있고, 2실(건) 이상 신청하면 신청한 청약이 모두 무효가 됩니다.",
-     "page": 6
-    },
-    {
-     "label": "전매제한",
-     "note": "투기과열지구 오피스텔이라 계약일부터 소유권이전등기 때까지(사용승인일부터 최대 1년) 분양권이나 오피스텔을 전매할 수 없습니다.",
-     "page": 1
-    },
-    {
-     "label": "청약신청금",
-     "note": "모든 타입 공통으로 청약신청금 3,000,000원을 출금계좌에 넣어 두어야 하며, 이 금액은 나중에 환불됩니다.",
-     "page": 7
-    },
-    {
-     "label": "법인 청약 방법",
-     "note": "법인은 인터넷으로 청약할 수 없고 청약통장 취급은행 지점을 방문해야만 청약할 수 있습니다.",
-     "page": 6
-    }
-   ],
-   "summary": "국내에 거주하는 만 19세 이상인 개인(재외동포·외국인 포함)이나 법인이면 신청할 수 있습니다. 거주지역, 청약통장, 주택 소유, 세대주 여부와는 관계가 없으며, 재당첨 제한도 적용되지 않습니다. 다만 물량의 20%는 성남시 거주자에게 우선 배정됩니다.",
-   "specialSupply": {
-    "multiChild": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "newlywed": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "firstLife": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "oldParent": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "newborn": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "youth": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "institution": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "relocated": {
-     "offered": "no",
-     "basis": "absent"
-    }
-   }
-  },
-  "2026940271-2026940271": {
-   "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026940271&pblancNo=2026940271&atchmnflSeqNo=2042253&atchmnflSn=3",
-   "sha256": "4f7de1e64f2155dce6d1b73dd8945c911d7d7c7ab7b768950f290ebaea583714",
-   "announceDate": "2026-12-04",
-   "analyzedAt": "2026-12-09T19:26:59+09:00",
-   "model": "claude-opus-5-5",
-   "promptVersion": 5,
-   "checks": {
-    "housing": {
-     "kind": "not_required",
-     "basis": "absent",
-     "page": 0,
-     "quote": ""
-    },
-    "residence": {
-     "kind": "regions",
-     "page": 6,
-     "quote": "입주자모집공고일 현재 국내에 거주하는 만19세 이상인 분",
-     "values": [
-      "서울",
-      "경기",
-      "인천",
-      "부산",
-      "울산",
-      "경남",
-      "대구",
-      "경북",
-      "대전",
-      "세종",
-      "충북",
-      "충남",
-      "광주",
-      "전북",
-      "전남",
-      "강원",
-      "제주"
-     ]
-    },
-    "deposit": {
-     "kind": "not_required",
-     "page": 6,
-     "quote": "청약통장 가입여부와 무관하게 신청가능"
-    },
-    "householder": {
-     "kind": "not_required",
-     "basis": "absent",
-     "page": 0,
-     "quote": ""
-    },
-    "age": {
-     "kind": "range",
-     "page": 6,
-     "quote": "입주자모집공고일 현재 국내에 거주하는 만19세 이상인 분",
-     "minAge": 19,
-     "maxAge": 0
-    },
-    "marriage": {
-     "kind": "not_required",
-     "basis": "absent",
-     "page": 0,
-     "quote": ""
-    }
-   },
-   "manualChecks": [
-    {
-     "label": "미성년자 예외",
-     "note": "만19세 미만이라도 자녀를 양육하거나 형제자매를 부양하는 세대주인 미성년자는 신청할 수 있습니다.",
-     "page": 6
-    },
-    {
-     "label": "중복 청약 금지",
-     "note": "이 공고에는 1인 1건만 청약할 수 있고, 2건 이상 신청하면 모두 무효가 됩니다.",
-     "page": 2
-    },
-    {
-     "label": "규제·재당첨 제한",
-     "note": "비규제지역이며 재당첨제한·전매제한·거주의무기간이 없습니다.",
-     "page": 1
-    },
-    {
-     "label": "분양권 무주택 간주",
-     "note": "미분양 세대를 공급하는 것이므로 이 분양권을 소유하더라도 향후 청약 시 주택을 소유하지 않은 것으로 간주됩니다.",
-     "page": 2
-    },
-    {
-     "label": "공급질서 위반 제한",
-     "note": "공급질서 교란 등으로 적발되면 적발일부터 10년간 입주자로 선정될 수 없습니다.",
-     "page": 1
-    }
-   ],
-   "summary": "비규제지역 민영 아파트의 임의공급(잔여 50세대)입니다. 공고일 현재 국내에 거주하는 만19세 이상이면(자녀 양육·형제자매 부양 중인 미성년 세대주 포함) 주택 소유, 세대주 여부, 거주지역, 청약통장과 관계없이 신청할 수 있습니다. 당첨자는 무작위 추첨으로 뽑습니다.",
-   "specialSupply": {
-    "multiChild": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "newlywed": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "firstLife": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "oldParent": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "newborn": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "youth": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "institution": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "relocated": {
-     "offered": "no",
-     "basis": "absent"
-    }
-   }
-  },
   "2026910315-2026910315": {
    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910315&pblancNo=2026910315&atchmnflSeqNo=2050159&atchmnflSn=2",
    "sha256": "f8fdbcc97d71d407873a833df5aa1a40c6079cba80eaaca0071aec94d51b4874",
@@ -1011,6 +359,384 @@
     }
    }
   },
+  "2026940270-2026940270": {
+   "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026940270&pblancNo=2026940270&atchmnflSeqNo=2050041&atchmnflSn=2",
+   "sha256": "0bac976878b3afd532595d5bf097d962ad9c6068455ff5e37bcdfbfc602f37df",
+   "announceDate": "2026-12-10",
+   "analyzedAt": "2026-12-12T06:33:30+09:00",
+   "model": "claude-opus-5-5",
+   "promptVersion": 5,
+   "checks": {
+    "housing": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    },
+    "residence": {
+     "kind": "regions",
+     "page": 6,
+     "quote": "입주자모집공고일 현재 국내에 거주하는 만19세 이상인 분",
+     "values": [
+      "서울",
+      "경기",
+      "인천",
+      "부산",
+      "울산",
+      "경남",
+      "대구",
+      "경북",
+      "대전",
+      "세종",
+      "충북",
+      "충남",
+      "광주",
+      "전북",
+      "전남",
+      "강원",
+      "제주"
+     ]
+    },
+    "deposit": {
+     "kind": "not_required",
+     "page": 6,
+     "quote": "■ 청약통장 가입여부와 무관하게 신청가능"
+    },
+    "householder": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    },
+    "age": {
+     "kind": "range",
+     "page": 6,
+     "quote": "입주자모집공고일 현재 국내에 거주하는 만19세 이상인 분 또는 세대주인 미성년자(자녀양육, 형제자매부양)",
+     "minAge": 19,
+     "maxAge": 0
+    },
+    "marriage": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    }
+   },
+   "manualChecks": [
+    {
+     "label": "미성년자 예외",
+     "note": "만19세 미만이라도 자녀를 양육하거나 형제자매를 부양하는 세대주인 미성년자는 신청할 수 있습니다.",
+     "page": 6
+    },
+    {
+     "label": "분양권 주택 소유 간주",
+     "note": "이번 임의공급에 당첨되어 분양권을 갖게 되면 이후 청약에서 주택을 소유한 것으로 간주됩니다.",
+     "page": 8
+    },
+    {
+     "label": "중복 청약 금지",
+     "note": "청약 신청은 1인 1건만 가능하며, 2건 이상 신청하면 모두 무효 처리됩니다.",
+     "page": 2
+    },
+    {
+     "label": "추첨 방식",
+     "note": "주택형별 무작위 추첨으로 당첨자와 동·호수를 정하고, 공급세대수의 900%까지 예비입주자를 뽑습니다.",
+     "page": 6
+    },
+    {
+     "label": "계약 일정",
+     "note": "당첨자는 2026.12.18.(금) 견본주택에서 계약해야 하며, 기간 안에 계약하지 않으면 당첨을 포기한 것으로 봅니다.",
+     "page": 7
+    }
+   ],
+   "summary": "세종 5-1 양우내안애 아스펜 잔여 8세대 임의공급(6차)입니다. 공고일 기준 국내에 사는 만19세 이상(또는 세대주인 미성년자)이면 사는 지역, 주택 소유, 세대주 여부, 청약통장과 상관없이 신청할 수 있고, 무작위 추첨으로 당첨자를 정합니다.",
+   "specialSupply": {
+    "multiChild": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "newlywed": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "firstLife": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "oldParent": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "newborn": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "youth": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "institution": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "relocated": {
+     "offered": "no",
+     "basis": "absent"
+    }
+   }
+  },
+  "2026940272-2026940272": {
+   "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026940272&pblancNo=2026940272&atchmnflSeqNo=2045144&atchmnflSn=4",
+   "sha256": "ea640d76f4af12af9e2848a7d0d5ca5072fed7d9db2dacfba037cdf3c465f2f1",
+   "announceDate": "2026-12-10",
+   "analyzedAt": "2026-12-12T06:33:30+09:00",
+   "model": "claude-opus-5-5",
+   "promptVersion": 5,
+   "checks": {
+    "housing": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    },
+    "residence": {
+     "kind": "regions",
+     "page": 5,
+     "quote": "입주자모집공고일 현재 국내에 거주하는 만19세 이상인 분 또는 세대주인 미성년자(자녀양육, 형제자매부양)",
+     "values": [
+      "서울",
+      "경기",
+      "인천",
+      "부산",
+      "울산",
+      "경남",
+      "대구",
+      "경북",
+      "대전",
+      "세종",
+      "충북",
+      "충남",
+      "광주",
+      "전북",
+      "전남",
+      "강원",
+      "제주"
+     ]
+    },
+    "deposit": {
+     "kind": "not_required",
+     "page": 5,
+     "quote": "청약통장 가입여부와 무관하게 신청가능"
+    },
+    "householder": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    },
+    "age": {
+     "kind": "range",
+     "page": 5,
+     "quote": "입주자모집공고일 현재 국내에 거주하는 만19세 이상인 분 또는 세대주인 미성년자(자녀양육, 형제자매부양)",
+     "minAge": 19,
+     "maxAge": 0
+    },
+    "marriage": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    }
+   },
+   "manualChecks": [
+    {
+     "label": "미성년자 예외",
+     "note": "만19세 미만이라도 자녀를 양육하거나 형제자매를 부양하는 세대주인 미성년자는 신청할 수 있습니다.",
+     "page": 5
+    },
+    {
+     "label": "중복 청약 제한",
+     "note": "이 공고에는 1인 1건만 청약할 수 있으며, 2건 이상 청약하면 모두 무효 처리됩니다.",
+     "page": 3
+    },
+    {
+     "label": "무주택 간주",
+     "note": "이 공고에서 공급하는 59A·59B는 미분양 세대여서, 계약해 분양권을 갖더라도 앞으로 청약할 때 주택을 소유하지 않은 것으로 간주됩니다.",
+     "page": 3
+    },
+    {
+     "label": "부정당첨 제한",
+     "note": "위장전입 등 부정한 방법으로 당첨된 사실이 적발되면 적발일부터 10년간 입주자로 선정될 수 없습니다.",
+     "page": 1
+    },
+    {
+     "label": "최초 공고문 확인",
+     "note": "이 공고문에 적혀 있지 않은 세부 사항은 최초 입주자모집공고문(2025.09.19.)에서 반드시 확인해야 합니다.",
+     "page": 3
+    }
+   ],
+   "summary": "비규제지역 민영주택의 임의공급(잔여 5세대)입니다. 공고일 현재 국내에 거주하는 만19세 이상이면 주택 소유, 세대주 여부, 청약통장 가입 여부와 관계없이 신청할 수 있습니다. 자녀를 키우거나 형제자매를 부양하는 세대주인 미성년자도 신청할 수 있으며, 당첨자는 무작위 추첨으로 정합니다.",
+   "specialSupply": {
+    "multiChild": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "newlywed": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "firstLife": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "oldParent": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "newborn": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "youth": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "institution": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "relocated": {
+     "offered": "no",
+     "basis": "absent"
+    }
+   }
+  },
+  "2026940273-2026940273": {
+   "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026940273&pblancNo=2026940273&atchmnflSeqNo=2050426&atchmnflSn=3",
+   "sha256": "6ec5deb4f1b136d79b2c7e883bd1773740d56b24a57fecdf5ed376c8bcc135e0",
+   "announceDate": "2026-12-10",
+   "analyzedAt": "2026-12-12T06:33:30+09:00",
+   "model": "claude-opus-5-5",
+   "promptVersion": 5,
+   "checks": {
+    "housing": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    },
+    "residence": {
+     "kind": "regions",
+     "page": 6,
+     "quote": "입주자모집공고일 현재 국내에 거주하는 만19세 이상인 분",
+     "values": [
+      "서울",
+      "경기",
+      "인천",
+      "부산",
+      "울산",
+      "경남",
+      "대구",
+      "경북",
+      "대전",
+      "세종",
+      "충북",
+      "충남",
+      "광주",
+      "전북",
+      "전남",
+      "강원",
+      "제주"
+     ]
+    },
+    "deposit": {
+     "kind": "not_required",
+     "page": 6,
+     "quote": "청약통장 가입여부와 무관하게 신청가능"
+    },
+    "householder": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    },
+    "age": {
+     "kind": "range",
+     "page": 6,
+     "quote": "입주자모집공고일 현재 국내에 거주하는 만19세 이상인 분 또는 세대주인 미성년자(자녀양육, 형제자매부양)",
+     "minAge": 19,
+     "maxAge": 0
+    },
+    "marriage": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    }
+   },
+   "manualChecks": [
+    {
+     "label": "중복 청약 제한",
+     "note": "이 공고에는 1인당 1건만 청약할 수 있으며, 2건 이상 신청하면 모두 무효 처리됩니다.",
+     "page": 2
+    },
+    {
+     "label": "주택 소유 간주",
+     "note": "당첨되어 계약하고 분양권을 가지게 되면 이후 청약할 때 주택을 소유한 것으로 간주됩니다.",
+     "page": 2
+    },
+    {
+     "label": "부정당첨 제한",
+     "note": "주택법을 위반한 사실이 적발되면 적발일부터 10년 동안 입주자로 선정될 수 없습니다.",
+     "page": 2
+    },
+    {
+     "label": "옵션 승계 조건",
+     "note": "발코니 확장과 추가선택품목(합계 34,773,000원)을 모두 넘겨받는 조건으로만 계약할 수 있고, 중도금 대출 알선 없이 모든 대금을 직접 마련해야 합니다.",
+     "page": 4
+    },
+    {
+     "label": "자금조달계획서 신고",
+     "note": "투기과열지구인 관악구에 해당해 계약하면 자금조달계획서와 입주계획서를 신고해야 합니다.",
+     "page": 2
+    }
+   ],
+   "summary": "공고일 현재 국내에 사는 만19세 이상이면 누구나 신청할 수 있습니다. 세대주인 미성년자(자녀를 키우거나 형제자매를 부양하는 경우)도 신청할 수 있습니다. 청약통장, 주택 소유, 세대주 여부, 거주지역과 관계없이 무작위 추첨으로 1세대(84A)를 공급하는 임의공급입니다.",
+   "specialSupply": {
+    "multiChild": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "newlywed": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "firstLife": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "oldParent": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "newborn": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "youth": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "institution": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "relocated": {
+     "offered": "no",
+     "basis": "absent"
+    }
+   }
+  },
   "2026000619-2026000619": {
    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000619&pblancNo=2026000619&atchmnflSeqNo=2037220&atchmnflSn=7",
    "sha256": "7a38f3eec91e7bdcb2bbeeaa0e89c311712ca82c7d2750e0ed1adbec7635390e",
@@ -1087,6 +813,364 @@
     }
    ],
    "summary": "비규제지역 민영 아파트로, 조합원취소분 5세대를 일반공급으로만 모집합니다. 서울·인천·경기에 사는 만19세 이상(또는 미성년 세대주)이면 주택 소유·세대주 여부와 상관없이 1순위로 신청할 수 있습니다. 1순위가 되려면 청약통장 가입 후 12개월이 지나고 지역별·면적별 예치금을 채워야 합니다. 경쟁이 있으면 용인시 거주자가 우선합니다.",
+   "specialSupply": {
+    "multiChild": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "newlywed": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "firstLife": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "oldParent": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "newborn": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "youth": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "institution": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "relocated": {
+     "offered": "no",
+     "basis": "absent"
+    }
+   }
+  },
+  "2026910314-2026910314": {
+   "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910314&pblancNo=2026910314&atchmnflSeqNo=2050198&atchmnflSn=2",
+   "sha256": "d3d48e1866eaa8f038551c27902a1ccc68ab6e5e09ac6c298ad9bdc376ad575b",
+   "announceDate": "2026-12-10",
+   "analyzedAt": "2026-12-12T06:33:30+09:00",
+   "model": "claude-opus-5-5",
+   "promptVersion": 5,
+   "checks": {
+    "housing": {
+     "kind": "none",
+     "page": 5,
+     "quote": "현재 수도권(서울특별시, 경기도, 인천광역시)에 거주하는 무주택세대구성원"
+    },
+    "residence": {
+     "kind": "regions",
+     "page": 2,
+     "quote": "수도권(서울특별시,경기도,인천광역시)에 거주하는 무주택세대구성원인 성년자를 대상으로 공급합니다",
+     "values": [
+      "서울",
+      "경기",
+      "인천"
+     ]
+    },
+    "deposit": {
+     "kind": "not_required",
+     "page": 5,
+     "quote": "청약통장 가입여부와 무관하게 신청가능"
+    },
+    "householder": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    },
+    "age": {
+     "kind": "range",
+     "page": 2,
+     "quote": "수도권(서울특별시,경기도,인천광역시)에 거주하는 무주택세대구성원인 성년자를 대상으로 공급합니다",
+     "minAge": 19,
+     "maxAge": 0
+    },
+    "marriage": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    }
+   },
+   "manualChecks": [
+    {
+     "label": "재당첨 제한",
+     "note": "당첨 시 계약 여부와 관계없이 투기과열지구 기준 10년 재당첨 제한을 받고, 과거 재당첨 제한 기간 중인 사람과 그 세대원은 신청할 수 없습니다.",
+     "page": 3
+    },
+    {
+     "label": "1순위 청약 제한",
+     "note": "당첨자와 그 세대에 속한 사람은 당첨자 발표일부터 5년간 투기과열지구·청약과열지역 1순위 청약 접수가 제한됩니다.",
+     "page": 3
+    },
+    {
+     "label": "해외 체류",
+     "note": "계속하여 90일을 넘게 해외에 체류한 사람은 국내 거주로 인정되지 않아 신청할 수 없고, 출입국사실증명서를 내야 합니다.",
+     "page": 1
+    },
+    {
+     "label": "중복 청약 제한",
+     "note": "당첨자 발표일이 같은 모든 주택(APT·불법행위재공급·규제지역 무순위)에는 1인 1건만 신청할 수 있으며, 2건 이상 신청하면 모두 무효 또는 부적격 처리될 수 있습니다.",
+     "page": 2
+    },
+    {
+     "label": "외국인 불가·주택 소유 간주",
+     "note": "외국인은 신청할 수 없고, 당첨되어 분양권을 가지면 이후 청약에서 주택을 소유한 것으로 봅니다.",
+     "page": 2
+    }
+   ],
+   "summary": "공고일(2026.12.10.) 현재 서울·경기·인천에 사는 무주택세대구성원인 성년자는 청약통장이 없어도 신청할 수 있는 무순위(사후) 공고입니다. 투기과열지구에 해당해 재당첨 제한이 10년 적용되고, 당첨자는 무작위 추첨으로 뽑습니다.",
+   "specialSupply": {
+    "multiChild": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "newlywed": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "firstLife": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "oldParent": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "newborn": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "youth": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "institution": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "relocated": {
+     "offered": "no",
+     "basis": "absent"
+    }
+   }
+  },
+  "2026910316-2026910316": {
+   "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910316&pblancNo=2026910316&atchmnflSeqNo=2048019&atchmnflSn=4",
+   "sha256": "06a54aa70ac501109241172723a2fde36069fe8621f28092e81e328ff1631984",
+   "announceDate": "2026-12-10",
+   "analyzedAt": "2026-12-12T06:33:30+09:00",
+   "model": "claude-opus-5-5",
+   "promptVersion": 5,
+   "checks": {
+    "housing": {
+     "kind": "none",
+     "page": 4,
+     "quote": "무순위(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원"
+    },
+    "residence": {
+     "kind": "regions",
+     "page": 2,
+     "quote": "본 주택은 무순위(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원을 대상으로 공급합니다(외국인 청약불가).",
+     "values": [
+      "서울",
+      "경기",
+      "인천",
+      "부산",
+      "울산",
+      "경남",
+      "대구",
+      "경북",
+      "대전",
+      "세종",
+      "충북",
+      "충남",
+      "광주",
+      "전북",
+      "전남",
+      "강원",
+      "제주"
+     ]
+    },
+    "deposit": {
+     "kind": "not_required",
+     "page": 4,
+     "quote": "청약통장 가입여부와 무관하게 신청가능"
+    },
+    "householder": {
+     "kind": "not_required",
+     "page": 4,
+     "quote": "무순위(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원"
+    },
+    "age": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    },
+    "marriage": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    }
+   },
+   "manualChecks": [
+    {
+     "label": "청약신청 제한",
+     "note": "이 주택에 당첨되어 계약했거나 계약하지 않은 사람, 부적격 당첨자나 공급질서교란자로서 제한기간 중인 사람은 신청할 수 없습니다.",
+     "page": 4
+    },
+    {
+     "label": "해외 체류",
+     "note": "계속하여 90일을 넘게 해외에 머문 장기해외체류자는 신청할 수 없습니다.",
+     "page": 1
+    },
+    {
+     "label": "외국인 불가",
+     "note": "외국인은 청약할 수 없습니다.",
+     "page": 2
+    },
+    {
+     "label": "중복 청약",
+     "note": "1인 1건만 신청할 수 있으며, 2건 이상 신청하면 모두 무효 처리됩니다.",
+     "page": 2
+    },
+    {
+     "label": "분양권 주택 간주",
+     "note": "당첨되어 분양권을 갖게 되면 이후 청약 때 주택을 소유한 것으로 봅니다. 전매제한은 최초 당첨자발표일(2026.11.4.)부터 6개월입니다.",
+     "page": 13
+    }
+   ],
+   "summary": "부산 연제구 민영 아파트(비규제지역)의 무순위(사후) 공급으로, 공고일(2026.12.10.) 현재 전국에 사는 무주택세대구성원이면 청약통장·세대주 여부·나이·혼인과 관계없이 신청할 수 있습니다. 당첨자는 무작위 추첨으로 정합니다.",
+   "specialSupply": {
+    "multiChild": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "newlywed": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "firstLife": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "oldParent": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "newborn": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "youth": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "institution": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "relocated": {
+     "offered": "no",
+     "basis": "absent"
+    }
+   }
+  },
+  "2026910319-2026910319": {
+   "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910319&pblancNo=2026910319&atchmnflSeqNo=2048136&atchmnflSn=2",
+   "sha256": "2fa279293677a3aed7be07387e3642b52edae48055e02a0f79ec1947b3613151",
+   "announceDate": "2026-12-10",
+   "analyzedAt": "2026-12-12T06:33:30+09:00",
+   "model": "claude-opus-5-5",
+   "promptVersion": 5,
+   "checks": {
+    "housing": {
+     "kind": "none",
+     "page": 5,
+     "quote": "무순위(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원"
+    },
+    "residence": {
+     "kind": "regions",
+     "page": 2,
+     "quote": "본 주택은 무순위(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원을 대상으로 공급합니다(외국인 청약불가).",
+     "values": [
+      "서울",
+      "경기",
+      "인천",
+      "부산",
+      "울산",
+      "경남",
+      "대구",
+      "경북",
+      "대전",
+      "세종",
+      "충북",
+      "충남",
+      "광주",
+      "전북",
+      "전남",
+      "강원",
+      "제주"
+     ]
+    },
+    "deposit": {
+     "kind": "not_required",
+     "page": 5,
+     "quote": "청약통장 가입여부와 무관하게 신청가능"
+    },
+    "householder": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    },
+    "age": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    },
+    "marriage": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    }
+   },
+   "manualChecks": [
+    {
+     "label": "해외 체류",
+     "note": "공고일 현재 해외에 계속해서 90일을 넘게 체류 중이면 청약할 수 없습니다(생업 때문에 신청자 본인만 국외에 있는 경우는 예외).",
+     "page": 1
+    },
+    {
+     "label": "동 주택 당첨 이력",
+     "note": "이 주택에 당첨되어 계약했거나 당첨 후 계약하지 않은 분, 부적격 당첨자나 공급질서교란자로서 제한기간 중인 분은 신청할 수 없습니다.",
+     "page": 5
+    },
+    {
+     "label": "중복 청약",
+     "note": "1인 1건만 신청할 수 있고, 2건 이상 청약하면 모두 무효 처리됩니다.",
+     "page": 2
+    },
+    {
+     "label": "당첨 후 주택 소유 간주",
+     "note": "당첨되어 계약하면 분양권 소유로 인해 앞으로 청약할 때 주택을 소유한 것으로 봅니다.",
+     "page": 2
+    },
+    {
+     "label": "외국인",
+     "note": "외국인은 무주택세대구성원으로 인정되지 않으므로 신청할 수 없습니다.",
+     "page": 5
+    }
+   ],
+   "summary": "비규제지역 민영주택의 무순위(사후) 공고로, 공고일(2026.12.10.) 현재 전국에 거주하는 무주택세대구성원이면 청약통장·세대주 여부와 관계없이 신청할 수 있습니다. 당첨자는 무작위 추첨으로 뽑으며 재당첨 제한은 없습니다.",
    "specialSupply": {
     "multiChild": {
      "offered": "no",
@@ -1535,6 +1619,131 @@
     }
    ],
    "summary": "공고일 현재 군산시에 사는 만19세 이상 무주택세대구성원이면 신청할 수 있습니다. 소득·총자산 기준은 적용하지 않지만 자동차가액은 4,542만원 이하여야 합니다. 거주지역은 시도가 아니라 군산시 단위로 제한되어 있어 시도 기준으로는 판정하지 않았습니다(unknown). 청약통장·세대주·혼인 요건은 없습니다.",
+   "specialSupply": {
+    "multiChild": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "newlywed": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "firstLife": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "oldParent": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "newborn": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "youth": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "institution": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "relocated": {
+     "offered": "no",
+     "basis": "absent"
+    }
+   }
+  },
+  "2026910317-2026910317": {
+   "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910317&pblancNo=2026910317&atchmnflSeqNo=2052007&atchmnflSn=3",
+   "sha256": "6a9c436a03791a2c402c015bad9e0fbed4970d3718e80d01600add3319adeb89",
+   "announceDate": "2026-12-11",
+   "analyzedAt": "2026-12-12T06:33:30+09:00",
+   "model": "claude-opus-5-5",
+   "promptVersion": 5,
+   "checks": {
+    "housing": {
+     "kind": "none",
+     "page": 6,
+     "quote": "무순위(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원인 성년자"
+    },
+    "residence": {
+     "kind": "regions",
+     "page": 2,
+     "quote": "본 주택은 무순위(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원을 대상으로 공급합니다.",
+     "values": [
+      "서울",
+      "경기",
+      "인천",
+      "부산",
+      "울산",
+      "경남",
+      "대구",
+      "경북",
+      "대전",
+      "세종",
+      "충북",
+      "충남",
+      "광주",
+      "전북",
+      "전남",
+      "강원",
+      "제주"
+     ]
+    },
+    "deposit": {
+     "kind": "not_required",
+     "page": 6,
+     "quote": "청약통장 가입여부와 무관하게 신청 가능"
+    },
+    "householder": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    },
+    "age": {
+     "kind": "range",
+     "page": 6,
+     "quote": "무순위(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원인 성년자",
+     "minAge": 19,
+     "maxAge": 0
+    },
+    "marriage": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    }
+   },
+   "manualChecks": [
+    {
+     "label": "해외 체류",
+     "note": "장기해외체류자(계속 90일 초과 해외 체류)는 무순위 청약을 신청할 수 없습니다.",
+     "page": 1
+    },
+    {
+     "label": "청약신청 제한",
+     "note": "이 주택에 당첨돼 계약했거나 계약하지 않은 사람, 예비입주자 중 추가입주자로 선정된 사람, 제한기간 중인 부적격 당첨자·공급질서교란자는 신청할 수 없습니다.",
+     "page": 6
+    },
+    {
+     "label": "중복 청약",
+     "note": "1인 1건만 신청할 수 있으며, 2건 이상 신청하면 모두 무효 처리됩니다.",
+     "page": 3
+    },
+    {
+     "label": "외국인 불가",
+     "note": "외국인은 무주택세대구성원으로 인정되지 않아 신청할 수 없습니다.",
+     "page": 6
+    },
+    {
+     "label": "분양권 주택 간주",
+     "note": "당첨돼 계약하면 재당첨 제한은 없지만, 분양권을 가진 동안 향후 청약에서 주택을 소유한 것으로 봅니다.",
+     "page": 12
+    }
+   ],
+   "summary": "입주자모집공고일 현재 전국에 거주하는 만 19세 이상 성년자로서 무주택세대구성원이면 신청할 수 있는 무순위(사후) 공고입니다. 청약통장은 필요 없고 세대주가 아니어도 되며, 비규제지역이라 재당첨 제한이 없습니다.",
    "specialSupply": {
     "multiChild": {
      "offered": "no",
@@ -3967,6 +4176,117 @@
     }
    }
   },
+  "2026000635-2026000635": {
+   "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000635&pblancNo=2026000635&atchmnflSeqNo=2048067&atchmnflSn=5",
+   "sha256": "f9b635811a2e4aa6dca6a318400d6b4ec63b3f5f1555b09a3419aca30a0960f9",
+   "announceDate": "2026-12-11",
+   "analyzedAt": "2026-12-12T06:33:30+09:00",
+   "model": "claude-opus-5-5",
+   "promptVersion": 5,
+   "checks": {
+    "housing": {
+     "kind": "not_required",
+     "page": 5,
+     "quote": "본 주택은 수도권 비투기과열지구 및 비청약과열지역의 민간택지에서 공급하는 분양가상한제 미적용 민영주택으로"
+    },
+    "residence": {
+     "kind": "regions",
+     "page": 9,
+     "quote": "경기도 시흥시에 거주하거나 수도권(서울특별시, 인천광역시, 경기도)에 거주하는 만19세 이상인 분",
+     "values": [
+      "서울",
+      "경기",
+      "인천"
+     ]
+    },
+    "deposit": {
+     "kind": "standard_table",
+     "page": 9,
+     "quote": "주택청약종합저축에 가입하여 12개월이 경과하고, 지역별·면적별 예치금액 이상인 분"
+    },
+    "householder": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    },
+    "age": {
+     "kind": "range",
+     "page": 9,
+     "quote": "수도권(서울특별시, 인천광역시, 경기도)에 거주하는 만19세 이상인 분 또는 세대주인 미성년자",
+     "minAge": 19,
+     "maxAge": 0
+    },
+    "marriage": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    }
+   },
+   "manualChecks": [
+    {
+     "label": "지역 우선공급",
+     "note": "경쟁이 있으면 2025.12.11. 이전부터 시흥시에 1년 이상 계속 거주한 사람이 먼저 당첨되고, 기타 수도권 거주자는 그다음 순위입니다.",
+     "page": 4
+    },
+    {
+     "label": "미성년자 신청",
+     "note": "만19세 미만이라도 자녀를 키우거나 형제자매를 부양하는 세대주라면 신청할 수 있습니다.",
+     "page": 9
+    },
+    {
+     "label": "해외 체류",
+     "note": "해외에 계속 90일을 넘게 또는 1년에 183일을 넘게 머문 사람은 해당지역(시흥시) 우선공급으로 신청할 수 없습니다.",
+     "page": 3
+    },
+    {
+     "label": "가점제 제한",
+     "note": "입주자모집공고일 기준 최근 2년 안에 가점제로 당첨된 본인이나 세대원은 가점제로 청약할 수 없습니다.",
+     "page": 12
+    },
+    {
+     "label": "중복 청약·전매",
+     "note": "당첨자 발표일이 같은 주택에는 1인 1건만 신청할 수 있고, 당첨 후 전매제한 기간은 1년입니다.",
+     "page": 2
+    }
+   ],
+   "summary": "비규제지역 민영주택(조합원 취소분 3세대)으로, 서울·인천·경기에 사는 만19세 이상(세대주인 미성년자 포함)이면 신청할 수 있습니다. 1순위는 청약통장 가입 12개월 이상과 지역별·면적별 예치금 충족이 조건이며, 세대주 여부와 주택 소유 여부는 따지지 않습니다. 시흥시에 1년 이상 거주한 사람이 우선 당첨됩니다.",
+   "specialSupply": {
+    "multiChild": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "newlywed": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "firstLife": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "oldParent": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "newborn": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "youth": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "institution": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "relocated": {
+     "offered": "no",
+     "basis": "absent"
+    }
+   }
+  },
   "lh-2015122300021164": {
    "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69731857",
    "sha256": "cd4b89be6684caee3e9608426719a78903755551e4560749c915eb64d5a092d7",
@@ -4172,6 +4492,1137 @@
     "institution": {
      "offered": "no",
      "basis": "absent"
+    },
+    "relocated": {
+     "offered": "no",
+     "basis": "absent"
+    }
+   }
+  },
+  "2026000447-2026000447": {
+   "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000447&pblancNo=2026000447&atchmnflSeqNo=2050138&atchmnflSn=4",
+   "sha256": "043064b6a0dd51444c696410b1dd8bf0cf2ba056dbaf197539a8de994b999898",
+   "announceDate": "2026-12-11",
+   "analyzedAt": "2026-12-12T06:33:30+09:00",
+   "model": "claude-opus-5-5",
+   "promptVersion": 5,
+   "checks": {
+    "housing": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    },
+    "residence": {
+     "kind": "regions",
+     "page": 22,
+     "quote": "기타지역 거주자(기존 광주광역시 1년 미만 거주자 및 기존 전라남도 거주자)",
+     "values": [
+      "광주",
+      "전남"
+     ]
+    },
+    "deposit": {
+     "kind": "standard_table",
+     "page": 2,
+     "quote": "입주자저축에 가입하여 가입기간이 6개월이 경과하고 지역별·면적별 예치금액 이상 납입한 분"
+    },
+    "householder": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    },
+    "age": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    },
+    "marriage": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    }
+   },
+   "manualChecks": [
+    {
+     "label": "해당지역 우선공급",
+     "note": "기존 광주광역시 1년 이상 계속 거주자(2025.12.11. 이전부터)가 해당지역으로 우선 공급받고, 1년 미만 광주 거주자와 기존 전라남도 거주자는 기타지역으로 신청합니다.",
+     "page": 1
+    },
+    {
+     "label": "재당첨·전매 제한",
+     "note": "비규제지역이라 재당첨 제한은 없지만, 전매제한 6개월이 적용됩니다.",
+     "page": 1
+    },
+    {
+     "label": "당첨 후 청약 제한",
+     "note": "당첨되면 당첨자와 같은 세대원은 당첨일부터 5년 동안 투기과열지구·청약과열지역 주택의 1순위 청약을 할 수 없습니다.",
+     "page": 2
+    },
+    {
+     "label": "중복 청약 제한",
+     "note": "당첨자 발표일이 같은 주택에는 1인 1건만 신청할 수 있으며, 2건 이상 신청하면 모두 무효나 부적격으로 처리될 수 있습니다.",
+     "page": 2
+    },
+    {
+     "label": "해외 체류",
+     "note": "해외에 계속 90일을 넘게 머물렀거나 1년에 183일을 넘게 머문 사람은 해당지역 우선공급 대상으로 신청할 수 없습니다.",
+     "page": 3
+    }
+   ],
+   "summary": "광주 민간택지에 짓는 비규제지역 민영 아파트입니다. 일반공급 1순위는 기존 광주광역시나 기존 전라남도에 사는 사람이 신청할 수 있습니다. 청약통장 가입 6개월이 지나고 지역별·면적별 예치금을 채워야 하며, 세대주 여부·주택 소유·나이·혼인 여부는 따지지 않습니다. 광주에 1년 이상 계속 산 사람이 우선 공급받습니다.",
+   "specialSupply": {
+    "multiChild": {
+     "offered": "yes",
+     "page": 9,
+     "quote": "- 기관추천 / 다자녀가구 / 신혼부부 / 생애최초 / 신생아 특별공급 : 무주택세대구성원 요건",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "자녀",
+       "note": "만19세 미만 자녀가 2명 이상(태아·입양자녀 포함) 있어야 합니다.",
+       "page": 11,
+       "quote": "■ 만19세 미만의 자녀 2명 이상(태아, 입양자녀 포함)이 있는 분"
+      },
+      {
+       "label": "청약통장",
+       "note": "청약통장에 가입한 지 6개월이 지나고 지역별·면적별 예치금액 이상이어야 합니다.",
+       "page": 11,
+       "quote": "■ 청약통장 가입기간 6개월 경과(지역별·면적별 예치금액 이상)한 분"
+      }
+     ]
+    },
+    "newlywed": {
+     "offered": "yes",
+     "page": 11,
+     "quote": "4-3  신혼부부 특별공급 (「주택공급에 관한 규칙」 제41조) 전용면적 85㎡ 이하 공급 세대수의 15% 범위 : 26세대",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "혼인",
+       "note": "혼인신고일 기준으로 혼인한 지 7년 이내여야 합니다.",
+       "page": 12,
+       "quote": "■ 혼인기간이 7년 이내(혼인신고일 기준, 동일인과의 재혼인 경우에는 이전 혼인기간을 포함)인 분"
+      },
+      {
+       "label": "소득",
+       "note": "우선공급은 도시근로자 월평균소득 100% 이하(맞벌이는 120% 이하)여야 합니다.",
+       "page": 12,
+       "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 100% 이하인 분"
+      },
+      {
+       "label": "자산",
+       "note": "소득 기준을 넘는 추첨공급은 부동산가액이 3억 3,100만원 이하여야 합니다.",
+       "page": 12,
+       "quote": "부동산가액 3억 3,100만원 이하인 분"
+      },
+      {
+       "label": "거주",
+       "note": "기존 광주광역시나 기존 전라남도에 사는 무주택세대구성원이어야 합니다.",
+       "page": 12,
+       "quote": "■ 최초 입주자모집공고일 현재 기존 광주광역시에 거주하거나 기존 전라남도에 거주하는 무주택세대구성원"
+      }
+     ]
+    },
+    "firstLife": {
+     "offered": "yes",
+     "page": 9,
+     "quote": "- 기관추천 / 다자녀가구 / 신혼부부 / 생애최초 / 신생아 특별공급 : 무주택세대구성원 요건",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "기타",
+       "note": "세대원 모두가 과거에 주택을 소유한 적이 없어야 합니다.",
+       "page": 16,
+       "quote": "- 모든 세대구성원이 과거 주택을 소유한 사실이 없는 경우를 말함"
+      },
+      {
+       "label": "청약통장",
+       "note": "청약통장 1순위 자격을 갖춰야 합니다.",
+       "page": 16,
+       "quote": "■ 「주택공급에 관한 규칙」 제28조제1항의 1순위에 해당하는 분"
+      },
+      {
+       "label": "소득",
+       "note": "우선공급은 도시근로자 월평균소득 130% 이하여야 합니다.",
+       "page": 16,
+       "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 130% 이하인 분"
+      },
+      {
+       "label": "소득세",
+       "note": "근로자나 자영업자로서 소득세를 5년 이상 납부했어야 합니다.",
+       "page": 16,
+       "quote": "■ 입주자모집공고일 현재 근로자 또는 자영업자*로서 5년 이상 소득세를 납부**한 분"
+      }
+     ]
+    },
+    "oldParent": {
+     "offered": "yes",
+     "page": 9,
+     "quote": "- 노부모부양 특별공급 : 무주택세대주 요건",
+     "housing": "none",
+     "householder": "required",
+     "requirements": []
+    },
+    "newborn": {
+     "offered": "yes",
+     "page": 9,
+     "quote": "- 기관추천 / 다자녀가구 / 신혼부부 / 생애최초 / 신생아 특별공급 : 무주택세대구성원 요건",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": []
+    },
+    "youth": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "institution": {
+     "offered": "yes",
+     "page": 9,
+     "quote": "- 기관추천 / 다자녀가구 / 신혼부부 / 생애최초 / 신생아 특별공급 : 무주택세대구성원 요건",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "청약통장",
+       "note": "장애인, 국가유공자, 철거주택 소유자는 청약통장이 없어도 됩니다.",
+       "page": 1,
+       "quote": "※ 단, 기관추천 특별공급 중 장애인, 국가유공자 및 철거주택 소유자(도시재생 부지제공자)는 청약통장 불필요"
+      }
+     ]
+    },
+    "relocated": {
+     "offered": "no",
+     "basis": "absent"
+    }
+   }
+  },
+  "2026000606-2026000606": {
+   "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000606&pblancNo=2026000606&atchmnflSeqNo=2052121&atchmnflSn=3",
+   "sha256": "0cddba3a48136243960ad0355ea6536bcf00d90a438cf6c26fd8837deedb4980",
+   "announceDate": "2026-12-11",
+   "analyzedAt": "2026-12-12T06:33:30+09:00",
+   "model": "claude-opus-5-5",
+   "promptVersion": 5,
+   "checks": {
+    "housing": {
+     "kind": "not_required",
+     "page": 5,
+     "quote": "비수도권 비투기과열지구 및 비청약과열지역의 민간택지에서 공급하는 분양가상한제 미적용 민영주택"
+    },
+    "residence": {
+     "kind": "regions",
+     "page": 22,
+     "quote": "부산광역시에 거주하거나 울산광역시 및 경상남도에 거주하는 만19세 이상인 분",
+     "values": [
+      "부산",
+      "울산",
+      "경남"
+     ]
+    },
+    "deposit": {
+     "kind": "standard_table",
+     "page": 22,
+     "quote": "주택청약종합저축 : 주택청약종합저축에 가입하여 6개월이 경과하고, 지역별·면적별 예치금액 이상인 분"
+    },
+    "householder": {
+     "kind": "not_required",
+     "page": 5,
+     "quote": "비수도권 비투기과열지구 및 비청약과열지역의 민간택지에서 공급하는 분양가상한제 미적용 민영주택"
+    },
+    "age": {
+     "kind": "range",
+     "page": 22,
+     "quote": "부산광역시에 거주하거나 울산광역시 및 경상남도에 거주하는 만19세 이상인 분",
+     "minAge": 19,
+     "maxAge": 0
+    },
+    "marriage": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    }
+   },
+   "manualChecks": [
+    {
+     "label": "지역 우선공급",
+     "note": "경쟁 시 부산광역시 1년 이상 계속 거주자(2025.12.11. 이전부터 계속 거주)가 울산·경남 및 부산 1년 미만 거주자보다 우선합니다.",
+     "page": 5
+    },
+    {
+     "label": "미성년자 신청",
+     "note": "만19세 미만이라도 자녀양육·형제자매 부양으로 세대주가 된 미성년자는 신청할 수 있습니다.",
+     "page": 22
+    },
+    {
+     "label": "가점제 당첨 제한",
+     "note": "공고일 기준 과거 2년 이내에 가점제로 당첨된 사람과 그 세대원은 가점제로 청약할 수 없습니다.",
+     "page": 26
+    },
+    {
+     "label": "해외 체류",
+     "note": "계속 90일 또는 연간 183일을 넘겨 해외에 체류한 기간은 국내 거주로 인정되지 않아 해당지역 우선공급으로 신청할 수 없습니다.",
+     "page": 4
+    },
+    {
+     "label": "중복 청약·전매",
+     "note": "당첨자발표일이 같은 주택에는 1인 1건만 신청할 수 있고, 전매제한 기간은 6개월입니다. 재당첨 제한은 적용되지 않습니다.",
+     "page": 2
+    }
+   ],
+   "summary": "부산 부산진구의 비규제지역 민영 아파트입니다. 부산·울산·경남에 사는 만19세 이상(세대주인 미성년자 포함)이면 주택 소유나 세대주 여부와 관계없이 1순위로 신청할 수 있습니다. 1순위는 청약통장 가입 6개월이 지나고 지역별·면적별 예치금을 채워야 하며, 경쟁이 있으면 부산 1년 이상 거주자가 우선합니다.",
+   "specialSupply": {
+    "multiChild": {
+     "offered": "yes",
+     "page": 12,
+     "quote": "다자녀가구 특별공급 (「주택공급에 관한 규칙」 제40조) 공급 세대수의 10% 범위 : 7세대",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "자녀",
+       "note": "만19세 미만 자녀가 2명 이상(태아·입양자녀 포함) 있어야 합니다.",
+       "page": 12,
+       "quote": "만19세 미만의 자녀 2명 이상(태아, 입양자녀 포함)이 있는 분"
+      },
+      {
+       "label": "청약통장",
+       "note": "청약통장 가입 6개월이 지나고 지역별·면적별 예치금을 채워야 합니다.",
+       "page": 12,
+       "quote": "청약통장 가입기간 6개월 경과(지역별·면적별 예치금액 이상)한 분"
+      }
+     ]
+    },
+    "newlywed": {
+     "offered": "yes",
+     "page": 13,
+     "quote": "신혼부부 특별공급 (「주택공급에 관한 규칙」 제41조) 전용면적 85㎡ 이하 공급 세대수의 15% 범위 : 11세대",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "혼인",
+       "note": "혼인신고일 기준 혼인기간이 7년 이내여야 합니다.",
+       "page": 13,
+       "quote": "혼인기간이 7년 이내(혼인신고일 기준, 동일인과의 재혼인 경우에는 이전 혼인기간을 포함)인 분"
+      },
+      {
+       "label": "소득",
+       "note": "월평균소득이 도시근로자 140% 이하(맞벌이 160% 이하)여야 하며, 이를 넘으면 자산 기준으로 추첨 공급에 신청할 수 있습니다.",
+       "page": 13,
+       "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 100% 초과 140% 이하인 분"
+      },
+      {
+       "label": "자산",
+       "note": "소득 기준을 넘는 추첨공급은 부동산가액이 3억 3,100만원 이하여야 합니다.",
+       "page": 13,
+       "quote": "부동산가액 3억 3,100만원 이하인 분"
+      }
+     ]
+    },
+    "firstLife": {
+     "offered": "yes",
+     "page": 17,
+     "quote": "생애최초 특별공급 (「주택공급에 관한 규칙」 제43조) 전용면적 85㎡ 이하 공급세대수의 7% 범위 : 6세대",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "소득세",
+       "note": "근로자 또는 자영업자로서 5년 이상 소득세를 납부했어야 합니다.",
+       "page": 17,
+       "quote": "입주자모집공고일 현재 근로자 또는 자영업자*로서 5년 이상 소득세를 납부**한 분"
+      },
+      {
+       "label": "소득",
+       "note": "월평균소득이 도시근로자 160% 이하여야 하며, 이를 넘으면 자산 기준으로 추첨 공급에 신청할 수 있습니다.",
+       "page": 18,
+       "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 130% 초과 160% 이하인 분"
+      },
+      {
+       "label": "자산",
+       "note": "소득 기준을 넘는 추첨공급은 부동산가액이 3억 3,100만원 이하여야 합니다.",
+       "page": 18,
+       "quote": "부동산가액 3억 3,100만원 이하인 분"
+      },
+      {
+       "label": "청약통장",
+       "note": "1순위 청약통장(가입 6개월 경과, 예치금 충족)이 필요합니다.",
+       "page": 17,
+       "quote": "「주택공급에 관한 규칙」 제28조 제1항의 1순위에 해당하는 분"
+      }
+     ]
+    },
+    "oldParent": {
+     "offered": "yes",
+     "page": 16,
+     "quote": "노부모부양 특별공급 (「주택공급에 관한 규칙」 제46조) 공급세대수의 3% 범위 : 3세대",
+     "housing": "none",
+     "householder": "required",
+     "requirements": [
+      {
+       "label": "세대주",
+       "note": "무주택세대주만 신청할 수 있습니다.",
+       "page": 11,
+       "quote": "노부모부양 특별공급 : 무주택세대주 요건"
+      },
+      {
+       "label": "부양",
+       "note": "만65세 이상 직계존속을 3년 이상 계속 부양했어야 합니다.",
+       "page": 16,
+       "quote": "만65세 이상의 직계존속(배우자의 직계존속 포함)을 3년 이상 계속하여 부양"
+      },
+      {
+       "label": "청약통장",
+       "note": "1순위 청약통장이 필요합니다.",
+       "page": 16,
+       "quote": "「주택공급에 관한 규칙」 제28조 제1항의 1순위에 해당하는 분"
+      }
+     ]
+    },
+    "newborn": {
+     "offered": "yes",
+     "page": 20,
+     "quote": "신생아 특별공급 (「주택공급에 관한 규칙」 제35조의3) 전용면적 85㎡ 이하 공급 세대수의 10% 범위 : 8세대",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "자녀",
+       "note": "공고일 현재 2세 미만의 자녀(임신·입양 포함)가 있어야 합니다.",
+       "page": 20,
+       "quote": "입주자모집공고일 현재 2세 미만(2세가 되는 날을 포함한다)의 자녀(임신중이거나 입양한 경우 포함)가 있는 분"
+      },
+      {
+       "label": "소득",
+       "note": "월평균소득이 도시근로자 160% 이하여야 하며, 이를 넘으면 자산 기준으로 추첨 공급에 신청할 수 있습니다.",
+       "page": 20,
+       "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 130% 초과 160% 이하인 분"
+      },
+      {
+       "label": "자산",
+       "note": "소득 기준을 넘는 추첨공급은 부동산가액이 3억 3,100만원 이하여야 합니다.",
+       "page": 20,
+       "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 160% 초과하나, 부동산가액 3억 3,100만원"
+      }
+     ]
+    },
+    "youth": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "institution": {
+     "offered": "no",
+     "page": 5,
+     "quote": "기관추천 특별공급은 부산진구청과 협의 결과 시행하지 않으며"
+    },
+    "relocated": {
+     "offered": "no",
+     "basis": "absent"
+    }
+   }
+  },
+  "2026000609-2026000609": {
+   "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000609&pblancNo=2026000609&atchmnflSeqNo=2050351&atchmnflSn=4",
+   "sha256": "e1d2b709ec3665ee0dbb67b2400ec313927b44684970906d77ff2f851421f7d6",
+   "announceDate": "2026-12-11",
+   "analyzedAt": "2026-12-12T06:33:30+09:00",
+   "model": "claude-opus-5-5",
+   "promptVersion": 5,
+   "checks": {
+    "housing": {
+     "kind": "not_required",
+     "page": 1,
+     "quote": "울산광역시, 경상남도 거주자 비규제지역"
+    },
+    "residence": {
+     "kind": "regions",
+     "page": 23,
+     "quote": "입주자모집공고일 현재 부산광역시에 거주하거나 울산광역시 및 경상남도에 거주하는 만19세 이상인 분",
+     "values": [
+      "부산",
+      "울산",
+      "경남"
+     ]
+    },
+    "deposit": {
+     "kind": "standard_table",
+     "page": 23,
+     "quote": "주택청약종합저축에 가입하여 6개월이 경과하고, 지역별·면적별 예치금액 이상인 분"
+    },
+    "householder": {
+     "kind": "not_required",
+     "page": 1,
+     "quote": "울산광역시, 경상남도 거주자 비규제지역"
+    },
+    "age": {
+     "kind": "range",
+     "page": 23,
+     "quote": "울산광역시 및 경상남도에 거주하는 만19세 이상인 분 또는 세대주인 미성년자(자녀양육, 형제자매부양)",
+     "minAge": 19,
+     "maxAge": 0
+    },
+    "marriage": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    }
+   },
+   "manualChecks": [
+    {
+     "label": "지역 우선공급",
+     "note": "경쟁이 있으면 부산광역시 거주자가 울산·경남 거주자보다 우선 공급됩니다.",
+     "page": 23
+    },
+    {
+     "label": "미성년 세대주 예외",
+     "note": "만19세 미만이라도 자녀양육·형제자매부양 중인 세대주 미성년자는 신청할 수 있습니다.",
+     "page": 23
+    },
+    {
+     "label": "해외 체류",
+     "note": "해외에 계속 90일을 넘게 머문 경우 해당지역 우선공급 대상자로도, 기타지역 거주자로도 인정되지 않습니다.",
+     "page": 3
+    },
+    {
+     "label": "가점제 당첨 제한",
+     "note": "공고일 기준 과거 2년 안에 가점제로 당첨된 사람과 그 세대원은 가점제로 청약할 수 없습니다.",
+     "page": 26
+    },
+    {
+     "label": "중복 청약·전매제한",
+     "note": "당첨자 발표일이 같은 주택에는 1인 1건만 신청할 수 있고, 전매제한은 6개월입니다.",
+     "page": 2
+    }
+   ],
+   "summary": "부산 민영 비규제지역 아파트입니다. 일반공급 1순위는 공고일 현재 부산·울산·경남에 사는 만19세 이상(미성년 세대주 포함)이면 신청할 수 있으며, 세대주 여부나 주택 소유와 관계없습니다. 청약통장은 가입 후 6개월이 지나고 지역별·면적별 예치금을 채워야 합니다.",
+   "specialSupply": {
+    "multiChild": {
+     "offered": "yes",
+     "page": 12,
+     "quote": "다자녀가구 특별공급 (「주택공급에 관한 규칙」 제40조)",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "자녀",
+       "note": "만19세 미만 자녀가 2명 이상(태아·입양자녀 포함) 있어야 합니다.",
+       "page": 12,
+       "quote": "만19세 미만의 자녀 2명 이상(태아, 입양자녀 포함)이 있는 분"
+      },
+      {
+       "label": "청약통장",
+       "note": "가입 6개월이 지나고 지역별·면적별 예치금 이상이어야 합니다.",
+       "page": 12,
+       "quote": "청약통장 가입기간 6개월 경과(지역별·면적별 예치금액 이상)한 분"
+      }
+     ]
+    },
+    "newlywed": {
+     "offered": "yes",
+     "page": 14,
+     "quote": "전용면적 85㎡ 이하 공급 세대수의 15% 범위 : 38세대",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "혼인",
+       "note": "혼인 기간이 7년 이내여야 합니다.",
+       "page": 14,
+       "quote": "혼인기간이 7년 이내(혼인신고일 기준, 동일인과의 재혼인 경우에는 이전 혼인기간을 포함)인 분"
+      },
+      {
+       "label": "소득",
+       "note": "우선공급은 도시근로자 월평균소득의 100% 이하(맞벌이 120% 이하)이고, 일반공급은 140%(맞벌이 160%) 이하입니다.",
+       "page": 14,
+       "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 100% 이하인 분"
+      },
+      {
+       "label": "자산",
+       "note": "소득 기준을 넘는 경우 추첨공급은 부동산가액 3억 3,100만원 이하여야 합니다.",
+       "page": 14,
+       "quote": "부동산가액 3억 3,100만원 이하인 분"
+      }
+     ]
+    },
+    "firstLife": {
+     "offered": "yes",
+     "page": 18,
+     "quote": "전용면적 85㎡ 이하 공급 세대수의 7% 범위 : 18세대",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "기타",
+       "note": "세대구성원 모두 과거에 주택을 소유한 적이 없어야 합니다.",
+       "page": 18,
+       "quote": "모든 세대구성원이 과거 주택을 소유한 사실이 없는 경우를 말함"
+      },
+      {
+       "label": "청약통장",
+       "note": "일반공급 1순위 자격을 갖춰야 합니다.",
+       "page": 18,
+       "quote": "「주택공급에 관한 규칙」 제28조 제1항의 1순위에 해당하는 분"
+      },
+      {
+       "label": "소득",
+       "note": "생애최초 운용지침의 소득기준 또는 자산기준을 충족해야 합니다.",
+       "page": 18,
+       "quote": "「생애최초 주택 특별공급 운용지침」에서 정하는 소득기준 또는 자산기준을 충족하는 분"
+      },
+      {
+       "label": "소득세",
+       "note": "근로자 또는 자영업자로서 5년 이상 소득세를 냈어야 합니다.",
+       "page": 18,
+       "quote": "입주자모집공고일 현재 근로자 또는 자영업자*로서 5년 이상 소득세를 납부**한 분"
+      }
+     ]
+    },
+    "oldParent": {
+     "offered": "yes",
+     "page": 17,
+     "quote": "공급 세대수의 3% 범위 : 7세대",
+     "housing": "none",
+     "householder": "required",
+     "requirements": [
+      {
+       "label": "세대주",
+       "note": "무주택세대주만 신청할 수 있습니다.",
+       "page": 11,
+       "quote": "노부모부양 특별공급 : 무주택세대주 요건"
+      },
+      {
+       "label": "부양",
+       "note": "만65세 이상 직계존속을 3년 이상 계속 부양해야 합니다.",
+       "page": 17,
+       "quote": "만65세 이상의 직계존속(배우자의 직계존속 포함)을 3년 이상 계속하여 부양"
+      },
+      {
+       "label": "청약통장",
+       "note": "일반공급 1순위 자격을 갖춰야 합니다.",
+       "page": 17,
+       "quote": "「주택공급에 관한 규칙」 제28조 제1항의 1순위에 해당하는 분"
+      }
+     ]
+    },
+    "newborn": {
+     "offered": "yes",
+     "page": 11,
+     "quote": "기관추천 / 다자녀가구 / 신혼부부 / 생애최초 / 신생아 특별공급 : 무주택세대구성원 요건",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": []
+    },
+    "youth": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "institution": {
+     "offered": "yes",
+     "page": 12,
+     "quote": "전용면적 85㎡ 이하 공급 세대수의 10% 범위 : 25세대",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "기타",
+       "note": "해당 기관의 추천을 받고 인정서류를 받은 사람만 신청할 수 있습니다.",
+       "page": 12,
+       "quote": "아래 해당 기관의 추천 및 인정서류를 받으신 분"
+      }
+     ]
+    },
+    "relocated": {
+     "offered": "no",
+     "basis": "absent"
+    }
+   }
+  },
+  "2026000624-2026000624": {
+   "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000624&pblancNo=2026000624&atchmnflSeqNo=2050460&atchmnflSn=3",
+   "sha256": "6c2315caf2ba4301950c5c77202d763681c151b859e22f6c37f8d2ff02e692d3",
+   "announceDate": "2026-12-11",
+   "analyzedAt": "2026-12-12T06:33:30+09:00",
+   "model": "claude-opus-5-5",
+   "promptVersion": 5,
+   "checks": {
+    "housing": {
+     "kind": "not_required",
+     "page": 3,
+     "quote": "본 주택은 비수도권 비투기과열지구 및 비청약과열지역의 민간택지에서 공급하는 분양가상한제 미적용 민영주택으로"
+    },
+    "residence": {
+     "kind": "regions",
+     "page": 17,
+     "quote": "입주자모집공고일 현재 부산광역시에 거주하거나 울산광역시 및 경상남도에 거주하는 만19세 이상인 분",
+     "values": [
+      "부산",
+      "울산",
+      "경남"
+     ]
+    },
+    "deposit": {
+     "kind": "standard_table",
+     "page": 17,
+     "quote": "주택청약종합저축에 가입하여 6개월이 경과하고, 지역별·면적별 예치금액 이상인 분"
+    },
+    "householder": {
+     "kind": "not_required",
+     "page": 3,
+     "quote": "본 주택은 비수도권 비투기과열지구 및 비청약과열지역의 민간택지에서 공급하는 분양가상한제 미적용 민영주택으로"
+    },
+    "age": {
+     "kind": "range",
+     "page": 17,
+     "quote": "입주자모집공고일 현재 부산광역시에 거주하거나 울산광역시 및 경상남도에 거주하는 만19세 이상인 분",
+     "minAge": 19,
+     "maxAge": 0
+    },
+    "marriage": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    }
+   },
+   "manualChecks": [
+    {
+     "label": "지역 우선공급",
+     "note": "경쟁이 있으면 2025.12.11. 이전부터 부산광역시에 1년 이상 계속 거주한 사람이 우선이고, 1년 미만 거주자와 울산·경남 거주자는 기타지역으로 분류됩니다.",
+     "page": 3
+    },
+    {
+     "label": "미성년 세대주",
+     "note": "만19세 미만이라도 자녀를 키우거나 형제자매를 부양하는 세대주라면 신청할 수 있습니다.",
+     "page": 17
+    },
+    {
+     "label": "해외 체류",
+     "note": "해외에 계속 90일을 넘게 있었거나 1년에 183일을 넘게 있었다면 해당지역 우선공급 대상으로 인정되지 않습니다.",
+     "page": 2
+    },
+    {
+     "label": "가점제 당첨 제한",
+     "note": "공고일 기준 최근 2년 안에 본인이나 세대원이 가점제로 당첨된 적이 있으면 가점제로 청약할 수 없습니다.",
+     "page": 19
+    },
+    {
+     "label": "중복 청약",
+     "note": "당첨자 발표일이 같은 주택에는 1인 1건만 신청할 수 있고, 재당첨 제한은 적용되지 않지만 당첨에 쓴 청약통장은 다시 쓸 수 없습니다.",
+     "page": 1
+    }
+   ],
+   "summary": "부산 비규제지역 민영주택입니다. 일반공급 1순위는 부산·울산·경남에 사는 만19세 이상(세대주인 미성년자 포함)이면 신청할 수 있습니다. 주택 소유나 세대주 여부와 관계없고, 가입한 지 6개월이 지나고 지역별·면적별 예치금을 채운 청약통장이 있어야 합니다. 경쟁이 있으면 부산에 1년 이상 산 사람이 우선입니다.",
+   "specialSupply": {
+    "multiChild": {
+     "offered": "yes",
+     "page": 9,
+     "quote": "공급 세대수의 10% 범위 : 26세대",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "자녀",
+       "note": "만19세 미만 자녀가 2명 이상이어야 하며, 태아와 입양자녀도 포함됩니다.",
+       "page": 9,
+       "quote": "만19세 미만의 자녀 2명 이상(태아, 입양자녀 포함)이 있는 분"
+      },
+      {
+       "label": "거주",
+       "note": "부산·울산·경남에 사는 무주택세대구성원이어야 합니다.",
+       "page": 9,
+       "quote": "최초 입주자모집공고일 현재 부산광역시에 거주하거나 울산광역시 및 경상남도에 거주하는 무주택세대구성원"
+      }
+     ]
+    },
+    "newlywed": {
+     "offered": "yes",
+     "page": 10,
+     "quote": "전용면적 85㎡ 이하 공급 세대수의 15% 범위 : 39세대",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "혼인",
+       "note": "혼인신고일 기준으로 혼인한 지 7년 이내여야 합니다.",
+       "page": 10,
+       "quote": "혼인기간이 7년 이내(혼인신고일 기준, 동일인과의 재혼인 경우에는 이전 혼인기간을 포함)인 분"
+      },
+      {
+       "label": "소득",
+       "note": "우선공급은 도시근로자 월평균소득의 100% 이하(맞벌이는 120% 이하)이고, 일반공급은 140%(맞벌이 160%) 이하입니다.",
+       "page": 10,
+       "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 100% 이하인 분"
+      },
+      {
+       "label": "자산",
+       "note": "소득 기준을 넘으면 추첨공급으로만 신청할 수 있고, 이때 부동산가액이 3억 3,100만원 이하여야 합니다.",
+       "page": 10,
+       "quote": "부동산가액 3억 3,100만원 이하인 분"
+      }
+     ]
+    },
+    "firstLife": {
+     "offered": "yes",
+     "page": 13,
+     "quote": "전용면적 85㎡ 이하 공급 세대수의 7% 범위 : 18세대",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "기타",
+       "note": "세대원 모두 과거에 주택을 소유한 적이 없어야 합니다.",
+       "page": 13,
+       "quote": "모든 세대구성원이 과거 주택을 소유한 사실이 없는 경우를 말함"
+      },
+      {
+       "label": "소득세",
+       "note": "근로자나 자영업자로서 소득세를 5년 이상 납부했어야 합니다.",
+       "page": 13,
+       "quote": "입주자모집공고일 현재 근로자 또는 자영업자*로서 5년 이상 소득세를 납부**한 분"
+      },
+      {
+       "label": "소득",
+       "note": "우선공급은 도시근로자 월평균소득의 130% 이하, 일반공급은 160% 이하이고, 이를 넘으면 부동산가액 3억 3,100만원 이하일 때 추첨공급으로 신청할 수 있습니다.",
+       "page": 14,
+       "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 130% 이하인 분"
+      },
+      {
+       "label": "청약통장",
+       "note": "청약통장 1순위 자격을 갖춰야 합니다.",
+       "page": 13,
+       "quote": "「주택공급에 관한 규칙」 제28조제1항의 1순위에 해당하는 분"
+      }
+     ]
+    },
+    "oldParent": {
+     "offered": "yes",
+     "page": 12,
+     "quote": "공급 세대수의 3% 범위 : 8세대",
+     "housing": "none",
+     "householder": "required",
+     "requirements": [
+      {
+       "label": "세대주",
+       "note": "부산·울산·경남에 사는 무주택세대주여야 합니다.",
+       "page": 12,
+       "quote": "부산광역시에 거주하거나 울산광역시 및 경상남도에 거주하는 무주택세대주"
+      },
+      {
+       "label": "부양",
+       "note": "만65세 이상 직계존속을 같은 주민등록표에 올리고 3년 이상 계속 함께 살며 부양해야 합니다.",
+       "page": 12,
+       "quote": "만65세 이상의 직계존속(배우자의 직계존속 포함)을 3년 이상 계속하여 부양"
+      },
+      {
+       "label": "청약통장",
+       "note": "청약통장 1순위 자격을 갖춰야 합니다.",
+       "page": 12,
+       "quote": "「주택공급에 관한 규칙」 제28조제1항의 1순위에 해당하는 분"
+      }
+     ]
+    },
+    "newborn": {
+     "offered": "yes",
+     "page": 15,
+     "quote": "전용면적 85㎡ 이하 공급 세대수의 10% 범위 : 26세대",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "자녀",
+       "note": "공고일 현재 2세 미만 자녀가 있어야 하며, 임신 중이거나 입양한 경우도 포함됩니다.",
+       "page": 15,
+       "quote": "입주자모집공고일 현재 2세 미만(2세가 되는 날을 포함한다)의 자녀(임신중이거나 입양한 경우 포함)가 있는 분"
+      },
+      {
+       "label": "소득",
+       "note": "우선공급은 도시근로자 월평균소득의 130% 이하, 일반공급은 160% 이하이고, 이를 넘으면 부동산가액 3억 3,100만원 이하일 때 추첨공급으로 신청할 수 있습니다.",
+       "page": 15,
+       "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 130% 이하인 분"
+      },
+      {
+       "label": "청약통장",
+       "note": "청약통장 1순위 자격을 갖춰야 합니다.",
+       "page": 15,
+       "quote": "「주택공급에 관한 규칙」 제28조제1항의 1순위에 해당하는 분"
+      }
+     ]
+    },
+    "youth": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "institution": {
+     "offered": "yes",
+     "page": 9,
+     "quote": "전용면적 85㎡ 이하 공급 세대수의 10% 범위 : 26세대",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "기타",
+       "note": "무주택세대구성원으로서 해당 기관의 추천을 받아야 합니다.",
+       "page": 9,
+       "quote": "최초 입주자모집공고일 현재 무주택세대구성원으로서 아래 해당 기관의 추천 및 인정서류를 받으신 분"
+      },
+      {
+       "label": "청약통장",
+       "note": "청약통장 가입 6개월이 지나야 하며, 장애인·국가유공자 등은 청약통장이 필요 없습니다.",
+       "page": 9,
+       "quote": "단, 장애인, 국가유공자 및 철거주택 소유자(도시재생 부지제공자)는 청약통장 불필요"
+      }
+     ]
+    },
+    "relocated": {
+     "offered": "no",
+     "basis": "absent"
+    }
+   }
+  },
+  "2026000629-2026000629": {
+   "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000629&pblancNo=2026000629&atchmnflSeqNo=2050385&atchmnflSn=2",
+   "sha256": "adb57fbb80a809478d111c3d67360b2594c769eda804ead0e12063cb3177ca79",
+   "announceDate": "2026-12-11",
+   "analyzedAt": "2026-12-12T06:33:30+09:00",
+   "model": "claude-opus-5-5",
+   "promptVersion": 5,
+   "checks": {
+    "housing": {
+     "kind": "not_required",
+     "page": 5,
+     "quote": "본 주택은 비수도권 비투기과열지구 및 비청약과열지역의 민간택지에서 공급하는 분양가상한제 미적용 민영주택으로"
+    },
+    "residence": {
+     "kind": "regions",
+     "page": 21,
+     "quote": "입주자모집공고일 현재 울산광역시에 거주하거나 부산광역시, 경상남도에 거주하는 만19세 이상인 분",
+     "values": [
+      "부산",
+      "울산",
+      "경남"
+     ]
+    },
+    "deposit": {
+     "kind": "standard_table",
+     "page": 22,
+     "quote": "주택청약종합저축에 가입하여 6개월이 경과하고, 지역별·면적별 예치금액 이상인 분"
+    },
+    "householder": {
+     "kind": "not_required",
+     "page": 5,
+     "quote": "본 주택은 비수도권 비투기과열지구 및 비청약과열지역의 민간택지에서 공급하는 분양가상한제 미적용 민영주택으로"
+    },
+    "age": {
+     "kind": "range",
+     "page": 21,
+     "quote": "입주자모집공고일 현재 울산광역시에 거주하거나 부산광역시, 경상남도에 거주하는 만19세 이상인 분",
+     "minAge": 19,
+     "maxAge": 0
+    },
+    "marriage": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    }
+   },
+   "manualChecks": [
+    {
+     "label": "지역 우선공급",
+     "note": "신청자 간 경쟁이 있으면 해당 주택건설지역인 울산광역시 거주자가 부산·경남 거주자보다 우선합니다.",
+     "page": 5
+    },
+    {
+     "label": "해외 체류",
+     "note": "해외에 계속해서 90일을 넘게 체류한 기간은 국내 거주로 인정되지 않아 해당지역 우선공급 대상자로 신청할 수 없습니다.",
+     "page": 3
+    },
+    {
+     "label": "가점제 당첨 제한",
+     "note": "입주자모집공고일 기준 과거 2년 안에 가점제로 당첨된 사람과 그 세대원은 1순위 가점제로 청약할 수 없습니다.",
+     "page": 25
+    },
+    {
+     "label": "중복 청약",
+     "note": "당첨자 발표일이 같은 주택에는 1인 1건만 신청할 수 있고, 2건 이상 신청하면 모두 무효가 될 수 있습니다.",
+     "page": 2
+    },
+    {
+     "label": "전매제한",
+     "note": "분양권 전매는 당첨자 발표일(2026.12.30.)부터 6개월 동안 제한됩니다.",
+     "page": 5
+    }
+   ],
+   "summary": "울산·부산·경남에 사는 만19세 이상(또는 세대주인 미성년자)이면 일반공급 1순위를 신청할 수 있습니다. 청약통장 가입 6개월이 지나고 지역별·면적별 예치금을 채워야 합니다. 비규제지역이라 세대주나 무주택 요건이 없고 재당첨 제한도 없습니다. 다만 경쟁이 있으면 울산 거주자가 우선입니다.",
+   "specialSupply": {
+    "multiChild": {
+     "offered": "yes",
+     "page": 12,
+     "quote": "다자녀가구 특별공급 (「주택공급에 관한 규칙」 제40조) 공급 세대수의 15% 범위 : 65세대",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "자녀",
+       "note": "만19세 미만 자녀가 2명 이상(태아·입양자녀 포함) 있어야 합니다.",
+       "page": 12,
+       "quote": "만19세 미만의 자녀 2명 이상(태아, 입양자녀 포함)이 있는 분"
+      },
+      {
+       "label": "청약통장",
+       "note": "청약통장 가입 6개월이 지나고 지역별·면적별 예치금을 채워야 합니다.",
+       "page": 12,
+       "quote": "청약통장 가입기간 6개월 경과(지역별·면적별 예치금액 이상)한 분"
+      }
+     ]
+    },
+    "newlywed": {
+     "offered": "yes",
+     "page": 13,
+     "quote": "신혼부부 특별공급 (「주택공급에 관한 규칙」 제41조) 전용면적 85㎡ 이하 공급 세대수의 15% 범위 : 65세대",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "혼인",
+       "note": "혼인기간이 7년 이내여야 합니다.",
+       "page": 13,
+       "quote": "혼인기간이 7년 이내(혼인신고일 기준, 동일인과의 재혼인 경우에는 이전 혼인기간을 포함)인 분"
+      },
+      {
+       "label": "소득",
+       "note": "월평균소득이 도시근로자 월평균소득의 140% 이하여야 합니다(맞벌이는 160% 이하).",
+       "page": 13,
+       "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 100% 초과 140% 이하인 분"
+      },
+      {
+       "label": "자산",
+       "note": "소득 기준을 넘으면 부동산가액이 3억 3,100만원 이하여야 추첨공급에 신청할 수 있습니다.",
+       "page": 13,
+       "quote": "(부부 모두 소득이 있는 경우 160% 초과), 부동산가액 3억 3,100만원 이하인 분"
+      }
+     ]
+    },
+    "firstLife": {
+     "offered": "yes",
+     "page": 16,
+     "quote": "생애최초 특별공급 (「주택공급에 관한 규칙」 제43조) 전용면적 85㎡ 이하 공급 세대수의 7% 범위 : 29세대",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "기타",
+       "note": "세대구성원 모두가 과거에 주택을 소유한 적이 없어야 합니다.",
+       "page": 16,
+       "quote": "모든 세대구성원이 과거 주택을 소유한 사실이 없는 경우를 말함"
+      },
+      {
+       "label": "청약통장",
+       "note": "1순위 청약통장 자격(가입 6개월, 예치금 충족)을 갖춰야 합니다.",
+       "page": 16,
+       "quote": "「주택공급에 관한 규칙」 제28조제1항의 1순위에 해당하는 분"
+      },
+      {
+       "label": "소득세",
+       "note": "근로자 또는 자영업자로서 5년 이상 소득세를 납부했어야 합니다.",
+       "page": 17,
+       "quote": "입주자모집공고일 현재 근로자 또는 자영업자*로서 5년 이상 소득세를 납부**한 분"
+      },
+      {
+       "label": "소득",
+       "note": "월평균소득이 도시근로자 월평균소득의 160% 이하여야 하며, 초과하면 부동산가액 3억 3,100만원 이하일 때 추첨공급에 신청할 수 있습니다.",
+       "page": 17,
+       "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 130% 초과 160% 이하인 분"
+      }
+     ]
+    },
+    "oldParent": {
+     "offered": "yes",
+     "page": 15,
+     "quote": "노부모부양 특별공급 (「주택공급에 관한 규칙」 제46조) 공급 세대수의 3% 범위 : 12세대",
+     "housing": "none",
+     "householder": "required",
+     "requirements": [
+      {
+       "label": "부양",
+       "note": "만65세 이상 직계존속을 3년 이상 계속 부양해야 합니다.",
+       "page": 15,
+       "quote": "만65세 이상의 직계존속(배우자의 직계존속 포함)을 3년 이상 계속하여 부양"
+      },
+      {
+       "label": "청약통장",
+       "note": "1순위 청약통장 자격을 갖춰야 합니다.",
+       "page": 15,
+       "quote": "「주택공급에 관한 규칙」 제28조제1항의 1순위에 해당하는 분"
+      }
+     ]
+    },
+    "newborn": {
+     "offered": "yes",
+     "page": 19,
+     "quote": "신생아 특별공급 (「주택공급에 관한 규칙」 제35조의3) 전용면적 85㎡ 이하 공급 세대수의 10% 범위 : 45세대",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "자녀",
+       "note": "공고일 현재 2세 미만 자녀(임신·입양 포함)가 있어야 합니다.",
+       "page": 19,
+       "quote": "입주자모집공고일 현재 2세 미만(2세가 되는 날을 포함한다)의 자녀(임신중이거나 입양한 경우 포함)가 있는 분"
+      },
+      {
+       "label": "소득",
+       "note": "월평균소득이 도시근로자 월평균소득의 160% 이하여야 합니다.",
+       "page": 19,
+       "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 130% 초과 160% 이하인 분"
+      },
+      {
+       "label": "자산",
+       "note": "소득 160%를 넘으면 부동산가액 3억 3,100만원 이하일 때 추첨공급에 신청할 수 있습니다.",
+       "page": 20,
+       "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 160% 초과하나, 부동산가액 3억 3,100만원"
+      },
+      {
+       "label": "청약통장",
+       "note": "1순위 청약통장 자격을 갖춰야 합니다.",
+       "page": 19,
+       "quote": "「주택공급에 관한 규칙」 제28조제1항의 1순위에 해당하는 분"
+      }
+     ]
+    },
+    "youth": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "institution": {
+     "offered": "yes",
+     "page": 11,
+     "quote": "기관추천 특별공급 (「주택공급에 관한 규칙」 제36조) 전용면적 85㎡ 이하 공급 세대수의 10% 범위 : 45세대",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "기타",
+       "note": "무주택세대구성원으로서 해당 기관의 추천을 받아야 합니다.",
+       "page": 11,
+       "quote": "최초 입주자모집공고일 현재 무주택세대구성원으로서 아래 해당 기관의 추천 및 인정서류를 받으신 분"
+      },
+      {
+       "label": "청약통장",
+       "note": "청약통장 가입 6개월과 예치금이 필요하지만, 장애인·국가유공자·철거주택 소유자는 청약통장이 필요 없습니다.",
+       "page": 11,
+       "quote": "청약통장 가입기간 6개월 경과(지역별·면적별 예치금액 이상)한 분"
+      }
+     ]
     },
     "relocated": {
      "offered": "no",
@@ -5434,6 +6885,254 @@
     "institution": {
      "offered": "no",
      "basis": "absent"
+    },
+    "relocated": {
+     "offered": "no",
+     "basis": "absent"
+    }
+   }
+  },
+  "2026000610-2026000610": {
+   "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000610&pblancNo=2026000610&atchmnflSeqNo=2039029&atchmnflSn=3",
+   "sha256": "bc907eda548aa26e6507325dc49ad4f4e54cd2bafb0ab4d0f9ae463ea264370a",
+   "announceDate": "2026-12-11",
+   "analyzedAt": "2026-12-12T06:33:30+09:00",
+   "model": "claude-opus-5-5",
+   "promptVersion": 5,
+   "checks": {
+    "housing": {
+     "kind": "max_one",
+     "page": 19,
+     "quote": "2주택 이상을 소유한 세대에 속하지 않을 것"
+    },
+    "residence": {
+     "kind": "regions",
+     "page": 4,
+     "quote": "수도권(경기도, 서울특별시, 인천광역시)에 거주(주민등록표등본 기준)하는 만19세 이상인 분",
+     "values": [
+      "서울",
+      "경기",
+      "인천"
+     ]
+    },
+    "deposit": {
+     "kind": "standard_table",
+     "page": 1,
+     "quote": "1순위 : 입주자저축에 가입하여 가입기간이 24개월이 경과하고 지역별·면적별 예치금액 이상 납입한 분"
+    },
+    "householder": {
+     "kind": "required",
+     "page": 19,
+     "quote": "세대주일 것 (외국인은 주민등록법상 세대주로 인정되지 않으므로, 규제지역 1순위 청약 불가)"
+    },
+    "age": {
+     "kind": "range",
+     "page": 4,
+     "quote": "수도권(경기도, 서울특별시, 인천광역시)에 거주(주민등록표등본 기준)하는 만19세 이상인 분",
+     "minAge": 19,
+     "maxAge": 0
+    },
+    "marriage": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    }
+   },
+   "manualChecks": [
+    {
+     "label": "재당첨 제한",
+     "note": "투기과열지구 공급 주택으로 당첨 시 10년 재당첨 제한이 적용되며, 재당첨 제한 기간 중인 분과 그 세대원은 청약할 수 없습니다.",
+     "page": 5
+    },
+    {
+     "label": "과거 당첨 이력",
+     "note": "1순위는 과거 5년 이내 당첨된 분의 세대에 속하지 않아야 하고, 과거 2년 이내 가점제 당첨자 및 1주택 이상 세대는 가점제로 청약할 수 없습니다.",
+     "page": 21
+    },
+    {
+     "label": "지역 우선공급",
+     "note": "경쟁 시 성남시 2년 이상 계속 거주자(2024.12.11. 이전부터 거주)가 우선하며, 그 외 수도권 거주자는 기타지역으로 신청합니다.",
+     "page": 4
+    },
+    {
+     "label": "해외 체류",
+     "note": "계속 90일 초과 또는 연간 183일 초과 해외 체류 시 해당지역 우선공급 대상에서 제외되며, 공고일 현재 90일 넘게 계속 해외 체류 중이면 기타지역으로도 신청할 수 없습니다.",
+     "page": 3
+    },
+    {
+     "label": "나이 예외",
+     "note": "만19세 미만이라도 자녀양육·형제자매부양으로 세대주인 미성년자는 신청할 수 있습니다.",
+     "page": 4
+    }
+   ],
+   "summary": "투기과열지구·청약과열지역인 성남시에서 공급하는 민영주택입니다. 일반공급 1순위는 공고일 현재 서울·경기·인천에 사는 만19세 이상 세대주만 신청할 수 있습니다. 청약통장은 가입 24개월이 지나고 지역별·면적별 예치금을 채워야 하며, 2주택 이상 소유 세대와 최근 5년 내 당첨 세대는 신청할 수 없습니다. 경쟁이 있으면 성남시 2년 이상 거주자가 우선합니다.",
+   "specialSupply": {
+    "multiChild": {
+     "offered": "yes",
+     "page": 11,
+     "quote": "다자녀가구 특별공급 (「주택공급에 관한 규칙」 제40조) 공급 세대수의 10% 범위 : 14세대",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "자녀",
+       "note": "만19세 미만 자녀가 2명 이상(태아·입양자녀 포함) 있어야 합니다.",
+       "page": 11,
+       "quote": "만19세 미만의 자녀 2명 이상(태아, 입양자녀 포함)이 있는 분"
+      },
+      {
+       "label": "청약통장",
+       "note": "청약통장에 가입한 지 6개월이 지나고 지역별·면적별 예치금을 채워야 합니다.",
+       "page": 11,
+       "quote": "청약통장 가입기간 6개월 경과(지역별·면적별 예치금액 이상)한 분"
+      }
+     ]
+    },
+    "newlywed": {
+     "offered": "yes",
+     "page": 12,
+     "quote": "신혼부부 특별공급 (「주택공급에 관한 규칙」 제41조) 전용면적 85㎡ 이하 공급 세대수의 15% 범위 : 18세대",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "혼인",
+       "note": "혼인기간이 7년 이내(혼인신고일 기준)여야 합니다.",
+       "page": 12,
+       "quote": "혼인기간이 7년 이내(혼인신고일 기준, 동일인과의 재혼인 경우에는 이전 혼인기간을 포함)인 분"
+      },
+      {
+       "label": "소득",
+       "note": "우선·일반공급은 월평균소득 140% 이하(맞벌이는 160% 이하)여야 합니다.",
+       "page": 12,
+       "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 100% 초과 140% 이하인 분"
+      },
+      {
+       "label": "자산",
+       "note": "소득기준을 넘으면 부동산가액 3억 3,100만원 이하일 때 추첨공급으로 신청할 수 있습니다.",
+       "page": 12,
+       "quote": "(부부 모두 소득이 있는 경우 160% 초과), 부동산가액 3억 3,100만원 이하인 분"
+      },
+      {
+       "label": "청약통장",
+       "note": "청약통장에 가입한 지 6개월이 지나고 예치금을 채워야 합니다.",
+       "page": 12,
+       "quote": "청약통장 가입기간 6개월 경과(지역별·면적별 예치금액 이상)한 분"
+      }
+     ]
+    },
+    "firstLife": {
+     "offered": "yes",
+     "page": 15,
+     "quote": "생애최초 특별공급 (「주택공급에 관한 규칙」 제43조) 전용면적 85㎡ 이하 공급 세대수의 7% 범위 : 8세대",
+     "housing": "none",
+     "householder": "required",
+     "requirements": [
+      {
+       "label": "기타",
+       "note": "세대구성원 모두가 과거에 주택을 소유한 적이 없어야 합니다.",
+       "page": 15,
+       "quote": "모든 세대구성원이 과거 주택을 소유한 사실이 없는 경우를 말함"
+      },
+      {
+       "label": "소득",
+       "note": "우선·일반공급은 월평균소득 160% 이하여야 하며, 초과하면 부동산가액 기준으로 추첨공급에 신청합니다.",
+       "page": 15,
+       "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 130% 초과 160% 이하인 분"
+      },
+      {
+       "label": "소득세",
+       "note": "근로자 또는 자영업자로서 5년 이상 소득세를 납부했어야 합니다.",
+       "page": 15,
+       "quote": "입주자모집공고일 현재 근로자 또는 자영업자*로서 5년 이상 소득세를 납부**한 분"
+      },
+      {
+       "label": "청약통장",
+       "note": "1순위(가입 24개월 경과, 예치금 충족)여야 합니다.",
+       "page": 15,
+       "quote": "청약통장 가입기간 24개월 경과(지역별·면적별 예치금액 이상)"
+      }
+     ]
+    },
+    "oldParent": {
+     "offered": "yes",
+     "page": 14,
+     "quote": "노부모부양 특별공급 (「주택공급에 관한 규칙」 제46조) 공급 세대수의 3% 범위 : 4세대",
+     "housing": "none",
+     "householder": "required",
+     "requirements": [
+      {
+       "label": "부양",
+       "note": "만65세 이상 직계존속을 3년 이상 계속 부양(같은 등본에 올라 있고 함께 거주)해야 합니다.",
+       "page": 14,
+       "quote": "만65세 이상의 직계존속(배우자의 직계존속 포함)을 3년 이상 계속하여 부양"
+      },
+      {
+       "label": "청약통장",
+       "note": "1순위(가입 24개월 경과, 예치금 충족)여야 합니다.",
+       "page": 14,
+       "quote": "청약통장 가입기간 24개월 경과(지역별·면적별 예치금액 이상)"
+      }
+     ]
+    },
+    "newborn": {
+     "offered": "yes",
+     "page": 17,
+     "quote": "신생아 특별공급 (「주택공급에 관한 규칙」 제35조의3) 전용면적 85㎡ 이하 공급 세대수의 10% 범위 : 12세대",
+     "housing": "none",
+     "householder": "required",
+     "requirements": [
+      {
+       "label": "자녀",
+       "note": "공고일 현재 2세 미만 자녀(임신·입양 포함)가 있어야 합니다.",
+       "page": 17,
+       "quote": "입주자모집공고일 현재 2세 미만(2세가 되는 날을 포함한다)의 자녀(임신중이거나 입양한 경우 포함)가 있는 분"
+      },
+      {
+       "label": "소득",
+       "note": "우선·일반공급은 월평균소득 160% 이하여야 합니다.",
+       "page": 17,
+       "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 130% 초과 160% 이하인 분"
+      },
+      {
+       "label": "자산",
+       "note": "소득 160%를 넘으면 부동산가액 3억 3,100만원 이하일 때 추첨공급으로 신청할 수 있습니다.",
+       "page": 17,
+       "quote": "160% 초과하나, 부동산가액 3억 3,100만원 이하인 분"
+      },
+      {
+       "label": "청약통장",
+       "note": "1순위(가입 24개월 경과, 예치금 충족)여야 합니다.",
+       "page": 17,
+       "quote": "청약통장 가입기간 24개월 경과(지역별·면적별 예치금액 이상)"
+      }
+     ]
+    },
+    "youth": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "institution": {
+     "offered": "yes",
+     "page": 10,
+     "quote": "기관추천 특별공급 (「주택공급에 관한 규칙」 제36조) 전용면적 85㎡ 이하 공급 세대수의 10% 범위 : 12세대",
+     "housing": "none",
+     "householder": "not_required",
+     "requirements": [
+      {
+       "label": "기타",
+       "note": "해당 기관(국가보훈부·경기도청 등)의 추천을 받아야 합니다.",
+       "page": 10,
+       "quote": "최초 입주자모집공고일 현재 무주택세대구성원으로서 아래 해당 기관의 추천 및 인정서류를 받으신 분"
+      },
+      {
+       "label": "청약통장",
+       "note": "청약통장 가입 6개월 경과가 필요하며, 장애인·국가유공자 등은 통장이 필요 없습니다.",
+       "page": 10,
+       "quote": "청약통장 가입기간 6개월 경과(지역별·면적별 예치금액 이상)한 분"
+      }
+     ]
     },
     "relocated": {
      "offered": "no",
@@ -7582,23 +9281,23 @@
     }
    }
   },
-  "lh-0000061220": {
+  "2026000644-2026000644": {
    "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69899821",
    "sha256": "7b7046c87ef8e2016dee744be8084ffd0f492a71f602149ebcb41baa044dd8b6",
    "announceDate": "2026-12-11",
-   "analyzedAt": "2026-12-12T00:58:06+09:00",
+   "analyzedAt": "2026-12-12T06:33:30+09:00",
    "model": "claude-opus-5-5",
    "promptVersion": 5,
    "checks": {
     "housing": {
      "kind": "none",
-     "page": 1,
-     "quote": "성년자인 무주택세대구성원에게 1세대 1주택 기준으로 공급"
+     "page": 12,
+     "quote": "주택공급 신청은 무주택세대구성원 중 1인만 가능합니다"
     },
     "residence": {
      "kind": "regions",
-     "page": 1,
-     "quote": "수도권(서울특별시, 인천광역시 및 경기도)에 거주",
+     "page": 12,
+     "quote": "공고일 현재 주민등록표등본상 경기도(6개월 미만 거주자 포함), 서울특별시, 인천광역시에 거주하는 분",
      "values": [
       "서울",
       "경기",
@@ -7613,7 +9312,7 @@
     "age": {
      "kind": "range",
      "page": 1,
-     "quote": "성년자인 무주택세대구성원에게 1세대 1주택 기준으로 공급",
+     "quote": "하는 성년자인 무주택세대구성원에게 1세대 1주택 기준으로 공급",
      "minAge": 19,
      "maxAge": 0
     },
@@ -7627,31 +9326,31 @@
    "manualChecks": [
     {
      "label": "청약통장 1순위",
-     "note": "일반공급 1순위는 입주자저축 가입 12개월 경과, 월 납입금 12회 이상 납입해야 하며, 순위 안에서는 저축총액(매월 최대 25만원 인정)이 많은 순으로 뽑습니다.",
+     "note": "일반공급 1순위는 입주자저축 가입 1년(12개월) 경과 및 월 납입금 12회 이상 납입이 필요하며, 2순위는 가입만 하면 됩니다(국민주택 납입횟수 기준).",
      "page": 27
     },
     {
      "label": "소득·자산 기준",
-     "note": "일반공급은 전용 60㎡ 이하에 세대 월평균소득 100% 이하(맞벌이 200%), 부동산 215,500천원·자동차 45,420천원 이하 기준이 적용됩니다.",
+     "note": "일반공급(전용 60㎡ 이하)은 세대 월평균소득 100% 이하(맞벌이 200%), 부동산 215,500천원·자동차 45,420천원 이하 기준이 적용됩니다.",
      "page": 2
-    },
-    {
-     "label": "지역우선 공급",
-     "note": "시흥시 1년 이상 거주자 30%, 경기도 6개월 이상 거주자 20%, 기타 수도권 거주자 50% 순으로 우선 배정합니다.",
-     "page": 12
     },
     {
      "label": "재당첨 제한",
-     "note": "당첨되면 10년간 재당첨이 제한되고 전매는 3년간 제한되며, 이미 재당첨 제한 기간 안에 있는 세대는 신청할 수 없습니다.",
+     "note": "분양가상한제 적용주택으로 재당첨제한 10년, 전매제한 3년이 적용되며 기존 재당첨 제한 기간 내인 분은 신청할 수 없습니다.",
      "page": 2
     },
     {
+     "label": "지역 우선공급",
+     "note": "시흥시 1년 이상 거주자 30%, 경기도 6개월 이상 거주자 20%, 기타 수도권 50%로 배정됩니다.",
+     "page": 12
+    },
+    {
      "label": "해외 체류",
-     "note": "공고일 현재 해외에 있고 국외 체류가 계속 90일 또는 연간 183일을 넘으면 청약할 수 없습니다.",
+     "note": "공고일 현재 해외에 있으며 국외 체류가 계속 90일 또는 연간 183일을 초과하면 청약이 불가합니다.",
      "page": 12
     }
    ],
-   "summary": "공고일 현재 서울·경기·인천에 사는 성년 무주택세대구성원이 신청할 수 있는 공공분양(국민주택)입니다. 일반공급은 세대주가 아니어도 되지만, 1순위가 되려면 청약통장 가입 12개월에 12회 이상 납입해야 하고 소득·자산 기준도 맞아야 합니다. 국민주택은 예치금이 아니라 납입 횟수로 따지기 때문에 예치금 기준은 확정할 수 없습니다.",
+   "summary": "LH 공공분양(국민주택)으로, 공고일 현재 서울·경기·인천에 거주하는 성년 무주택세대구성원이면 세대주가 아니어도 신청할 수 있습니다(시흥시·경기도 거주자 우선 배정). 청약통장은 1순위 12개월·12회 납입 기준이라 금액 기준으로는 판정하지 않았으며, 전용 60㎡ 이하 소득·자산 기준도 별도로 확인해야 합니다.",
    "specialSupply": {
     "multiChild": {
      "offered": "yes",
@@ -7662,9 +9361,15 @@
      "requirements": [
       {
        "label": "소득",
-       "note": "1단계 우선공급은 세대 월평균소득이 도시근로자 가구당 월평균소득액의 120%(맞벌이 130%) 이하여야 합니다.",
+       "note": "무주택세대구성원 전원의 월평균소득이 전년도 도시근로자 가구당 월평균소득액의 120%(맞벌이 130%, 추첨 200%) 이하여야 합니다.",
        "page": 20,
        "quote": "전년도 도시근로자 가구당 월평균소득액의 120%(본인 및"
+      },
+      {
+       "label": "자산",
+       "note": "세대 부동산 215,500천원, 자동차 45,420천원 이하 기준이 적용됩니다.",
+       "page": 2,
+       "quote": "(세대) 부동산 215,500천원 이하 자동차 45,420천원 이하"
       }
      ]
     },
@@ -7677,15 +9382,15 @@
      "requirements": [
       {
        "label": "소득",
-       "note": "2단계 일반공급은 세대 월평균소득이 130%(맞벌이 140%) 이하여야 합니다.",
+       "note": "일반공급 단계는 월평균소득 130%(맞벌이 140%) 이하, 추첨은 130%(맞벌이 200%) 이하입니다.",
        "page": 24,
        "quote": "전년도 도시근로자 가구당 월평균소득”의 130%(본인 및"
       },
       {
        "label": "혼인",
-       "note": "예비신혼부부와 자녀가 없는 신혼부부는 2순위입니다.",
+       "note": "예비신혼부부와 자녀 없는 신혼부부는 2순위, 혼인 중 출산 자녀가 있는 신혼부부·6세 이하 자녀를 둔 한부모가족은 1순위입니다.",
        "page": 24,
-       "quote": "2순위 | -: ① 예비신혼부부 ② 1순위에 해당하지 않는 신혼부부"
+       "quote": "① 혼인기간 중 자녀를 출산(임신, 입양 포함)하여 미성년인 자녀가 있는 신혼부부"
       }
      ]
     },
@@ -7698,27 +9403,27 @@
      "requirements": [
       {
        "label": "청약통장",
-       "note": "청약통장 1순위(가입 1년, 12회 이상 납입)여야 하고, 저축액이 선납금을 포함해 600만원 이상이어야 합니다.",
+       "note": "입주자저축 1순위(12개월·12회 이상)이며 저축액이 선납금 포함 600만원 이상이어야 합니다.",
        "page": 22,
-       "quote": "1년이 경과한 자로서 매월 약정납입일에 월 납입금을 12회 이상 납입한 자"
+       "quote": "입주자저축 1순위(1년이 경과한 자로서 매월 약정납입일에 월 납입금을 12회 이상 납입한 자)"
       },
       {
        "label": "혼인",
-       "note": "혼인 중이거나 미혼인 자녀가 있어야 합니다.",
+       "note": "공고일 현재 혼인 중이거나 미혼 자녀가 있어야 합니다.",
        "page": 22,
        "quote": "현재 혼인(재혼 포함)중이거나 미혼인 자녀"
       },
       {
        "label": "소득세",
-       "note": "신청자 본인이 5년 이상 소득세를 낸 적이 있어야 합니다.",
+       "note": "신청자 본인이 5년 이상 소득세를 납부했어야 합니다.",
        "page": 22,
        "quote": "신청자 본인이 5년 이상 소득세를 납부한 분"
       },
       {
        "label": "소득",
-       "note": "세대 월평균소득이 130%(맞벌이 200%) 이하여야 합니다.",
+       "note": "월평균소득 130%(맞벌이 200%) 이하여야 합니다.",
        "page": 22,
-       "quote": "별 가구당 월평균소득을 말함]”의 130%(본인 및 배우자가 모두 소득이 있는 경우"
+       "quote": "가구당 월평균소득을 말함]”의 130%(본인 및 배우자가 모두 소득이 있는 경우"
       }
      ]
     },
@@ -7730,28 +9435,22 @@
      "householder": "required",
      "requirements": [
       {
-       "label": "세대주",
-       "note": "노부모부양 특별공급은 세대주만 신청할 수 있습니다.",
-       "page": 12,
-       "quote": "단, 노부모부양 특별공급을 신청하는 경우 세대주만 가능합니다."
-      },
-      {
        "label": "부양",
-       "note": "만 65세 이상 직계존속을 3년 이상 계속 부양하고 있어야 합니다.",
+       "note": "65세 이상 직계존속을 3년 이상 계속 부양하는 무주택세대구성원 중 세대주여야 합니다.",
        "page": 21,
        "quote": "65세 이상의 직계존속(배우자의 직계존속 포함)을 3년 이상 계속하여 부양"
       },
       {
        "label": "청약통장",
-       "note": "청약통장 1순위(가입 1년, 12회 이상 납입)여야 합니다.",
+       "note": "입주자저축 가입 1년 경과, 12회 이상 납입한 1순위자여야 합니다.",
        "page": 21,
-       "quote": "입주자모집공고일 현재 입주자저축 1순위자(입주자저축에 가입하여 1년이 경과한 자로서"
+       "quote": "입주자저축에 가입하여 1년이 경과한 자로서 매월 약정납입일에 월 납입금을 12회 이상 납입한 분"
       },
       {
        "label": "소득",
-       "note": "세대 월평균소득이 도시근로자 가구당 월평균소득액의 120% 이하여야 합니다.",
+       "note": "월평균소득 120%(맞벌이 200%) 이하여야 합니다.",
        "page": 21,
-       "quote": "노부모부양 우선공급 (90%) | -: 도시근로자 가구당 월평균소득액의 120%"
+       "quote": "가구원수별 가구당 월평균소득을 말함)”의 120%(본인 및 배우자"
       }
      ]
     },
@@ -7764,7 +9463,7 @@
      "requirements": [
       {
        "label": "소득",
-       "note": "신생아 특별공급은 세대 월평균소득 140% 이하(맞벌이 200%) 기준이 적용됩니다.",
+       "note": "신생아 특별공급은 세대 월평균소득 140% 이하(맞벌이 200%)입니다.",
        "page": 2,
        "quote": "(세대) 월평균소득 140% 이하 (맞벌이 200%)"
       }
@@ -7783,7 +9482,7 @@
      "requirements": [
       {
        "label": "청약통장",
-       "note": "청약통장 가입 6개월, 6회 이상 납입이 필요하며, 국가유공자·장애인 등은 필요 없습니다.",
+       "note": "청약통장 6개월·6회 이상 납입이 필요하나 국가유공자·장애인 등은 불필요합니다.",
        "page": 2,
        "quote": "신청자 본인 (6개월, 6회 이상) ※ 국가유공자, 장애인, 지역균형발전 등 불필요"
       }
