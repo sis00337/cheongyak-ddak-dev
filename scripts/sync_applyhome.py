@@ -1,5 +1,6 @@
 """공식 청약홈 API -> 정적 앱 데이터. Python 3.11+, 외부 패키지 불필요."""
 import argparse
+import copy
 import json
 import os
 import sys
@@ -271,6 +272,40 @@ EMPTY_RETRIES = 4
 EMPTY_RETRY_WAIT = 180  # 초
 
 
+# 일시 공백 목록을 직전 자료로 버티는 최대 시간. 이보다 오래 비면 진짜 이상으로 보고 실패시킨다.
+HOLD_LIMIT = timedelta(hours=48)
+CATEGORY_NAMES = {'apt': 'APT', 'remndr': '무순위·잔여세대', 'other': '오피스텔·기타',
+                  'rent': '공공지원민간임대', 'optional': '임의공급'}
+
+
+def hold_previous(listings, scanned, emptied, before_doc, now):
+    """재시도 뒤에도 빈 목록만 직전 자료로 채운다. 나머지 목록은 새로 받은 자료를 쓴다.
+
+    공공데이터 API는 한국시간 자정 전후로 일부 목록을 30분 넘게 0건으로 주는 일이 있다.
+    전체를 실패시키면 멀쩡한 다른 목록까지 갱신이 멈추므로, 빈 목록만 직전 공고를 유지한다.
+    """
+    meta = before_doc.get('meta') or {}
+    since_all = meta.get('heldCategories') or {}
+    held = {}
+    for category in emptied:
+        since = since_all.get(category) or now.isoformat(timespec='seconds')
+        if now - datetime.fromisoformat(since) > HOLD_LIMIT:
+            raise SyncError(f'일부 공식 목록({category})이 {HOLD_LIMIT.total_seconds() / 3600:.0f}시간 넘게 비어 있습니다')
+        held[category] = since
+    today = now.date().isoformat()
+    fresh_ids = {x['id'] for x in listings}
+    kept = [copy.deepcopy(x) for x in before_doc.get('listings') or []
+            if x.get('category') in held and x.get('origin') != 'lh' and x.get('id') not in fresh_ids
+            and not (x.get('applyEnd') and x['applyEnd'] < today)]
+    merged = sorted(listings + kept, key=lambda x: (x['applyEnd'] or '9999', x['id']))
+    counts = dict(scanned)
+    for category in held:
+        counts[category] = (meta.get('scannedCounts') or {}).get(category, 0)
+    print(f'일부 공식 목록({", ".join(held)})이 계속 비어 그 목록만 직전 공고 {len(kept)}건을 유지합니다',
+          file=sys.stderr, flush=True)
+    return merged, counts, held
+
+
 def run(client, output, status_path, now=None, rules_path=None, sleep=None):
     now = now or datetime.now(KST)
     stamp = now.isoformat(timespec='seconds')
@@ -278,7 +313,9 @@ def run(client, output, status_path, now=None, rules_path=None, sleep=None):
     sleep = sleep or time.sleep
     try:
         # 직전에 많던 목록이 통째로 비면 반영하지 않는다.
-        before = (read_json(output, {}).get('meta') or {}).get('scannedCounts') or {}
+        before_doc = read_json(output, {})
+        before = (before_doc.get('meta') or {}).get('scannedCounts') or {}
+        held = {}
         for attempt in range(EMPTY_RETRIES):
             try:
                 listings, scanned = collect(client, now.date().isoformat())
@@ -295,7 +332,9 @@ def run(client, output, status_path, now=None, rules_path=None, sleep=None):
                       f'({attempt + 1}/{EMPTY_RETRIES - 1})', file=sys.stderr, flush=True)
                 sleep(EMPTY_RETRY_WAIT)
         else:
-            raise SyncError(f'일부 공식 목록({", ".join(emptied)})이 갑자기 비어 기존 데이터를 유지합니다')
+            if '전체' in emptied:
+                raise SyncError('모든 공식 목록이 비어 있어 기존 데이터를 유지합니다')
+            listings, scanned, held = hold_previous(listings, scanned, emptied, before_doc, now)
         rules = load_rules(rules_path or ROOT / 'data/eligibility-rules.json')
         counts = apply_reviews(listings, rules, client.pdf_digest if hasattr(client, 'pdf_digest') else lambda url: None, now)
         document = {'meta': {
@@ -303,7 +342,8 @@ def run(client, output, status_path, now=None, rules_path=None, sleep=None):
             'collectedAt': now.date().isoformat(), 'updatedAt': stamp, 'count': len(listings),
             'scope': '전국 · APT / 무순위·잔여세대 / 오피스텔·기타 / 공공지원민간임대 / 임의공급',
             'unit': '금액 단위: 만 원', 'scannedCounts': scanned, 'eligibilityCounts': counts,
-            'unverified': [x['id'] for x in listings if not x['verified']]}, 'listings': listings}
+            'unverified': [x['id'] for x in listings if not x['verified']],
+            **({'heldCategories': held} if held else {})}, 'listings': listings}
         atomic_json(output, document)
     except Exception as exc:
         # 알 수 없는 예외도 키나 응답 본문이 노출되지 않도록 타입만 기록한다.
@@ -311,8 +351,12 @@ def run(client, output, status_path, now=None, rules_path=None, sleep=None):
         atomic_json(status_path, {'status': 'error', 'attemptedAt': stamp,
                                  'lastSuccessAt': previous.get('lastSuccessAt'), 'message': message})
         raise SyncError(message) from None
+    message = '공식 공고 갱신 완료'
+    if held:
+        names = ', '.join(CATEGORY_NAMES.get(c, c) for c in held)
+        message += f' ({names} 목록은 공식 API가 잠시 비어 직전 자료 유지)'
     atomic_json(status_path, {'status': 'ok', 'attemptedAt': stamp, 'lastSuccessAt': stamp,
-                             'count': len(listings), 'message': '공식 공고 갱신 완료'})
+                             'count': len(listings), 'message': message})
     return len(listings)
 
 
