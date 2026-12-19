@@ -151,7 +151,9 @@ class AutoEligibilityTests(unittest.TestCase):
         self.assertNotIn('age', items[0]['eligibility']['checks'])
 
     def test_old_prompt_version_is_shown_until_its_turn_to_reanalyse(self):
-        _, cache, _ = run(FakeClient(raw()))
+        incomplete = raw()
+        del incomplete['checks']['deposit']
+        _, cache, _ = run(FakeClient(incomplete))
         cache['entries']['2026000560-2026000560']['promptVersion'] = auto.PROMPT_VERSION - 1
         client = FakeClient(raw())
         with mock.patch.object(auto, 'extract_pages', return_value=PAGES):
@@ -161,6 +163,35 @@ class AutoEligibilityTests(unittest.TestCase):
         self.assertEqual(item['eligibility']['state'], 'auto')
         items, cache2, _ = run(FakeClient(raw()), cache)
         self.assertEqual(cache2['entries']['2026000560-2026000560']['promptVersion'], auto.PROMPT_VERSION)
+
+    def test_complete_old_analysis_is_not_reanalysed(self):
+        _, cache, _ = run(FakeClient(raw()))
+        cache['entries']['2026000560-2026000560']['promptVersion'] = auto.PROMPT_VERSION - 1
+        client = FakeClient(raw())
+        items, cache2, counts = run(client, cache)
+        self.assertEqual(client.calls, 0)
+        self.assertEqual(counts['auto'], 1)
+
+    def test_local_residence_keeps_areas_found_in_the_notice(self):
+        pages = ['공고', '■ 신청자격\n현재 전주시에 거주하는 성년자인 무주택세대구성원으로서', '기타']
+        data = {'checks': {'residence': {'kind': 'local', 'values': ['전북'], 'areas': ['전주시', '서울시'],
+                                         'page': 2, 'quote': '현재 전주시에 거주하는 성년자인 무주택세대구성원으로서'}},
+                'manualChecks': []}
+        checks, _, _ = auto.verify(data, pages)
+        self.assertEqual(checks['residence']['areas'], ['전주시'])
+        self.assertEqual(checks['residence']['values'], ['전북'])
+        data['checks']['residence']['areas'] = ['군산시']
+        checks, _, _ = auto.verify(data, pages)
+        self.assertNotIn('residence', checks)
+
+    def test_account_and_relaxed_kinds_are_accepted(self):
+        pages = ['공고', '■ 신청자격\n입주자모집공고일 현재 무주택세대구성원으로서 입주자저축에 가입한 분', '기타']
+        q = '입주자모집공고일 현재 무주택세대구성원으로서 입주자저축에 가입한 분'
+        data = {'checks': {'deposit': {'kind': 'account', 'page': 2, 'quote': q},
+                           'housing': {'kind': 'none_relaxed', 'page': 2, 'quote': q}}, 'manualChecks': []}
+        checks, _, _ = auto.verify(data, pages)
+        self.assertEqual(checks['deposit']['kind'], 'account')
+        self.assertEqual(checks['housing']['kind'], 'none_relaxed')
 
     def test_cached_analysis_is_reused_without_calling_claude(self):
         _, cache, _ = run(FakeClient(raw()))

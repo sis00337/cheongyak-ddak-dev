@@ -1834,3 +1834,10 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
 @media (max-width: 639px) {
   .prefs .region-pref { padding: 9px 12px; }
 }
+
+/* 시·군·구(선택) 입력 */
+.district-input { margin-top: 10px; }
+.district-input .di-field { flex: 1; min-width: 0; }
+.district-input input { min-width: 0; width: 100%; text-align: left; }
+.district-input .di-label small { font-weight: 500; color: var(--ink-3); margin-left: 2px; }
+.district-input + .field-note { margin: 6px 0 0; }
