@@ -36,7 +36,15 @@
       if (rule.kind === 'not_required') {
         row.status = 'not_applicable'; row.text = '이 공고는 해당 요건을 요구하지 않습니다.'; return row;
       }
-      if (key === 'housing' && ['none', 'max_one'].indexOf(rule.kind) !== -1) {
+      if (key === 'housing' && rule.kind === 'none_relaxed') {
+        if (['무주택', '1주택', '2주택+'].indexOf(input) === -1) { row.text = '공고일 기준 세대 주택 수를 입력해 주세요.'; row.needsInput = true; return row; }
+        if (input !== '무주택') {
+          /* 소형·저가주택 등을 무주택으로 보는 완화 공고라 주택이 있어도 신청할 수 있는지는 공고문 기준을 봐야 한다. */
+          row.text = '무주택이 원칙이지만 이 공고는 소형·저가주택 등을 무주택으로 보는 완화 기준이 있어요. 아래 추가 확인 사항을 봐 주세요.';
+          return row;
+        }
+        pass = true; row.text = '무주택이라 주택 소유 요건에 부합합니다.';
+      } else if (key === 'housing' && ['none', 'max_one'].indexOf(rule.kind) !== -1) {
         if (['무주택', '1주택', '2주택+'].indexOf(input) === -1) { row.text = '공고일 기준 세대 주택 수를 입력해 주세요.'; row.needsInput = true; return row; }
         pass = rule.kind === 'none' ? input === '무주택' : input !== '2주택+';
         row.text = pass ? '입력한 세대 주택 수가 확인된 조건에 부합합니다.' : (rule.kind === 'none' ? '무주택세대구성원 요건에 맞지 않습니다.' : '확인된 주택 수 요건에 맞지 않습니다.');
@@ -44,6 +52,23 @@
         if (regions.indexOf(input) === -1) { row.text = '공고일 기준 거주 시도를 선택해 주세요.'; row.needsInput = true; return row; }
         pass = rule.values.indexOf(input) !== -1;
         row.text = pass ? '입력한 거주 시도가 확인된 지역 조건에 부합합니다.' : rule.values.join('·') + ' 거주 요건에 맞지 않습니다.';
+      } else if (key === 'residence' && rule.kind === 'local' && Array.isArray(rule.values) && rule.values.length &&
+          rule.values.every(function (v) { return regions.indexOf(v) !== -1; }) && Array.isArray(rule.areas) && rule.areas.length) {
+        var areaText = rule.areas.join('·');
+        if (regions.indexOf(input) === -1) { row.text = '공고일 기준 거주 시도를 선택해 주세요 (' + areaText + ' 거주자만 신청).'; row.needsInput = true; return row; }
+        if (rule.values.indexOf(input) === -1) {
+          pass = false; row.text = areaText + ' 거주자만 신청할 수 있어요.';
+        } else {
+          var district = normDistrict(profile.district);
+          if (!district) { row.text = areaText + ' 거주자만 신청할 수 있어요. 내 조건에 시·군·구를 입력하면 바로 확인돼요.'; row.needsInput = true; return row; }
+          pass = matchesArea(district, rule.areas);
+          row.text = pass ? '입력한 시·군·구가 ' + areaText + ' 거주 요건에 부합합니다.' : areaText + ' 거주자만 신청할 수 있어요.';
+        }
+      } else if (key === 'deposit' && rule.kind === 'account') {
+        if (!Number.isSafeInteger(input) || input < 0) { row.text = '공고일 기준 예치금을 입력해 주세요.'; row.needsInput = true; return row; }
+        pass = input > 0;
+        row.text = pass ? '청약통장이 있으면 금액과 관계없이 신청할 수 있어요. 순위는 가입 기간·납입 횟수로 정해져요.'
+          : '청약통장에 가입해 있어야 신청할 수 있어요.';
       } else if (key === 'deposit' && rule.kind === 'minimum' && Number.isSafeInteger(rule.amountWon) && rule.amountWon > 0) {
         if (!Number.isSafeInteger(input) || input < 0) { row.text = '공고일 기준 예치금을 입력해 주세요.'; row.needsInput = true; return row; }
         pass = input >= rule.amountWon;
@@ -109,6 +134,16 @@
   function specialTouched(profile) {
     var f = specialFlags(profile);
     return !!profile.children || SPECIAL_FLAGS.some(function (k) { return f[k] === true; });
+  }
+
+  /* 시·군·구 입력값 비교: 공백을 지우고, '전주'·'전주시'·'전주시 완산구'를 모두 전주시로 본다. */
+  function normDistrict(v) { return String(v || '').replace(/\s+/g, ' ').trim(); }
+  function matchesArea(district, areas) {
+    var words = district.split(' '), whole = district.replace(/ /g, '');
+    return areas.some(function (a) {
+      var stem = a.replace(/(시|군|구)$/, '');
+      return whole.indexOf(a) !== -1 || words.some(function (w) { return w === a || (stem.length >= 2 && w === stem); });
+    });
   }
 
   function personalCheck(key, profile, touched) {
@@ -379,6 +414,7 @@
   var state = {
     housing: '',
     residence: '',
+    district: '',           /* 시·군·구(선택). 시·군 단위 거주 제한 공고에서만 쓴다 */
     deposit: null,          /* 원 단위. 미입력과 0원을 구분한다. */
     householder: '',
     age: null,              /* 만 나이. 미입력은 null */
@@ -505,6 +541,7 @@
       localStorage.setItem(STORE_KEY, JSON.stringify({
         housing: state.housing,
         residence: state.residence,
+        district: state.district,
         depositWon: state.deposit,
         householder: state.householder,
         age: state.age,
@@ -538,6 +575,7 @@
     try {
       if (HOUSING.some(function (o) { return o.v === s.housing; })) state.housing = s.housing;
       if (REGIONS.some(function (o) { return o.v === s.residence; })) state.residence = s.residence;
+      if (typeof s.district === 'string') state.district = s.district.slice(0, 20);
       if (typeof s.depositWon === 'number' && isFinite(s.depositWon) && s.depositWon >= 0) {
         state.deposit = Math.min(Math.round(s.depositWon), 999999999);
       }
@@ -612,6 +650,8 @@
     var ageInput = $('#ageInput');
     if (ageInput && document.activeElement !== ageInput) ageInput.value = state.age == null ? '' : String(state.age);
     $('#segResidence').innerHTML = regionHTML();
+    var districtInput = $('#districtInput');
+    if (districtInput && document.activeElement !== districtInput) districtInput.value = state.district;
     renderDeposit(true);
     renderMini();
   }
@@ -1221,6 +1261,11 @@
     return num(E.standardDeposit(state.residence, area) / 10000) + '만';
   }
 
+  function accountOnly(e) {
+    var rule = e.reviewUsable && e.l.eligibility && e.l.eligibility.checks && e.l.eligibility.checks.deposit;
+    return !!rule && rule.kind === 'account';
+  }
+
   /* ── 용어 풀이 ── */
   var TERMS = {};
   E.glossary.forEach(function (g) { TERMS[g.term] = g; });
@@ -1292,7 +1337,7 @@
     var price = L.priceMin == null ? (isLh(L) ? '공고문 확인' : '가격 미확인') : (E.formatPriceRange(L.priceMin, L.priceMax) || L.priceRange);
     var priceLabel = L.priceLabel || '분양가';
     var units = L.units == null ? '물량 미확인' : num(L.units) + '세대';
-    var dep = depositLabel(e) || (L.requiredDeposit == null ? '확인 필요' : L.requiredDeposit > 0 ? num(L.requiredDeposit) + '만' : '없음');
+    var dep = depositLabel(e) || (accountOnly(e) ? '가입만' : L.requiredDeposit == null ? '확인 필요' : L.requiredDeposit > 0 ? num(L.requiredDeposit) + '만' : '없음');
 
     var reasonsHTML = rs.shown.map(function (r) {
       var ico = r.t === 'no' ? '✕' : r.t === 'warn' ? '!' : r.t === 'info' ? 'i' : '✓';
@@ -1716,6 +1761,7 @@
       : '';
 
     var depositCell = depositLabel(e) ? esc(depositLabel(e) + (depositLabel(e) === '지역별 기준' ? ' (거주지를 선택하면 계산해요)' : ' 원 (내 거주지·가장 작은 주택형 기준)'))
+      : accountOnly(e) ? '청약통장 가입만 하면 돼요 (금액 무관)'
       : L.requiredDeposit == null ? '공고문 확인 필요' : L.requiredDeposit > 0
       ? num(L.requiredDeposit) + '만 원' + (state.deposit < L.requiredDeposit * 10000
         ? ' <b style="color:var(--no)">(부족 ' + moneyLabel(L.requiredDeposit * 10000 - state.deposit) + ')</b>' : ' (충족)')
@@ -2363,6 +2409,11 @@
     });
     dInput.addEventListener('keydown', function (ev) {
       if (ev.key === 'Enter') { ev.preventDefault(); dInput.blur(); }
+    });
+
+    $('#districtInput').addEventListener('input', function (ev) {
+      state.district = ev.target.value.slice(0, 20);
+      save(); refresh();
     });
 
     var aInput = $('#ageInput');

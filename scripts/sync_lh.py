@@ -199,20 +199,34 @@ def schedule(detail):
     return (min(starts) if starts else None, max(ends) if ends else None, min(winners) if winners else None)
 
 
+NOT_NOTICE = ('양식', '동의서', '서약서', '신청서', '위임장', '확인서', '가격', '배치도', '평면도', '안내문', '체크리스트')
+
+
 def notice_pdf(detail):
-    """첨부(dsAhflInfo) 중 '공고문(PDF)'을 고른다. 없으면 이름이 .pdf이고 '공고문'이 들어간 첨부."""
-    files = []
+    """첨부(dsAhflInfo) 중 모집 공고문 PDF를 고른다.
+    LH는 양식(.hwpx)이나 '붙임 공급가격' 같은 첨부에도 '공고문(PDF)' 구분을 붙이므로 파일 이름도 본다:
+    이름이 .pdf가 아니거나 양식·가격표로 보이는 첨부는 고르지 않고, 이름에 '공고'가 있으면 먼저 고른다."""
+    best, best_score = None, None
     for row in detail.get('dsAhflInfo', []):
         url = safe_url(row.get('AHFL_URL'))
-        if url:
-            files.append((str(row.get('SL_PAN_AHFL_DS_CD_NM') or ''), str(row.get('CMN_AHFL_NM') or ''), url))
-    for kind, name, url in files:
-        if kind.replace(' ', '') == '공고문(PDF)':
-            return url
-    for kind, name, url in files:
-        if name.lower().endswith('.pdf') and '공고' in name:
-            return url
-    return None
+        if not url:
+            continue
+        kind = str(row.get('SL_PAN_AHFL_DS_CD_NM') or '').replace(' ', '')
+        name = str(row.get('CMN_AHFL_NM') or '').strip()
+        lower = name.lower()
+        if name and not lower.endswith('.pdf'):
+            continue  # hwp·hwpx·jpg 같은 첨부는 분석할 수 없다.
+        if not name and kind != '공고문(PDF)':
+            continue
+        if any(word in name for word in NOT_NOTICE):
+            continue
+        has_notice = '공고' in name
+        if not has_notice and kind != '공고문(PDF)':
+            continue
+        score = (has_notice, kind == '공고문(PDF)', '붙임' not in name)
+        if best_score is None or score > best_score:
+            best, best_score = url, score
+    return best
 
 
 def address_of(detail):

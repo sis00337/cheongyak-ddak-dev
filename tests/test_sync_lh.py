@@ -89,6 +89,18 @@ class LhTests(unittest.TestCase):
         self.assertEqual(lh.region_of('전남광주통합특별시', '전남광주통합특별시 영암군 영암읍'), '전남')
         self.assertEqual(lh.region_of('전남광주통합특별시', '전남광주통합특별시 광산구 수완동'), '광주')
 
+    def test_notice_pdf_skips_forms_and_price_sheets_labelled_as_notice(self):
+        u = lambda n: 'https://apply.lh.or.kr/lhapply/lhFile.do?fileid=' + str(n)
+        row = lambda n, name, kind='공고문(PDF)': {'AHFL_URL': u(n), 'SL_PAN_AHFL_DS_CD_NM': kind, 'CMN_AHFL_NM': name}
+        # 실제 LH 공고(중동 경남아너스빌·양산 매입임대 일반매각)의 첨부 구성
+        busan = {'dsAhflInfo': [row(1, '(양식)개인정보제공동의서및무주택서약서등.hwpx'), row(2, '중동경남아너스빌일반매각공고(선착순_261106).hwpx'),
+                                row(3, '중동경남아너스빌일반매각공고(선착순_261106).pdf', '공고문')]}
+        self.assertEqual(lh.notice_pdf(busan), u(3))
+        yangsan = {'dsAhflInfo': [row(4, '붙임1_공급대상및공급가격(2026.05.29.기준).pdf'), row(5, '양산시매입임대잔여주택일반매각선착순동호지정공고문(2026.05.29.).hwp'),
+                                  row(6, '양산시매입임대잔여주택일반매각선착순동호지정공고문(2026.05.29.).pdf', '기타'), row(7, '붙임2_주택상태확인서,위임장.pdf')]}
+        self.assertEqual(lh.notice_pdf(yangsan), u(6))
+        self.assertIsNone(lh.notice_pdf({'dsAhflInfo': [row(8, '평면도.pdf')]}))
+
     def test_sale_notice_schedule_and_pdf(self):
         item = lh.normalize(row(), lh.blocks(SALE_DETAIL), TODAY)
         self.assertEqual((item['applyStart'], item['applyEnd'], item['winnersDate']), ('2026-12-15', '2026-12-18', '2027-01-06'))

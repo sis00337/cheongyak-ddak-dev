@@ -8,8 +8,12 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 REGIONS = {'서울', '경기', '인천', '부산', '울산', '경남', '대구', '경북', '대전', '세종', '충북', '충남', '광주', '전북', '전남', '강원', '제주'}
-KINDS = {'housing': {'none', 'max_one', 'not_required'}, 'residence': {'regions', 'not_required'},
-         'deposit': {'minimum', 'not_required', 'standard_table'}, 'householder': {'required', 'not_required'},
+# housing none_relaxed: 무주택이 원칙이지만 소형·저가주택 등을 무주택으로 보는 완화 공고.
+# residence local: 시·군·구 단위 거주 제한(values는 그 시·군·구가 속한 시도, areas는 시·군·구 이름).
+# deposit account: 금액·납입 횟수와 관계없이 청약통장 가입만 있으면 신청할 수 있다(국민주택 2순위 등).
+AREA = re.compile(r'[가-힣]{1,10}(?:시|군|구)')
+KINDS = {'housing': {'none', 'none_relaxed', 'max_one', 'not_required'}, 'residence': {'regions', 'local', 'not_required'},
+         'deposit': {'minimum', 'not_required', 'standard_table', 'account'}, 'householder': {'required', 'not_required'},
          # 나이·혼인은 공고문에 있을 때만 붙는 추가 조건이다.
          'age': {'range', 'not_required'}, 'marriage': {'married', 'single', 'not_required'}}
 
@@ -47,6 +51,10 @@ def validate_rule(rule):
             raise ValueError('페이지·근거 누락')
         if key == 'residence' and check['kind'] == 'regions' and (not check.get('values') or not set(check['values']) <= REGIONS):
             raise ValueError('거주 시도 오류')
+        if key == 'residence' and check['kind'] == 'local' and (
+                not check.get('values') or not set(check['values']) <= REGIONS or not check.get('areas')
+                or not all(isinstance(a, str) and AREA.fullmatch(a) for a in check['areas'])):
+            raise ValueError('거주 시·군·구 오류')
         if check['kind'] == 'minimum' and (type(check.get('amountWon')) is not int or check['amountWon'] <= 0):
             raise ValueError('예치금 단위·금액 오류')
         if check['kind'] == 'range':
@@ -133,11 +141,12 @@ def attach_review(listing, rule, digest, now, state='reviewed', extra=None):
     }, **(extra or {}))
     checks = rule['checks']
     housing = checks.get('housing', {}).get('kind')
-    listing['housingRequirement'] = {'none': '무주택 전용', 'max_one': '1주택 가능', 'not_required': '무관'}.get(housing, '확인 필요')
+    listing['housingRequirement'] = {'none': '무주택 전용', 'none_relaxed': '무주택(완화 기준)', 'max_one': '1주택 가능', 'not_required': '무관'}.get(housing, '확인 필요')
     residence = checks.get('residence', {}).get('values', [])
     listing['eligibleRegions'] = list(residence)
     listing['residenceRequirement'] = ('거주지 무관' if checks.get('residence', {}).get('kind') == 'not_required'
-                                      else '전국' if len(residence) == 17 else '·'.join(residence) or '확인 필요')
+                                      else '·'.join(checks['residence'].get('areas', [])) + ' 거주'
+                                      if checks.get('residence', {}).get('kind') == 'local' else '전국' if len(residence) == 17 else '·'.join(residence) or '확인 필요')
     deposit = checks.get('deposit', {})
     kind = deposit.get('kind')
     listing['requiredDeposit'] = 0 if kind == 'not_required' else (deposit['amountWon'] / 10000 if kind == 'minimum' else None)
@@ -145,6 +154,7 @@ def attach_review(listing, rule, digest, now, state='reviewed', extra=None):
         'not_required': '청약통장 불필요' + (' (법령 기준)' if deposit.get('basis') == 'law' else ' (공고문 기준)'),
         'minimum': '공고문에서 확인한 기준. 추가 조건은 원문 확인',
         'standard_table': '지역·면적별 예치금 기준 적용 (거주지와 가장 작은 주택형으로 계산)',
+        'account': '청약통장 가입 필요 (금액 무관). 순위는 가입 기간·납입 횟수로 정해져 공고문 확인',
     }.get(kind, '공고문에서 예치금·납입 요건 확인 필요')
     head = checks.get('householder', {}).get('kind')
     listing['householderOnly'] = True if head == 'required' else False if head == 'not_required' else None

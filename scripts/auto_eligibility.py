@@ -25,15 +25,16 @@ from urllib.parse import parse_qs, urlparse
 from urllib.request import Request, urlopen
 
 try:
-    from scripts.eligibility_rules import KINDS, REGIONS, attach_review, is_lh_pdf, pdf_bytes, validate_rule
+    from scripts.eligibility_rules import AREA, KINDS, REGIONS, attach_review, is_lh_pdf, pdf_bytes, validate_rule
 except ImportError:
-    from eligibility_rules import KINDS, REGIONS, attach_review, is_lh_pdf, pdf_bytes, validate_rule
+    from eligibility_rules import AREA, KINDS, REGIONS, attach_review, is_lh_pdf, pdf_bytes, validate_rule
 
 ROOT = Path(__file__).resolve().parents[1]
 KST = timezone(timedelta(hours=9))
 MODEL = 'claude-opus-5-5'
-PROMPT_VERSION = 5
+PROMPT_VERSION = 6
 MAX_CHARS = 90000
+CORE = {'housing', 'residence', 'deposit', 'householder'}
 MAX_NEW_PER_RUN = 15
 MAX_NEW_LH_PER_RUN = 20  # LH 청약플러스 공고(주로 임대)는 따로 센다.
 REGION_LIST = ['서울', '경기', '인천', '부산', '울산', '경남', '대구', '경북', '대전', '세종',
@@ -62,12 +63,19 @@ SYSTEM = """당신은 한국 아파트·오피스텔 청약 입주자모집공�
 - 순위가 있는 일반공급(APT)은 '일반공급 1순위' 신청 자격을 기준으로 합니다. 특별공급은 제외합니다.
 - 무순위·잔여세대·임의공급·오피스텔·민간임대는 그 공고의 신청 자격 하나를 기준으로 합니다.
 - housing: 무주택세대구성원만 가능하면 "none", 1주택까지 가능하면 "max_one", 주택 소유와 무관하면 "not_required".
+  무주택이 원칙이지만 이 공고에 한해 소형·저가주택 보유나 다른 지역 주택 보유를 무주택으로 보는 등 완화하면 "none_relaxed"(완화 내용은 manualChecks).
 - residence: 신청할 수 있는 거주 시도 전체를 values에 넣고 kind는 "regions". 국내 거주자 누구나 가능하면 17개 시도를 모두 넣습니다.
+  신청 자체를 시·군·구 단위로 제한하면(예: '전주시에 거주하는 사람', '증평군 거주자', '강동·강서구 중 신청 자치구 거주') kind는 "local"로 두고,
+  areas에 신청할 수 있는 시·군·구 이름을 공고문 표기대로 모두(예: "전주시", "증평군", "강동구"; 연접지역 포함 허용이면 그 시·군도),
+  values에 그 시·군·구가 속한 시도를 넣습니다. quote는 시·군·구 이름이 들어간 거주 요건 문장이어야 합니다. "local"이 아니면 areas는 빈 배열입니다.
   우선공급 지역만이 아니라 신청이 허용되는 지역(해당지역 + 기타지역) 전체입니다.
   신청자격 문장이 자격 요건을 모두 나열하는데 거주지역 요건이 없으면(민간임대 일반공급 등) kind를 "not_required"로 두고
   그 신청자격 문장을 quote로 쓰세요. 지역 우선순위만 있고 신청 자체는 막지 않는 경우도 "not_required"이며, 우선순위는 manualChecks에 적습니다.
 - deposit: 청약통장이 필요 없으면 "not_required". 금액 하나가 모두에게 적용되면 "minimum"과 amountWon(원 단위).
-  민영주택처럼 '거주지역별·전용면적별 예치금액' 기준을 적용하면 "standard_table". 그 외(국민주택 납입횟수 등)는 "unknown".
+  민영주택처럼 '거주지역별·전용면적별 예치금액' 기준을 적용하면 "standard_table".
+  국민주택(공공분양)처럼 1순위는 가입 기간·납입 횟수로 정하고 2순위는 청약통장 가입만 하면 되는 경우, 또는 금액·횟수 없이 가입만 요구하면 "account"로 두고
+  가입을 요구하는 문장(예: '입주자저축에 가입한 분', '2순위: 입주자저축에 가입한 분')을 quote로, 1순위 납입 조건은 manualChecks에 적습니다.
+  청약통장이 신청 요건이 아니고 같은 순위 경쟁 때 가점·순위 산정에만 쓰이면 "not_required"입니다.
   amountWon은 "minimum"일 때만 의미가 있고, 그 밖에는 0을 넣으세요.
 - householder: 세대주만 신청 가능하면 "required", 세대원도 가능하면 "not_required".
 - age: 신청자의 만 나이 기준. 하한·상한이 있으면 "range"와 minAge·maxAge(없는 쪽은 0). 예: 만19세 이상 → minAge 19, maxAge 0.
@@ -101,16 +109,23 @@ LH 공공임대 공고(공고 종류가 '공공임대'로 적힌 문서: 행복�
 - 기준은 그 공고로 신청할 수 있는 사람 전체입니다. 순위(1·2·3순위)나 계층(청년·신혼부부·고령자 등)이 나뉘면 공통 신청자격(모든 순위에 공통인 조건)을 기준으로 하고,
   공통 자격이 따로 없으면 신청 가능한 범위가 가장 넓은 일반(최하위) 순위를 기준으로 합니다. 순위별 차이는 manualChecks에 적습니다.
 - housing: '무주택세대구성원'·'무주택자'이면 "none". 임대는 세대주 요건이 거의 없으니 공고문이 세대주만 신청 가능하다고 하지 않으면 householder는 "not_required"(basis "absent").
-- residence: 신청 자체를 특정 시도 거주자로 제한하면 그 시도들. 시·군·구 단위로만 신청할 수 있으면(예: '○○시 거주자만 신청') 시도 단위로 판정하면 틀리므로 "unknown"으로 두고
+- residence: 신청 자체를 특정 시도 거주자로 제한하면 그 시도들. 시·군·구 단위로만 신청할 수 있으면(예: '○○시 거주자만 신청') "local"과 areas·values를 채우고
   manualChecks에 '거주지역' 요건을 적으세요. 해당 지역 거주자 우선 등 우선순위만 있으면 "not_required".
-- deposit: 청약통장 요건이 없으면 "not_required". 가입만 요구하거나 납입 횟수·순위별 가점으로만 쓰면 "unknown"으로 두고 manualChecks에 적습니다.
+- housing: 입주자격완화 공고처럼 소형·저가주택이나 연접지역 밖 주택 보유를 무주택으로 보면 "none_relaxed".
+- deposit: 청약통장 요건이 없으면 "not_required". 청약통장이 신청 요건이 아니고 순위·가점(납입 횟수별 점수)에만 쓰이면 역시 "not_required"입니다
+  (공고문에 '청약통장은 신청 요건이 아니며' 같은 문장이 있으면 basis "quote"로 그 문장을, 없으면 "absent").
+  가입만 하면 신청할 수 있으면(최하위 순위는 가입만, 입주 전까지 가입 증명 등) "account". 순위별 납입 조건은 manualChecks에 적습니다.
+
+LH 일반매각·선착순 계약 공고(임대 기간이 끝난 주택을 파는 공고):
+- 주택 소유·거주지역·청약통장·나이 같은 제한을 '불문'한다고 적혀 있으면 각각 "not_required"(basis "quote", 그 문장)입니다.
+  '부산광역시 거주, 만 19세 이상 무주택세대구성원'처럼 제한이 있으면 그대로 넣습니다.
 - age·marriage: 고령자(만65세 이상), 청년(만19~39세), 미혼 청년, 신혼부부·예비신혼부부 전용 같은 제한이 공통 자격이면 그대로 넣습니다.
   신혼부부 전용 공고는 예비신혼부부도 신청할 수 있으면 marriage를 "not_required"로 두고 manualChecks에 혼인 요건을 적습니다.
 - 소득·자산·자동차 기준은 반드시 manualChecks에 숫자 그대로 넣으세요(예: '도시근로자 가구원수별 월평균소득 70% 이하', '총자산 3억 4,500만 원 이하').
 - 임대 공고에는 분양 특별공급이 없으므로 specialSupply는 모두 offered "no", basis "absent"로 둡니다."""
 
 
-def _check_schema(kinds, with_values=False, with_amount=False, with_age=False):
+def _check_schema(kinds, with_values=False, with_amount=False, with_age=False, with_areas=False):
     props = {'kind': {'type': 'string', 'enum': kinds}, 'basis': {'type': 'string', 'enum': ['quote', 'absent']},
              'page': {'type': 'integer'}, 'quote': {'type': 'string'}}
     if with_age:
@@ -120,6 +135,8 @@ def _check_schema(kinds, with_values=False, with_amount=False, with_age=False):
         props['values'] = {'type': 'array', 'items': {'type': 'string', 'enum': REGION_LIST}}
     if with_amount:
         props['amountWon'] = {'type': 'integer'}
+    if with_areas:
+        props['areas'] = {'type': 'array', 'items': {'type': 'string'}}
     return {'type': 'object', 'properties': props, 'required': list(props), 'additionalProperties': False}
 
 
@@ -149,9 +166,9 @@ SCHEMA = {
         'checks': {
             'type': 'object',
             'properties': {
-                'housing': _check_schema(['none', 'max_one', 'not_required', 'unknown']),
-                'residence': _check_schema(['regions', 'not_required', 'unknown'], with_values=True),
-                'deposit': _check_schema(['minimum', 'not_required', 'standard_table', 'unknown'], with_amount=True),
+                'housing': _check_schema(['none', 'none_relaxed', 'max_one', 'not_required', 'unknown']),
+                'residence': _check_schema(['regions', 'local', 'not_required', 'unknown'], with_values=True, with_areas=True),
+                'deposit': _check_schema(['minimum', 'not_required', 'standard_table', 'account', 'unknown'], with_amount=True),
                 'householder': _check_schema(['required', 'not_required', 'unknown']),
                 'age': _check_schema(['range', 'not_required', 'unknown'], with_age=True),
                 'marriage': _check_schema(['married', 'single', 'not_required', 'unknown']),
@@ -366,11 +383,21 @@ def verify(raw, pages):
         if not page:
             continue
         entry = {'kind': check['kind'], 'page': page, 'quote': check['quote'].strip()}
-        if key == 'residence' and check['kind'] == 'regions':
+        if key == 'residence' and check['kind'] in ('regions', 'local'):
             values = [v for v in check.get('values') or [] if v in REGIONS]
             if not values:
                 continue
             entry['values'] = sorted(set(values), key=REGION_LIST.index)
+        if key == 'residence' and check['kind'] == 'local':
+            # 시·군·구 이름은 형식이 맞고, 적어도 하나는 근거 문장이나 원문에 실제로 나와야 한다.
+            areas = []
+            for a in check.get('areas') or []:
+                a = re.sub(r'\s', '', str(a))
+                if AREA.fullmatch(a) and a not in areas and any(a[:-1] in t for t in normalized):
+                    areas.append(a)
+            if not areas or not any(a[:-1] in normalize_text(check['quote']) for a in areas):
+                continue
+            entry['areas'] = areas[:30]
         if check['kind'] == 'minimum':
             amount = check.get('amountWon')
             if type(amount) is not int or amount <= 0:
@@ -480,6 +507,9 @@ def run(listings, cache, fetcher, client, now, max_new=MAX_NEW_PER_RUN, log=prin
         budget = max_new_lh if lh_only else max_new
         try:
             cached = entries.get(key)
+            lh_url = listing.get('pdfUrl') if lh_only else listing.get('lhPdfUrl')
+            if cached and cached['sourceUrl'] != lh_url and is_lh_pdf(cached['sourceUrl']) and is_lh_pdf(lh_url):
+                cached = None  # LH 첨부를 고르는 기준이 바뀌어 다른 파일을 가리키면 새로 분석한다.
             if cached:
                 url = cached['sourceUrl']
             elif lh_only:
@@ -498,6 +528,8 @@ def run(listings, cache, fetcher, client, now, max_new=MAX_NEW_PER_RUN, log=prin
                       and date.fromisoformat(cached['analyzedAt'][:10]) >= today - timedelta(days=31))
             same_notice = (cached and cached['sha256'] == digest and cached.get('announceDate') == listing.get('announceDate')
                            and date.fromisoformat(cached['analyzedAt'][:10]) >= today - timedelta(days=31))
+            if not usable and same_notice and CORE <= set(cached.get('checks') or {}):
+                usable = True  # 네 가지 기본 조건이 모두 판정된 분석은 지침이 바뀌어도 다시 분석하지 않는다.
             if not usable and (client is None or used[lh_only] >= budget) and same_notice:
                 usable = True  # 지침만 바뀐 경우 다시 분석할 차례가 올 때까지 이전 분석을 계속 보여 준다.
             if not usable:

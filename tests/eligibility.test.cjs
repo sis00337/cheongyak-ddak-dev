@@ -228,3 +228,38 @@ test('calendar export adds the special-supply day and reminders before each date
   assert.equal((ics.match(/TRIGGER:-PT15H/g) || []).length, 3);
   assert.equal((ics.match(/TRIGGER:PT9H/g) || []).length, 1);
 });
+
+test('city-level residence: other province fails, same province asks for district, district decides', () => {
+  const local = { ...checks, residence: rule('local', { values: ['전북'], areas: ['전주시'] }) };
+  const r = (p) => evaluate(listing(local), { ...profile, ...p }, {}, now).checks[1];
+  assert.equal(r({ residence: '경기' }).status, 'fail');
+  const ask = r({ residence: '전북' });
+  assert.equal(ask.status, 'unknown');
+  assert.equal(ask.needsInput, true);
+  assert.match(ask.text, /전주시/);
+  for (const d of ['전주시', '전주', '전주시 완산구', ' 전주시 ']) assert.equal(r({ residence: '전북', district: d }).status, 'pass', d);
+  for (const d of ['군산시', '완주군']) assert.equal(r({ residence: '전북', district: d }).status, 'fail', d);
+});
+test('seoul district list matches gu names only', () => {
+  const local = { ...checks, residence: rule('local', { values: ['서울'], areas: ['강동구', '강서구'] }) };
+  const r = (d) => evaluate(listing(local), { ...profile, residence: '서울', district: d }, {}, now).checks[1].status;
+  assert.equal(r('강서구'), 'pass');
+  assert.equal(r('강서'), 'pass');
+  assert.equal(r('서구'), 'fail');
+  assert.equal(r('마포구'), 'fail');
+});
+test('account-only deposit passes with any balance and fails with zero', () => {
+  const acct = { ...checks, deposit: rule('account') };
+  const s = (deposit) => evaluate(listing(acct), { ...profile, deposit }, {}, now);
+  assert.equal(s(20000).checks[2].status, 'pass');
+  assert.equal(s(20000).ok, true);
+  assert.equal(s(0).checks[2].status, 'fail');
+  assert.equal(s(null).checks[2].status, 'unknown');
+});
+test('relaxed homelessness passes the homeless and leaves owners to the notice', () => {
+  const relaxed = { ...checks, housing: rule('none_relaxed') };
+  assert.equal(evaluate(listing(relaxed), profile, {}, now).checks[0].status, 'pass');
+  const owner = evaluate(listing(relaxed), { ...profile, housing: '1주택' }, {}, now).checks[0];
+  assert.equal(owner.status, 'unknown');
+  assert.ok(!owner.needsInput);
+});
