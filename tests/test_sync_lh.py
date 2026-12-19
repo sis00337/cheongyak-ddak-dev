@@ -55,6 +55,30 @@ def applyhome(**changes):
 
 
 class LhTests(unittest.TestCase):
+    def test_client_retries_dropped_connection(self):
+        import http.client, io
+        calls = []
+
+        class Resp(io.BytesIO):
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+
+        def opener(req, timeout):
+            calls.append(1)
+            if len(calls) < 3:
+                raise http.client.RemoteDisconnected('Remote end closed connection without response')
+            return Resp(b'{"ok": 1}')
+
+        sleeps = []
+        client = lh.Client('k', opener=opener, sleep=sleeps.append)
+        self.assertEqual(client.request('x', {}), {'ok': 1})
+        self.assertEqual((len(calls), sleeps), (3, [2, 4]))
+
+        def always_down(req, timeout):
+            raise ConnectionResetError()
+        with self.assertRaises(lh.LhError):
+            lh.Client('k', opener=always_down, sleep=lambda *_: None).request('x', {})
+
     def test_dates_and_regions(self):
         self.assertEqual(lh.lh_date('2026.12.04'), '2026-12-04')
         self.assertEqual(lh.lh_date('20261204'), '2026-12-04')
