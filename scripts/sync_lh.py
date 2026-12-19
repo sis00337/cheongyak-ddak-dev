@@ -10,6 +10,7 @@
 """
 import argparse
 import difflib
+import http.client
 import json
 import os
 import re
@@ -41,6 +42,7 @@ REGIONS = {
 }
 SHORT_REGIONS = set(REGIONS.values())
 SKIP_KINDS = ('가정어린이집', '상가', '토지')  # 집이 아닌 모집(어린이집 운영자 등)은 뺀다.
+ATTEMPTS = 4  # LH API가 연결을 자주 끊어 2·4·8초 쉬며 최대 4번 시도한다.
 KEEP_IF_EMPTY = 5  # 직전에 이만큼 이상 있던 LH 공고가 갑자기 0건이면 이상 응답으로 본다.
 
 
@@ -120,7 +122,7 @@ class Client:
     def request(self, path, params):
         query = urlencode(dict(params, serviceKey=self.key))
         # 인증키가 들어 있는 주소와 응답 원문은 로그에 남기지 않는다.
-        for attempt in range(3):
+        for attempt in range(ATTEMPTS):
             try:
                 req = Request(BASE + path + '?' + query, headers={'Accept': 'application/json'})
                 with self.opener(req, timeout=40) as response:
@@ -137,10 +139,11 @@ class Client:
                     raise NotRegistered('LH API 활용신청이 필요합니다') from None
                 if exc.code not in (429, 500, 502, 503, 504):
                     raise LhError(f'LH API HTTP {exc.code}') from None
-            except (URLError, TimeoutError):
+            except (URLError, OSError, http.client.HTTPException):
+                # 연결 끊김(RemoteDisconnected·ConnectionReset)·시간 초과도 일시 오류로 보고 다시 시도한다.
                 pass
-            if attempt < 2:
-                self.sleep(2 ** attempt)
+            if attempt < ATTEMPTS - 1:
+                self.sleep(2 ** (attempt + 1))
         raise LhError('LH API 연결 실패: 재시도 횟수 초과')
 
     def notices(self, upper, start, end):
