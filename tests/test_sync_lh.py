@@ -79,6 +79,78 @@ class LhTests(unittest.TestCase):
         with self.assertRaises(lh.LhError):
             lh.Client('k', opener=always_down, sleep=lambda *_: None).request('x', {})
 
+    def test_client_waits_out_long_outage_for_lists(self):
+        import io
+        now, calls = [0], []
+
+        class Resp(io.BytesIO):
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+
+        def sleep(seconds):
+            now[0] += seconds
+
+        def opener(req, timeout):
+            calls.append(1)
+            if now[0] < 300:  # 5분 동안 응답 없음
+                now[0] += timeout
+                raise TimeoutError()
+            return Resp(b'[{"dsList": [{"PAN_ID": "1", "ALL_CNT": "1"}], "resHeader": [{"SS_CODE": "Y"}]}]')
+
+        client = lh.Client('k', opener=opener, sleep=sleep, clock=lambda: now[0])
+        self.assertEqual(len(client.notices('05', TODAY, TODAY)), 1)
+
+    def test_client_stops_at_time_budget_and_names_error_without_key(self):
+        from urllib.error import URLError
+        now = [0]
+
+        def sleep(seconds):
+            now[0] += seconds
+
+        def opener(req, timeout):
+            now[0] += timeout
+            raise URLError(TimeoutError('serviceKey=secret'))
+
+        client = lh.Client('secret', opener=opener, sleep=sleep, clock=lambda: now[0])
+        for upper in lh.UPPER_TYPES:
+            with self.assertRaises(lh.LhError) as caught:
+                client.notices(upper, TODAY, TODAY)
+            if upper == '05':
+                self.assertIn('TimeoutError', str(caught.exception))
+            self.assertNotIn('secret', str(caught.exception))
+        self.assertLess(now[0], lh.TIME_BUDGET + 300)
+
+    def test_partial_failure_keeps_previous_of_failed_type_only(self):
+        rent = lambda pan, name, **c: row(PAN_ID=pan, UPP_AIS_TP_CD='06', AIS_TP_CD_NM='국민임대', PAN_NM=name, **c)
+        old = [lh.normalize(rent('5', '김제 국민임대'), {}, TODAY),
+               lh.normalize(row(PAN_ID='7', PAN_NM='닫힌 단지'), {}, TODAY)]
+
+        class Partial(FakeClient):
+            def notices(self, upper, start, end):
+                if upper == '06':
+                    raise lh.LhError('연결 실패')
+                return super().notices(upper, start, end)
+
+        client = Partial({'05': [row(), row(PAN_ID='7', PAN_NM='닫힌 단지', PAN_SS='접수마감')]}, {'0000061222': SALE_DETAIL})
+        with tempfile.TemporaryDirectory() as tmp:
+            listings, cache = Path(tmp) / 'listings.json', Path(tmp) / 'lh.json'
+            listings.write_text(json.dumps({'meta': {}, 'listings': []}), encoding='utf-8')
+            cache.write_text(json.dumps({'meta': {'lastSuccessAt': 'x'}, 'listings': old}), encoding='utf-8')
+            status, _ = lh.run(client, listings, cache, now=datetime(2026, 12, 9, tzinfo=lh.KST), log=lambda *_: None)
+            doc = json.loads(listings.read_text(encoding='utf-8'))
+            self.assertEqual(status, 'partial')
+            self.assertEqual(sorted(x['lhPanId'] for x in doc['listings']), ['0000061222', '5'])
+            self.assertEqual(doc['meta']['lh']['lastSuccessAt'], 'x')
+
+    def test_detail_failure_keeps_previous_dates_and_pdf(self):
+        old = lh.normalize(row(), lh.blocks(SALE_DETAIL), TODAY)
+
+        class NoDetail(FakeClient):
+            def detail(self, r):
+                raise lh.LhError('연결 실패')
+        items, _ = lh.collect(NoDetail({'05': [row()]}, {}), TODAY, log=lambda *_: None, cached=[old])
+        self.assertEqual((items[0]['applyStart'], items[0]['pdfUrl']), (old['applyStart'], old['pdfUrl']))
+
     def test_dates_and_regions(self):
         self.assertEqual(lh.lh_date('2026.12.04'), '2026-12-04')
         self.assertEqual(lh.lh_date('20261204'), '2026-12-04')

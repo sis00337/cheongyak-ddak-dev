@@ -42,7 +42,10 @@ REGIONS = {
 }
 SHORT_REGIONS = set(REGIONS.values())
 SKIP_KINDS = ('가정어린이집', '상가', '토지')  # 집이 아닌 모집(어린이집 운영자 등)은 뺀다.
-ATTEMPTS = 4  # LH API가 연결을 자주 끊어 2·4·8초 쉬며 최대 4번 시도한다.
+WAITS = (2, 4, 8)  # LH API가 연결을 자주 끊어 잠깐씩 쉬며 다시 시도한다(최대 4번).
+# 몇 분씩 아예 응답이 없을 때도 있다(2026-12-20~22). 목록은 없으면 수집 자체가 안 되므로 더 오래 기다린다.
+LIST_WAITS = WAITS + (60, 120, 240)
+TIME_BUDGET = 25 * 60  # LH가 계속 막혀 있어도 청약홈 갱신·배포가 이 시간(초) 넘게 늦어지지 않게 한다.
 KEEP_IF_EMPTY = 5  # 직전에 이만큼 이상 있던 LH 공고가 갑자기 0건이면 이상 응답으로 본다.
 
 
@@ -114,15 +117,20 @@ def blocks(payload):
 
 
 class Client:
-    def __init__(self, key, opener=urlopen, sleep=time.sleep):
+    def __init__(self, key, opener=urlopen, sleep=time.sleep, clock=time.monotonic):
         self.key = unquote(key.strip())
         self.opener = opener
         self.sleep = sleep
+        self.clock = clock
+        self.deadline = clock() + TIME_BUDGET
 
-    def request(self, path, params):
+    def request(self, path, params, waits=WAITS):
         query = urlencode(dict(params, serviceKey=self.key))
         # 인증키가 들어 있는 주소와 응답 원문은 로그에 남기지 않는다.
-        for attempt in range(ATTEMPTS):
+        reason = '요청 전'
+        for wait in waits + (None,):
+            if self.clock() >= self.deadline:
+                raise LhError(f'LH API 연결 실패: 수집 시간 한도 초과 (마지막 오류 {reason})')
             try:
                 req = Request(BASE + path + '?' + query, headers={'Accept': 'application/json'})
                 with self.opener(req, timeout=40) as response:
@@ -139,12 +147,15 @@ class Client:
                     raise NotRegistered('LH API 활용신청이 필요합니다') from None
                 if exc.code not in (429, 500, 502, 503, 504):
                     raise LhError(f'LH API HTTP {exc.code}') from None
-            except (URLError, OSError, http.client.HTTPException):
+                reason = f'HTTP {exc.code}'
+            except (URLError, OSError, http.client.HTTPException) as exc:
                 # 연결 끊김(RemoteDisconnected·ConnectionReset)·시간 초과도 일시 오류로 보고 다시 시도한다.
-                pass
-            if attempt < ATTEMPTS - 1:
-                self.sleep(2 ** (attempt + 1))
-        raise LhError('LH API 연결 실패: 재시도 횟수 초과')
+                # 주소에 키가 있으므로 오류 종류 이름만 남긴다.
+                inner = getattr(exc, 'reason', None)
+                reason = type(inner if isinstance(inner, Exception) else exc).__name__
+            if wait is not None:
+                self.sleep(wait)
+        raise LhError(f'LH API 연결 실패: 재시도 횟수 초과 (마지막 오류 {reason})')
 
     def notices(self, upper, start, end):
         rows, seen = [], set()
@@ -152,7 +163,8 @@ class Client:
             # PAN_ST_DT~PAN_ED_DT: 공고 게시일 범위(빼면 최근 2개월). 장기 접수 공고까지 1년치를 본다.
             data = blocks(self.request(LIST_PATH, {
                 'PG_SZ': 100, 'PAGE': page, 'UPP_AIS_TP_CD': upper,
-                'PAN_ST_DT': start.strftime('%Y%m%d'), 'PAN_ED_DT': end.strftime('%Y%m%d')}))
+                'PAN_ST_DT': start.strftime('%Y%m%d'), 'PAN_ED_DT': end.strftime('%Y%m%d')},
+                waits=LIST_WAITS))
             header = (data.get('resHeader') or [{}])[0]
             if header.get('SS_CODE') not in (None, 'Y'):
                 raise LhError('LH API 결과 코드 오류')
@@ -313,13 +325,26 @@ def normalize(row, detail, today):
     }
 
 
-def collect(client, today, log=print):
+def collect(client, today, log=print, cached=()):
+    """유형별로 공고를 받는다. 목록을 받지 못한 유형은 scanned 값이 None이고, 그 유형의 공고는 cached에서 이어 쓴다.
+    모든 유형이 실패하면 LhError."""
     start, end = today - timedelta(days=365), today
     listings, scanned, details_failed = [], {}, 0
+    previous = {x.get('lhPanId'): x for x in cached}
+    seen, error = set(), None
     for upper in UPPER_TYPES:
-        rows = client.notices(upper, start, end)
+        try:
+            rows = client.notices(upper, start, end)
+        except NotRegistered:
+            raise
+        except LhError as exc:
+            scanned[upper], error = None, exc
+            log(f'LH 유형 {upper} 목록을 받지 못했습니다: {exc}')
+            continue
         scanned[upper] = len(rows)
         for row in rows:
+            pan = str(row.get('PAN_ID') or '').strip()
+            seen.add(pan)
             status = str(row.get('PAN_SS') or '').strip()
             closing = lh_date(row.get('CLSG_DT'))
             if status not in OPEN_STATES or (closing and closing < today.isoformat()):
@@ -329,11 +354,17 @@ def collect(client, today, log=print):
             except LhError:
                 detail = {}
                 details_failed += 1
-            item = normalize(row, detail, today)
+            # 상세를 못 받았으면 접수일·PDF가 빈 공고로 덮어쓰지 않고, 지난번에 받아 둔 내용을 쓴다.
+            item = (previous.get(pan) if not detail else None) or normalize(row, detail, today)
             if item and not (item['applyEnd'] and item['applyEnd'] < today.isoformat()):
                 listings.append(item)
     if details_failed:
-        log(f'LH 상세정보 {details_failed}건을 받지 못해 목록 정보만 씁니다.')
+        log(f'LH 상세정보 {details_failed}건을 받지 못해 이전 내용이나 목록 정보만 씁니다.')
+    if error:
+        if all(count is None for count in scanned.values()):
+            raise error
+        # 받은 유형의 목록에 있던 공고는 위에서 이미 판단했다. 나머지 이전 공고만 이어 쓴다.
+        listings.extend(x for x in cached if x.get('lhPanId') not in seen)
     # 정정공고가 원래 공고와 함께 열려 있으면 이름이 같은 공고 중 최근 것만 남긴다.
     unique = {}
     for item in sorted(listings, key=lambda x: (x.get('announceDate') or '', x['id']), reverse=True):
@@ -437,16 +468,22 @@ def run(client, listings_path, cache_path, now=None, log=print):
     try:
         if client is None:
             raise LhError('APPLYHOME_SERVICE_KEY가 없어 LH 공고를 받지 않았습니다')
-        got, scanned = collect(client, today, log)
+        got, scanned = collect(client, today, log, cached)
         before = len(cache.get('listings', []))
-        if not got and sum(scanned.values()) == 0 and before >= KEEP_IF_EMPTY:
+        if not got and not any(scanned.values()) and before >= KEEP_IF_EMPTY:
             raise LhError('LH 공고 목록이 갑자기 비어 이전 LH 공고를 유지합니다')
         fresh = got
-        cache = {'meta': {'updatedAt': stamp, 'lastSuccessAt': stamp, 'status': 'ok', 'count': len(fresh),
+        failed = [upper for upper, count in scanned.items() if count is None]
+        message = f'LH 공고 {len(fresh)}건 수집'
+        last_success = stamp
+        if failed:
+            status = 'partial'
+            message += f' (유형 {", ".join(failed)}은 받지 못해 이전 공고 유지)'
+            last_success = (cache.get('meta') or {}).get('lastSuccessAt')
+        cache = {'meta': {'updatedAt': stamp, 'lastSuccessAt': last_success, 'status': status, 'count': len(fresh),
                           'scannedCounts': scanned, 'source': SOURCE_NAME, 'sourceUrl': SOURCE},
                  'listings': fresh}
         write_json(cache_path, cache)
-        message = f'LH 공고 {len(fresh)}건 수집'
     except NotRegistered as exc:
         status, message = 'not_registered', str(exc)
     except LhError as exc:

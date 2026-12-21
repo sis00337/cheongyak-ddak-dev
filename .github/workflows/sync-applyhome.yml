@@ -117,3 +117,17 @@ jobs:
         run: |
           echo '::error::Official data refresh failed; previous data and error status were retained.'
           exit 1
+      # LH 수집은 실패해도 초록불이라 며칠씩 모르고 지나갈 수 있다. 48시간 넘게 성공하지 못하면 실패로 알린다.
+      - name: Report stale LH notices
+        if: steps.lh.outcome == 'failure'
+        run: |
+          python - <<'PY'
+          import json, sys
+          from datetime import datetime, timedelta, timezone
+          lh = json.load(open('data/listings.json', encoding='utf-8'))['meta'].get('lh') or {}
+          last = lh.get('lastSuccessAt')
+          print('LH:', lh.get('message'), '/ 마지막 성공:', last)
+          if not last or datetime.now(timezone.utc) - datetime.fromisoformat(last) > timedelta(hours=48):
+              print('::error::LH notices have not refreshed for over 48 hours; previous notices were retained.')
+              sys.exit(1)
+          PY
