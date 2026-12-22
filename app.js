@@ -133,7 +133,6 @@
     if (!usable) warnings.unshift(review.reason || '아직 공고문과 대조하지 못한 공고예요. 신청 자격은 공고문에서 확인해 주세요.');
     if (usable) (review.manualChecks || []).forEach(function (r) { warnings.push(r.label + ': ' + r.note); });
     warnings.push('비교 결과는 입력한 조건에 한정됩니다. 최종 자격·예외·신청 제한은 공고문과 청약홈에서 확인하세요.');
-    var residenceRow = rows.filter(function (r) { return r.key === 'residence'; })[0];
     var rank = usable ? evaluateRank(listing, profile, rows) : null;
     /* 확인 필요한 조건이 모두 '입력만 하면 되는 것'이면 asks에 그 항목을, 공고문을 봐야 하는 것이 있으면 빈 목록을 준다. */
     var asks = [];
@@ -144,7 +143,7 @@
       ok: !fails.length && !missing.length, unknown: !fails.length && !!missing.length, asks: fails.length ? [] : asks,
       reviewUsable: usable, reviewedCount: Object.keys(definitions).length,
       rank: rank, myStep: myStep(listing, profile, rank),
-      special: evaluateSpecial(listing, profile, usable, residenceRow) };
+      special: evaluateSpecial(listing, profile, usable, rows) };
   }
 
   /* ── 일반공급 1순위 가입 기간 ──
@@ -167,10 +166,11 @@
   }
   /* 가입 기간은 구간으로 고른다. 값은 구간의 시작 개월 수이고, 여기서는 [시작, 끝)으로 비교한다. */
   var ACCOUNT_SPAN = { '0': [0, 6], '6': [6, 12], '12': [12, 24], '24': [24, Infinity] };
+  function termText(months) { return months % 12 ? months + '개월' : months / 12 + '년'; }
   function evaluateRank(listing, profile, rows) {
     var rule = rankRule(listing);
     if (!rule) return null;
-    var term = rule.months % 12 ? rule.months + '개월' : rule.months / 12 + '년';
+    var term = termText(rule.months);
     var out = { months: rule.months, payments: rule.payments, quote: rule.quote, page: rule.page, status: 'input',
       text: '통장에 가입한 지 ' + term + '이 지나야 1순위예요. 내 조건에 가입 기간을 넣으면 비교해 드려요.' };
     var span = ACCOUNT_SPAN[profile.account];
@@ -369,8 +369,15 @@
     return worst;
   }
 
-  function personalCheck(key, profile, touched, publicSale) {
-    var m = profile.marriage, f = specialFlags(profile), c = profile.children, young = youngestOf(profile);
+  /* 생애최초 특별공급을 1인 가구(혼인 중이 아니고 미혼 자녀도 없는 사람)가 신청할 수 없는 공고.
+     공공분양은 모두 그렇고(주택공급에 관한 규칙 제43조), 그 밖에는 공고문 분석에 그렇게 적혀 있을 때만 본다. */
+  function familyOnly(info) {
+    var text = (info && Array.isArray(info.requirements) ? info.requirements : []).map(function (q) { return q.note || ''; }).join(' ');
+    return /혼인[^.]*자녀[^.]*있어야/.test(text) && !/1인\s?가구(도|가|는)?\s?(신청할 수 있|가능)/.test(text);
+  }
+  /* rule: publicSale 공공분양인지, family 생애최초가 결혼했거나 자녀가 있는 사람만인지, small 전용 60㎡ 이하 집이 있는지 */
+  function personalCheck(key, profile, touched, rule) {
+    var publicSale = rule.publicSale, m = profile.marriage, f = specialFlags(profile), c = profile.children, young = youngestOf(profile);
     function need(text, ask) { return { status: 'unknown', needsInput: true, text: text, ask: ask || 'traits' }; }
     function flag(name, yes, no, ask) {
       if (f[name] === true) return { status: 'pass', text: yes };
@@ -400,7 +407,19 @@
       if (!young && c !== '0') return c ? need('막내 나이를 고르면 확인돼요.', 'youngest') : need('미성년 자녀 수를 고르면 확인돼요.', 'children');
       return { status: 'fail', text: '2세 미만 자녀(임신·입양 포함)가 있어야 해요.' };
     }
-    if (key === 'firstLife') return flag('firstLife', '세대원 모두 집을 가져 본 적이 없어요.', '세대원 모두 지금까지 집을 가져 본 적이 없어야 해요.', '‘해당하는 것’에서 생애최초인지 고르면 확인돼요.');
+    if (key === 'firstLife') {
+      var first = flag('firstLife', '세대원 모두 집을 가져 본 적이 없어요.', '세대원 모두 지금까지 집을 가져 본 적이 없어야 해요.', '‘해당하는 것’에서 생애최초인지 고르면 확인돼요.');
+      if (first.status !== 'pass' || MARRIED.indexOf(m) !== -1 || (c && c !== '0')) return first;
+      if (rule.family) {
+        if (!m) return need('혼인 여부를 고르면 확인돼요.', 'marriage');
+        if (!c) return need('미성년 자녀 수를 고르면 확인돼요.', 'children');
+        return { status: 'fail', text: '결혼했거나 미혼 자녀가 있어야 해요. 이 공고는 1인 가구를 받지 않아요.' };
+      }
+      /* 민영주택은 1인 가구도 되지만, 혼자 사는 단독세대는 전용 60㎡ 이하만 신청할 수 있다. 부모님 등과 함께 사는 세대원은 상관없다. */
+      if (!m || profile.householder === '세대원') return first;
+      if (rule.small) { first.text += ' 혼자 사는 단독세대라면 전용 60㎡ 이하만 신청할 수 있어요.'; return first; }
+      return { status: 'unknown', text: '혼자 사는 단독세대는 신청할 수 없어요(전용 60㎡ 이하 집이 없는 공고예요). 부모님 등과 한 세대로 살면 신청할 수 있어요.' };
+    }
     if (key === 'oldParent') return flag('oldParent', '만 65세 이상 부모님을 3년 넘게 모시고 있어요.', '만 65세 이상 직계존속을 3년 이상 계속 부양해야 해요.', '‘해당하는 것’에서 부모님을 모시는지 고르면 확인돼요.');
     if (key === 'institution' && (f.disabled === true || f.veteran === true)) {
       return { status: 'pass', text: (f.disabled ? '장애인은' : '국가유공자는') + ' 기관추천 대상이에요. 신청 전에 해당 기관의 추천을 받아야 해요.' };
@@ -418,11 +437,26 @@
     return need('공고문에서 확인해 주세요.');
   }
 
-  function evaluateSpecial(listing, profile, usable, residenceRow) {
+  /* 특별공급도 청약통장이 있어야 한다. 생애최초·노부모 부양은 1순위 가입 기간을, 나머지는 6개월을 채워야 한다.
+     기관추천은 추천 대상에 따라 다르고 이전기관은 통장을 보지 않아 비교하지 않는다. 가입 기간을 아직 안 넣었으면 기준만 알려 준다. */
+  function accountCheck(key, listing, profile, depositRow) {
+    if (key === 'institution' || key === 'relocated') return null;
+    if (profile.deposit === 0) return { label: '청약통장', status: 'fail', text: '청약통장에 가입해 있어야 신청할 수 있어요.' };
+    if (depositRow && depositRow.status === 'fail') return { label: '청약통장', status: 'fail', text: depositRow.text };
+    var rule = key === 'firstLife' || key === 'oldParent' ? rankRule(listing) : { months: 6 };
+    if (!rule) return null;
+    var term = termText(rule.months), span = ACCOUNT_SPAN[profile.account];
+    if (span && span[0] >= rule.months) return { label: '청약통장', status: 'pass', text: '통장 가입 기간(' + term + ')을 채웠어요.' };
+    return { label: '청약통장', status: span && span[1] <= rule.months ? 'fail' : 'info', text: '통장에 가입한 지 ' + term + '이 지나야 신청할 수 있어요.' };
+  }
+
+  function evaluateSpecial(listing, profile, usable, checks) {
+    var row = function (key) { return checks.filter(function (r) { return r.key === key; })[0]; };
+    var residenceRow = row('residence'), depositRow = row('deposit');
     var units = listing.specialUnits && typeof listing.specialUnits === 'object' ? listing.specialUnits : null;
     var info = usable && listing.eligibility && listing.eligibility.specialSupply || {};
     var sourceUrl = listing.eligibility && listing.eligibility.sourceUrl;
-    var touched = specialTouched(profile);
+    var touched = specialTouched(profile), smallest = smallestArea(listing);
     var offered = [], absent = [], unknown = [];
     SPECIAL.forEach(function (t) {
       var a = info[t.key] && typeof info[t.key] === 'object' ? info[t.key] : null;
@@ -433,7 +467,7 @@
       if (!yes) { unknown.push(t.label); return; }
       var rows = [];
       var publicSale = isPublicSale(listing) || !!(a && /예비\s?신혼/.test(JSON.stringify(a.requirements || []) + (a.quote || '')));
-      var p = personalCheck(t.key, profile, touched, publicSale);
+      var p = personalCheck(t.key, profile, touched, { publicSale: publicSale, family: publicSale || familyOnly(a), small: smallest == null || smallest <= 60 });
       rows.push({ label: '대상', status: p.status, text: p.text, needsInput: p.needsInput, ask: p.ask });
       var housing = a && a.housing ? a.housing : t.key === 'relocated' ? null : 'none';
       if (housing === 'none') {
@@ -442,6 +476,8 @@
           : h === '무주택' ? { label: '주택 수', status: 'pass', text: '무주택세대구성원 요건에 맞아요.' }
           : { label: '주택 수', status: 'fail', text: '세대원 모두 집이 없어야(무주택) 신청할 수 있어요.' });
       }
+      var account = accountCheck(t.key, listing, profile, depositRow);
+      if (account) rows.push(account);
       var head = a && a.householder ? a.householder : t.key === 'oldParent' ? 'required' : null;
       if (head === 'required') {
         var hh = profile.householder;

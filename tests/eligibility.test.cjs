@@ -461,3 +461,50 @@ test('calendar export names each application step, or only the ones that apply t
   assert.match(long, /특별공급 접수 시작/);
   assert.match(long, /특별공급 접수 마감/);
 });
+
+test('a single person cannot use the first-home special supply of public housing, and private housing depends on the size', () => {
+  const single = { ...profile, housing: '무주택', residence: '서울', householder: '세대주', marriage: '미혼', children: '0', special: { firstLife: true } };
+  const first = (extra, who, note) => {
+    const L = { ...special({ firstLife: 5, total: 5 }), ...extra };
+    if (note) L.eligibility = { ...L.eligibility, specialSupply: { firstLife: { offered: 'yes', page: 3, quote: '생애최초', requirements: [{ label: '혼인', note }] } } };
+    return evaluate(L, { ...single, ...who }, {}, now).special.offered[0];
+  };
+  const big = { publicHousing: false, types: [{ label: '084.9000A' }] }, small = { publicHousing: false, types: [{ label: '059.9000A' }, { label: '084.9000A' }] };
+  // 공공분양: 결혼했거나 자녀가 있어야 한다
+  assert.equal(first({ publicHousing: true }).status, 'fail');
+  assert.equal(first({ publicHousing: true }, { marriage: '예비' }).status, 'fail');
+  assert.equal(first({ publicHousing: true }, { children: '1' }).status, 'pass');
+  assert.equal(first({ publicHousing: true }, { marriage: '기혼7+' }).status, 'pass');
+  assert.equal(first({ publicHousing: true }, { marriage: null }).rows[0].ask, 'marriage');
+  assert.equal(first({ publicHousing: true }, { children: null }).rows[0].ask, 'children');
+  // 민영주택: 혼자 사는 단독세대는 60㎡ 이하만
+  assert.equal(first(small).status, 'pass');
+  assert.match(first(small).rows[0].text, /단독세대라면 전용 60㎡ 이하만/);
+  assert.equal(first(big).status, 'unknown');
+  assert.equal(first(big).rows[0].needsInput, undefined);
+  assert.equal(first(big, { householder: '세대원' }).status, 'pass');
+  assert.equal(first(big, { marriage: '신혼' }).status, 'pass');
+  // 공고문 분석에 '1인 가구는 안 된다'고 적혀 있으면 공공분양과 같게 본다
+  assert.equal(first(small, {}, '혼인 중이거나 미혼인 자녀가 있어야 하며, 1인가구는 신청할 수 없습니다.').status, 'fail');
+  assert.equal(first(small, {}, '혼인 중이거나 미혼 자녀가 있어야 하며, 1인 가구도 신청할 수 있지만 이번에는 단독세대 신청이 불가합니다.').status, 'pass');
+});
+
+test('special supply needs a subscription account: six months, or the first-priority term for first-home and parents', () => {
+  const term = { kind: 'account', page: 3, quote: '입주자저축에 가입하여 12개월이 경과하고 12회 이상 납입' };
+  const L = { ...special({ newlywed: 1, firstLife: 1, oldParent: 1, institution: 1, total: 4 }), publicHousing: false, types: [{ label: '059.9000A' }] };
+  L.eligibility = { ...L.eligibility, checks: { ...L.eligibility.checks, deposit: term } };
+  const who = { ...profile, housing: '무주택', residence: '서울', deposit: 3000000, householder: '세대주', marriage: '신혼', children: '0',
+    special: { firstLife: true, oldParent: true, institution: true } };
+  const st = (extra) => kinds(evaluate(L, { ...who, ...extra }, {}, now));
+  assert.deepEqual(st({ account: '12' }), { newlywed: 'pass', firstLife: 'pass', oldParent: 'pass', institution: 'pass' });
+  assert.deepEqual(st({ account: '6' }), { newlywed: 'pass', firstLife: 'fail', oldParent: 'fail', institution: 'pass' });
+  assert.deepEqual(st({ account: '0' }), { newlywed: 'fail', firstLife: 'fail', oldParent: 'fail', institution: 'pass' });
+  assert.deepEqual(st({ deposit: 0 }), { newlywed: 'fail', firstLife: 'fail', oldParent: 'fail', institution: 'pass' });
+  // 가입 기간을 아직 안 넣었으면 기준만 알려 주고 결과를 바꾸지 않는다
+  const r = evaluate(L, { ...who, account: null }, {}, now).special.offered;
+  assert.equal(r[0].status, 'pass');
+  assert.deepEqual(r[0].rows.filter((x) => x.label === '청약통장').map((x) => [x.status, x.text]), [['info', '통장에 가입한 지 6개월이 지나야 신청할 수 있어요.']]);
+  // 예치금이 모자라면 특별공급도 신청할 수 없다
+  L.eligibility.checks.deposit = { kind: 'minimum', amountWon: 5000000, page: 3, quote: '예치금 500만원' };
+  assert.equal(st({ account: '24' }).newlywed, 'fail');
+});

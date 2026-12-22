@@ -1475,6 +1475,7 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
 .sp-row--pass::before { content: '✓ '; color: var(--ok); font-weight: 800; }
 .sp-row--fail::before { content: '✕ '; color: var(--no); font-weight: 800; }
 .sp-row--unknown::before { content: '! '; color: var(--warn); font-weight: 800; }
+.sp-row--info::before { content: 'i '; color: var(--ink-3); font-weight: 800; }
 .sp-req-title { margin: 10px 0 0; font-size: 12px; font-weight: 700; color: var(--ink-2); }
 .sp-req-none { font-size: 12.5px; color: var(--ink-3); }
 .sp-reqs a, .sp-src { font-size: 12px; }
