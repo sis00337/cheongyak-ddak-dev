@@ -2230,7 +2230,7 @@
       ? '<p class="card-applied">✓ ' + esc(md(state.applied[L.id])) + ' 신청 완료로 표시했어요</p>'
       : cta.kind === 'apply'
       ? '<a class="card-apply" data-apply data-ah-login="' + esc(L.id) + '" href="' + esc(cta.url) + '" target="' + AH_WIN + '"' +
-        ' aria-label="' + esc(L.name) + ' — 청약홈에서 신청">청약홈에서 신청하기 <b>→</b></a>'
+        ' aria-label="청약홈에서 신청하기 — ' + esc(L.name) + '">청약홈에서 신청하기 <b aria-hidden="true">→</b></a>'
       : '';
 
     return '' +
@@ -2259,7 +2259,7 @@
             '</button>' +
             (applied || canMarkApplied(L, st)
               ? '<button type="button" class="mark-applied" data-applied="' + esc(L.id) + '" aria-pressed="' + applied + '"' +
-                ' aria-label="' + esc(L.name) + (applied ? ' 신청 완료 표시 취소' : ' 신청 완료로 표시') + '">' +
+                ' aria-label="' + (applied ? '신청함' : '신청했어요') + ' — ' + esc(L.name) + '">' +
                 (applied ? '✓ 신청함' : '신청했어요') + '</button>'
               : '') +
             '<span class="detail-btn" aria-hidden="true">자세히 →</span>' +
@@ -2925,7 +2925,7 @@
       '<div class="drawer-actions">' +
         '<button type="button" class="btn-secondary" id="drawerFav" aria-pressed="' + fav + '">' +
           (fav ? '관심 담김 ✓' : '관심 담기') + '</button>' +
-        (st.key === 'closed' && !(L.winnersDate && L.winnersDate >= todayISO()) ? '' : '<button type="button" class="btn-secondary" id="drawerCal" aria-label="캘린더에 추가">캘린더</button>') +
+        (st.key === 'closed' && !(L.winnersDate && L.winnersDate >= todayISO()) ? '' : '<button type="button" class="btn-secondary" id="drawerCal" aria-label="캘린더 일정 추가">캘린더</button>') +
         (cta.kind === 'apply'
           ? '<button type="button" class="btn-primary" data-ah-login="' + esc(L.id) + '">청약홈 로그인 →</button>'
           : '<a class="btn-primary" href="' + esc(cta.url) + '" target="_blank" rel="noopener">' + esc(cta.short) + '</a>') +
@@ -3624,7 +3624,6 @@
       save(); refresh();
     });
 
-    fillScoreOptions();
     [['Home', 'home'], ['Family', 'family'], ['Account', 'years'], ['Spouse', 'spouse']].forEach(function (f) {
       var pick = $('#score' + f[0]);
       pick.addEventListener('change', function () {
@@ -3719,6 +3718,8 @@
     restoreKept();
     var sel = $('#sortSel');
     if (sel) sel.innerHTML = SORTS.map(function (o) { return '<option value="' + o.v + '">' + esc(o.l) + '</option>'; }).join('');
+    /* 선택지가 있어야 저장해 둔 값을 골라 보여 줄 수 있다. 그래서 그리기 전에 채운다. */
+    fillScoreOptions();
     renderCondition();
     var gl = $('#glossary');
     if (gl) gl.innerHTML = glossaryHTML();

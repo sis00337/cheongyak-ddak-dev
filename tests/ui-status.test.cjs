@@ -25,7 +25,13 @@ async function render(report, meta = {}, listings = original.listings, stored = 
   const windowHandlers = {};
   function element() {
     const attrs = {}, on = {};
-    return { textContent: '', innerHTML: '', hidden: true, style: { setProperty() {} }, children: [], value: '',
+    let html = '', value = '';
+    return { textContent: '', hidden: true, style: { setProperty() {} }, children: [],
+      // 선택 칸(select)은 선택지를 다시 채우면 첫 항목으로 돌아가고, 없는 값은 고를 수 없다.
+      get innerHTML() { return html; },
+      set innerHTML(v) { html = v; const first = /<option value="([^"]*)"/.exec(v); if (first) value = first[1]; },
+      get value() { return value; },
+      set value(v) { value = html.includes('<option ') && !html.includes('<option value="' + v + '"') ? '' : v; },
       classList: { add() {}, remove() {}, toggle() {} },
       setAttribute(k, v) { attrs[k] = String(v); }, removeAttribute(k) { delete attrs[k]; }, getAttribute(k) { return k in attrs ? attrs[k] : ''; },
       addEventListener(type, fn) { on[type] = fn; }, fire(type) { on[type]({ target: this }); }, querySelectorAll() { return []; },
@@ -835,6 +841,9 @@ test('the score calculator fills in what it knows, saves on the device, and show
   assert.equal(view.nodes.get('#scoreSummary').textContent, '내 가점 58점');
   assert.deepEqual(saved().points, { home: 11, family: 3, years: 9, spouse: '24' });
   assert.match(drawer('p1'), /58점 \/ 84점/);
+  // 다시 열어도 골라 둔 값이 칸에 그대로 보인다
+  const again = await render({ status: 'ok' }, {}, [apt], null, { context: { localStorage: storage({ 'cheongyakddak:v4': store.data['cheongyakddak:v4'] }) } });
+  assert.deepEqual(['#scoreHome', '#scoreFamily', '#scoreAccount', '#scoreSpouse'].map(s => again.nodes.get(s).value), ['11', '3', '9', '24']);
   // 통장 기간은 위쪽 입력과 같은 값이라 한쪽을 바꾸면 함께 바뀐다
   pick('#scoreAccount', 'a6');
   assert.equal(saved().account, '6');
