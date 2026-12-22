@@ -1471,14 +1471,18 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
 .sp-none { margin-top: 10px; font-size: 12.5px; color: var(--ink-3); }
 .sp-units { font-size: 12px; font-weight: 600; color: var(--ink-3); }
 .sp-rows, .sp-reqs { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 13px; line-height: 1.55; }
-.sp-row b, .sp-reqs b { display: inline-block; min-width: 44px; margin-right: 4px; font-size: 12px; color: var(--ink-3); }
+/* 이름 칸의 너비를 맞추고, 줄이 넘어가면 글 첫머리에 맞춰 들여 쓴다. */
+.sp-row { padding-left: 73px; text-indent: -73px; }
+.sp-reqs li { padding-left: 57px; text-indent: -57px; }
+.sp-row b, .sp-reqs b { display: inline-block; min-width: 50px; margin-right: 4px; text-indent: 0; font-size: 12px; color: var(--ink-3); }
+.sp-row::before { display: inline-block; width: 16px; text-indent: 0; }
 .sp-row--pass::before { content: '✓ '; color: var(--ok); font-weight: 800; }
 .sp-row--fail::before { content: '✕ '; color: var(--no); font-weight: 800; }
 .sp-row--unknown::before { content: '! '; color: var(--warn); font-weight: 800; }
 .sp-row--info::before { content: 'i '; color: var(--ink-3); font-weight: 800; }
 .sp-req-title { margin: 10px 0 0; font-size: 12px; font-weight: 700; color: var(--ink-2); }
 .sp-req-none { font-size: 12.5px; color: var(--ink-3); }
-.sp-reqs a, .sp-src { font-size: 12px; }
+.sp-reqs a, .sp-src { font-size: 12px; white-space: nowrap; }
 .condition-check--unknown .check-heading span { color: #805400; }
 
 /* 용어 ? 버튼과 말풍선 */
