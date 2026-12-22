@@ -1795,6 +1795,20 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
 .income-result b { color: var(--blue-deep); }
 .income-result small { color: var(--ink-3); white-space: nowrap; }
 .income-result.is-empty { background: var(--line-soft); color: var(--ink-3); }
+.score-row { display: grid; grid-template-columns: minmax(0, 1fr) 132px; align-items: center; gap: 6px 10px; }
+.score-row + .score-row { margin-top: 14px; }
+.score-row label { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+.score-row .field-note { grid-column: 1 / -1; margin: 0; line-height: 1.55; }
+.score-row select {
+  appearance: none; -webkit-appearance: none;
+  width: 100%; padding: 10px 28px 10px 12px;
+  border: 1px solid var(--line); border-radius: 11px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238B95A1' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;
+  color: var(--ink); font-family: inherit; font-size: 13.5px; font-weight: 700;
+}
+.score-row select:disabled { background-color: var(--line-soft); color: var(--ink-4); }
+.score-row select:focus-visible { outline: 2px solid #a5ccff; outline-offset: 1px; }
+#scoreResult { margin-top: 14px; }
 .sp-none-btn { grid-column: 1 / -1; align-items: center; margin-top: 6px; background: var(--line-soft); border-color: transparent; }
 .cond-foot p + .reset-btn { margin-top: 10px; }
 .reset-btn {
@@ -1867,4 +1881,9 @@ a.empty-btn { display: inline-block; text-decoration: none; }
   .drawer-head-top { padding-right: 112px; }
   .chip-btn, .region-btn { min-height: 40px; }
   .di-field input, .district-input input { font-size: 16px; } /* iOS 확대 방지 */
+}
+
+/* 아이폰은 글자가 16px보다 작은 입력칸을 누르면 화면을 저절로 확대한다. */
+@supports (-webkit-touch-callout: none) {
+  input[type="text"], input[type="search"], select { font-size: 16px !important; }
 }

@@ -205,6 +205,39 @@
           </div>
         </div>
 
+        <div class="field field-special" id="scoreField">
+          <div class="sp-head">
+            <button type="button" class="sp-toggle" id="scoreToggle" aria-expanded="false" aria-controls="scoreBody">
+              <span class="sp-toggle-title">청약 가점 계산</span>
+              <span class="sp-toggle-sum" id="scoreSummary">선택</span>
+              <span class="sp-chev" aria-hidden="true">▾</span>
+            </button>
+            <button type="button" class="term-q" data-term="가점제·추첨제" aria-label="가점제·추첨제 뜻 보기">?</button>
+          </div>
+          <div class="sp-body" id="scoreBody" hidden>
+            <div class="score-row">
+              <label for="scoreHome">집 없이 지낸 기간</label>
+              <select id="scoreHome" aria-describedby="scoreHomeHint"></select>
+              <p class="field-note" id="scoreHomeHint"></p>
+            </div>
+            <div class="score-row">
+              <label for="scoreFamily">부양가족 수</label>
+              <select id="scoreFamily" aria-describedby="scoreFamilyHint"></select>
+              <p class="field-note" id="scoreFamilyHint"></p>
+            </div>
+            <div class="score-row">
+              <label for="scoreAccount">내 통장 가입 기간</label>
+              <select id="scoreAccount" aria-describedby="scoreAccountHint"></select>
+              <p class="field-note" id="scoreAccountHint">만 19세가 되기 전에 부은 기간은 5년까지만 인정해요.</p>
+            </div>
+            <div class="score-row" id="scoreSpouseRow" hidden>
+              <label for="scoreSpouse">배우자 통장 가입 기간</label>
+              <select id="scoreSpouse"></select>
+            </div>
+            <p class="income-result" id="scoreResult" aria-live="polite"></p>
+          </div>
+        </div>
+
         <div class="cond-foot">
           <p>입력한 내용은 <b>이 기기에만 저장</b>되고 어디로도 보내지 않아요. 나이와 집은 공고가 올라온 날(공고일)을 기준으로 봐요.</p>
           <button type="button" class="reset-btn" id="resetBtn">내 조건 모두 지우기</button>
@@ -256,6 +289,7 @@
           <li><b>소득</b> — 가구원 수와 월 소득을 넣으면(선택) 공고의 소득 기준과 비교해 드려요.</li>
           <li><b>자산·재당첨</b> — 묻지 않아요. 공고문에 적힌 기준을 상세 화면의 ‘추가로 확인할 것’에 옮겨 두었으니 신청 전에 꼭 봐 주세요.</li>
           <li><b>1순위·2순위 접수일</b> — 통장 가입 기간과 사는 곳을 넣으면 내 접수일을 알려 드려요.</li>
+          <li><b>청약 가점</b> — 민영 아파트 1순위에서 쓰는 점수(84점 만점)를 계산해 드려요. 최종 점수는 청약홈에서 신청할 때 다시 확인해 주세요.</li>
           <li><b>신청</b> — 청약홈·LH 청약플러스에서 직접 해요. 청약딱은 알맞은 신청 화면까지 데려다 드려요.</li>
           <li><b>개인정보</b> — 입력한 조건과 관심·신청 완료 표시는 이 기기의 브라우저에만 저장돼요. 이름이나 주민등록번호는 묻지 않아요.</li>
         </ul>

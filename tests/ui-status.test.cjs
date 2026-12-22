@@ -55,6 +55,11 @@ async function render(report, meta = {}, listings = original.listings, stored = 
     handlers.click({ target: { closest(selector) {
       return selector === '[' + attr + ']' ? { getAttribute() { return value; } } : null;
     } } });
+  }, clickSeg(name, value) {
+    const attrs = { 'data-seg': name, 'data-value': value };
+    handlers.click({ target: { closest(selector) {
+      return selector === '[data-seg]' ? { getAttribute(k) { return attrs[k]; } } : null;
+    } } });
   }, clickFilter(value) {
     handlers.click({ target: { closest(selector) {
       return selector === '[data-filter]' ? { getAttribute() { return value; } } : null;
@@ -809,4 +814,34 @@ test('household size and monthly income are optional, stay on the device, and ar
   type('#incomeInput', '');
   assert.equal(saved().income, null);
   assert.match(view.nodes.get('#incomeResult').textContent, /둘 다 넣으면/);
+});
+
+test('the score calculator fills in what it knows, saves on the device, and shows the score on private apartments only', async () => {
+  const store = storage({ 'cheongyakddak:v4': JSON.stringify({ ...full, age: 41, marriage: '기혼7+', children: '2', youngest: '10' }) });
+  const saved = () => JSON.parse(store.data['cheongyakddak:v4']);
+  const apt = { ...aptListing('p1', '민영 아파트', [day('rank1', 1), day('rank2', 2)]), category: 'apt', publicHousing: false };
+  apt.eligibility = { ...apt.eligibility, checks: { ...apt.eligibility.checks, deposit: { kind: 'standard_table', page: 3, quote: '지역별 면적별 예치금액' } } };
+  const view = await render({ status: 'ok' }, {}, [apt, { ...apt, id: 'p2', name: '공공분양', publicHousing: true }], null, { context: { localStorage: store } });
+  const pick = (sel, value) => { const el = view.nodes.get(sel); el.value = value; el.fire('change'); };
+  const drawer = (id) => { view.openCard(id); return view.nodes.get('#drawer').innerHTML; };
+  assert.match(view.nodes.get('#scoreFamilyHint').textContent, /배우자와 자녀만 세면 3명이에요/);
+  assert.equal(view.nodes.get('#scoreAccount').value, '');            // '2년 이상'이면 몇 년인지 골라야 한다
+  assert.match(drawer('p1'), /data-ask="score">가점 계산하기/);
+  assert.doesNotMatch(drawer('p2'), /내 청약 가점/);
+  view.clickId('scoreToggle');
+  assert.equal(view.nodes.get('#scoreBody').hidden, false);
+  pick('#scoreHome', '11'); pick('#scoreFamily', '3'); pick('#scoreAccount', '9'); pick('#scoreSpouse', '24');
+  assert.match(view.nodes.get('#scoreResult').innerHTML, /<b>58점<\/b>.*집 없이 지낸 기간 24점 \+ 부양가족 20점 \+ 통장 14점/);
+  assert.equal(view.nodes.get('#scoreSummary').textContent, '내 가점 58점');
+  assert.deepEqual(saved().points, { home: 11, family: 3, years: 9, spouse: '24' });
+  assert.match(drawer('p1'), /58점 \/ 84점/);
+  // 통장 기간은 위쪽 입력과 같은 값이라 한쪽을 바꾸면 함께 바뀐다
+  pick('#scoreAccount', 'a6');
+  assert.equal(saved().account, '6');
+  view.clickSeg('account', '24');
+  assert.equal(view.nodes.get('#scoreAccount').value, '');
+  view.clickSeg('housing', '1주택');
+  assert.match(drawer('p1'), /추첨제만/);
+  view.clickId('resetBtn'); view.clickId('resetBtn');
+  assert.deepEqual(saved().points, {});
 });

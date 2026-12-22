@@ -622,3 +622,29 @@ test('special supply shows which income stage I am in and never rejects by incom
   assert.equal(alone[0], 'pass');
   assert.match(alone[1], /160% 이하\) 안이에요. 1인 가구는 추첨공급으로만/);
 });
+
+/* ── 청약 가점 ── */
+test('subscription score adds up to 84 and follows the special cases', () => {
+  const { scoreOf } = require('../app.js');
+  const who = (points, extra) => scoreOf({ housing: '무주택', age: 45, marriage: '기혼7+', account: '24', points, ...extra });
+  const parts = (s) => [s.home, s.family, s.account, s.total];
+  assert.deepEqual(parts(who({ home: 15, family: 6, years: 15 })), [32, 35, 17, 84]);
+  assert.deepEqual(parts(who({ home: 0, family: 0, years: 2 })), [2, 5, 4, 11]);
+  assert.deepEqual(parts(who({ home: 14, family: 3, years: 14 })), [30, 20, 16, 66]);
+  // 통장 2년 미만은 이미 고른 구간으로 계산한다
+  assert.deepEqual(['0', '6', '12'].map((account) => who({ home: 1, family: 1 }, { account }).account), [1, 2, 3]);
+  assert.deepEqual(who({ home: 1, family: 1 }).missing, ['account']);
+  assert.deepEqual(who({}, { account: '' }).missing, ['home', 'family', 'account']);
+  // 배우자 통장은 결혼한 사람만 더하고, 통장 점수는 17점을 넘지 않는다
+  assert.deepEqual(['', '0', '12', '24'].map((spouse) => who({ home: 1, family: 1, years: 5, spouse }).account), [7, 8, 9, 10]);
+  assert.equal(who({ home: 1, family: 1, years: 14, spouse: '24' }).account, 17);
+  assert.equal(who({ home: 1, family: 1, years: 5, spouse: '24' }, { marriage: '미혼' }).account, 7);
+  // 만 30세가 안 된 미혼은 무주택 기간이 0점, 결혼했으면 혼인신고일부터 센다
+  assert.equal(who({ home: 5, family: 0, years: 2 }, { age: 29, marriage: '미혼' }).home, 0);
+  assert.equal(who({ family: 0, years: 2 }, { age: 29, marriage: '예비' }).total, 9);
+  assert.equal(who({ home: 3, family: 1, years: 2 }, { age: 29, marriage: '신혼' }).home, 8);
+  assert.deepEqual(who({ family: 0, years: 2 }, { age: 29, marriage: '' }).missing, ['home']);
+  // 집이 있으면 가점제로 신청할 수 없다
+  const owner = who({ home: 1, family: 1, years: 5 }, { housing: '1주택' });
+  assert.deepEqual([owner.blocked, owner.total], [true, null]);
+});
