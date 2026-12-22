@@ -631,6 +631,25 @@ test('apartment cards show each application step and my own day', async () => {
   assert.doesNotMatch(html, /data-apply/);
 });
 
+test('second-rank listings are labelled as such on the card and in the drawer', async () => {
+  const L = { ...withRank(aptListing('ap1', '민영 아파트', [day('special', 0), day('rank1', 1), day('rank2', 2)])), publicHousing: false };
+  let view = await render({ status: 'ok' }, {}, [L], { ...full, depositWon: 1000000 });
+  let html = view.nodes.get('#cards').innerHTML;
+  assert.match(html, /✓ 2순위로 신청 가능/);
+  assert.match(html, /예치금이 모자라 1순위가 아니에요/);
+  assert.doesNotMatch(html, /부합: [^<]*청약통장/);
+  assert.match(html, /내 접수일: 2순위/);
+  view.openCard('ap1');
+  html = view.nodes.get('#drawer').innerHTML;
+  assert.match(html, /✓ 2순위로 신청할 수 있어요<\/p><p class="dv-line">i 1순위 신청자가 많으면 2순위는 뽑지 않을 수 있어요/);
+  assert.match(html, /<b>청약통장<\/b><span>2순위<\/span>/);
+  view = await render({ status: 'ok' }, {}, [L], { ...full, account: '0' });
+  view.openCard('ap1');
+  assert.match(view.nodes.get('#drawer').innerHTML, /✓ 2순위로 신청할 수 있어요<\/p><p class="dv-line">i 통장: /);
+  view = await render({ status: 'ok' }, {}, [L], full);
+  assert.match(view.nodes.get('#cards').innerHTML, /✓ 입력 조건 부합/);
+});
+
 test('an apartment whose day for me has passed says so and sinks below the ones still open to me', async () => {
   const missed = withRank(aptListing('ap1', '지나간 아파트', [day('special', -2), day('rank1', -1), day('rank2', 0)]));
   const next = withRank(aptListing('ap2', '다가오는 아파트', [day('special', 0), day('rank1', 1), day('rank2', 2)]));
