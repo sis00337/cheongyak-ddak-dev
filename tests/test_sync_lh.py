@@ -194,6 +194,40 @@ class LhTests(unittest.TestCase):
         self.assertEqual(item['address'], '경기도 의정부시 고산동 698번지 일원')
         self.assertFalse(item['verified'])
 
+    def test_sale_steps_come_from_the_lh_schedule(self):
+        when = lambda label, start, end: {'HS_SBSC_ACP_TRG_CD_NM': label, 'ACP_DTTM': f'{start} 10:00 ~ {end} 17:00', 'PZWR_ANC_DT': '20270115'}
+        rows = [when('사전청약당첨자', '2026.12.21', '2026.12.22'), when('다자녀특별(85㎡이하)', '2027.01.04', '2027.01.04'),
+                when('기관추천', '2027.01.04', '2027.01.04'), when('일반공급(우선)', '2027.01.05', '2027.01.05'),
+                when('일반공급(추첨)', '2027.01.05', '2027.01.05'), when('신생아 우선공급', '2027.01.05', '2027.01.05')]
+        item = lh.normalize(row(CLSG_DT='2027.01.05'), {'dsSplScdl': rows}, TODAY)
+        self.assertEqual(item['steps'], [{'key': 'pre', 'start': '2026-12-21', 'end': '2026-12-22'},
+                                         {'key': 'special', 'start': '2027-01-04', 'end': '2027-01-04'},
+                                         {'key': 'general', 'start': '2027-01-05', 'end': '2027-01-05'}])
+        # 사전청약 당첨자만 받는 날은 새로 신청하는 사람의 접수 시작일이 아니다.
+        self.assertEqual((item['applyStart'], item['applyEnd']), ('2027-01-04', '2027-01-05'))
+        self.assertEqual((item['specialStart'], item['specialEnd']), ('2027-01-04', '2027-01-04'))
+        self.assertEqual((item['openTime'], item['closeTime']), ('10:00', '17:00'))
+        # 신혼희망타운은 특별·일반을 나누지 않는다.
+        town = lh.normalize(row(UPP_AIS_TP_CD='39', AIS_TP_CD_NM='공공분양(신혼희망)'),
+                            {'dsSplScdl': [when('사전청약당첨자', '2026.12.10', '2026.12.11'), when('신혼부부', '2026.12.17', '2026.12.18'),
+                                           when('한부모가족', '2026.12.17', '2026.12.18')]}, TODAY)
+        self.assertEqual([(s['key'], s.get('label')) for s in town['steps']], [('pre', None), ('general', '본청약')])
+        self.assertEqual(town['applyStart'], '2026-12-17')
+        self.assertEqual([lh.step_key(x) for x in ('일반공급 1순위', '일반공급 2순위', '협의양도인', '무순위', None)],
+                         ['rank1', 'rank2', 'special', 'general', 'general'])
+
+    def test_one_period_has_no_steps_but_keeps_closing_time(self):
+        rent = lh.normalize(row(UPP_AIS_TP_CD='06', AIS_TP_CD_NM='행복주택'),
+                            {'dsSplScdl': [{'ACP_DTTM': '2026.12.28 09:30 ~ 2026.12.30 16:05'}]}, TODAY)
+        self.assertNotIn('steps', rent)
+        self.assertEqual((rent['openTime'], rent['closeTime']), ('09:30', '16:05'))
+        lease = lh.normalize(row(UPP_AIS_TP_CD='13', AIS_TP_CD_NM='전세임대'),
+                             {'dsSplScdl': [{'UST_ACP_ST_DTTM': '2026-03-24 10:00', 'UST_ACP_CLSG_DTTM': '2026-12-31 18:00', 'ACP_DTTM': '~'}]}, TODAY)
+        self.assertEqual((lease['applyEnd'], lease['closeTime']), ('2026-12-31', '18:00'))
+        # 단지마다 마감 시각이 다르면 하나로 적지 않는다.
+        mixed = lh.normalize(row(), {'dsSplScdl': [{'ACP_DTTM': '2026.12.28 10:00 ~ 2026.12.29 16:10'}, {'ACP_DTTM': '2026.12.28 10:00 ~ 2026.12.29 17:00'}]}, TODAY)
+        self.assertNotIn('closeTime', mixed)
+
     def test_rent_notice_uses_subscription_dates_and_requirements(self):
         r = row(PAN_ID='2015122300021183', UPP_AIS_TP_CD='13', AIS_TP_CD_NM='매입임대', CNP_CD_NM='서울특별시',
                 PAN_NM='[서울지역본부] 청년 매입임대주택 예비입주자 모집공고')
@@ -279,6 +313,23 @@ class LhTests(unittest.TestCase):
         again, counts = lh.merge(merged, [])
         self.assertEqual(counts, {'lhAdded': 0, 'lhLinked': 0})
         self.assertNotIn('pdfUrl', again[0])
+
+    def test_notice_taken_by_lh_uses_the_lh_schedule_and_can_be_undone(self):
+        """청약홈 자료의 1순위·2순위 칸에는 사전청약 당첨자 접수일까지 섞여 있어, LH에서 접수하는 공고는 LH 일정으로 바꾼다."""
+        sale = lh.normalize(row(), lh.blocks(SALE_DETAIL), TODAY)
+        ah = applyhome(applySite='other', applyStart='2026-12-10', applyEnd='2026-12-18', applyDates='x', specialStart=None, specialEnd=None)
+        merged, _ = lh.merge([dict(ah)], [sale])
+        got = merged[0]
+        self.assertEqual(got['applySite'], 'lh')
+        self.assertEqual([s['key'] for s in got['steps']], ['special', 'general'])
+        self.assertEqual((got['applyStart'], got['specialStart'], got['closeTime']), ('2026-12-15', '2026-12-15', '17:00'))
+        again, _ = lh.merge(merged, [])
+        self.assertEqual(again[0], ah)
+        # 청약홈이 접수하는 공공분양은 LH에 같은 공고가 있어도 청약홈 일정을 그대로 쓴다.
+        own = applyhome(steps=[{'key': 'special', 'start': '2026-12-15', 'end': '2026-12-15'}])
+        kept, _ = lh.merge([dict(own)], [sale])
+        self.assertEqual(kept[0]['steps'], own['steps'])
+        self.assertNotIn('applySite', kept[0])
 
     def test_byeongjeom_matches(self):
         sale = lh.normalize(row(PAN_NM='병점복합타운 주복1블록 공공분양주택 입주자모집공고', PAN_NT_ST_DT='2026.11.26'), {}, TODAY)

@@ -81,6 +81,26 @@ class CollectorTests(unittest.TestCase):
         self.assertNotIn('steps', sync.normalize(row(), 'apt', []))
         self.assertNotIn('steps', sync.normalize(row(**dates), 'remndr', []))
 
+    def test_notice_taken_elsewhere_has_no_rank_dates(self):
+        """LH 공공분양은 특별공급 접수일이 비어 있고 1순위 칸에 사전청약 당첨자 접수일까지 섞여 있다."""
+        ranks = {'GNRL_RNK1_CRSPAREA_RCPTDE': '2026-12-21', 'GNRL_RNK1_CRSPAREA_ENDDE': '2027-01-04',
+                 'GNRL_RNK2_CRSPAREA_RCPTDE': '2027-01-05', 'GNRL_RNK2_CRSPAREA_ENDDE': '2027-01-05'}
+        model = dict(row(), MODEL_NO='01', NWWDS_HSHLDCO=3, SPSPLY_HSHLDCO=3)
+        data = sync.normalize(row(**ranks), 'apt', [model])
+        self.assertNotIn('steps', data)
+        self.assertEqual(data['applySite'], 'other')
+        here = sync.normalize(row(**ranks, SPSPLY_RCEPT_BGNDE='2026-12-20', SPSPLY_RCEPT_ENDDE='2026-12-20'), 'apt', [model])
+        self.assertNotIn('applySite', here)
+        self.assertEqual([s['key'] for s in here['steps']], ['special', 'rank1', 'rank2'])
+        # 특별공급이 없는 공고는 청약홈 접수로 본다.
+        self.assertNotIn('applySite', sync.normalize(row(**ranks), 'apt', [dict(row(), MODEL_NO='01', SPSPLY_HSHLDCO=0)]))
+
+    def test_public_housing_flag(self):
+        self.assertIs(sync.normalize(row(PUBLIC_HOUSE_SPCLW_APPLC_AT='Y'), 'apt', [])['publicHousing'], True)
+        self.assertIs(sync.normalize(row(PUBLIC_HOUSE_SPCLW_APPLC_AT='N'), 'apt', [])['publicHousing'], False)
+        self.assertNotIn('publicHousing', sync.normalize(row(), 'apt', []))
+        self.assertNotIn('publicHousing', sync.normalize(row(PUBLIC_HOUSE_SPCLW_APPLC_AT='Y'), 'remndr', []))
+
     def test_unit_counts_and_areas_per_type(self):
         model = dict(row(), MODEL_NO='01', HOUSE_TY='059.7790 ', LTTOT_TOP_AMOUNT='52080', SUPLY_AR='84.3755', SUPLY_HSHLDCO=7, SPSPLY_HSHLDCO=7)
         self.assertEqual(sync.normalize(row(), 'apt', [model])['types'],

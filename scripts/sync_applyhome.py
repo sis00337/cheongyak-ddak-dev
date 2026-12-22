@@ -263,6 +263,11 @@ def normalize(row, category, models):
               'optional': '임의공급', 'other': row.get('HOUSE_DTL_SECD_NM') or '오피스텔·기타'}[category]
     if category == 'remndr' and str(row.get('HOUSE_SECD')) == '06':
         supply = '불법행위재공급'
+    special = special_units(models)
+    steps = apply_steps(row) if category == 'apt' else []
+    # 특별공급 물량은 있는데 특별공급 접수일이 비어 있으면 청약홈이 아닌 곳(LH 청약플러스 등)에서 접수하는 공고다.
+    # 그런 공고의 1순위·2순위 칸에는 사전청약 당첨자 접수일까지 뭉뚱그려 적혀 있어 접수일로 쓸 수 없다.
+    elsewhere = category == 'apt' and bool(special and special['total']) and not any(s['key'] == 'special' for s in steps)
     return {
         'id': 'ah' + notice, 'houseManageNo': manage, 'pblancNo': notice,
         'category': category, 'houseSecd': row.get('HOUSE_SECD'), 'name': name,
@@ -282,9 +287,13 @@ def normalize(row, category, models):
         **({'specialStart': iso(row.get('SPSPLY_RCEPT_BGNDE')), 'specialEnd': iso(row.get('SPSPLY_RCEPT_ENDDE'))}
            if category == 'apt' else {}),
         # 특별공급·1순위·2순위 접수일. 전체 접수 기간만 보여 주면 마지막 날(2순위)에 1순위도 신청할 수 있는 것처럼 보인다.
-        **({'steps': steps} if category == 'apt' and (steps := apply_steps(row)) else {}),
+        **({'steps': steps} if steps and not elsewhere else {}),
+        **({'applySite': 'other'} if elsewhere else {}),
+        # 공공주택 특별법을 따르는 공공분양인지. 신혼부부 특별공급에서 예비신혼부부·6세 이하 자녀 가구가 되는지가 여기서 갈린다.
+        **({'publicHousing': row['PUBLIC_HOUSE_SPCLW_APPLC_AT'] == 'Y'}
+           if category == 'apt' and row.get('PUBLIC_HOUSE_SPCLW_APPLC_AT') in ('Y', 'N') else {}),
         # 특별공급 유형별 세대수(청약홈 주택형 정보). 0이면 그 유형은 이 공고에 없다.
-        **({'specialUnits': special} if (special := special_units(models)) is not None else {}),
+        **({'specialUnits': special} if special is not None else {}),
         'announceDate': iso(row.get('RCRIT_PBLANC_DE')),
         'winnersDate': iso(row.get('PRZWNER_PRESNATN_DE')),
         'contractStart': iso(row.get('CNTRCT_CNCLS_BGNDE')), 'contractEnd': optional_date(row.get('CNTRCT_CNCLS_ENDDE')),

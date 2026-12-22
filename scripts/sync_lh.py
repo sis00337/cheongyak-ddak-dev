@@ -295,6 +295,48 @@ def schedule(detail):
     return (min(starts) if starts else None, max(ends) if ends else None, min(winners) if winners else None)
 
 
+def step_key(label):
+    """접수 대상 이름('신혼부부특별', '일반공급(추첨)', '사전청약당첨자')을 접수 단계로 바꾼다."""
+    text = ''.join(str(label or '').split())
+    if '사전청약' in text:
+        return 'pre'
+    for key, word in (('rank1', '1순위'), ('rank2', '2순위')):
+        if word in text:
+            return key
+    if '일반' in text or '우선공급' in text or '추첨' in text:
+        return 'general'
+    return 'special' if '특별' in text or text in ('기관추천', '협의양도인') else 'general'
+
+
+def apply_steps(detail):
+    """접수 단계(사전청약 당첨자 → 특별공급 → 일반공급)와 첫날 시작·마지막 날 마감 시각. 단계가 하나뿐이면 빈 목록이다."""
+    spans, hours, labels = {}, set(), {}
+    for row in detail.get('dsSplScdl', []):
+        parts = str(row.get('ACP_DTTM') or '').split('~')
+        if len(parts) != 2 or not lh_date(parts[0]):
+            parts = [str(row.get('UST_ACP_ST_DTTM') or ''), str(row.get('UST_ACP_CLSG_DTTM') or '')]
+        start, end = lh_date(parts[0]), lh_date(parts[1])
+        if not start or not end or start > end:
+            continue
+        label = str(row.get('HS_SBSC_ACP_TRG_CD_NM') or '')
+        key = step_key(label)
+        low, high = spans.get(key, (start, end))
+        spans[key] = (min(low, start), max(high, end))
+        labels.setdefault(key, []).append(label)
+        if key != 'pre':
+            clock = [re.search(r'(\d{1,2}):(\d{2})', part) for part in parts]
+            hours.add(tuple(f'{int(m[1]):02d}:{m[2]}' if m else '' for m in clock))
+    steps = []
+    for key, (start, end) in sorted(spans.items(), key=lambda x: (x[1], x[0] != 'pre')):
+        step = {'key': key, 'start': start, 'end': end}
+        if key == 'general' and 'pre' in spans and not any('일반' in label for label in labels[key]):
+            step['label'] = '본청약'  # 신혼희망타운은 특별·일반을 나누지 않고 사전청약 당첨자 다음에 한 번에 받는다.
+        steps.append(step)
+    # 시작·마감 시각은 모든 대상이 같을 때만 쓴다.
+    opens, closes = hours.pop() if len(hours) == 1 else ('', '')
+    return (steps if len(steps) > 1 else []), opens, closes
+
+
 def real_winners(name, end, winners):
     """선착순 계약 공고는 당첨자 발표가 없는데 LH가 접수 마감일(또는 그 무렵)을 발표일로 넣는다. 그런 날짜는 쓰지 않는다."""
     if not winners or '선착순' in str(name or '') or (end and winners <= end):
@@ -438,6 +480,11 @@ def normalize(row, detail, today):
     if not category:
         return None
     start, end, winners = schedule(detail)
+    steps, opens, closes = apply_steps(detail)
+    special = next((s for s in steps if s['key'] == 'special'), None)
+    if steps and steps[0]['key'] == 'pre':
+        # 사전청약 당첨자만 받는 기간은 새로 신청하는 사람의 접수 기간이 아니다.
+        start = min(s['start'] for s in steps if s['key'] != 'pre')
     end = end or lh_date(row.get('CLSG_DT'))
     if start and end and start > end:
         start = None
@@ -474,6 +521,9 @@ def normalize(row, detail, today):
         'priceLabel': '임대보증금·월임대료' if category == 'lh_rent' else '분양가',
         'priceMin': None, 'priceMax': None, 'priceRange': '공고문 확인', 'units': None, 'types': [],
         'applyStart': start, 'applyEnd': end, 'applyDates': f'{start or "미정"} ~ {end or "미정"}',
+        **({'steps': steps} if steps else {}),
+        **({'specialStart': special['start'], 'specialEnd': special['end']} if special else {}),
+        **({'openTime': opens} if opens else {}), **({'closeTime': closes} if closes else {}),
         'announceDate': lh_date(row.get('PAN_NT_ST_DT')) or lh_date(row.get('PAN_DT')),
         'winnersDate': real_winners(name, end, winners), 'contractStart': None, 'moveIn': None,
         'builder': '한국토지주택공사(LH)', 'tel': None, 'detailUrl': detail_url, 'applyUrl': '',
@@ -582,6 +632,20 @@ def same_notice(lh, ah):
     return difflib.SequenceMatcher(None, lk, ak).ratio() >= 0.8
 
 
+LH_SCHEDULE = ('applyStart', 'applyEnd', 'applyDates', 'specialStart', 'specialEnd', 'steps', 'openTime', 'closeTime')
+
+
+def use_lh_schedule(ah, lh):
+    """LH 청약플러스에서 접수하는 공고는 접수 단계·날짜·시각을 LH 공고의 것으로 바꾼다. 원래 값은 다시 합칠 때 되돌리려고 남긴다."""
+    ah['applySite'] = 'lh'
+    if not lh.get('steps'):
+        return
+    ah['applyhomeDates'] = {key: ah.get(key) for key in LH_SCHEDULE if key in ah}
+    for key in LH_SCHEDULE:
+        if lh.get(key):
+            ah[key] = lh[key]
+
+
 def strip_lh(listings):
     """이전 실행에서 합쳐 둔 LH 공고·LH 링크를 걷어낸다(다시 합치기 위해)."""
     out = []
@@ -595,6 +659,12 @@ def strip_lh(listings):
         if item.get('pdfFromLh'):
             item.pop('pdfFromLh', None)
             item.pop('pdfUrl', None)
+        if item.get('applySite') == 'lh':
+            item['applySite'] = 'other'
+        if 'applyhomeDates' in item:
+            for key in LH_SCHEDULE:
+                item.pop(key, None)
+            item.update(item.pop('applyhomeDates'))
         out.append(item)
     return out
 
@@ -624,6 +694,8 @@ def merge(listings, lh_listings):
                 if not ah.get('pdfUrl'):
                     ah['pdfUrl'] = lh['pdfUrl']
                     ah['pdfFromLh'] = True
+            if ah.get('applySite'):
+                use_lh_schedule(ah, lh)
     merged = base + added
     merged.sort(key=lambda x: (x.get('applyEnd') or '9999', x['id']))
     return merged, {'lhAdded': len(added), 'lhLinked': linked}

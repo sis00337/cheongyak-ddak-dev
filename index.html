@@ -49,7 +49,7 @@
     </a>
     <div class="topbar-meta">
       <span class="live-dot" aria-hidden="true"></span>
-      <span>전국 공고 <b id="hdrCount">—</b>건<span class="meta-date"> · <span id="hdrDate">2026.11.25</span> 기준</span></span>
+      <span>전국 공고 <b id="hdrCount">—</b>건<span class="meta-date"> · <span id="hdrDate">—</span> 기준</span></span>
     </div>
   </div>
 </header>
@@ -89,19 +89,19 @@
         <div class="cond-head">
           <div>
             <h2 id="condTitle">내 조건</h2>
-            <p class="cond-sub">공고일 기준 정보를 입력해 주세요. 입력값은 이 브라우저에 저장돼요.</p>
+            <p class="cond-sub">넣을수록 더 정확해져요. 이 기기에만 저장돼요.</p>
           </div>
           <button type="button" class="cond-toggle" id="condToggle" aria-expanded="true" aria-controls="condBody">접기</button>
         </div>
 
         <div class="cond-body" id="condBody">
         <div class="field">
-          <div class="field-label">주택 수 <span class="field-hint">세대 기준</span></div>
+          <div class="field-label">주택 수 <span class="field-hint">같은 등본의 가족을 모두 합쳐서</span></div>
           <div class="seg" id="segHousing" role="group" aria-label="주택 수"></div>
         </div>
 
         <div class="field">
-          <div class="field-label">거주지 <span class="field-hint">주민등록지 · 광역권으로 골라도 돼요</span></div>
+          <div class="field-label">거주지 <span class="field-hint">주민등록등본 주소</span></div>
           <div class="region-grid" id="segResidence" role="group" aria-label="거주지"></div>
           <div class="deposit-input district-input">
             <label class="di-label" for="districtInput">시·군·구 <small>선택</small></label>
@@ -109,17 +109,38 @@
               <input id="districtInput" type="text" maxlength="20" autocomplete="off" placeholder="예: 전주시, 강동구" aria-label="거주 시·군·구 (선택)">
             </span>
           </div>
-          <p class="field-note">영구임대처럼 시·군 거주자만 받는 공고를 확인할 때 써요.</p>
+          <p class="field-note">그 시·군에 사는 사람만 받는 공고와, 1순위 접수일이 지역마다 다른 아파트를 확인할 때 써요.</p>
+        </div>
+
+        <div class="field-pair">
+          <div class="field">
+            <div class="field-label">세대주 여부</div>
+            <div class="seg seg-2" id="segHouseholder" role="group" aria-label="세대주 여부"></div>
+          </div>
+          <div class="field">
+            <div class="field-label">만 나이</div>
+            <div class="deposit-input age-input">
+              <span class="di-field">
+                <input id="ageInput" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="미입력" aria-label="만 나이">
+                <span class="di-unit">세</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">혼인 여부 <span class="field-hint">결혼 예정이면 예비신혼부부</span></div>
+          <div class="seg seg-4" id="segMarriage" role="group" aria-label="혼인 여부"></div>
         </div>
 
         <div class="field field-deposit">
           <div class="field-label">청약통장 예치금 <span class="field-hint">통장에 실제로 넣어 둔 금액</span></div>
           <div class="deposit-value">
-            <strong id="depositValue">2,000,000원</strong>
-            <span class="deposit-hint" id="depositHint">경기 85㎡ 이하 1순위 기준 200만 원</span>
+            <strong id="depositValue">미입력</strong>
+            <span class="deposit-hint" id="depositHint"></span>
           </div>
-          <div class="chips chips-deposit" id="depositChips" role="group" aria-label="예치금 빠른 선택 — 50만 원 단위"></div>
-          <input class="range" id="depositRange" type="range" min="0" max="15000000" step="100000" value="2000000" aria-label="청약통장 예치금 — 10만 원 단위">
+          <div class="chips chips-deposit" id="depositChips" role="group" aria-label="예치금 빠른 선택"></div>
+          <input class="range" id="depositRange" type="range" min="0" max="15000000" step="100000" value="0" aria-label="청약통장 예치금 — 10만 원 단위">
           <div class="range-scale"><span>0원</span><span>750만</span><span>1,500만+</span></div>
           <div class="deposit-input">
             <label class="di-label" for="depositInput">직접 입력</label>
@@ -128,55 +149,47 @@
               <span class="di-unit">원</span>
             </span>
           </div>
-          <p class="deposit-note">버튼은 50만 원, 슬라이더는 10만 원 단위로 움직여요. 금액은 원 단위로 직접 쓸 수 있어요.</p>
         </div>
 
         <div class="field">
-          <div class="field-label">통장 가입 기간 <span class="field-hint">선택 · 1순위인지 알려드려요</span></div>
+          <div class="field-label">통장 가입 기간 <span class="field-hint">선택 · 1순위인지 알려 드려요</span></div>
           <div class="seg seg-4" id="segAccount" role="group" aria-label="청약통장 가입 기간"></div>
         </div>
-
-        <div class="field">
-          <div class="field-label">세대주 여부</div>
-          <div class="seg seg-2" id="segHouseholder" role="group" aria-label="세대주 여부"></div>
-        </div>
-
-        <div class="field">
-          <div class="field-label">만 나이 <span class="field-hint">공고일 기준</span></div>
-          <div class="deposit-input age-input">
-            <span class="di-field">
-              <input id="ageInput" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="미입력" aria-label="공고일 기준 만 나이">
-              <span class="di-unit">세</span>
-            </span>
-          </div>
-        </div>
-
-        <div class="field">
-          <div class="field-label">혼인 여부 <span class="field-hint">결혼 예정이면 예비신혼부부</span></div>
-          <div class="seg seg-4" id="segMarriage" role="group" aria-label="혼인 여부"></div>
-        </div>
-        <p class="field-note">나이·혼인 기준이 있는 공고와 특별공급에서 비교해요.</p>
 
         <div class="field field-special">
           <div class="sp-head">
             <button type="button" class="sp-toggle" id="spToggle" aria-expanded="false" aria-controls="spBody">
-              <span class="sp-toggle-title">특별공급 조건</span>
+              <span class="sp-toggle-title">특별공급·LH 임대 조건</span>
               <span class="sp-toggle-sum" id="spSummary">선택</span>
               <span class="sp-chev" aria-hidden="true">▾</span>
             </button>
             <button type="button" class="term-q" data-term="특별공급" aria-label="특별공급 뜻 보기">?</button>
           </div>
           <div class="sp-body" id="spBody" hidden>
-            <div class="sp-sub">미성년 자녀 수 <span class="field-hint">태아 포함</span></div>
-            <div class="seg seg-4" id="segChildren" role="group" aria-label="미성년 자녀 수"></div>
-            <div class="sp-checks" id="specialChecks" role="group" aria-label="특별공급 해당 항목"></div>
-            <p class="field-note sp-note">해당하는 것만 골라 주세요. 공고마다 신혼부부·생애최초·다자녀 등 어떤 특별공급에 지원할 수 있는지 알려 드려요. 소득·자산 기준은 공고문 기준을 함께 보여 드려요.</p>
+            <div class="sp-part">
+              <div class="sp-sub">미성년 자녀 수 <span class="field-hint">임신 중이면 태아도 함께</span></div>
+              <div class="seg seg-4" id="segChildren" role="group" aria-label="미성년 자녀 수"></div>
+            </div>
+            <div class="sp-part" id="youngestField" hidden>
+              <div class="sp-sub">막내 나이 <span class="field-hint">임신 중이면 2세 미만</span></div>
+              <div class="seg seg-4" id="segYoungest" role="group" aria-label="막내 나이"></div>
+            </div>
+            <div class="sp-part">
+              <div class="sp-sub">해당하는 것을 모두 골라 주세요</div>
+              <div class="sp-checks" id="specialChecks" role="group" aria-label="해당하는 것"></div>
+            </div>
+            <div class="sp-part" id="genderField" hidden>
+              <div class="sp-sub">성별 <span class="field-hint">한쪽 성별만 받는 공고가 있어요</span></div>
+              <div class="seg seg-2" id="segGender" role="group" aria-label="성별"></div>
+            </div>
+            <p class="field-note sp-note">하나라도 고르면 나머지는 해당하지 않는 것으로 볼게요. 소득·자산은 묻지 않고 공고문 기준을 보여 드려요.</p>
           </div>
         </div>
 
-        <p class="cond-foot">
-          기본값으로 자격을 판단하지 않습니다. <b>각 공고일 당시</b> 정보를 입력하고, 통장 종류·납입 기간·예치 기준은 원문에서 확인하세요.
-        </p>
+        <div class="cond-foot">
+          <p>입력한 내용은 <b>이 기기에만 저장</b>되고 어디로도 보내지 않아요. 나이와 집은 공고가 올라온 날(공고일)을 기준으로 봐요.</p>
+          <button type="button" class="reset-btn" id="resetBtn">내 조건 모두 지우기</button>
+        </div>
         </div>
         <div class="cond-go" id="condGo" aria-live="polite"></div>
       </section>
@@ -194,12 +207,8 @@
           <div class="seg seg-filter" id="segFilter" role="group" aria-label="결과 필터"></div>
           <label class="sort-wrap">
             <span class="sr-only">정렬</span>
-            <select id="sortSel">
+            <select id="sortSel" aria-label="정렬">
               <option value="deadline">마감 임박순</option>
-              <option value="announce">발표일 빠른순</option>
-              <option value="price">분양가 낮은순</option>
-              <option value="units">물량 많은순</option>
-              <option value="region">지역순</option>
             </select>
           </label>
         </div>
@@ -207,7 +216,7 @@
 
       <div class="search-box" role="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="searchInput" type="search" enterkeyhint="search" autocomplete="off" placeholder="단지 이름·지역으로 찾기" aria-label="공고 검색">
+        <input id="searchInput" type="search" enterkeyhint="search" autocomplete="off" placeholder="이름·지역·유형으로 찾기 (예: 행복주택)" aria-label="공고 검색">
         <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기" hidden>✕</button>
       </div>
 
@@ -221,26 +230,23 @@
       <div id="cards" class="cards"></div>
 
       <section class="notice">
-        <h3>이 앱이 보는 것</h3>
+        <h3>청약딱은 이렇게 확인해요</h3>
         <ul>
-          <li><b>조건별 확인</b> — 공고문에서 검토한 주택 수·거주 시도·예치금·세대주 조건만 입력값과 비교합니다. 근거가 없으면 확인 필요로 남깁니다.</li>
-          <li><b>특별공급</b> — 공고에 있는 특별공급 유형(청약홈 주택형 정보와 공고문 분석)과 내가 고른 항목을 비교해 지원할 수 있어 보이는 유형을 알려 드려요. 소득·자산 기준은 비교하지 않고 공고문 기준을 보여 드려요.</li>
-          <li><b>검토 범위</b> — 입력 조건 부합은 최종 신청 가능을 뜻하지 않습니다. 나이·국적·세대 범위·해외 체류·소득·자산·재당첨 제한과 예외를 별도 확인해야 합니다.</li>
-          <li><b>예치금</b> — 공급 유형과 주택형별 기준을 원문에서 확인합니다. 청약통장 예치금과 별도 청약신청금은 다릅니다.</li>
-          <li><b>발표일 중복</b> — 날짜가 겹치는지 알려드리며, 실제 중복신청 제한과 예외는 각 공고문에서 확인해야 합니다.</li>
-          <li><b>청약홈 신청</b> — 상세의 <b>청약홈에서 신청하기</b>는 공고 유형(1순위·무순위·임의공급·오피스텔·민간임대)에 맞는 청약홈 청약신청 화면으로 바로 넘어가요. 신청·전자서명은 청약홈에서 직접 하게 됩니다.</li>
+          <li><b>공고문과 비교</b> — AI가 공고문을 읽어 주택 수·거주지·나이·청약통장 같은 조건을 찾고, 그 문장이 공고문에 실제로 있는지 대조한 뒤 내 조건과 비교해요. 공고문에 없는 제한은 없는 것으로 봐요.</li>
+          <li><b>확인 필요</b> — 내 조건을 더 넣어야 하거나, 공고문만으로는 분명하지 않은 공고예요. 틀린 답을 드리지 않으려고 따로 모아 둬요.</li>
+          <li><b>소득·자산·재당첨</b> — 묻지 않아요. 공고문에 적힌 기준을 상세 화면의 ‘추가로 확인할 것’에 옮겨 두었으니 신청 전에 꼭 봐 주세요.</li>
+          <li><b>1순위·2순위 접수일</b> — 통장 가입 기간과 사는 곳을 넣으면 내 접수일을 알려 드려요.</li>
+          <li><b>신청</b> — 청약홈·LH 청약플러스에서 직접 해요. 청약딱은 알맞은 신청 화면까지 데려다 드려요.</li>
+          <li><b>개인정보</b> — 입력한 조건과 관심·신청 완료 표시는 이 기기의 브라우저에만 저장돼요. 이름이나 주민등록번호는 묻지 않아요.</li>
         </ul>
         <p class="notice-note" id="dataSourceNote">
-          공고 데이터: 청약홈(applyhome.co.kr) 입주자모집공고 · <b>2026-11-25 수집 · 전국 17개 시도</b> ·
-          APT 분양정보 + APT 잔여세대(무순위·임의공급·불법행위재공급) + 오피스텔·민간임대.
-          조건별 비교는 공고문 원문을 검토한 일부 공고에만 적용되며,
-          검토하지 않은 공고는 카드에 <b>원문 미확인</b>으로 표시합니다.
+          공고 데이터: 한국부동산원 청약홈 입주자모집공고 · LH 청약플러스 분양·임대 공고. 최종 자격과 일정은 공고문 원문으로 확인하세요.
         </p>
       </section>
 
       <section class="notice glossary-box">
         <details>
-          <summary><h3>청약 용어 풀이</h3><span class="gl-sub">특별공급·일반공급·무순위·임의공급이 뭔지 쉽게 정리했어요</span></summary>
+          <summary><h3>청약 용어 풀이</h3><span class="gl-sub">특별공급·무순위·행복주택·전세임대가 뭔지 쉽게 정리했어요</span></summary>
           <div id="glossary" class="glossary"></div>
         </details>
       </section>
@@ -250,7 +256,7 @@
         <span class="foot-dot">·</span>
         <span>정보 제공용이며 청약 대행이 아닙니다</span>
         <span class="foot-dot">·</span>
-        <span>데이터 기준일 <span id="footDate">2026-11-25</span></span>
+        <span>데이터 기준일 <span id="footDate">—</span></span>
       </footer>
     </div>
   </div>
@@ -280,6 +286,7 @@
 <!-- 용어 풀이 말풍선 -->
 <div class="term-pop" id="termPop" role="dialog" aria-live="polite" hidden></div>
 
+<noscript><p class="noscript">청약딱을 보려면 브라우저의 자바스크립트를 켜 주세요.</p></noscript>
 <script src="app.js"></script>
 </body>
 </html>
