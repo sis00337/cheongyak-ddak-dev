@@ -292,6 +292,9 @@ def normalize(row, category, models):
         # 공공주택 특별법을 따르는 공공분양인지. 신혼부부 특별공급에서 예비신혼부부·6세 이하 자녀 가구가 되는지가 여기서 갈린다.
         **({'publicHousing': row['PUBLIC_HOUSE_SPCLW_APPLC_AT'] == 'Y'}
            if category == 'apt' and row.get('PUBLIC_HOUSE_SPCLW_APPLC_AT') in ('Y', 'N') else {}),
+        # 투기과열지구·조정대상지역인지와 분양가상한제를 쓰는지.
+        **({'zone': zone_of(row)} if category == 'apt' and zone_of(row) else {}),
+        **({'priceCap': row['PARCPRC_ULS_AT'] == 'Y'} if category == 'apt' and row.get('PARCPRC_ULS_AT') in ('Y', 'N') else {}),
         # 특별공급 유형별 세대수(청약홈 주택형 정보). 0이면 그 유형은 이 공고에 없다.
         **({'specialUnits': special} if special is not None else {}),
         'announceDate': iso(row.get('RCRIT_PBLANC_DE')),
@@ -302,6 +305,17 @@ def normalize(row, category, models):
         'source': '한국부동산원 청약홈 분양정보 조회 서비스', 'sourceUrl': SOURCE,
         'sourceEndpoint': ENDPOINTS[category] + 'Detail',
     }
+
+
+def zone_of(row):
+    """규제지역 구분. 1순위 조건과 가점제 비율이 여기서 갈린다(주택공급에 관한 규칙 제28조).
+    수도권 공공주택지구의 민영주택은 그린벨트 해제 면적에 따라 비율이 달라져서 정하지 않고 비워 둔다."""
+    flags = [row.get(k) for k in ('SPECLT_RDN_EARTH_AT', 'MDAT_TRGET_AREA_SECD')]
+    if 'Y' in flags:
+        return 'speculative' if flags[0] == 'Y' else 'adjusted'
+    if flags != ['N', 'N'] or 'Y' in (row.get('PUBLIC_HOUSE_EARTH_AT'), row.get('NPLN_PRVOPR_PUBLIC_HOUSE_AT')):
+        return None
+    return 'none'
 
 
 class AllEmptyError(SyncError):

@@ -618,6 +618,12 @@ test('apartment cards show each application step and my own day', async () => {
   view.openCard('ap1');
   assert.match(view.nodes.get('#drawer').innerHTML, /오늘 17:30까지/);
   assert.match(view.nodes.get('#drawer').innerHTML, /내 접수일<\/em>/);
+  assert.doesNotMatch(view.nodes.get('#drawer').innerHTML, /계속 살았을 때 날짜/);
+  // 해당지역에 거주 기간 조건이 있으면, 기간이 모자랄 때 신청하는 날도 함께 알려 준다
+  const long = { ...L, eligibility: { ...L.eligibility, manualChecks: [{ label: '해당지역 우선', note: '서울특별시 2년 이상 계속 거주자가 우선합니다.', page: 3 }] } };
+  view = await render({ status: 'ok' }, {}, [long], full);
+  view.openCard('ap1');
+  assert.match(view.nodes.get('#drawer').innerHTML, /서울에 2년 이상 계속 살았을 때 날짜예요\. 아니라면 1순위 기타지역 [^<]+에 신청하세요/);
   // 내 순위의 날이 아니면 오늘 접수 중인 단계가 있어도 신청 버튼을 띄우지 않는다
   view = await render({ status: 'ok' }, {}, [L], { ...full, account: '0' });
   html = view.nodes.get('#cards').innerHTML;
@@ -850,7 +856,22 @@ test('the score calculator fills in what it knows, saves on the device, and show
   view.clickSeg('account', '24');
   assert.equal(view.nodes.get('#scoreAccount').value, '');
   view.clickSeg('housing', '1주택');
-  assert.match(drawer('p1'), /추첨제만/);
+  assert.equal(view.nodes.get('#scoreHome').disabled, true);
+  assert.match(view.nodes.get('#scoreHomeHint').textContent, /집이 있는 세대는 이 점수가 0점/);
+  // 규제지역이 아니면 집이 있어도 가점제로 신청할 수 있고, 규제지역이면 추첨제만 된다
+  const zoned = async (zone, extra) => {
+    const v = await render({ status: 'ok' }, {}, [{ ...apt, zone, priceCap: true, types: [{ label: '059.9900' }, { label: '084.9900' }], ...extra }],
+      { ...full, account: '24', age: 41, marriage: '기혼7+', housing: '1주택', points: { family: 3, years: 9, spouse: '24' } });
+    v.openCard('p1');
+    return v.nodes.get('#drawer').innerHTML;
+  };
+  const free = await zoned('none');
+  assert.match(free, /34점 \/ 84점/);
+  assert.match(free, /1순위가 몰리면 최대 40%를 가점이 높은 순서로/);
+  assert.match(free, /<dt>규제<\/dt><dd>규제지역 아님 · 분양가상한제/);
+  const tight = await zoned('speculative');
+  assert.match(tight, /추첨제만.*투기과열지구에서 가점제로 신청할 수 없어요/);
+  assert.match(tight, /규제지역\(투기과열지구\)/);
   view.clickId('resetBtn'); view.clickId('resetBtn');
   assert.deepEqual(saved().points, {});
 });

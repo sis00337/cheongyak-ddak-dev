@@ -101,6 +101,19 @@ class CollectorTests(unittest.TestCase):
         self.assertNotIn('publicHousing', sync.normalize(row(), 'apt', []))
         self.assertNotIn('publicHousing', sync.normalize(row(PUBLIC_HOUSE_SPCLW_APPLC_AT='Y'), 'remndr', []))
 
+    def test_zone_and_price_cap(self):
+        def zone(**fields):
+            return sync.normalize(row(**fields), 'apt', []).get('zone')
+        self.assertEqual(zone(SPECLT_RDN_EARTH_AT='Y', MDAT_TRGET_AREA_SECD='Y'), 'speculative')
+        self.assertEqual(zone(SPECLT_RDN_EARTH_AT='N', MDAT_TRGET_AREA_SECD='Y'), 'adjusted')
+        self.assertEqual(zone(SPECLT_RDN_EARTH_AT='N', MDAT_TRGET_AREA_SECD='N', PUBLIC_HOUSE_EARTH_AT='N'), 'none')
+        # 공공주택지구는 가점제 비율이 지구마다 달라서, 값이 없는 공고는 몰라서 비워 둔다.
+        self.assertIsNone(zone(SPECLT_RDN_EARTH_AT='N', MDAT_TRGET_AREA_SECD='N', NPLN_PRVOPR_PUBLIC_HOUSE_AT='Y'))
+        self.assertIsNone(zone())
+        self.assertIs(sync.normalize(row(PARCPRC_ULS_AT='Y'), 'apt', [])['priceCap'], True)
+        self.assertNotIn('priceCap', sync.normalize(row(), 'apt', []))
+        self.assertNotIn('zone', sync.normalize(row(SPECLT_RDN_EARTH_AT='Y'), 'remndr', []))
+
     def test_unit_counts_and_areas_per_type(self):
         model = dict(row(), MODEL_NO='01', HOUSE_TY='059.7790 ', LTTOT_TOP_AMOUNT='52080', SUPLY_AR='84.3755', SUPLY_HSHLDCO=7, SPSPLY_HSHLDCO=7)
         self.assertEqual(sync.normalize(row(), 'apt', [model])['types'],
