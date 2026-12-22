@@ -1,0 +1,44 @@
+name: Collect LH notices (one runner)
+
+# GitHub 실행 컴퓨터(IP) 일부는 LH API 서버에 아예 연결되지 않는다(2026-12-22 동시 시험: 10대 중 1대).
+# 같은 컴퓨터에서 기다려도 풀리지 않아, 실패하면 sync-applyhome.yml이 이 작업을 새 컴퓨터에서 다시 부른다.
+on:
+  workflow_call:
+    secrets:
+      APPLYHOME_SERVICE_KEY:
+        required: true
+    outputs:
+      done:
+        description: LH 공고를 모두 받았으면 'true'
+        value: ${{ jobs.collect.outputs.done }}
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    outputs:
+      done: ${{ steps.collect.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Collect
+        id: collect
+        continue-on-error: true
+        env:
+          APPLYHOME_SERVICE_KEY: ${{ secrets.APPLYHOME_SERVICE_KEY }}
+        run: python -u scripts/sync_lh.py --collect-to lh-out/lh-listings.json
+      # 일부 유형만 받은 결과도 올려 둔다. 다음 컴퓨터가 모두 받으면 덮어쓴다.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lh-listings
+          path: lh-out/lh-listings.json
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 3

@@ -14,6 +14,7 @@ import http.client
 import json
 import os
 import re
+import socket
 import sys
 import time
 from datetime import date, datetime, timedelta, timezone
@@ -43,9 +44,7 @@ REGIONS = {
 SHORT_REGIONS = set(REGIONS.values())
 SKIP_KINDS = ('가정어린이집', '상가', '토지')  # 집이 아닌 모집(어린이집 운영자 등)은 뺀다.
 WAITS = (2, 4, 8)  # LH API가 연결을 자주 끊어 잠깐씩 쉬며 다시 시도한다(최대 4번).
-# 몇 분씩 아예 응답이 없을 때도 있다(2026-12-20~22). 목록은 없으면 수집 자체가 안 되므로 더 오래 기다린다.
-LIST_WAITS = WAITS + (60, 120, 240)
-TIME_BUDGET = 25 * 60  # LH가 계속 막혀 있어도 청약홈 갱신·배포가 이 시간(초) 넘게 늦어지지 않게 한다.
+TIME_BUDGET = 25 * 60  # LH가 느려도 청약홈 갱신·배포가 이 시간(초) 넘게 늦어지지 않게 한다.
 KEEP_IF_EMPTY = 5  # 직전에 이만큼 이상 있던 LH 공고가 갑자기 0건이면 이상 응답으로 본다.
 
 
@@ -116,6 +115,19 @@ def blocks(payload):
     return out
 
 
+def reachable(connect=socket.create_connection, sleep=time.sleep):
+    """이 컴퓨터에서 LH API 서버에 연결되는지 빨리 확인한다.
+    GitHub 실행 컴퓨터(IP) 일부는 아예 연결되지 않으며, 기다려도 풀리지 않는다."""
+    for wait in (2, 4, None):
+        try:
+            connect((urlparse(BASE).hostname, 443), timeout=10).close()
+            return True
+        except OSError:
+            if wait is not None:
+                sleep(wait)
+    return False
+
+
 class Client:
     def __init__(self, key, opener=urlopen, sleep=time.sleep, clock=time.monotonic):
         self.key = unquote(key.strip())
@@ -124,11 +136,11 @@ class Client:
         self.clock = clock
         self.deadline = clock() + TIME_BUDGET
 
-    def request(self, path, params, waits=WAITS):
+    def request(self, path, params):
         query = urlencode(dict(params, serviceKey=self.key))
         # 인증키가 들어 있는 주소와 응답 원문은 로그에 남기지 않는다.
         reason = '요청 전'
-        for wait in waits + (None,):
+        for wait in WAITS + (None,):
             if self.clock() >= self.deadline:
                 raise LhError(f'LH API 연결 실패: 수집 시간 한도 초과 (마지막 오류 {reason})')
             try:
@@ -163,8 +175,7 @@ class Client:
             # PAN_ST_DT~PAN_ED_DT: 공고 게시일 범위(빼면 최근 2개월). 장기 접수 공고까지 1년치를 본다.
             data = blocks(self.request(LIST_PATH, {
                 'PG_SZ': 100, 'PAGE': page, 'UPP_AIS_TP_CD': upper,
-                'PAN_ST_DT': start.strftime('%Y%m%d'), 'PAN_ED_DT': end.strftime('%Y%m%d')},
-                waits=LIST_WAITS))
+                'PAN_ST_DT': start.strftime('%Y%m%d'), 'PAN_ED_DT': end.strftime('%Y%m%d')}))
             header = (data.get('resHeader') or [{}])[0]
             if header.get('SS_CODE') not in (None, 'Y'):
                 raise LhError('LH API 결과 코드 오류')
@@ -452,19 +463,23 @@ def read_json(path, default):
 
 def write_json(path, value):
     path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + '.tmp')
     tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     tmp.replace(path)
 
 
-def run(client, listings_path, cache_path, now=None, log=print):
-    """LH 공고를 받아 listings.json에 합친다. 반환: (상태, 메시지). 예외를 밖으로 던지지 않는다."""
-    now = now or datetime.now(KST)
+def open_only(listings, today):
+    return [x for x in listings if not (x.get('applyEnd') and x['applyEnd'] < today.isoformat())]
+
+
+def fetch(client, cache_path, now, log=print):
+    """LH 공고를 받아 cache_path에 저장한다. 반환: (상태, 메시지). 실패하면 cache_path는 그대로다."""
     today = now.date()
     stamp = now.isoformat(timespec='seconds')
     cache = read_json(cache_path, {})
-    cached = [x for x in cache.get('listings', []) if not (x.get('applyEnd') and x['applyEnd'] < today.isoformat())]
-    status, message, fresh = 'ok', '', None
+    cached = open_only(cache.get('listings', []), today)
+    status, message = 'ok', ''
     try:
         if client is None:
             raise LhError('APPLYHOME_SERVICE_KEY가 없어 LH 공고를 받지 않았습니다')
@@ -472,17 +487,16 @@ def run(client, listings_path, cache_path, now=None, log=print):
         before = len(cache.get('listings', []))
         if not got and not any(scanned.values()) and before >= KEEP_IF_EMPTY:
             raise LhError('LH 공고 목록이 갑자기 비어 이전 LH 공고를 유지합니다')
-        fresh = got
         failed = [upper for upper, count in scanned.items() if count is None]
-        message = f'LH 공고 {len(fresh)}건 수집'
+        message = f'LH 공고 {len(got)}건 수집'
         last_success = stamp
         if failed:
             status = 'partial'
             message += f' (유형 {", ".join(failed)}은 받지 못해 이전 공고 유지)'
             last_success = (cache.get('meta') or {}).get('lastSuccessAt')
-        cache = {'meta': {'updatedAt': stamp, 'lastSuccessAt': last_success, 'status': status, 'count': len(fresh),
+        cache = {'meta': {'updatedAt': stamp, 'lastSuccessAt': last_success, 'status': status, 'message': message, 'count': len(got),
                           'scannedCounts': scanned, 'source': SOURCE_NAME, 'sourceUrl': SOURCE},
-                 'listings': fresh}
+                 'listings': got}
         write_json(cache_path, cache)
     except NotRegistered as exc:
         status, message = 'not_registered', str(exc)
@@ -490,7 +504,14 @@ def run(client, listings_path, cache_path, now=None, log=print):
         status, message = 'error', str(exc)
     except Exception as exc:  # 알 수 없는 오류도 키·응답이 새지 않게 이름만 남긴다.
         status, message = 'error', 'LH 수집 처리 오류 (' + type(exc).__name__ + ')'
-    use = fresh if fresh is not None else cached
+    return status, message
+
+
+def apply(listings_path, cache_path, status, message, now):
+    """보관해 둔 LH 공고(마감 전인 것)를 listings.json에 합치고 상태를 meta.lh에 적는다."""
+    stamp = now.isoformat(timespec='seconds')
+    cache = read_json(cache_path, {})
+    use = open_only(cache.get('listings', []), now.date())
     document = read_json(listings_path, None)
     if not document:
         return 'error', 'listings.json이 없어 LH 공고를 합치지 못했습니다'
@@ -510,13 +531,47 @@ def run(client, listings_path, cache_path, now=None, log=print):
     return status, message
 
 
+def run(client, listings_path, cache_path, now=None, log=print):
+    """LH 공고를 받아 listings.json에 합친다. 반환: (상태, 메시지). 예외를 밖으로 던지지 않는다."""
+    now = now or datetime.now(KST)
+    status, message = fetch(client, cache_path, now, log)
+    return apply(listings_path, cache_path, status, message, now)
+
+
+def merge_collected(collected_path, listings_path, cache_path, now=None):
+    """다른 컴퓨터에서 --collect-to로 받아 둔 결과를 합친다. 결과가 없으면 이전 LH 공고를 유지한다."""
+    now = now or datetime.now(KST)
+    collected = read_json(collected_path, None)
+    if not collected:
+        return apply(listings_path, cache_path, 'error', 'LH API에 연결하지 못해 이전 LH 공고를 유지합니다', now)
+    write_json(cache_path, collected)
+    meta = collected['meta']
+    return apply(listings_path, cache_path, meta['status'], meta['message'], now)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--listings', type=Path, default=ROOT / 'data/listings.json')
     parser.add_argument('--cache', type=Path, default=ROOT / 'data/lh-listings.json')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--collect-to', type=Path, help='공고를 받아 이 파일에만 저장한다(합치지 않음)')
+    mode.add_argument('--merge-from', type=Path, help='--collect-to로 받아 둔 파일을 합친다(API 호출 없음)')
     args = parser.parse_args()
     key = os.environ.get('APPLYHOME_SERVICE_KEY', '').strip()
-    status, message = run(Client(key) if key else None, args.listings, args.cache)
+    client = Client(key) if key else None
+    if args.collect_to:
+        if not reachable():
+            print('이 컴퓨터에서는 LH API 서버에 연결되지 않습니다. 새 컴퓨터에서 다시 시도해야 합니다.')
+            return 1
+        work = args.collect_to.with_suffix('.work')
+        write_json(work, read_json(args.cache, {}))
+        status, message = fetch(client, work, datetime.now(KST))
+        if status in ('ok', 'partial'):
+            work.replace(args.collect_to)
+    elif args.merge_from:
+        status, message = merge_collected(args.merge_from, args.listings, args.cache)
+    else:
+        status, message = run(client, args.listings, args.cache)
     print(message or status)
     if status == 'not_registered':
         print('공공데이터포털에서 LH 분양임대공고문 조회(15058530)·상세정보 조회(15057999) 활용신청이 필요합니다.')
