@@ -45,6 +45,7 @@ REGIONS = {
     '경상북도': '경북', '경상남도': '경남', '제주특별자치도': '제주',
 }
 SHORT_REGIONS = set(REGIONS.values())
+REGION_ORDER = ('서울', '경기', '인천', '부산', '울산', '경남', '대구', '경북', '대전', '세종', '충북', '충남', '광주', '전북', '전남', '강원', '제주')
 SKIP_KINDS = ('가정어린이집', '상가', '토지')  # 집이 아닌 모집(어린이집 운영자 등)은 뺀다.
 WAITS = (2, 4, 8)  # LH API가 연결을 자주 끊어 잠깐씩 쉬며 다시 시도한다(최대 4번).
 TIME_BUDGET = 25 * 60  # LH가 느려도 청약홈 갱신·배포가 이 시간(초) 넘게 늦어지지 않게 한다.
@@ -90,6 +91,67 @@ def region_of(name, address=''):
         if text.startswith(full) or text.startswith(short):
             return short
     return '확인 필요'
+
+
+# 시·군 이름 -> 시도. LH는 지역 칸을 '전국'·'대전광역시 외'처럼 뭉뚱그려 주는 일이 많아 공고 이름에 적힌 시·군으로 시도를 찾는다.
+CITY_NAMES = {
+    '경기': '수원시 성남시 의정부시 안양시 부천시 광명시 평택시 동두천시 안산시 고양시 과천시 구리시 남양주시 오산시 시흥시 군포시 의왕시 하남시 용인시 파주시 이천시 안성시 김포시 화성시 광주시 양주시 포천시 여주시 연천군 가평군 양평군',
+    '강원': '춘천시 원주시 강릉시 동해시 태백시 속초시 삼척시 홍천군 횡성군 영월군 평창군 정선군 철원군 화천군 양구군 인제군 양양군',
+    '충북': '청주시 충주시 제천시 보은군 옥천군 영동군 증평군 진천군 괴산군 음성군 단양군',
+    '충남': '천안시 공주시 보령시 아산시 서산시 논산시 계룡시 당진시 금산군 부여군 서천군 청양군 홍성군 예산군 태안군',
+    '전북': '전주시 군산시 익산시 정읍시 남원시 김제시 완주군 진안군 무주군 장수군 임실군 순창군 고창군 부안군',
+    '전남': '목포시 여수시 순천시 나주시 광양시 담양군 곡성군 구례군 고흥군 보성군 화순군 장흥군 강진군 해남군 영암군 무안군 함평군 영광군 장성군 완도군 진도군 신안군',
+    '경북': '포항시 경주시 김천시 안동시 구미시 영주시 영천시 상주시 문경시 경산시 의성군 청송군 영양군 영덕군 청도군 고령군 성주군 칠곡군 예천군 봉화군 울진군 울릉군',
+    '경남': '창원시 진주시 통영시 사천시 김해시 밀양시 거제시 양산시 의령군 함안군 창녕군 남해군 하동군 산청군 함양군 거창군 합천군',
+    '제주': '제주시 서귀포시', '대구': '군위군 달성군', '인천': '강화군 옹진군', '부산': '기장군', '울산': '울주군',
+}  # 강원·경남에 모두 있는 고성군은 이름만으로 알 수 없어 뺐다.
+CITY_REGION = {city: region for region, names in CITY_NAMES.items() for city in names.split()}
+# '익산평화', '(인천,부천)'처럼 '시'를 빼고 적은 이름. 다른 낱말로 읽힐 수 있는 이름(고령자, 무주택, 예산 등)은 넣지 않는다.
+CITY_STEMS = {city[:-1]: region for city, region in CITY_REGION.items() if city[:-1] in (
+    '수원 성남 의정부 안양 부천 광명 평택 동두천 안산 고양 과천 구리 남양주 시흥 군포 의왕 용인 파주 이천 안성 김포 포천 여주 '
+    '춘천 원주 강릉 태백 속초 삼척 청주 충주 제천 증평 진천 괴산 천안 아산 서산 논산 당진 전주 군산 익산 정읍 남원 김제 완주 '
+    '목포 여수 순천 나주 광양 무안 영암 영광 장성 고흥 해남 함평 담양 화순 포항 경주 김천 안동 구미 영주 영천 문경 경산 칠곡 창원 진주 통영 사천 김해 밀양 거제 양산 서귀포').split()}
+
+
+JOINED_REGIONS = {'대전충남': ('대전', '충남'), '대구경북': ('대구', '경북'), '부산울산': ('부산', '울산'), '부산경남': ('부산', '경남'),
+                  '광주전남': ('광주', '전남'), '전남광주': ('광주', '전남'), '서울경기': ('서울', '경기')}
+
+
+def regions_in(text):
+    """글에 적힌 시도. 직접 적힌 시도 이름과, 시·군 이름이 속한 시도를 함께 찾는다."""
+    text = ' '.join(str(text or '').split())
+    starts = lambda word: re.search(r'(?<![가-힣])' + word, text)  # 낱말 첫머리만 본다('남양주'의 '양주' 등을 거른다).
+    found = {short for full, short in REGIONS.items() if full in text}
+    # '광주시'는 경기도 광주시이고, '경남아너스빌'은 아파트 상표다.
+    found |= {short for short in SHORT_REGIONS if starts(short + r'(?!아너스빌)' + ('(?!시)' if short == '광주' else ''))}
+    for joined, pair in JOINED_REGIONS.items():
+        if joined in text:
+            found.update(pair)
+    found |= {region for city, region in CITY_REGION.items() if starts(city)}
+    found |= {region for stem, region in CITY_STEMS.items() if starts(stem)}
+    return [r for r in REGION_ORDER if r in found]
+
+
+def regions_of(item):
+    """공고가 집을 모집하는 시도 목록. 전국에서 신청하는 공고는 ['전국'].
+
+    LH의 지역 칸이 한 시도면 그대로 쓴다. '전국'이나 '대전광역시 외'처럼 뭉뚱그려 적혔으면 공고 이름과 물량 표의 단지 이름에서 찾는다."""
+    raw = str(item.get('regionRaw') or '')
+    base = item.get('region') or '확인 필요'
+    name = item.get('noticeName') or item.get('name') or ''
+    places = sorted({str(row.get('place') or '').split('(')[0] for row in item.get('supply') or []} - {''})
+    merged_city = raw.startswith('전남광주')  # 광주와 전남이 한 지역으로 온다. 단지가 여럿일 때만 나눠 본다.
+    if '전세임대' in name + str(item.get('supplyType') or '') and (not raw or '외' in raw or '전국' in raw):
+        # 전세임대는 살 집을 직접 찾아 오는 방식이라 전국에서 받는다. LH는 지역 칸에 '서울특별시 외'로 적는다.
+        return ['전국']
+    if not ('외' in raw or base in ('전국', '확인 필요') or (merged_city and len(places) > 1)):
+        return [base]
+    found = set(regions_in(' '.join(places) if merged_city else name + ' ' + ' '.join(places)))
+    if merged_city:
+        found &= {'광주', '전남'}
+    if base not in ('전국', '확인 필요'):
+        found.add(base)
+    return [r for r in REGION_ORDER if r in found] or [base]
 
 
 def safe_url(value, hosts=('lh.or.kr',)):
@@ -213,10 +275,12 @@ class Client:
 
 def schedule(detail):
     """접수 일정(dsSplScdl)에서 접수 시작·마감일과 당첨자 발표일을 고른다.
-    임대는 SBSC_ACP_ST_DT·SBSC_ACP_CLSG_DT, 분양은 공급 유형별 ACP_DTTM('2026.12.15 10:00 ~ 2026.12.16 17:00')."""
+    임대는 SBSC_ACP_ST_DT·SBSC_ACP_CLSG_DT, 전세임대는 UST_ACP_ST_DTTM·UST_ACP_CLSG_DTTM('2026-03-24 10:00'),
+    분양은 공급 유형별 ACP_DTTM('2026.12.15 10:00 ~ 2026.12.16 17:00')."""
     starts, ends, winners = [], [], []
     for row in detail.get('dsSplScdl', []):
-        s, e = lh_date(row.get('SBSC_ACP_ST_DT')), lh_date(row.get('SBSC_ACP_CLSG_DT'))
+        s = lh_date(row.get('SBSC_ACP_ST_DT')) or lh_date(row.get('UST_ACP_ST_DTTM'))
+        e = lh_date(row.get('SBSC_ACP_CLSG_DT')) or lh_date(row.get('UST_ACP_CLSG_DTTM'))
         if not (s or e):
             parts = str(row.get('ACP_DTTM') or '').split('~')
             if len(parts) == 2:
@@ -229,6 +293,48 @@ def schedule(detail):
         if w:
             winners.append(w)
     return (min(starts) if starts else None, max(ends) if ends else None, min(winners) if winners else None)
+
+
+def step_key(label):
+    """접수 대상 이름('신혼부부특별', '일반공급(추첨)', '사전청약당첨자')을 접수 단계로 바꾼다."""
+    text = ''.join(str(label or '').split())
+    if '사전청약' in text:
+        return 'pre'
+    for key, word in (('rank1', '1순위'), ('rank2', '2순위')):
+        if word in text:
+            return key
+    if '일반' in text or '우선공급' in text or '추첨' in text:
+        return 'general'
+    return 'special' if '특별' in text or text in ('기관추천', '협의양도인') else 'general'
+
+
+def apply_steps(detail):
+    """접수 단계(사전청약 당첨자 → 특별공급 → 일반공급)와 첫날 시작·마지막 날 마감 시각. 단계가 하나뿐이면 빈 목록이다."""
+    spans, hours, labels = {}, set(), {}
+    for row in detail.get('dsSplScdl', []):
+        parts = str(row.get('ACP_DTTM') or '').split('~')
+        if len(parts) != 2 or not lh_date(parts[0]):
+            parts = [str(row.get('UST_ACP_ST_DTTM') or ''), str(row.get('UST_ACP_CLSG_DTTM') or '')]
+        start, end = lh_date(parts[0]), lh_date(parts[1])
+        if not start or not end or start > end:
+            continue
+        label = str(row.get('HS_SBSC_ACP_TRG_CD_NM') or '')
+        key = step_key(label)
+        low, high = spans.get(key, (start, end))
+        spans[key] = (min(low, start), max(high, end))
+        labels.setdefault(key, []).append(label)
+        if key != 'pre':
+            clock = [re.search(r'(\d{1,2}):(\d{2})', part) for part in parts]
+            hours.add(tuple(f'{int(m[1]):02d}:{m[2]}' if m else '' for m in clock))
+    steps = []
+    for key, (start, end) in sorted(spans.items(), key=lambda x: (x[1], x[0] != 'pre')):
+        step = {'key': key, 'start': start, 'end': end}
+        if key == 'general' and 'pre' in spans and not any('일반' in label for label in labels[key]):
+            step['label'] = '본청약'  # 신혼희망타운은 특별·일반을 나누지 않고 사전청약 당첨자 다음에 한 번에 받는다.
+        steps.append(step)
+    # 시작·마감 시각은 모든 대상이 같을 때만 쓴다.
+    opens, closes = hours.pop() if len(hours) == 1 else ('', '')
+    return (steps if len(steps) > 1 else []), opens, closes
 
 
 def real_winners(name, end, winners):
@@ -343,6 +449,27 @@ def clean_name(name):
     return ' '.join(name.split())
 
 
+NAME_DATES = (re.compile(r'^\d{6,8}[_\-\s]+'),
+              re.compile(r"""[(\[]\s*(?:입주자\s*모집\s*)?(?:공고일?)?\s*[:：]?\s*['’‘]?(?:20)?\d{2}\s*[.\-]?\s*\d{1,2}\s*[.\-]?\s*\d{1,2}\s*\.?\s*(?:공고)?\s*[)\]]"""))
+
+
+def display_name(name):
+    """화면에 보일 공고 이름. LH가 이름에 붙이는 공고 날짜('20261207_', '(2026.12.15.공고)', "('26.12.18)")를 뺀다."""
+    text = clean_name(name)
+    for pattern in NAME_DATES:
+        text = pattern.sub(' ', text)
+    return ' '.join(text.split()) or clean_name(name)
+
+
+def with_display_name(item):
+    """원래 이름은 noticeName에 남기고 name을 화면용으로 바꾼다. 원래 이름은 같은 공고를 찾을 때 쓴다."""
+    original = item.get('noticeName') or item['name']
+    item['name'] = display_name(original)
+    if item['name'] != original:
+        item['noticeName'] = original
+    return item
+
+
 def normalize(row, detail, today):
     pan = str(row.get('PAN_ID') or '').strip()
     name = clean_name(row.get('PAN_NM'))
@@ -353,6 +480,11 @@ def normalize(row, detail, today):
     if not category:
         return None
     start, end, winners = schedule(detail)
+    steps, opens, closes = apply_steps(detail)
+    special = next((s for s in steps if s['key'] == 'special'), None)
+    if steps and steps[0]['key'] == 'pre':
+        # 사전청약 당첨자만 받는 기간은 새로 신청하는 사람의 접수 기간이 아니다.
+        start = min(s['start'] for s in steps if s['key'] != 'pre')
     end = end or lh_date(row.get('CLSG_DT'))
     if start and end and start > end:
         start = None
@@ -369,19 +501,13 @@ def normalize(row, detail, today):
     pdf = notice_pdf(detail)
     address = address_of(detail)
     region = region_of(row.get('CNP_CD_NM'), address)
-    if region == '전국':
-        # '[서울지역본부] … 매입임대'처럼 지역본부가 한 시도만 맡으면 그 시도로 본다.
-        office = re.match(r'\s*\[([^\]]+)\]', name)
-        hits = [r for r in SHORT_REGIONS if office and r in office.group(1)]
-        if len(hits) == 1:
-            region = hits[0]
     extra = requirements_of(detail)
     status = str(row.get('PAN_SS') or '').strip()
-    return {
+    return with_display_name({
         'id': 'lh' + re.sub(r'\D', '', pan) if re.sub(r'\D', '', pan) else 'lh' + pan,
         'origin': 'lh', 'lhPanId': pan, 'houseManageNo': '', 'pblancNo': '',
         'category': category, 'houseSecd': None, 'name': name,
-        'region': region, 'regionGroup': region,
+        'region': region, 'regionGroup': region, 'regionRaw': ' '.join(str(row.get('CNP_CD_NM') or '').split()),
         'district': address, 'address': address, 'supplyType': kind or ('공공임대' if category == 'lh_rent' else '공공분양'),
         'lhStatus': status,
         'housingRequirement': '확인 필요', 'requiredDeposit': None,
@@ -395,12 +521,15 @@ def normalize(row, detail, today):
         'priceLabel': '임대보증금·월임대료' if category == 'lh_rent' else '분양가',
         'priceMin': None, 'priceMax': None, 'priceRange': '공고문 확인', 'units': None, 'types': [],
         'applyStart': start, 'applyEnd': end, 'applyDates': f'{start or "미정"} ~ {end or "미정"}',
+        **({'steps': steps} if steps else {}),
+        **({'specialStart': special['start'], 'specialEnd': special['end']} if special else {}),
+        **({'openTime': opens} if opens else {}), **({'closeTime': closes} if closes else {}),
         'announceDate': lh_date(row.get('PAN_NT_ST_DT')) or lh_date(row.get('PAN_DT')),
         'winnersDate': real_winners(name, end, winners), 'contractStart': None, 'moveIn': None,
         'builder': '한국토지주택공사(LH)', 'tel': None, 'detailUrl': detail_url, 'applyUrl': '',
         'applyPath': 'LH 청약플러스', 'pdfUrl': pdf or '',
         'source': SOURCE_NAME, 'sourceUrl': SOURCE, 'sourceEndpoint': LIST_PATH, 'sources': ['LH'],
-    }
+    })
 
 
 def collect(client, today, log=print, cached=()):
@@ -448,7 +577,7 @@ def collect(client, today, log=print, cached=()):
     # 정정공고가 원래 공고와 함께 열려 있으면 이름이 같은 공고 중 최근 것만 남긴다.
     unique = {}
     for item in sorted(listings, key=lambda x: (x.get('announceDate') or '', x['id']), reverse=True):
-        unique.setdefault(name_key(item['name']) + '|' + item['region'], item)
+        unique.setdefault(name_key(item.get('noticeName') or item['name']) + '|' + item['region'], item)
     add_supply(client, list(unique.values()), source_rows, previous, log)
     return sorted(unique.values(), key=lambda x: (x['applyEnd'] or '9999', x['id'])), scanned
 
@@ -503,6 +632,20 @@ def same_notice(lh, ah):
     return difflib.SequenceMatcher(None, lk, ak).ratio() >= 0.8
 
 
+LH_SCHEDULE = ('applyStart', 'applyEnd', 'applyDates', 'specialStart', 'specialEnd', 'steps', 'openTime', 'closeTime')
+
+
+def use_lh_schedule(ah, lh):
+    """LH 청약플러스에서 접수하는 공고는 접수 단계·날짜·시각을 LH 공고의 것으로 바꾼다. 원래 값은 다시 합칠 때 되돌리려고 남긴다."""
+    ah['applySite'] = 'lh'
+    if not lh.get('steps'):
+        return
+    ah['applyhomeDates'] = {key: ah.get(key) for key in LH_SCHEDULE if key in ah}
+    for key in LH_SCHEDULE:
+        if lh.get(key):
+            ah[key] = lh[key]
+
+
 def strip_lh(listings):
     """이전 실행에서 합쳐 둔 LH 공고·LH 링크를 걷어낸다(다시 합치기 위해)."""
     out = []
@@ -516,6 +659,12 @@ def strip_lh(listings):
         if item.get('pdfFromLh'):
             item.pop('pdfFromLh', None)
             item.pop('pdfUrl', None)
+        if item.get('applySite') == 'lh':
+            item['applySite'] = 'other'
+        if 'applyhomeDates' in item:
+            for key in LH_SCHEDULE:
+                item.pop(key, None)
+            item.update(item.pop('applyhomeDates'))
         out.append(item)
     return out
 
@@ -524,7 +673,11 @@ def merge(listings, lh_listings):
     """청약홈 공고 목록에 LH 공고를 합친다. 같은 공고면 청약홈 공고에 LH 링크만 붙인다."""
     base = strip_lh(listings)
     for lh in lh_listings:  # 예전에 받아 둔 공고에도 같은 기준을 적용한다.
+        with_display_name(lh)
         lh['winnersDate'] = real_winners(lh.get('name'), lh.get('applyEnd'), lh.get('winnersDate'))
+        lh['regions'] = regions_of(lh)
+        if len(lh['regions']) == 1:
+            lh['region'] = lh['regionGroup'] = lh['regions'][0]
     added, linked = [], 0
     for lh in lh_listings:
         matches = [ah for ah in base if same_notice(lh, ah)]
@@ -541,6 +694,8 @@ def merge(listings, lh_listings):
                 if not ah.get('pdfUrl'):
                     ah['pdfUrl'] = lh['pdfUrl']
                     ah['pdfFromLh'] = True
+            if ah.get('applySite'):
+                use_lh_schedule(ah, lh)
     merged = base + added
     merged.sort(key=lambda x: (x.get('applyEnd') or '9999', x['id']))
     return merged, {'lhAdded': len(added), 'lhLinked': linked}

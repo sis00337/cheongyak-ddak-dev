@@ -148,8 +148,8 @@ test('a limit the notice does not mention (or the law waives) counts as no limit
   const result = evaluate(listing({ ...checks, housing: absent, householder: absent, deposit: law }),
     { ...profile, housing: '2주택+', householder: '세대원' }, {}, now);
   assert.deepEqual(result.checks.map((r) => r.status), ['not_applicable', 'pass', 'not_applicable', 'not_applicable']);
-  assert.match(result.checks[0].text, /제한이 없습니다/);
-  assert.match(result.checks[2].text, /법령상/);
+  assert.match(result.checks[0].text, /제한이 없어요/);
+  assert.match(result.checks[2].text, /법에 따라/);
   assert.equal(result.ok, true);
   assert.equal(result.unknown, false);
 });
@@ -167,24 +167,43 @@ test('special supply types come from unit counts; zero means the type is absent'
   assert.ok(r.special.absent.includes('다자녀가구'));
   assert.equal(r.special.offered[0].units, 10);
 });
-test('engaged and newly married people can apply for newlywed supply; long marriages and singles cannot', () => {
+test('newlywed supply: private housing takes only couples married within 7 years', () => {
   const L = special({ newlywed: 10 });
-  assert.equal(kinds(evaluate(L, { ...profile, marriage: '예비' }, {}, now)).newlywed, 'pass');
-  assert.equal(kinds(evaluate(L, { ...profile, marriage: '신혼' }, {}, now)).newlywed, 'pass');
-  assert.equal(kinds(evaluate(L, { ...profile, marriage: '기혼7+' }, {}, now)).newlywed, 'fail');
-  assert.equal(kinds(evaluate(L, { ...profile, marriage: '미혼' }, {}, now)).newlywed, 'fail');
-  assert.equal(kinds(evaluate(L, profile, {}, now)).newlywed, 'unknown');
-  // 특별공급은 무주택세대구성원만: 집이 있으면 결혼 예정이어도 해당 없음
-  assert.equal(kinds(evaluate(L, { ...profile, housing: '1주택', marriage: '예비' }, {}, now)).newlywed, 'fail');
+  const status = (p) => kinds(evaluate(L, { ...profile, ...p }, {}, now)).newlywed;
+  assert.equal(status({ marriage: '신혼' }), 'pass');
+  assert.equal(status({ marriage: '예비' }), 'fail');
+  assert.equal(status({ marriage: '기혼7+' }), 'fail');
+  assert.equal(status({ marriage: '미혼' }), 'fail');
+  assert.equal(status({}), 'unknown');
+  assert.match(evaluate(L, { ...profile, marriage: '예비' }, {}, now).special.offered[0].rows[0].text, /공공분양에서 신청/);
+  // 특별공급은 무주택세대구성원만: 집이 있으면 신혼부부여도 해당 없음
+  assert.equal(status({ housing: '1주택', marriage: '신혼' }), 'fail');
+});
+test('newlywed supply: public sale also takes engaged couples and families with a child aged 6 or under', () => {
+  const L = special({ newlywed: 10 }, {}, { publicHousing: true });
+  const status = (p) => kinds(evaluate(L, { ...profile, ...p }, {}, now)).newlywed;
+  assert.equal(status({ marriage: '예비' }), 'pass');
+  assert.equal(status({ marriage: '신혼' }), 'pass');
+  assert.equal(status({ marriage: '기혼7+', children: '1', youngest: '6' }), 'pass');
+  assert.equal(status({ marriage: '기혼7+', children: '1', youngest: '9' }), 'fail');
+  assert.equal(status({ marriage: '기혼7+', children: '1' }), 'unknown');
+  assert.equal(status({ marriage: '기혼7+', children: '0' }), 'fail');
+  assert.equal(status({ marriage: '미혼', children: '1', youngest: '2', special: { singleParent: true } }), 'pass');
+  assert.equal(status({ marriage: '미혼', children: '0' }), 'fail');
 });
 test('multi-child needs two minor children; checkbox types are unknown until the user starts the section', () => {
   const L = special({ multiChild: 3, firstLife: 4, oldParent: 2, newborn: 1 });
   let r = evaluate(L, profile, {}, now);
   assert.deepEqual(kinds(r), { newborn: 'unknown', firstLife: 'unknown', multiChild: 'unknown', oldParent: 'unknown' });
+  // 자녀 수만 골랐으면 막내 나이와 '해당하는 것'은 아직 모른다
   r = evaluate(L, { ...profile, children: '1' }, {}, now);
+  assert.deepEqual(kinds(r), { newborn: 'unknown', firstLife: 'unknown', multiChild: 'fail', oldParent: 'unknown' });
+  assert.deepEqual(r.special.offered.map((o) => o.rows[0].ask), ['youngest', 'traits', undefined, 'traits']);
+  r = evaluate(L, { ...profile, children: '1', youngest: '6', traitsDone: true }, {}, now);
   assert.deepEqual(kinds(r), { newborn: 'fail', firstLife: 'fail', multiChild: 'fail', oldParent: 'fail' });
-  r = evaluate(L, { ...profile, children: '2', special: { firstLife: true, oldParent: true } }, {}, now);
+  r = evaluate(L, { ...profile, children: '2', youngest: '9', special: { firstLife: true, oldParent: true } }, {}, now);
   assert.deepEqual(kinds(r), { newborn: 'fail', firstLife: 'pass', multiChild: 'pass', oldParent: 'pass' });
+  assert.equal(kinds(evaluate(L, { ...profile, children: '1', youngest: '2' }, {}, now)).newborn, 'pass');
   assert.deepEqual(r.special.eligible.map((o) => o.key), ['firstLife', 'multiChild', 'oldParent']);
   // 노부모 부양은 세대주만
   r = evaluate(L, { ...profile, householder: '세대원', children: '0', special: { oldParent: true } }, {}, now);
@@ -277,10 +296,15 @@ test('a household-only rental is not a match for a single person without childre
   assert.equal(target([['multiChild']], { ...p, children: '2' }).status, 'pass');
   assert.equal(target([['newlywed', 'youth']], p).status, 'pass');
 });
-test('targets the app does not ask about stay unknown, and every clause must hold', () => {
+test('targets not answered yet stay unknown and ask for that input; every clause must hold', () => {
   const p = { age: 30, marriage: '신혼', children: '0' };
   assert.equal(target([['disabled']], p).status, 'unknown');
   assert.match(target([['disabled']], p).text, /장애인/);
+  assert.deepEqual(target([['disabled']], p).asks, ['traits']);
+  assert.equal(target([['disabled']], { ...p, traitsDone: true }).status, 'fail');
+  assert.equal(target([['disabled']], { ...p, special: { disabled: true } }).status, 'pass');
+  assert.equal(target([['other']], p).status, 'unknown');
+  assert.equal(target([['other']], p).needsInput, undefined);
   assert.equal(target([['newlywed'], ['senior', 'disabled']], p).status, 'unknown');
   assert.equal(target([['newlywed'], ['senior']], p).status, 'fail');
   assert.equal(target([['newlywed'], ['senior', 'disabled']], { ...p, age: 70 }).status, 'pass');
@@ -338,4 +362,149 @@ test('onsite and post-only notices are told apart from ones that also take inter
   assert.equal(method('선정은 면접 점수순이며 우편접수만 받습니다.'), 'post');
   assert.equal(method('인터넷 신청이 원칙이고, 고령자는 현장접수도 가능합니다.'), '');
   assert.equal(method('소득 기준을 확인하세요.'), '');
+});
+
+/* ── 입력 항목을 더 넣어 '확인 필요'를 없애기 ── */
+test('rental targets use the youngest child, single-parent, gender and relaxed-marriage answers', () => {
+  const p = { age: 40, marriage: '기혼7+', children: '1' };
+  assert.deepEqual(target([['youngChild']], p).asks, ['youngest']);
+  assert.equal(target([['youngChild']], { ...p, youngest: '6' }).status, 'pass');
+  assert.equal(target([['youngChild']], { ...p, youngest: '9' }).status, 'fail');
+  assert.equal(target([['newborn']], { ...p, youngest: '6' }).status, 'fail');
+  assert.equal(target([['newborn']], { ...p, youngest: '2' }).status, 'pass');
+  assert.equal(target([['singleParent']], p).status, 'fail');                       // 혼인 중이면 한부모가족이 아니다
+  assert.deepEqual(target([['singleParent']], { ...p, marriage: '미혼' }).asks, ['traits']);
+  assert.equal(target([['singleParent']], { ...p, marriage: '미혼', special: { singleParent: true } }).status, 'pass');
+  assert.deepEqual(target([['female']], p).asks, ['gender']);
+  assert.equal(target([['female']], { ...p, gender: '여성' }).status, 'pass');
+  assert.equal(target([['female']], { ...p, gender: '남성' }).status, 'fail');
+  // 입주자격완화 공고는 혼인 10년까지·9세 이하 자녀까지 넓혀 받는다
+  const relaxed = rent([['newlywed']]);
+  relaxed.eligibility.manualChecks = [{ label: '완화', note: '신혼부부는 혼인기간 10년 이내까지 신청할 수 있습니다.' }];
+  const status = (q) => evaluate(relaxed, { ...profile, ...p, ...q }, {}, now).checks.find((r) => r.key === 'target').status;
+  assert.equal(status({}), 'unknown');
+  assert.equal(status({ special: { wed10: true } }), 'pass');
+  assert.equal(status({ traitsDone: true }), 'fail');
+});
+test('old saved "child aged 2 or under" checkbox still counts as an infant', () => {
+  assert.equal(target([['newborn']], { age: 30, marriage: '신혼', children: '1', special: { newborn: true } }).status, 'pass');
+});
+test('"adults only" does not ask for an age, and a nationwide list does not ask where you live', () => {
+  const adult = { ...checks, age: rule('range', { minAge: 19, maxAge: 0 }) };
+  assert.equal(evaluate(listing(adult), profile, {}, now).checks[4].status, 'pass');
+  assert.equal(evaluate(listing(adult), { ...profile, age: 17 }, {}, now).checks[4].status, 'fail');
+  const { regions } = require('../app.js');
+  const everywhere = { ...checks, residence: rule('regions', { values: regions.slice() }) };
+  const row = evaluate(listing(everywhere), { ...profile, residence: '' }, {}, now).checks[1];
+  assert.equal(row.status, 'pass');
+  assert.match(row.text, /전국 어디에/);
+});
+test('a missing answer states the requirement first and says which inputs would settle it', () => {
+  const senior = { ...checks, age: rule('range', { minAge: 65, maxAge: 0 }) };
+  const e = evaluate(listing(senior), { ...profile, residence: '', householder: '' }, {}, now);
+  assert.deepEqual(e.asks, ['residence', 'householder', 'age']);
+  assert.match(e.checks[1].text, /^서울·경기·인천에 사는 사람만/);
+  assert.match(e.checks[3].text, /^세대주만/);
+  assert.match(e.checks[4].text, /^만 65세 이상만/);
+  // 공고문을 직접 봐야 하는 조건이 하나라도 있으면 입력만으로 끝난다고 말하지 않는다
+  assert.deepEqual(evaluate(listing({ ...senior, housing: undefined }), { ...profile, householder: '' }, {}, now).asks, []);
+  // 이미 맞지 않는 공고에는 더 넣어 달라고 하지 않는다
+  assert.deepEqual(evaluate(listing(senior), { ...profile, housing: '1주택' }, {}, now).asks, []);
+});
+
+/* ── 아파트 접수 순서 ── */
+const { applySteps, localArea } = require('../app.js');
+const STEPS = [{ key: 'special', start: '2026-12-21', end: '2026-12-21' },
+  { key: 'rank1', area: 'local', start: '2026-12-22', end: '2026-12-22' },
+  { key: 'rank1', area: 'other', start: '2026-12-23', end: '2026-12-23' },
+  { key: 'rank2', start: '2026-12-24', end: '2026-12-24' }];
+const quote12 = '주택청약종합저축에 가입하여 12개월이 경과하고, 예치금액 이상인 분';
+const apt = (extra = {}) => ({ ...listing({ ...checks, deposit: rule('minimum', { amountWon: 2000000, quote: quote12 }) }),
+  category: 'apt', region: '경기', address: '경기도 성남시 중원구 금광동 1', steps: STEPS, ...extra });
+test('my application day follows account age and where I live', () => {
+  const mine = (p, L = apt()) => evaluate(L, { ...profile, ...p }, {}, now).myStep;
+  assert.equal(mine({ account: '12', district: '성남시' }).start, '2026-12-22');
+  assert.equal(mine({ account: '12', district: '수원시' }).start, '2026-12-23');
+  assert.equal(mine({ account: '12', residence: '서울' }).start, '2026-12-23');
+  assert.equal(mine({ account: '6' }).start, '2026-12-24');
+  assert.equal(mine({ account: '12' }), null);           // 같은 도에 살지만 시·군을 모르면 정하지 않는다
+  assert.equal(mine({ account: '', district: '성남시' }), null);
+  // 지역별로 날짜가 같으면 하나로 온다: 사는 곳을 몰라도 정해진다
+  const one = apt({ steps: [STEPS[0], { key: 'rank1', start: '2026-12-22', end: '2026-12-22' }, STEPS[3]] });
+  assert.equal(mine({ account: '24' }, one).label, '1순위');
+  // 특별시·광역시는 시 전체가 해당지역
+  assert.equal(mine({ account: '12', residence: '서울' }, apt({ region: '서울', address: '서울특별시 동대문구 장안동' })).start, '2026-12-22');
+});
+test('gyeonggi residents use the gyeonggi day when the notice has one', () => {
+  const steps = [STEPS[1], { key: 'rank1', area: 'gg', start: '2026-12-22', end: '2026-12-23' }, STEPS[2]];
+  assert.equal(evaluate(apt({ steps }), { ...profile, account: '12', district: '수원시' }, {}, now).myStep.area, 'gg');
+});
+test('broken step data is ignored and the building city is read from the address', () => {
+  assert.deepEqual(applySteps({ steps: [{ key: 'rank1', start: '미정', end: '2026-12-22' }, { key: 'etc', start: '2026-12-22', end: '2026-12-22' }, null] }), []);
+  assert.deepEqual(applySteps({}), []);
+  assert.equal(localArea({ region: '경기', address: '경기도 성남시 중원구 금광동' }), '성남시');
+  assert.equal(localArea({ region: '전남', address: '전남광주통합특별시 무안군 삼향읍' }), '무안군');
+  assert.equal(localArea({ region: '서울', address: '서울특별시 동대문구' }), '서울');
+  assert.equal(localArea({ region: '강원', address: '강원특별자치도 원주시 무실동' }), '원주시');
+});
+test('calendar export names each application step, or only the ones that apply to me', () => {
+  const L = { id: 'x5', name: '단계 공고', applyStart: '2026-12-21', applyEnd: '2026-12-24', winnersDate: '2026-12-31', steps: STEPS };
+  const at = new Date('2026-12-01T00:00:00Z');
+  const all = buildICS([L], at);
+  assert.equal((all.match(/BEGIN:VEVENT/g) || []).length, 5);
+  assert.match(all, /1순위 해당지역 접수/);
+  assert.doesNotMatch(all, /접수 시작/);
+  const mine = buildICS([L], at, () => [applySteps(L)[2]]);
+  assert.equal((mine.match(/BEGIN:VEVENT/g) || []).length, 2);
+  assert.match(mine, /UID:x5-rank1-other@cheongyak-ddak/);
+  const long = buildICS([{ ...L, steps: [{ key: 'special', start: '2026-12-28', end: '2026-12-29' }] }], at);
+  assert.match(long, /특별공급 접수 시작/);
+  assert.match(long, /특별공급 접수 마감/);
+});
+
+test('a single person cannot use the first-home special supply of public housing, and private housing depends on the size', () => {
+  const single = { ...profile, housing: '무주택', residence: '서울', householder: '세대주', marriage: '미혼', children: '0', special: { firstLife: true } };
+  const first = (extra, who, note) => {
+    const L = { ...special({ firstLife: 5, total: 5 }), ...extra };
+    if (note) L.eligibility = { ...L.eligibility, specialSupply: { firstLife: { offered: 'yes', page: 3, quote: '생애최초', requirements: [{ label: '혼인', note }] } } };
+    return evaluate(L, { ...single, ...who }, {}, now).special.offered[0];
+  };
+  const big = { publicHousing: false, types: [{ label: '084.9000A' }] }, small = { publicHousing: false, types: [{ label: '059.9000A' }, { label: '084.9000A' }] };
+  // 공공분양: 결혼했거나 자녀가 있어야 한다
+  assert.equal(first({ publicHousing: true }).status, 'fail');
+  assert.equal(first({ publicHousing: true }, { marriage: '예비' }).status, 'fail');
+  assert.equal(first({ publicHousing: true }, { children: '1' }).status, 'pass');
+  assert.equal(first({ publicHousing: true }, { marriage: '기혼7+' }).status, 'pass');
+  assert.equal(first({ publicHousing: true }, { marriage: null }).rows[0].ask, 'marriage');
+  assert.equal(first({ publicHousing: true }, { children: null }).rows[0].ask, 'children');
+  // 민영주택: 혼자 사는 단독세대는 60㎡ 이하만
+  assert.equal(first(small).status, 'pass');
+  assert.match(first(small).rows[0].text, /단독세대라면 전용 60㎡ 이하만/);
+  assert.equal(first(big).status, 'unknown');
+  assert.equal(first(big).rows[0].needsInput, undefined);
+  assert.equal(first(big, { householder: '세대원' }).status, 'pass');
+  assert.equal(first(big, { marriage: '신혼' }).status, 'pass');
+  // 공고문 분석에 '1인 가구는 안 된다'고 적혀 있으면 공공분양과 같게 본다
+  assert.equal(first(small, {}, '혼인 중이거나 미혼인 자녀가 있어야 하며, 1인가구는 신청할 수 없습니다.').status, 'fail');
+  assert.equal(first(small, {}, '혼인 중이거나 미혼 자녀가 있어야 하며, 1인 가구도 신청할 수 있지만 이번에는 단독세대 신청이 불가합니다.').status, 'pass');
+});
+
+test('special supply needs a subscription account: six months, or the first-priority term for first-home and parents', () => {
+  const term = { kind: 'account', page: 3, quote: '입주자저축에 가입하여 12개월이 경과하고 12회 이상 납입' };
+  const L = { ...special({ newlywed: 1, firstLife: 1, oldParent: 1, institution: 1, total: 4 }), publicHousing: false, types: [{ label: '059.9000A' }] };
+  L.eligibility = { ...L.eligibility, checks: { ...L.eligibility.checks, deposit: term } };
+  const who = { ...profile, housing: '무주택', residence: '서울', deposit: 3000000, householder: '세대주', marriage: '신혼', children: '0',
+    special: { firstLife: true, oldParent: true, institution: true } };
+  const st = (extra) => kinds(evaluate(L, { ...who, ...extra }, {}, now));
+  assert.deepEqual(st({ account: '12' }), { newlywed: 'pass', firstLife: 'pass', oldParent: 'pass', institution: 'pass' });
+  assert.deepEqual(st({ account: '6' }), { newlywed: 'pass', firstLife: 'fail', oldParent: 'fail', institution: 'pass' });
+  assert.deepEqual(st({ account: '0' }), { newlywed: 'fail', firstLife: 'fail', oldParent: 'fail', institution: 'pass' });
+  assert.deepEqual(st({ deposit: 0 }), { newlywed: 'fail', firstLife: 'fail', oldParent: 'fail', institution: 'pass' });
+  // 가입 기간을 아직 안 넣었으면 기준만 알려 주고 결과를 바꾸지 않는다
+  const r = evaluate(L, { ...who, account: null }, {}, now).special.offered;
+  assert.equal(r[0].status, 'pass');
+  assert.deepEqual(r[0].rows.filter((x) => x.label === '청약통장').map((x) => [x.status, x.text]), [['info', '통장에 가입한 지 6개월이 지나야 신청할 수 있어요.']]);
+  // 예치금이 모자라면 특별공급도 신청할 수 없다
+  L.eligibility.checks.deposit = { kind: 'minimum', amountWon: 5000000, page: 3, quote: '예치금 500만원' };
+  assert.equal(st({ account: '24' }).newlywed, 'fail');
 });

@@ -1,6 +1,6 @@
 /* 청약딱 서비스 워커: 항상 네트워크를 먼저 쓰고, 연결이 없을 때만 마지막으로 받은 사본을 보여 준다.
    공고 일정이 오래된 사본으로 보이지 않도록 캐시 우선 전략은 쓰지 않는다. */
-var CACHE = 'cheongyakddak-v1';
+var CACHE = 'cheongyakddak-v2';
 var SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'favicon.svg', 'icon-192.png',
   'data/listings.json', 'data/sync-status.json'];
 
@@ -20,7 +20,10 @@ self.addEventListener('fetch', function (event) {
   event.respondWith(fetch(req).then(function (res) {
     if (res.ok) {
       var copy = res.clone();
-      caches.open(CACHE).then(function (c) { c.put(req, copy); });
+      /* app.js?v=… 처럼 주소 뒤의 버전만 바뀐 예전 사본은 지우고 새것 하나만 남긴다. */
+      caches.open(CACHE).then(function (c) {
+        return c.delete(req, { ignoreSearch: true }).then(function () { return c.put(req, copy); });
+      });
     }
     return res;
   }).catch(function () {

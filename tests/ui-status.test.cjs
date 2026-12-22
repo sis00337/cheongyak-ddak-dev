@@ -7,10 +7,14 @@ require('./eligibility.test.cjs');
 const { resolve } = require('node:path');
 const root = resolve(__dirname, '..');
 const source = readFileSync(resolve(root, 'app.js'), 'utf8');
-// 매일 바뀌는 운영 공고 수와 이름에 테스트를 의존시키지 않는다.
-const original = { meta: { collectedAt: '2026-11-25' }, listings: [{
+// 청약홈 접수가 끝나는 17:30을 기준으로 화면이 달라진다. 언제 돌려도 결과가 같도록 화면 속 시계를 오늘 오전 10시(한국 시간)에 맞춘다.
+const clockAt = (hhmm) => Date.parse(kstToday() + 'T' + hhmm + ':00+09:00');
+const dateAt = (ms) => class extends Date { constructor(...a) { if (a.length) super(...a); else super(ms); } static now() { return ms; } };
+const TEN = clockAt('10:00');
+// 매일 바뀌는 운영 공고 수와 이름에 테스트를 의존시키지 않는다. 접수가 끝난 공고는 목록에서 숨기므로 날짜는 오늘을 기준으로 만든다.
+const original = { meta: { collectedAt: kstToday() }, listings: [{
   id: 'fixture-1', name: '테스트 공고', region: '경기', supplyType: 'APT',
-  applyStart: '2026-11-25', applyEnd: '2026-11-30', winnersDate: '2026-12-03',
+  applyStart: kstToday(-2), applyEnd: kstToday(5), winnersDate: kstToday(9),
   verified: false, requiredDeposit: null, priceMin: null,
   detailUrl: 'https://www.applyhome.co.kr/', eligibilityStatus: 'needs_review'
 }] };
@@ -18,12 +22,14 @@ const original = { meta: { collectedAt: '2026-11-25' }, listings: [{
 async function render(report, meta = {}, listings = original.listings, stored = null, extra = {}) {
   const nodes = new Map();
   const handlers = {};
+  const windowHandlers = {};
   function element() {
+    const attrs = {}, on = {};
     return { textContent: '', innerHTML: '', hidden: true, style: { setProperty() {} }, children: [], value: '',
       classList: { add() {}, remove() {}, toggle() {} },
-      setAttribute() {}, removeAttribute() {}, getAttribute() { return ''; },
-      addEventListener() {}, querySelectorAll() { return []; },
-      getBoundingClientRect() { return { bottom: 500 }; }, focus() {} };
+      setAttribute(k, v) { attrs[k] = String(v); }, removeAttribute(k) { delete attrs[k]; }, getAttribute(k) { return k in attrs ? attrs[k] : ''; },
+      addEventListener(type, fn) { on[type] = fn; }, fire(type) { on[type]({ target: this }); }, querySelectorAll() { return []; },
+      getBoundingClientRect() { return { bottom: 500 }; }, focus() {}, scrollIntoView() {} };
   }
   const document = {
     querySelector(selector) { if (!nodes.has(selector)) nodes.set(selector, element()); return nodes.get(selector); },
@@ -32,14 +38,16 @@ async function render(report, meta = {}, listings = original.listings, stored = 
   };
   const window = { __CHEONGYAK_DATA__: { meta: { ...original.meta, ...meta }, listings },
     CheongyakEligibility: require('../app.js'),
-    innerWidth: 390, innerHeight: 844, addEventListener() {}, ...(extra.window || {}) };
-  const context = { document, window, console, Date, setTimeout, clearTimeout,
+    innerWidth: 390, innerHeight: 844, addEventListener(type, fn) { windowHandlers[type] = fn; }, ...(extra.window || {}) };
+  const context = { document, window, console, Date: dateAt(TEN), setTimeout, clearTimeout,
     requestAnimationFrame(fn) { fn(); }, localStorage: { getItem(key) { return key === 'cheongyakddak:v4' && stored ? JSON.stringify(stored) : null; }, setItem() {} },
     fetch: async () => { if (report === null) throw Error('network'); return { ok: true, json: async () => report }; } };
   Object.assign(context, extra.context || {});
   vm.runInNewContext(source, context, { filename: 'app.js' });
   await new Promise(resolve => setImmediate(resolve));
-  return { nodes, openCard(id) {
+  return { nodes, window: windowHandlers, clickId(id) {
+    handlers.click({ target: { id, closest(selector) { return selector === '#' + id ? {} : null; } } });
+  }, openCard(id) {
     handlers.click({ target: { closest(selector) {
       return selector === '.card' ? { getAttribute() { return id; } } : null;
     } } });
@@ -75,18 +83,17 @@ test('reviewed drawer displays each condition and links to the evidence page', a
   const view = await render({ status: 'not_configured' }, {}, [listing]);
   view.openCard(listing.id);
   const html = view.nodes.get('#drawer').innerHTML;
-  assert.match(html, /입력 조건별 확인 결과/);
+  assert.match(html, /내 조건과 비교/);
   assert.match(html, /공고문 5쪽에서 확인/);
   assert.match(html, /#page=5/);
-  assert.match(html, /신청 제한: 추가 확인 필요/);
-  assert.doesNotMatch(html, /내 조건으로는 0가지 미달/);
+  assert.match(html, /<b>신청 제한<\/b><span>추가 확인 필요<\/span>/);
 });
 
 test('unknown eligibility stays visible and is not classified as failed', async () => {
   const listing = { ...original.listings[0], verified: false, requiredDeposit: null, eligibilityStatus: 'needs_review' };
   const view = await render({ status: 'not_configured' }, {}, [listing]);
-  assert.match(view.nodes.get('#cards').innerHTML, /자격 확인 필요/);
-  assert.doesNotMatch(view.nodes.get('#cards').innerHTML, /✓ 지원 가능|✕ 조건 미달/);
+  assert.match(view.nodes.get('#cards').innerHTML, /공고문 확인 필요/);
+  assert.doesNotMatch(view.nodes.get('#cards').innerHTML, /조건 부합|조건 미달/);
   view.clickFilter('excluded');
   assert.equal(view.nodes.get('#eligibleCount').textContent, 0);
   view.clickFilter('unknown');
@@ -130,7 +137,7 @@ test('drawer offers a calendar export for the listing', async () => {
 
 function autoListing(id, name, residence) {
   const stamp = new Date().toISOString();
-  return { ...original.listings[0], id, name, verified: true, types: [{ label: '059.7100A' }],
+  return { ...original.listings[0], id, name, verified: true, eligibilityStatus: 'auto_review', types: [{ label: '059.7100A' }],
     eligibility: { state: 'auto', checkedAt: stamp, validUntil: '2099-01-01', sourceUrl: 'https://static.applyhome.co.kr/x', checks: {
       housing: { kind: 'none', page: 2, quote: '무주택세대구성원' },
       residence: { kind: 'regions', values: [residence], page: 2, quote: residence + ' 거주' },
@@ -143,7 +150,7 @@ test('cards show one prompt instead of repeated missing-input lines before any i
   const html = nodes.get('#cards').innerHTML;
   assert.match(html, /내 조건을 입력하면/);
   assert.doesNotMatch(html, /입력해 주세요|선택해 주세요/);
-  assert.match(nodes.get('#condGo').innerHTML, /0\/4 입력/);
+  assert.match(nodes.get('#condGo').innerHTML, /0\/6 입력/);
 });
 
 test('a complete saved profile opens on matching listings with a one-line summary', async () => {
@@ -156,7 +163,7 @@ test('a complete saved profile opens on matching listings with a one-line summar
   assert.doesNotMatch(html, /부산 공고/);
   assert.match(view.nodes.get('#condGo').innerHTML, /맞는 공고 1건 보기/);
   view.clickFilter('excluded');
-  assert.match(view.nodes.get('#cards').innerHTML, /거주 시도: 부산 거주 요건에 맞지 않습니다/);
+  assert.match(view.nodes.get('#cards').innerHTML, /거주지: 부산에 사는 사람만 신청할 수 있어요/);
 });
 
 test('partial input names only the conditions still to enter', async () => {
@@ -164,14 +171,14 @@ test('partial input names only the conditions still to enter', async () => {
   const { nodes } = await render({ status: 'not_configured' }, {}, [autoListing('a', '서울 공고', '서울')], profile);
   const html = nodes.get('#cards').innerHTML;
   assert.match(html, /입력하면 확인돼요: 세대주/);
-  assert.match(html, /부합: 주택 수 · 거주지 · 예치금/);
+  assert.match(html, /부합: 주택 수 · 거주지 · 청약통장/);
   assert.equal(nodes.get('#eligibleCount').textContent, 1);
 });
 
 test('interest regions narrow or reorder the list', async () => {
   const two = [
-    { ...original.listings[0], id: 'g-1', name: '경기 공고', region: '경기', applyEnd: '2026-11-30' },
-    { ...original.listings[0], id: 's-1', name: '서울 공고', region: '서울', applyEnd: '2026-12-20' }
+    { ...original.listings[0], id: 'g-1', name: '경기 공고', region: '경기', applyEnd: kstToday(3) },
+    { ...original.listings[0], id: 's-1', name: '서울 공고', region: '서울', applyEnd: kstToday(20) }
   ];
   const only = await render({ status: 'not_configured' }, {}, two, { interestRegions: ['서울', '없는곳'], regionMode: 'only' });
   assert.equal(only.nodes.get('#eligibleCount').textContent, 1);
@@ -368,7 +375,7 @@ test('a listing can be marked as applied, filtered, and hidden', async () => {
 
 test('returning after opening applyhome asks whether the application is done', async () => {
   const open = { ...original.listings[0], id: 'o-1', name: '접수 중 공고', applyStart: '2026-01-01', applyEnd: '2099-12-31' };
-  const visit = JSON.stringify({ id: 'o-1', at: Date.now() - 5 * 60 * 1000, asked: 0 });
+  const visit = JSON.stringify({ id: 'o-1', at: TEN - 5 * 60 * 1000, asked: 0 });
   const view = await render({ status: 'ok' }, {}, [open], null, {
     context: { localStorage: { getItem(k) { return k === 'cheongyakddak:visit' ? visit : null; }, setItem() {}, removeItem() {} } }
   });
@@ -382,7 +389,7 @@ test('returning after opening applyhome asks whether the application is done', a
 
 test('a just-opened applyhome visit does not ask yet', async () => {
   const open = { ...original.listings[0], id: 'o-1', name: '접수 중 공고', applyStart: '2026-01-01', applyEnd: '2099-12-31' };
-  const visit = JSON.stringify({ id: 'o-1', at: Date.now() - 10 * 1000, asked: 0 });
+  const visit = JSON.stringify({ id: 'o-1', at: TEN - 10 * 1000, asked: 0 });
   const view = await render({ status: 'ok' }, {}, [open], null, {
     context: { localStorage: { getItem(k) { return k === 'cheongyakddak:visit' ? visit : null; }, setItem() {}, removeItem() {} } }
   });
@@ -391,7 +398,7 @@ test('a just-opened applyhome visit does not ask yet', async () => {
 
 test('special supply shows on cards, in the drawer, and the filter; terms open a popover', async () => {
   const stamp = new Date().toISOString();
-  const listing = { ...original.listings[0], category: 'apt', verified: true, specialUnits: { newlywed: 12, multiChild: 0, total: 12 },
+  const listing = { ...original.listings[0], category: 'apt', verified: true, publicHousing: true, specialUnits: { newlywed: 12, multiChild: 0, total: 12 },
     eligibility: { state: 'auto', checkedAt: stamp, reviewedAt: stamp.slice(0, 10), validUntil: '2099-01-01',
       sourceUrl: 'https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?test=1', checks: {}, manualChecks: [],
       specialSupply: { newlywed: { offered: 'yes', page: 9, quote: '신혼부부 특별공급', housing: 'none',
@@ -478,10 +485,11 @@ test('a favourite with no urgent dates offers calendar reminders instead', async
 });
 
 test('on a phone a complete profile folds into a one-line summary above the list', async () => {
-  const profile = { housing: '무주택', residence: '서울', depositWon: 3000000, householder: '세대주', favs: [] };
+  const profile = { housing: '무주택', residence: '서울', depositWon: 3000000, householder: '세대주', age: 30, marriage: '미혼', favs: [] };
   const { nodes } = await render({ status: 'not_configured' }, {}, [autoListing('a', '서울 공고', '서울')], profile);
   const html = nodes.get('#condGo').innerHTML;
-  assert.match(html, /무주택 · 서울 · 예치금/);
+  assert.match(html, /6\/6/);
+  assert.match(html, /무주택 · 서울 · 세대주 · 만 30세 · 미혼 · 예치금 300만/);
   assert.doesNotMatch(html, /data-go-results/);
 });
 
@@ -507,4 +515,265 @@ test('a rental whose monthly rent was not found says so instead of looking rent-
   const L = { ...autoListing('lh2', '청년 매입임대', '경기'), origin: 'lh', category: 'lh_rent', priceMin: null, rent: { deposit: [1000000, 2000000], monthly: null } };
   const view = await render({ status: 'ok' }, {}, [L]);
   assert.match(view.nodes.get('#cards').innerHTML, /보증금 100만~200만 · 월세는 공고문 확인/);
+});
+
+const full = { housing: '무주택', residence: '서울', depositWon: 15000000, account: '24', householder: '세대주', age: 30, marriage: '미혼', children: '0', traitsDone: true };
+const names = (html) => [...html.matchAll(/class="card-link"[^>]*>([^<]+)</g)].map((m) => m[1]);
+
+test('listings whose application period ended leave the list but stay with favourites', async () => {
+  const over = { ...original.listings[0], id: 'ah1', name: '끝난 공고', applyStart: kstToday(-9), applyEnd: kstToday(-3), winnersDate: kstToday(4) };
+  const live = { ...original.listings[0], id: 'ah2', name: '진행 중 공고' };
+  const view = await render({ status: 'ok' }, {}, [over, live], { favs: ['ah1'] });
+  assert.deepEqual(names(view.nodes.get('#cards').innerHTML), ['진행 중 공고']);
+  assert.equal(view.nodes.get('#eligibleCount').textContent, 1);
+  view.clickFilter('fav');
+  assert.deepEqual(names(view.nodes.get('#cards').innerHTML), ['끝난 공고']);
+  assert.match(view.nodes.get('#cards').innerHTML, /verdict-idle">접수 마감/);
+  view.openCard('ah1');
+  assert.match(view.nodes.get('#drawer').innerHTML, /접수가 끝난 공고예요/);
+});
+
+test('a favourite that dropped out of the data is restored from this device until 30 days after the winners date', async () => {
+  const gone = { ...original.listings[0], id: 'ah1', name: '내려간 공고', applyEnd: kstToday(-3), winnersDate: kstToday(4) };
+  const old = { ...gone, id: 'ah9', name: '오래된 공고', winnersDate: kstToday(-31) };
+  const store = storage({ 'cheongyakddak:v4': JSON.stringify({ favs: ['ah1', 'ah9'], applied: { ah1: kstToday(-4) } }),
+    'cheongyakddak:kept': JSON.stringify({ ah1: gone, ah9: old, ah7: { ...gone, id: 'ah7', name: '담지 않은 공고' } }) });
+  const view = await render({ status: 'ok' }, {}, original.listings, null, { context: { localStorage: store } });
+  assert.deepEqual(names(view.nodes.get('#cards').innerHTML), ['테스트 공고']);
+  view.clickFilter('fav');
+  assert.deepEqual(names(view.nodes.get('#cards').innerHTML), ['내려간 공고']);
+  assert.deepEqual(Object.keys(JSON.parse(store.data['cheongyakddak:kept'])), ['ah1']);
+  view.clickFilter('applied');
+  assert.equal(view.nodes.get('#eligibleCount').textContent, 1);
+});
+
+test('search ignores spacing, accepts words in any order and common other names', async () => {
+  const listings = [
+    { ...original.listings[0], id: 's1', name: '더루나스535', region: '광주', district: '광주광역시 북구 용두동', builder: '한울건설' },
+    { ...original.listings[0], id: 's2', name: '고촌센트럴자이', region: '경기', district: '경기도 김포시 고촌읍', supplyType: '무순위·잔여세대', category: 'remndr' },
+    { ...original.listings[0], id: 's3', name: '청년 전세임대', region: '전국', supplyType: '전세임대', category: 'lh_rent', origin: 'lh' }];
+  const view = await render({ status: 'ok' }, {}, listings, null, { context: { setTimeout(fn) { fn(); return 0; } } });
+  const search = (q) => { const el = view.nodes.get('#searchInput'); el.value = q; el.fire('input'); return names(view.nodes.get('#cards').innerHTML); };
+  assert.deepEqual(search('더 루나스'), ['더루나스535']);
+  assert.deepEqual(search('자이 김포'), ['고촌센트럴자이']);
+  assert.deepEqual(search('줍줍'), ['고촌센트럴자이']);
+  assert.deepEqual(search('LH 전세'), ['청년 전세임대']);
+  assert.deepEqual(search('한울건설'), ['더루나스535']);
+  assert.deepEqual(search('없는 이름'), []);
+  assert.match(view.nodes.get('#cards').innerHTML, /검색 결과가 없어요/);
+  assert.equal(search('').length, 3);
+});
+
+test('sorting by price, deposit and units puts listings without that number last and is remembered', async () => {
+  const store = storage({});
+  const listings = [
+    { ...original.listings[0], id: 'p1', name: '비싼 분양', priceMin: 90000, priceMax: 95000, units: 10 },
+    { ...original.listings[0], id: 'p2', name: '싼 분양', priceMin: 30000, priceMax: 35000, units: 500 },
+    { ...original.listings[0], id: 'p3', name: '공공임대', category: 'lh_rent', origin: 'lh', rent: { deposit: [5000000, 9000000], monthly: null } }];
+  const view = await render({ status: 'ok' }, {}, listings, null, { context: { localStorage: store } });
+  const sort = (v) => { const el = view.nodes.get('#sortSel'); el.value = v; el.fire('change'); return names(view.nodes.get('#cards').innerHTML); };
+  assert.deepEqual(sort('price'), ['싼 분양', '비싼 분양', '공공임대']);
+  assert.equal(sort('rent')[0], '공공임대');
+  assert.deepEqual(sort('units').slice(0, 2), ['싼 분양', '비싼 분양']);
+  assert.equal(JSON.parse(store.data['cheongyakddak:v4']).sort, 'units');
+});
+
+test('a notice covering several provinces shows under each of them, and nationwide ones under any', async () => {
+  const listings = [
+    { ...original.listings[0], id: 'm1', name: '대전충남 공고', region: '대전', regions: ['대전', '충남'] },
+    { ...original.listings[0], id: 'm2', name: '전국 공고', region: '전국', regions: ['전국'] },
+    { ...original.listings[0], id: 'm3', name: '경기 공고', region: '경기' }];
+  const view = await render({ status: 'ok' }, {}, listings, { interestRegions: ['충남'], regionMode: 'only' });
+  assert.deepEqual(names(view.nodes.get('#cards').innerHTML).sort(), ['대전충남 공고', '전국 공고']);
+  assert.match(view.nodes.get('#cards').innerHTML, /chip-region">대전·충남</);
+});
+
+const aptListing = (id, name, steps, extra = {}) => ({ ...autoListing(id, name, '서울'), category: 'apt', region: '서울', address: '서울특별시 동대문구 장안동', houseSecd: '01',
+  applyStart: steps[0].start, applyEnd: steps[steps.length - 1].end, winnersDate: kstToday(12), steps,
+  specialStart: steps[0].start, specialEnd: steps[0].end, specialUnits: { newlywed: 5, total: 5 }, ...extra });
+function withRank(L) {
+  L.eligibility.checks.deposit = { kind: 'minimum', amountWon: 3000000, page: 3, quote: '가입하여 12개월이 경과하고 예치금액 이상인 분' };
+  return L;
+}
+const day = (key, n, area) => ({ key, start: kstToday(n), end: kstToday(n), ...(area ? { area } : {}) });
+
+test('apartment cards show each application step and my own day', async () => {
+  const L = withRank(aptListing('ap1', '단계 아파트', [day('special', -1), day('rank1', 0, 'local'), day('rank1', 1, 'other'), day('rank2', 2)]));
+  let view = await render({ status: 'ok' }, {}, [L], full);
+  let html = view.nodes.get('#cards').innerHTML;
+  assert.match(html, /오늘이 내 접수일이에요 \(1순위 해당지역\(서울\)\)/);
+  assert.match(html, /is-today is-mine"><span>1순위 해당<\/span><b>오늘/);
+  assert.match(html, /data-apply/);
+  view.openCard('ap1');
+  assert.match(view.nodes.get('#drawer').innerHTML, /오늘 17:30까지/);
+  assert.match(view.nodes.get('#drawer').innerHTML, /내 접수일<\/em>/);
+  // 내 순위의 날이 아니면 오늘 접수 중인 단계가 있어도 신청 버튼을 띄우지 않는다
+  view = await render({ status: 'ok' }, {}, [L], { ...full, account: '0' });
+  html = view.nodes.get('#cards').innerHTML;
+  assert.match(html, /내 접수일: 2순위/);
+  assert.doesNotMatch(html, /data-apply/);
+});
+
+test('an apartment whose day for me has passed says so and sinks below the ones still open to me', async () => {
+  const missed = withRank(aptListing('ap1', '지나간 아파트', [day('special', -2), day('rank1', -1), day('rank2', 0)]));
+  const next = withRank(aptListing('ap2', '다가오는 아파트', [day('special', 0), day('rank1', 1), day('rank2', 2)]));
+  const view = await render({ status: 'ok' }, {}, [missed, next], full);
+  const html = view.nodes.get('#cards').innerHTML;
+  assert.deepEqual(names(html), ['다가오는 아파트', '지나간 아파트']);
+  assert.match(html, /내 접수일\(1순위\)은 [^<]+에 지났어요/);
+});
+
+test('listings that only need more input offer those inputs with counts', async () => {
+  const senior = autoListing('q1', '고령자 임대', '서울');
+  senior.eligibility.checks.age = { kind: 'range', minAge: 65, maxAge: 0, page: 1, quote: '만 65세 이상' };
+  const view = await render({ status: 'ok' }, {}, [senior, autoListing('q2', '서울 공고', '서울')], { housing: '무주택', residence: '서울', householder: '세대주', depositWon: 0 });
+  view.clickFilter('unknown');
+  const html = view.nodes.get('#cards').innerHTML;
+  assert.match(html, /조건을 더 넣으면 <b>1건<\/b>/);
+  assert.match(html, /data-ask="age">나이 <span>1건/);
+  assert.match(html, /조건을 더 넣으면 확인돼요/);
+  view.openCard('q1');
+  assert.match(view.nodes.get('#drawer').innerHTML, /나이: 만 65세 이상만 신청할 수 있어요\./);
+  assert.match(view.nodes.get('#drawer').innerHTML, /data-ask="age">나이 넣기/);
+});
+
+function router(hash = '') {
+  const log = [];
+  const location = { hash, origin: 'https://example.test', pathname: '/', search: '', protocol: 'http:', hostname: 'localhost' };
+  return { log, location, history: {
+    pushState(s, t, url) { log.push(['push', url]); location.hash = url; },
+    replaceState(s, t, url) { log.push(['replace', url]); location.hash = url[0] === '#' ? url : ''; },
+    back() { log.push(['back']); location.hash = ''; } } };
+}
+test('a shared link opens its listing, and the back button closes the detail instead of leaving', async () => {
+  let r = router('#fixture-1');
+  let view = await render({ status: 'ok' }, {}, original.listings, null, { context: { location: r.location, history: r.history } });
+  assert.equal(view.nodes.get('#drawer').hidden, false);
+  assert.match(view.nodes.get('#drawer').innerHTML, /테스트 공고/);
+  assert.deepEqual(r.log, []);
+  r = router();
+  view = await render({ status: 'ok' }, {}, original.listings, null, { context: { location: r.location, history: r.history } });
+  view.openCard('fixture-1');
+  assert.deepEqual(r.log, [['push', '#fixture-1']]);
+  r.location.hash = '';
+  view.window.popstate();
+  assert.equal(view.nodes.get('#drawer').hidden, true);
+  view.openCard('fixture-1');
+  view.clickId('backdrop');
+  assert.equal(view.nodes.get('#drawer').hidden, true);
+  assert.deepEqual(r.log.pop(), ['back']);
+});
+test('a shared link to a listing that is gone explains itself', async () => {
+  const r = router('#ah2020000001');
+  const view = await render({ status: 'ok' }, {}, original.listings, null, { context: { location: r.location, history: r.history } });
+  assert.match(view.nodes.get('#toast').textContent, /목록에서 내려간 공고/);
+});
+
+test('clearing my conditions takes two taps and keeps favourites', async () => {
+  const store = storage({ 'cheongyakddak:v4': JSON.stringify({ ...full, favs: ['fixture-1'] }) });
+  const view = await render({ status: 'ok' }, {}, original.listings, null, { context: { localStorage: store } });
+  view.clickId('resetBtn');
+  assert.match(view.nodes.get('#resetBtn').textContent, /한 번 더/);
+  assert.equal(JSON.parse(store.data['cheongyakddak:v4']).housing, '무주택');
+  view.clickId('resetBtn');
+  const saved = JSON.parse(store.data['cheongyakddak:v4']);
+  assert.equal(saved.housing, '');
+  assert.equal(saved.depositWon, null);
+  assert.equal(saved.traitsDone, false);
+  assert.deepEqual(saved.favs, ['fixture-1']);
+});
+
+test('tapping a chosen answer again clears it, and picking any trait answers the rest', async () => {
+  const store = storage({});
+  const view = await render({ status: 'ok' }, {}, original.listings, null, { context: { localStorage: store } });
+  const saved = () => JSON.parse(store.data['cheongyakddak:v4']);
+  view.click('data-region', '서울');
+  assert.equal(saved().residence, '서울');
+  view.click('data-region', '서울');
+  assert.equal(saved().residence, '');
+  view.click('data-sp', 'student');
+  assert.equal(saved().traitsDone, true);
+  view.click('data-sp', 'student');
+  assert.equal(saved().traitsDone, false);
+  view.click('data-sp-none', '');
+  assert.equal(saved().traitsDone, true);
+  assert.match(view.nodes.get('#spSummary').textContent, /해당 항목 없음/);
+});
+
+test('application hours say "today until 17:30" only on the last day', async () => {
+  const L = { ...autoListing('t1', '무순위 공고', '서울'), category: 'remndr', houseSecd: '04', supplyType: '무순위·잔여세대' };
+  let view = await render({ status: 'ok' }, {}, [L], full);
+  view.openCard('t1');
+  assert.match(view.nodes.get('#drawer').innerHTML, /접수 시간 09:00~17:30/);
+  view = await render({ status: 'ok' }, {}, [{ ...L, applyEnd: kstToday() }], full);
+  view.openCard('t1');
+  assert.match(view.nodes.get('#drawer').innerHTML, /오늘 17:30까지/);
+});
+
+test('apartment types show net area, general and special units, and price per pyeong', async () => {
+  const L = { ...autoListing('ty', '주택형 공고', '서울'), category: 'apt', types: [
+    { label: '059.9958A', area: 59.99, supplyArea: 82.1, general: 11, special: 10, units: 21, price: 116310 },
+    { label: '104.9900', area: 104.99, supplyArea: 140, general: 14, special: 2, units: 16, price: 149330 }] };
+  L.eligibility.checks.deposit = { kind: 'standard_table', page: 3, quote: '지역별 면적별 예치금액' };
+  const view = await render({ status: 'ok' }, {}, [L], { ...full, depositWon: 3000000 });
+  view.openCard('ty');
+  const html = view.nodes.get('#drawer').innerHTML;
+  assert.match(html, /59A <small>전용 59\.99㎡/);
+  assert.match(html, /<th>일반<\/th><th>특별<\/th>/);
+  assert.match(html, /3\.3㎡당 4,683만/);
+  assert.match(html, /d-need">1순위 예치금 300만/);
+  assert.match(html, /d-need is-short">1순위 예치금 1,000만/);
+});
+
+test('after 17:30 on the last day an applyhome listing counts as closed, and the next step is what I wait for', async () => {
+  const last = { ...autoListing('e1', '오늘 끝난 공고', '서울'), category: 'remndr', houseSecd: '04', supplyType: '무순위·잔여세대', applyEnd: kstToday() };
+  const lh = { ...last, id: 'e2', name: 'LH 공고', origin: 'lh', category: 'lh_rent', supplyType: '행복주택' };
+  lh.eligibility = { ...last.eligibility, checks: { ...last.eligibility.checks, target: { kind: 'not_required', basis: 'absent', page: 0, quote: '' } } };
+  const steps = withRank(aptListing('e3', '단계 아파트', [day('special', 0), day('rank1', 1), day('rank2', 2)]));
+  const evening = { context: { Date: dateAt(clockAt('18:00')) } };
+  let view = await render({ status: 'ok' }, {}, [last, lh, steps], full, evening);
+  view.clickFilter('all');
+  let html = view.nodes.get('#cards').innerHTML;
+  assert.deepEqual(names(html).sort(), ['LH 공고', '단계 아파트']);          // LH는 적힌 마감 시각이 없으면 그날 안에는 받는 것으로 본다
+  assert.match(html, /내일 접수/);
+  assert.match(html, /is-past"><span>특별/);
+  view = await render({ status: 'ok' }, {}, [{ ...lh, closeTime: '16:10' }], full, evening);
+  view.clickFilter('all');
+  assert.equal(view.nodes.get('#eligibleCount').textContent, 0);
+  // 오전에는 셋 다 접수 중이다
+  view = await render({ status: 'ok' }, {}, [last, lh, steps], full);
+  view.clickFilter('all');
+  assert.equal(view.nodes.get('#eligibleCount').textContent, 3);
+});
+
+test('an LH public-sale notice listed on applyhome sends people to LH and shows the LH days', async () => {
+  const L = { ...autoListing('ah5', '시흥거모 공공분양주택', '서울'), category: 'apt', houseSecd: '01', publicHousing: true, applySite: 'lh',
+    lhUrl: 'https://apply.lh.or.kr/lhapply/x?panId=1', detailUrl: 'https://www.applyhome.co.kr/detail', applyStart: kstToday(0), applyEnd: kstToday(1),
+    openTime: '10:00', closeTime: '17:00', specialStart: kstToday(0), specialEnd: kstToday(0), specialUnits: { newlywed: 3, total: 3 },
+    steps: [{ key: 'pre', start: kstToday(-9), end: kstToday(-8) }, day('special', 0), day('general', 1)] };
+  const view = await render({ status: 'ok' }, {}, [L], { ...full, marriage: '예비', account: '' });
+  const card = view.nodes.get('#cards').innerHTML;
+  assert.doesNotMatch(card, /청약홈에서 신청/);
+  assert.doesNotMatch(card, /사전청약/);
+  assert.match(card, /오늘은 특별공급\(신혼부부\) 접수일이에요/);
+  view.openCard('ah5');
+  const html = view.nodes.get('#drawer').innerHTML;
+  assert.match(html, /href="https:\/\/apply\.lh\.or\.kr\/lhapply\/x\?panId=1"[^>]*>\s*<span class="apply-cta-label">LH 청약플러스에서 공고·신청 보기/);
+  assert.match(html, /오늘 17:00까지 · LH 청약플러스에서 신청/);
+  assert.match(html, /사전청약 당첨자/);
+  assert.match(html, /마지막 날 17:00에 끝나요/);
+  assert.doesNotMatch(html, /data-ah-login/);
+  // 청약홈도 LH도 아닌 곳에서 받는 공고는 어디라고 말하지 않는다
+  const other = { ...L, id: 'ah6', applySite: 'other', lhUrl: undefined, steps: undefined };
+  const v2 = await render({ status: 'ok' }, {}, [other], full);
+  v2.openCard('ah6');
+  assert.match(v2.nodes.get('#drawer').innerHTML, /신청하는 곳은 공고문 확인/);
+  assert.doesNotMatch(v2.nodes.get('#drawer').innerHTML, /data-ah-login|LH 청약플러스에서/);
+});
+
+test('favourites warn about my own application day, not just the first and last day of the notice', async () => {
+  const L = withRank(aptListing('f1', '관심 아파트', [day('special', 0), day('rank1', 1), day('rank2', 2)]));
+  const view = await render({ status: 'ok' }, {}, [L], { ...full, favs: ['f1'] });
+  assert.match(view.nodes.get('#alertBanner').innerHTML, /<b>내일 1순위 접수<\/b> 관심 아파트/);
+  assert.doesNotMatch(view.nodes.get('#alertBanner').innerHTML, /특별공급/);
 });

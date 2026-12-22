@@ -131,6 +131,11 @@ jobs:
           cp index.html styles.css app.js sw.js manifest.webmanifest favicon.svg *.png _site/
           cp data/listings.json data/sync-status.json _site/data/
           touch _site/.nojekyll
+          # 브라우저는 파일을 10분쯤 다시 받지 않는다. 새 화면이 예전 app.js·styles.css와 섞이지 않도록 내용으로 만든 버전을 주소에 붙인다.
+          for file in styles.css app.js; do
+            sed -i "s|\"${file}\"|\"${file}?v=$(sha1sum "$file" | cut -c1-10)\"|" _site/index.html
+          done
+          grep -oE '"(styles\.css|app\.js)\?v=[0-9a-f]{10}"' _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

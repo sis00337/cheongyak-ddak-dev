@@ -194,6 +194,40 @@ class LhTests(unittest.TestCase):
         self.assertEqual(item['address'], '경기도 의정부시 고산동 698번지 일원')
         self.assertFalse(item['verified'])
 
+    def test_sale_steps_come_from_the_lh_schedule(self):
+        when = lambda label, start, end: {'HS_SBSC_ACP_TRG_CD_NM': label, 'ACP_DTTM': f'{start} 10:00 ~ {end} 17:00', 'PZWR_ANC_DT': '20270115'}
+        rows = [when('사전청약당첨자', '2026.12.21', '2026.12.22'), when('다자녀특별(85㎡이하)', '2027.01.04', '2027.01.04'),
+                when('기관추천', '2027.01.04', '2027.01.04'), when('일반공급(우선)', '2027.01.05', '2027.01.05'),
+                when('일반공급(추첨)', '2027.01.05', '2027.01.05'), when('신생아 우선공급', '2027.01.05', '2027.01.05')]
+        item = lh.normalize(row(CLSG_DT='2027.01.05'), {'dsSplScdl': rows}, TODAY)
+        self.assertEqual(item['steps'], [{'key': 'pre', 'start': '2026-12-21', 'end': '2026-12-22'},
+                                         {'key': 'special', 'start': '2027-01-04', 'end': '2027-01-04'},
+                                         {'key': 'general', 'start': '2027-01-05', 'end': '2027-01-05'}])
+        # 사전청약 당첨자만 받는 날은 새로 신청하는 사람의 접수 시작일이 아니다.
+        self.assertEqual((item['applyStart'], item['applyEnd']), ('2027-01-04', '2027-01-05'))
+        self.assertEqual((item['specialStart'], item['specialEnd']), ('2027-01-04', '2027-01-04'))
+        self.assertEqual((item['openTime'], item['closeTime']), ('10:00', '17:00'))
+        # 신혼희망타운은 특별·일반을 나누지 않는다.
+        town = lh.normalize(row(UPP_AIS_TP_CD='39', AIS_TP_CD_NM='공공분양(신혼희망)'),
+                            {'dsSplScdl': [when('사전청약당첨자', '2026.12.10', '2026.12.11'), when('신혼부부', '2026.12.17', '2026.12.18'),
+                                           when('한부모가족', '2026.12.17', '2026.12.18')]}, TODAY)
+        self.assertEqual([(s['key'], s.get('label')) for s in town['steps']], [('pre', None), ('general', '본청약')])
+        self.assertEqual(town['applyStart'], '2026-12-17')
+        self.assertEqual([lh.step_key(x) for x in ('일반공급 1순위', '일반공급 2순위', '협의양도인', '무순위', None)],
+                         ['rank1', 'rank2', 'special', 'general', 'general'])
+
+    def test_one_period_has_no_steps_but_keeps_closing_time(self):
+        rent = lh.normalize(row(UPP_AIS_TP_CD='06', AIS_TP_CD_NM='행복주택'),
+                            {'dsSplScdl': [{'ACP_DTTM': '2026.12.28 09:30 ~ 2026.12.30 16:05'}]}, TODAY)
+        self.assertNotIn('steps', rent)
+        self.assertEqual((rent['openTime'], rent['closeTime']), ('09:30', '16:05'))
+        lease = lh.normalize(row(UPP_AIS_TP_CD='13', AIS_TP_CD_NM='전세임대'),
+                             {'dsSplScdl': [{'UST_ACP_ST_DTTM': '2026-03-24 10:00', 'UST_ACP_CLSG_DTTM': '2026-12-31 18:00', 'ACP_DTTM': '~'}]}, TODAY)
+        self.assertEqual((lease['applyEnd'], lease['closeTime']), ('2026-12-31', '18:00'))
+        # 단지마다 마감 시각이 다르면 하나로 적지 않는다.
+        mixed = lh.normalize(row(), {'dsSplScdl': [{'ACP_DTTM': '2026.12.28 10:00 ~ 2026.12.29 16:10'}, {'ACP_DTTM': '2026.12.28 10:00 ~ 2026.12.29 17:00'}]}, TODAY)
+        self.assertNotIn('closeTime', mixed)
+
     def test_rent_notice_uses_subscription_dates_and_requirements(self):
         r = row(PAN_ID='2015122300021183', UPP_AIS_TP_CD='13', AIS_TP_CD_NM='매입임대', CNP_CD_NM='서울특별시',
                 PAN_NM='[서울지역본부] 청년 매입임대주택 예비입주자 모집공고')
@@ -204,9 +238,48 @@ class LhTests(unittest.TestCase):
         self.assertIn('공통신청자격: 무주택자인 미혼 청년 19세 이상 39세 이하', item['extraRequirements'])
         self.assertEqual(item['lhRequirements'], ['공통신청자격: 무주택자인 미혼 청년 19세 이상 39세 이하'])
         self.assertTrue(item['name'].startswith('[서울지역본부]'))
-        nationwide = lh.normalize(dict(r, CNP_CD_NM='전국'), {}, TODAY)
-        self.assertEqual(nationwide['region'], '서울')
-        self.assertEqual(lh.normalize(dict(r, CNP_CD_NM='전국', PAN_NM='[광주전남지역본부] 고령자 매입임대'), {}, TODAY)['region'], '전국')
+
+    def test_vague_region_is_read_from_the_notice_name(self):
+        """LH는 지역 칸을 '전국'이나 'OO 외'로 뭉뚱그려 주는 일이 많다(2026-12-22 실제 응답)."""
+        def regions(raw, name, **extra):
+            item = lh.normalize(row(PAN_ID='2015122300021183', UPP_AIS_TP_CD='13', AIS_TP_CD_NM=extra.pop('kind', '매입임대'),
+                                    CNP_CD_NM=raw, PAN_NM=name), {}, TODAY)
+            return lh.regions_of(dict(item, **extra))
+        self.assertEqual(regions('전국', '[서울지역본부] 청년 매입임대주택 예비입주자 모집공고'), ['서울'])
+        self.assertEqual(regions('전국', '[광주전남지역본부] 고령자 매입임대'), ['광주', '전남'])
+        self.assertEqual(regions('대전광역시 외', '[대전충남] 2026년 12월 청년 매입임대주택 예비입주자 모집공고'), ['대전', '충남'])
+        self.assertEqual(regions('인천광역시 외', '[인천지역본부]26년 2차 신혼·신생아Ⅰ 예비입주자 모집공고(인천,부천)'), ['경기', '인천'])
+        self.assertEqual(regions('전국', '[청주시 상당구,서원구]일반 매입임대주택 예비입주자 모집 공고'), ['충북'])
+        self.assertEqual(regions('전국', '장애인 자립특화형 주택 여기가 입주자 모집공고(경기도 김포시)'), ['경기'])
+        self.assertEqual(regions('전국', '2026년 경기남부지역본부 기존주택 등 매입임대주택 모집'), ['경기'])
+        # 전세임대는 '서울특별시 외'로 오지만 전국에서 받는다.
+        self.assertEqual(regions('서울특별시 외', '2026 다자녀 전세임대 입주자 수시모집 공고', kind='전세임대'), ['전국'])
+        # 알 수 없으면(강원·경남에 모두 있는 고성군, 낱말 '고령자'·'무주택') 전국으로 두어 숨기지 않는다.
+        self.assertEqual(regions('전국', '고성군 고령자 무주택 매입임대주택 예비입주자 모집'), ['전국'])
+        # 한 시도로 온 공고는 이름에 다른 지역처럼 보이는 말이 있어도 그대로 둔다.
+        self.assertEqual(regions('부산광역시', '중동 경남아너스빌 잔여세대 일반매각 공고'), ['부산'])
+        self.assertEqual(regions('경상북도', '구미화성파크드림 잔여세대 일반매각 공고'), ['경북'])
+        three = [{'place': '광주우산 행복주택'}, {'place': '광주하남 행복주택'}, {'place': '영광단주 행복주택'}]
+        self.assertEqual(regions('전남광주통합특별시', '광주하남·우산·영광단주 행복주택', supply=three, region='광주'), ['광주', '전남'])
+        self.assertEqual(regions('전남광주통합특별시', '광주전남혁신 빛가람LH1단지', supply=[{'place': '광주전남혁신 1단지(빛가람)'}], region='전남'), ['전남'])
+
+    def test_lease_support_notice_uses_its_own_date_columns(self):
+        detail = {'dsSplScdl': [{'UST_ACP_ST_DTTM': '2026-03-24 10:00', 'UST_ACP_CLSG_DTTM': '2026-12-31 18:00', 'PZWR_ANC_DT': ''}]}
+        self.assertEqual(lh.schedule(detail), ('2026-03-24', '2026-12-31', None))
+
+    def test_notice_dates_are_removed_from_the_shown_name(self):
+        for name, shown in (('20261207_부천시 행복주택 예비입주자 모집공고', '부천시 행복주택 예비입주자 모집공고'),
+                            ("충주시지역 국민(매입)임대주택 입주자 모집 공고('26.12.18)", '충주시지역 국민(매입)임대주택 입주자 모집 공고'),
+                            ('나주용산1 영구임대주택 예비입주자 모집 (입주자모집공고일 : 2026.11.30.)', '나주용산1 영구임대주택 예비입주자 모집'),
+                            ('괴산증평3 영구임대주택 예비입주자 모집 공고[2026.12.14]', '괴산증평3 영구임대주택 예비입주자 모집 공고'),
+                            ('[충북지역본부]청년 매입임대주택 예비입주자 모집 공고(261215)', '[충북지역본부]청년 매입임대주택 예비입주자 모집 공고'),
+                            ('양산시 사송A1 및 사송A2 예비입주자 모집공고(2026.12.15.공고)', '양산시 사송A1 및 사송A2 예비입주자 모집공고'),
+                            ('2026년 청년 전세임대 1순위 입주자 수시모집', '2026년 청년 전세임대 1순위 입주자 수시모집')):
+            self.assertEqual(lh.display_name(name), shown)
+        # 원래 이름은 따로 남겨 같은 공고를 찾을 때 쓴다.
+        item = lh.normalize(row(PAN_NM='[정정공고]태백궁전 국민임대 상시모집(26.02.02 공고)'), {}, TODAY)
+        self.assertEqual((item['name'], item['noticeName']), ('태백궁전 국민임대 상시모집', '태백궁전 국민임대 상시모집(26.02.02 공고)'))
+        self.assertNotIn('noticeName', lh.normalize(row(), {}, TODAY))
 
     def test_non_housing_and_foreign_links_are_dropped(self):
         self.assertIsNone(lh.normalize(row(UPP_AIS_TP_CD='06', AIS_TP_CD_NM='가정어린이집'), {}, TODAY))
@@ -240,6 +313,23 @@ class LhTests(unittest.TestCase):
         again, counts = lh.merge(merged, [])
         self.assertEqual(counts, {'lhAdded': 0, 'lhLinked': 0})
         self.assertNotIn('pdfUrl', again[0])
+
+    def test_notice_taken_by_lh_uses_the_lh_schedule_and_can_be_undone(self):
+        """청약홈 자료의 1순위·2순위 칸에는 사전청약 당첨자 접수일까지 섞여 있어, LH에서 접수하는 공고는 LH 일정으로 바꾼다."""
+        sale = lh.normalize(row(), lh.blocks(SALE_DETAIL), TODAY)
+        ah = applyhome(applySite='other', applyStart='2026-12-10', applyEnd='2026-12-18', applyDates='x', specialStart=None, specialEnd=None)
+        merged, _ = lh.merge([dict(ah)], [sale])
+        got = merged[0]
+        self.assertEqual(got['applySite'], 'lh')
+        self.assertEqual([s['key'] for s in got['steps']], ['special', 'general'])
+        self.assertEqual((got['applyStart'], got['specialStart'], got['closeTime']), ('2026-12-15', '2026-12-15', '17:00'))
+        again, _ = lh.merge(merged, [])
+        self.assertEqual(again[0], ah)
+        # 청약홈이 접수하는 공공분양은 LH에 같은 공고가 있어도 청약홈 일정을 그대로 쓴다.
+        own = applyhome(steps=[{'key': 'special', 'start': '2026-12-15', 'end': '2026-12-15'}])
+        kept, _ = lh.merge([dict(own)], [sale])
+        self.assertEqual(kept[0]['steps'], own['steps'])
+        self.assertNotIn('applySite', kept[0])
 
     def test_byeongjeom_matches(self):
         sale = lh.normalize(row(PAN_NM='병점복합타운 주복1블록 공공분양주택 입주자모집공고', PAN_NT_ST_DT='2026.11.26'), {}, TODAY)
@@ -328,8 +418,14 @@ class WinnersDateTests(unittest.TestCase):
     def test_saved_notices_are_cleaned_when_merged(self):
         old = {'id': 'lh1', 'origin': 'lh', 'lhPanId': '1', 'category': 'lh_sale', 'name': '잔여세대 선착순 공고', 'region': '전남',
                'applyEnd': '2026-12-31', 'winnersDate': '2026-12-31', 'detailUrl': ''}
-        merged, _ = lh.merge([], [old])
+        lease = {'id': 'lh2', 'origin': 'lh', 'lhPanId': '2', 'category': 'lh_rent', 'name': '2026 다자녀 전세임대 수시모집(26.03.24 공고)', 'region': '서울',
+                 'supplyType': '전세임대', 'applyEnd': '2026-12-31', 'winnersDate': None, 'detailUrl': ''}
+        merged, _ = lh.merge([], [old, lease])
         self.assertIsNone(merged[0]['winnersDate'])
+        self.assertEqual((merged[0]['regions'], merged[1]['regions'], merged[1]['region']), (['전남'], ['전국'], '전국'))
+        self.assertEqual(merged[1]['name'], '2026 다자녀 전세임대 수시모집')
+        again, _ = lh.merge([], merged)
+        self.assertEqual((again[1]['name'], again[1]['noticeName']), ('2026 다자녀 전세임대 수시모집', '2026 다자녀 전세임대 수시모집(26.03.24 공고)'))
 
 
 if __name__ == '__main__':

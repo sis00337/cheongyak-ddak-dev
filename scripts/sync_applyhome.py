@@ -177,6 +177,65 @@ def special_units(models):
     return out
 
 
+# APT 공고의 접수 순서. 1순위·2순위는 사는 곳(해당지역·경기·기타지역)에 따라 접수일이 다를 수 있다.
+RANK_AREAS = (('local', 'CRSPAREA'), ('gg', 'ETC_GG'), ('other', 'ETC_AREA'))
+
+
+def optional_date(value):
+    """없어도 되는 날짜 칸. 형식이 이상해도 공고 수집 전체를 멈추지 않고 비워 둔다."""
+    try:
+        return iso(value)
+    except SyncError:
+        return None
+
+
+def apply_steps(row):
+    """특별공급 → 1순위 → 2순위 접수일을 순서대로 뽑는다. 같은 순위의 지역별 날짜가 모두 같으면 하나로 합친다."""
+    def span(start, end):
+        start, end = optional_date(row.get(start)), optional_date(row.get(end))
+        start, end = start or end, end or start
+        return (start, end) if start and start <= end else None
+
+    steps = []
+    special = span('SPSPLY_RCEPT_BGNDE', 'SPSPLY_RCEPT_ENDDE')
+    if special:
+        steps.append({'key': 'special', 'start': special[0], 'end': special[1]})
+    for rank in ('1', '2'):
+        spans = [(area, span(f'GNRL_RNK{rank}_{code}_RCPTDE', f'GNRL_RNK{rank}_{code}_ENDDE')) for area, code in RANK_AREAS]
+        spans = [(area, dates) for area, dates in spans if dates]
+        if len({dates for _, dates in spans}) == 1 and any(area == 'other' for area, _ in spans):
+            spans = [(None, spans[0][1])]
+        for area, dates in spans:
+            steps.append({'key': 'rank' + rank, **({'area': area} if area else {}), 'start': dates[0], 'end': dates[1]})
+    return steps
+
+
+def optional_area(value):
+    """면적(㎡). 형식이 이상하면 비워 둔다."""
+    try:
+        area = round(float(str(value).replace(',', '').strip()), 4)
+    except ValueError:
+        return None
+    return area if 5 < area < 1000 else None
+
+
+def model_type(model, category):
+    """주택형 한 줄: 이름·금액과, 응답에 있으면 전용·공급면적과 일반/특별공급 세대수."""
+    label = str(model.get('HOUSE_TY') or model.get('TP') or model.get('MODEL_NO')).strip()
+    item = {'label': label, 'price': number(model.get('LTTOT_TOP_AMOUNT') or model.get('SUPLY_AMOUNT'))}
+    exclusive, supplied = optional_area(model.get('EXCLUSE_AR')), optional_area(model.get('SUPLY_AR'))
+    if exclusive:
+        item['area'] = exclusive
+    if supplied:
+        item['supplyArea'] = supplied
+    if 'SUPLY_HSHLDCO' in model:
+        # APT는 이 칸이 일반공급 세대수이고 특별공급은 SPSPLY_HSHLDCO에 따로 온다. 다른 유형은 전체 세대수다.
+        item['general' if category == 'apt' else 'units'] = _count(model.get('SUPLY_HSHLDCO'))
+    if category == 'apt' and 'SPSPLY_HSHLDCO' in model:
+        item['special'] = _count(model.get('SPSPLY_HSHLDCO'))
+    return item
+
+
 def normalize(row, category, models):
     manage, notice = identity(row)
     name = str(row.get('HOUSE_NM') or '').strip()
@@ -193,8 +252,7 @@ def normalize(row, category, models):
     for model in models:
         if identity(model) != (manage, notice):
             raise SyncError('다른 공고의 주택형 응답 감지')
-        types.append({'label': str(model.get('HOUSE_TY') or model.get('TP') or model.get('MODEL_NO')),
-                      'price': number(model.get('LTTOT_TOP_AMOUNT') or model.get('SUPLY_AMOUNT'))})
+        types.append(model_type(model, category))
     prices = [m['price'] for m in types if m['price'] is not None and m['price'] > 0]
     supplied = row.get('PBLANC_URL') or ''
     parsed = urlparse(supplied)
@@ -205,6 +263,11 @@ def normalize(row, category, models):
               'optional': '임의공급', 'other': row.get('HOUSE_DTL_SECD_NM') or '오피스텔·기타'}[category]
     if category == 'remndr' and str(row.get('HOUSE_SECD')) == '06':
         supply = '불법행위재공급'
+    special = special_units(models)
+    steps = apply_steps(row) if category == 'apt' else []
+    # 특별공급 물량은 있는데 특별공급 접수일이 비어 있으면 청약홈이 아닌 곳(LH 청약플러스 등)에서 접수하는 공고다.
+    # 그런 공고의 1순위·2순위 칸에는 사전청약 당첨자 접수일까지 뭉뚱그려 적혀 있어 접수일로 쓸 수 없다.
+    elsewhere = category == 'apt' and bool(special and special['total']) and not any(s['key'] == 'special' for s in steps)
     return {
         'id': 'ah' + notice, 'houseManageNo': manage, 'pblancNo': notice,
         'category': category, 'houseSecd': row.get('HOUSE_SECD'), 'name': name,
@@ -214,7 +277,8 @@ def normalize(row, category, models):
         'residenceRequirement': '확인 필요', 'eligibleRegions': [], 'priorityRegions': [],
         'householderOnly': None, 'verified': False, 'eligibilityStatus': 'needs_review',
         'evidence': {}, 'extraRequirements': ['신청 자격은 공고문에서 별도 확인해야 합니다'],
-        'priceLabel': '공급금액(주택형별 최고금액)',
+        # 공공지원민간임대의 공급금액 칸은 분양가가 아니라 임대보증금이다(월세는 응답에 없다).
+        'priceLabel': '임대보증금' if category == 'rent' else '공급금액(주택형별 최고금액)',
         'priceMin': min(prices) if prices else None, 'priceMax': max(prices) if prices else None,
         'priceRange': (' ~ '.join(f'{p:,}만 원' for p in sorted(set((min(prices), max(prices)))))) if prices else '가격 미확인',
         'units': number(row.get('TOT_SUPLY_HSHLDCO')), 'types': types,
@@ -222,11 +286,17 @@ def normalize(row, category, models):
         # APT 공고는 특별공급 접수일이 따로 있다. 청약홈 신청 화면에서 특별공급/1순위 탭을 고르는 데 쓴다.
         **({'specialStart': iso(row.get('SPSPLY_RCEPT_BGNDE')), 'specialEnd': iso(row.get('SPSPLY_RCEPT_ENDDE'))}
            if category == 'apt' else {}),
+        # 특별공급·1순위·2순위 접수일. 전체 접수 기간만 보여 주면 마지막 날(2순위)에 1순위도 신청할 수 있는 것처럼 보인다.
+        **({'steps': steps} if steps and not elsewhere else {}),
+        **({'applySite': 'other'} if elsewhere else {}),
+        # 공공주택 특별법을 따르는 공공분양인지. 신혼부부 특별공급에서 예비신혼부부·6세 이하 자녀 가구가 되는지가 여기서 갈린다.
+        **({'publicHousing': row['PUBLIC_HOUSE_SPCLW_APPLC_AT'] == 'Y'}
+           if category == 'apt' and row.get('PUBLIC_HOUSE_SPCLW_APPLC_AT') in ('Y', 'N') else {}),
         # 특별공급 유형별 세대수(청약홈 주택형 정보). 0이면 그 유형은 이 공고에 없다.
-        **({'specialUnits': special} if (special := special_units(models)) is not None else {}),
+        **({'specialUnits': special} if special is not None else {}),
         'announceDate': iso(row.get('RCRIT_PBLANC_DE')),
         'winnersDate': iso(row.get('PRZWNER_PRESNATN_DE')),
-        'contractStart': iso(row.get('CNTRCT_CNCLS_BGNDE')),
+        'contractStart': iso(row.get('CNTRCT_CNCLS_BGNDE')), 'contractEnd': optional_date(row.get('CNTRCT_CNCLS_ENDDE')),
         'moveIn': row.get('MVN_PREARNGE_YM'), 'builder': row.get('CNSTRCT_ENTRPS_NM') or row.get('BSNS_MBY_NM'),
         'tel': row.get('MDHS_TELNO'), 'detailUrl': detail, 'applyUrl': '',
         'source': '한국부동산원 청약홈 분양정보 조회 서비스', 'sourceUrl': SOURCE,

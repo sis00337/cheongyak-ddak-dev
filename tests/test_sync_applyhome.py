@@ -61,6 +61,57 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(data['specialUnits']['total'], 42)
         self.assertNotIn('specialUnits', sync.normalize(row(), 'apt', [dict(row(), MODEL_NO='01')]))
 
+    def test_rank_dates_are_kept_apart_when_areas_differ(self):
+        dates = {'SPSPLY_RCEPT_BGNDE': '2026-12-21', 'SPSPLY_RCEPT_ENDDE': '2026-12-21',
+                 'GNRL_RNK1_CRSPAREA_RCPTDE': '2026-12-22', 'GNRL_RNK1_CRSPAREA_ENDDE': '2026-12-22',
+                 'GNRL_RNK1_ETC_AREA_RCPTDE': '2026-12-23', 'GNRL_RNK1_ETC_AREA_ENDDE': '2026-12-23',
+                 'GNRL_RNK1_ETC_GG_RCPTDE': None, 'GNRL_RNK1_ETC_GG_ENDDE': None,
+                 'GNRL_RNK2_CRSPAREA_RCPTDE': '2026-12-24', 'GNRL_RNK2_CRSPAREA_ENDDE': '2026-12-24',
+                 'GNRL_RNK2_ETC_AREA_RCPTDE': '2026-12-24', 'GNRL_RNK2_ETC_AREA_ENDDE': '2026-12-24'}
+        data = sync.normalize(row(**dates), 'apt', [])
+        self.assertEqual(data['steps'], [
+            {'key': 'special', 'start': '2026-12-21', 'end': '2026-12-21'},
+            {'key': 'rank1', 'area': 'local', 'start': '2026-12-22', 'end': '2026-12-22'},
+            {'key': 'rank1', 'area': 'other', 'start': '2026-12-23', 'end': '2026-12-23'},
+            {'key': 'rank2', 'start': '2026-12-24', 'end': '2026-12-24'}])
+        # 해당지역만 받는 순위는 지역을 남기고, 이상한 날짜 칸은 수집을 멈추지 않고 비운다.
+        only_local = sync.normalize(row(GNRL_RNK1_CRSPAREA_RCPTDE='2026-12-22', GNRL_RNK1_CRSPAREA_ENDDE=None,
+                                        GNRL_RNK2_CRSPAREA_RCPTDE='미정'), 'apt', [])
+        self.assertEqual(only_local['steps'], [{'key': 'rank1', 'area': 'local', 'start': '2026-12-22', 'end': '2026-12-22'}])
+        self.assertNotIn('steps', sync.normalize(row(), 'apt', []))
+        self.assertNotIn('steps', sync.normalize(row(**dates), 'remndr', []))
+
+    def test_notice_taken_elsewhere_has_no_rank_dates(self):
+        """LH 공공분양은 특별공급 접수일이 비어 있고 1순위 칸에 사전청약 당첨자 접수일까지 섞여 있다."""
+        ranks = {'GNRL_RNK1_CRSPAREA_RCPTDE': '2026-12-21', 'GNRL_RNK1_CRSPAREA_ENDDE': '2027-01-04',
+                 'GNRL_RNK2_CRSPAREA_RCPTDE': '2027-01-05', 'GNRL_RNK2_CRSPAREA_ENDDE': '2027-01-05'}
+        model = dict(row(), MODEL_NO='01', NWWDS_HSHLDCO=3, SPSPLY_HSHLDCO=3)
+        data = sync.normalize(row(**ranks), 'apt', [model])
+        self.assertNotIn('steps', data)
+        self.assertEqual(data['applySite'], 'other')
+        here = sync.normalize(row(**ranks, SPSPLY_RCEPT_BGNDE='2026-12-20', SPSPLY_RCEPT_ENDDE='2026-12-20'), 'apt', [model])
+        self.assertNotIn('applySite', here)
+        self.assertEqual([s['key'] for s in here['steps']], ['special', 'rank1', 'rank2'])
+        # 특별공급이 없는 공고는 청약홈 접수로 본다.
+        self.assertNotIn('applySite', sync.normalize(row(**ranks), 'apt', [dict(row(), MODEL_NO='01', SPSPLY_HSHLDCO=0)]))
+
+    def test_public_housing_flag(self):
+        self.assertIs(sync.normalize(row(PUBLIC_HOUSE_SPCLW_APPLC_AT='Y'), 'apt', [])['publicHousing'], True)
+        self.assertIs(sync.normalize(row(PUBLIC_HOUSE_SPCLW_APPLC_AT='N'), 'apt', [])['publicHousing'], False)
+        self.assertNotIn('publicHousing', sync.normalize(row(), 'apt', []))
+        self.assertNotIn('publicHousing', sync.normalize(row(PUBLIC_HOUSE_SPCLW_APPLC_AT='Y'), 'remndr', []))
+
+    def test_unit_counts_and_areas_per_type(self):
+        model = dict(row(), MODEL_NO='01', HOUSE_TY='059.7790 ', LTTOT_TOP_AMOUNT='52080', SUPLY_AR='84.3755', SUPLY_HSHLDCO=7, SPSPLY_HSHLDCO=7)
+        self.assertEqual(sync.normalize(row(), 'apt', [model])['types'],
+                         [{'label': '059.7790', 'price': 52080, 'supplyArea': 84.3755, 'general': 7, 'special': 7}])
+        rent = dict(row(), MODEL_NO='01', TP='59A-1', SUPLY_AMOUNT='19380', EXCLUSE_AR='59.8947', SUPLY_AR='82.8550', SUPLY_HSHLDCO=30)
+        data = sync.normalize(row(), 'rent', [rent])
+        self.assertEqual(data['types'], [{'label': '59A-1', 'price': 19380, 'area': 59.8947, 'supplyArea': 82.855, 'units': 30}])
+        self.assertEqual(data['priceLabel'], '임대보증금')  # 민간임대의 공급금액은 분양가가 아니다.
+        left = dict(row(), MODEL_NO='01', HOUSE_TY='084.9557B', LTTOT_TOP_AMOUNT='46000', SUPLY_AR=None, SUPLY_HSHLDCO=1)
+        self.assertEqual(sync.normalize(row(), 'remndr', [left])['types'], [{'label': '084.9557B', 'price': 46000, 'units': 1}])
+
     def test_cross_notice_model_is_rejected(self):
         with self.assertRaises(sync.SyncError):
             sync.normalize(row(), 'apt', [row(PBLANC_NO='999')])

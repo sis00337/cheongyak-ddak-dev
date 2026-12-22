@@ -1,13 +1,15 @@
 # 청약딱 — 내 조건 맞춤 청약 공고 탐색
 
-청약홈 공고를 한눈에 보고 관심 공고와 일정을 확인하는 정적 웹앱입니다. 신청과 전자서명은 청약홈에서 진행합니다.
+청약홈과 LH 청약플러스 공고를 모아 내 조건으로 신청할 수 있는지, 내 접수일이 언제인지 알려 주는 정적 웹앱입니다. 신청과 전자서명은 청약홈·LH 청약플러스에서 진행합니다.
+
+사이트: https://sis00337.github.io/cheongyak-ddak-dev/
 
 ## 현재 상태
 
 - HTML / CSS / JavaScript, 외부 프런트엔드 라이브러리 없음.
-- 기존 data/listings.json은 2026-11-25 기준으로 저장된 38건의 공고입니다. 이번 작업에서 실제 API로 재검증하지 않았습니다.
-- 공식 API 자동 수집 코드와 GitHub Actions 실행·Pages 배포 설정을 추가했습니다. 인증키 등록과 GitHub 반영 전에는 예약 갱신이 동작하지 않습니다.
-- 공고 일정 갱신과 신청 자격 검증은 별개입니다. 공식 공고문을 검토한 3건에 항목별 근거를 연결했습니다. 그 밖의 공고는 ‘자격 확인 필요’로 표시합니다. [검토 범위와 한계](docs/eligibility.md)를 확인하세요.
+- 청약홈(아파트·무순위·오피스텔·공공지원민간임대·임의공급)과 LH 청약플러스(공공분양·임대·매입임대·전세임대) 공고를 GitHub Actions가 하루 세 번 받아 Pages로 배포합니다.
+- 신청 자격은 공고문 PDF를 AI로 읽어 항목별로 비교합니다. 근거 문장이 원문에 실제로 있을 때만 쓰고, 분명하지 않으면 ‘확인 필요’로 남깁니다. [판정 방법과 한계](docs/eligibility.md)를 확인하세요.
+- 사용자가 넣은 조건과 관심 공고는 브라우저(localStorage)에만 저장하고 서버로 보내지 않습니다.
 
 ## Windows에서 실행
 
@@ -42,25 +44,26 @@ node --test tests/ui-status.test.cjs
 node --check app.js
 ```
 
-테스트는 실제 키를 사용하지 않습니다. 페이지 누락·중복, 날짜 오류, 일부 목록 실패 시 기존 데이터 보존, 갱신 상태 표시와 자격 미확인 공고의 분류를 검증합니다. UI 테스트는 DOM 대역을 사용하며 시각적 레이아웃 검증을 대체하지 않습니다. 실제 공식 API 호출과 GitHub 예약 실행은 별도 통합 확인이 필요합니다.
+테스트는 실제 키를 사용하지 않습니다. 페이지 누락·중복, 날짜 오류, 일부 목록 실패 시 기존 데이터 보존, 접수 단계와 판정, 갱신 상태 표시를 검증합니다. UI 테스트는 DOM 대역을 쓰고 화면 속 시계를 오전 10시(한국 시간)로 맞춥니다. 레이아웃은 브라우저로 따로 확인해야 합니다.
 
 ## 파일 구성
 
-- index.html / styles.css / app.js: 조건 입력, 필터, 관심 저장, 발표일 중복 안내, 공고 상세, 관심 공고 캘린더(.ics) 내보내기.
+- index.html / styles.css / app.js: 조건 입력, 판정, 검색·필터·정렬, 내 접수일, 공고 상세와 공유 링크(`#공고번호`), 관심 저장, 발표일 중복 안내, 캘린더(.ics) 내보내기.
 - sw.js: 네트워크 우선 서비스 워커. 오프라인일 때만 마지막으로 받은 공고를 보여 줍니다.
 - data/listings.json: 마지막 정상 공고 데이터.
 - data/sync-status.json: 자동 갱신 상태. 인증키는 포함하지 않습니다.
-- scripts/sync_applyhome.py: 공식 API 5종 목록과 주택형 데이터를 수집합니다.
+- scripts/sync_applyhome.py: 청약홈 API 5종 목록과 주택형 데이터를 수집합니다.
+- scripts/sync_lh.py / scripts/lh_prices.py: LH 청약플러스 공고와 물량, 공고문에 적힌 금액을 수집해 합칩니다.
 - tests/test_sync_applyhome.py: 수집 및 실패 보존 테스트.
 - scripts/eligibility_rules.py / data/eligibility-rules.json: 검토 원본 대조 및 항목별 자격 근거.
 - scripts/auto_eligibility.py / data/auto-eligibility.json: 공고문 PDF를 Claude로 자동 분석하고 근거 문장을 원문과 대조. Secret `CLAUDE_CODE_OAUTH_TOKEN`(구독) 또는 `ANTHROPIC_API_KEY` 필요. [설명](docs/eligibility.md#공고문-자동-분석-ai)
 - tests/test_eligibility_rules.py / tests/eligibility.test.cjs: 원본 변경과 만료, 미입력, 경계값, 조건별 판정 테스트.
-- .github/workflows/sync-applyhome.yml: 정기 실행, 데이터 커밋, Pages 배포.
+- .github/workflows/sync-applyhome.yml / collect-lh.yml: 정기 실행, LH 수집, 데이터 커밋, Pages 배포.
 - docs/data-sync.md: 출처, 제공 범위, 이용 조건 확인, 설정 절차와 제한.
 
 ## 출시 전 남은 작업
 
-- 실제 인증키로 데이터 연동과 배포를 검증하고 운영계정 승인·트래픽 조건을 확인합니다.
-- 공고문 검토 범위를 확대합니다. 현재 3건의 일부 입력 조건을 검토했으며 전체 자격 검증이 아닙니다.
-- 알림, iOS 앱 전환, 개인정보 안내, 수익화는 후속 작업입니다.
-- 광고 예시 영역은 제거했습니다. 실제 광고는 자체 도메인과 트래픽 확보 후 연결합니다.
+- 공공데이터포털 운영계정 승인과 트래픽 조건을 확인합니다.
+- 공고문 분석을 구독 토큰에서 API 키로 바꿉니다. 구독은 개인 사용 대상입니다.
+- SH·GH 같은 지방공사 공고는 아직 없습니다. 마이홈 API(15108420) 활용신청 뒤 추가할 수 있습니다.
+- 새 공고 알림은 iOS 앱을 만들 때 함께 넣습니다. 개인정보 처리방침과 수익화도 후속 작업입니다.
