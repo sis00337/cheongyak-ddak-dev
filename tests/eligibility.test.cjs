@@ -263,3 +263,45 @@ test('relaxed homelessness passes the homeless and leaves owners to the notice',
   assert.equal(owner.status, 'unknown');
   assert.ok(!owner.needsInput);
 });
+
+/* 신청 대상(LH 임대) */
+const rent = (allOf) => ({ ...listing({ ...checks, target: allOf === null ? undefined : allOf.length
+  ? { kind: 'groups', page: 1, quote: '공고문의 신청 대상 문장', allOf: allOf.map((anyOf) => ({ anyOf, page: 1, quote: '공고문의 신청 대상 문장' })) }
+  : { kind: 'not_required', basis: 'absent', page: 0, quote: '' } }), category: 'lh_rent' });
+const target = (allOf, p) => evaluate(rent(allOf), { ...profile, ...p }, {}, now).checks.find((r) => r.key === 'target');
+test('a household-only rental is not a match for a single person without children', () => {
+  const p = { age: 30, marriage: '미혼', children: '0' };
+  assert.equal(target([['multiChild']], p).status, 'fail');
+  assert.equal(target([['newlywed', 'engaged', 'singleParent']], p).status, 'fail');
+  assert.equal(target([['newlywed', 'engaged', 'singleParent']], { ...p, marriage: '신혼' }).status, 'pass');
+  assert.equal(target([['multiChild']], { ...p, children: '2' }).status, 'pass');
+  assert.equal(target([['newlywed', 'youth']], p).status, 'pass');
+});
+test('targets the app does not ask about stay unknown, and every clause must hold', () => {
+  const p = { age: 30, marriage: '신혼', children: '0' };
+  assert.equal(target([['disabled']], p).status, 'unknown');
+  assert.match(target([['disabled']], p).text, /장애인/);
+  assert.equal(target([['newlywed'], ['senior', 'disabled']], p).status, 'unknown');
+  assert.equal(target([['newlywed'], ['senior']], p).status, 'fail');
+  assert.equal(target([['newlywed'], ['senior', 'disabled']], { ...p, age: 70 }).status, 'pass');
+});
+test('missing personal inputs ask for input instead of failing', () => {
+  const r = target([['newlywed', 'senior']], { age: null, marriage: null, children: null });
+  assert.equal(r.status, 'unknown'); assert.equal(r.needsInput, true);
+});
+test('a rental whose target was never analysed is not shown as a match; other notices get no target row', () => {
+  assert.equal(evaluate(rent(null), profile, {}, now).ok, false);
+  assert.equal(target([], {}).status, 'not_applicable');
+  assert.equal(evaluate(listing(checks), profile, {}, now).checks.some((r) => r.key === 'target'), false);
+});
+test('province-wide areas accept every district, and look-alike district names do not match', () => {
+  const at = (values, areas, residence, district) => evaluate(listing({ ...checks, residence: rule('local', { values, areas }) }),
+    { ...profile, residence, district }, {}, now).checks[1].status;
+  assert.equal(at(['서울', '경기'], ['서울특별시', '구리시'], '서울', '강동구'), 'pass');
+  assert.equal(at(['서울', '경기'], ['서울특별시', '구리시'], '서울', ''), 'pass');
+  assert.equal(at(['서울', '경기'], ['서울특별시', '구리시'], '경기', '수원시'), 'fail');
+  assert.equal(at(['경기'], ['양주시'], '경기', '남양주시'), 'fail');
+  assert.equal(at(['경기'], ['성남시'], '경기', '경기도성남시'), 'pass');
+  assert.equal(at(['경기'], ['광주시'], '경기', '광주시'), 'pass');
+  assert.equal(at(['부산'], ['동구'], '부산', '강동구'), 'fail');
+});

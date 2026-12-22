@@ -19,24 +19,26 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 from urllib.request import Request, urlopen
 
 try:
-    from scripts.eligibility_rules import AREA, KINDS, REGIONS, attach_review, is_lh_pdf, pdf_bytes, validate_rule
+    from scripts.eligibility_rules import AREA, KINDS, REGIONS, TARGETS, attach_review, is_lh_pdf, pdf_bytes, validate_rule
 except ImportError:
-    from eligibility_rules import AREA, KINDS, REGIONS, attach_review, is_lh_pdf, pdf_bytes, validate_rule
+    from eligibility_rules import AREA, KINDS, REGIONS, TARGETS, attach_review, is_lh_pdf, pdf_bytes, validate_rule
 
 ROOT = Path(__file__).resolve().parents[1]
 KST = timezone(timedelta(hours=9))
 MODEL = 'claude-opus-5-5'
-PROMPT_VERSION = 6
+PROMPT_VERSION = 7
 MAX_CHARS = 90000
 CORE = {'housing', 'residence', 'deposit', 'householder'}
 MAX_NEW_PER_RUN = 15
-MAX_NEW_LH_PER_RUN = 20  # LH 청약플러스 공고(주로 임대)는 따로 센다.
+MAX_NEW_LH_PER_RUN = 60  # LH 청약플러스 공고(주로 임대)는 따로 센다.
+ANALYSIS_LIMIT = timedelta(minutes=75)  # 워크플로 제한(120분) 안에 끝나도록, 이 시간이 지나면 새 분석을 시작하지 않는다.
 REGION_LIST = ['서울', '경기', '인천', '부산', '울산', '경남', '대구', '경북', '대전', '세종',
                '충북', '충남', '광주', '전북', '전남', '강원', '제주']
 KEYWORDS = ('신청자격', '청약자격', '신청 자격', '공급대상', '신청대상', '무주택', '세대주', '세대원',
@@ -91,6 +93,8 @@ SYSTEM = """당신은 한국 아파트·오피스텔 청약 입주자모집공�
   공고문에 있는 것만 1~5개, 각각 한 문장으로. page는 근거가 있는 쪽.
 - summary: 이 공고의 신청 자격을 사용자에게 한두 문장으로 설명. 확정할 수 없는 부분은 그렇다고 쓰세요.
 
+- target은 LH 공공임대 공고에서만 채웁니다. 그 밖의 공고(청약홈 분양·무순위·민간임대, LH 분양·일반매각)는 "not_required"(basis "absent")입니다.
+
 특별공급(specialSupply):
 일반공급과 별도로, 공고문에 나온 특별공급 유형마다 공급 여부와 주요 요건을 적습니다. 유형 키는 다음과 같습니다.
 multiChild 다자녀가구, newlywed 신혼부부(예비신혼부부·한부모가족 포함), firstLife 생애최초, oldParent 노부모부양,
@@ -121,6 +125,19 @@ LH 일반매각·선착순 계약 공고(임대 기간이 끝난 주택을 파�
   '부산광역시 거주, 만 19세 이상 무주택세대구성원'처럼 제한이 있으면 그대로 넣습니다.
 - age·marriage: 고령자(만65세 이상), 청년(만19~39세), 미혼 청년, 신혼부부·예비신혼부부 전용 같은 제한이 공통 자격이면 그대로 넣습니다.
   신혼부부 전용 공고는 예비신혼부부도 신청할 수 있으면 marriage를 "not_required"로 두고 manualChecks에 혼인 요건을 적습니다.
+- target(신청 대상): 정해진 사람만 신청할 수 있는지 봅니다. 위의 housing·age·marriage와 별도로 반드시 채우세요.
+  신혼부부·다자녀·장애인·수급자·고령자·대학생·여성 전용처럼 대상이 정해져 있으면 kind "groups"로 두고 allOf에 묶음을 넣습니다.
+  묶음 하나의 anyOf에는 그중 하나만 해당해도 되는 대상을 모두 넣고, 동시에 갖춰야 하는 요건은 묶음을 나눕니다.
+  예: 신혼희망타운 주거약자용 → [{anyOf: [newlywed, engaged, singleParent]}, {anyOf: [senior, disabled, veteran]}],
+  여성전용 청년주택 → [{anyOf: [youth, student]}, {anyOf: [female]}], 행복주택 → 그 공고가 모집하는 계층 모두를 한 묶음에.
+  순위가 나뉘면 모든 순위를 합친 범위(어느 순위로든 신청할 수 있는 사람)를 넣습니다. 1순위만 모집하는 공고는 1순위 대상만 넣습니다.
+  소득·자산 기준만 맞으면 누구나 신청할 수 있으면(국민임대 일반공급 등) "not_required"(basis "absent", allOf 빈 배열)입니다.
+  소득이 낮은 것 자체가 유일한 길인 순위(예: '월평균소득 50% 이하')가 있으면 대상 제한이 아니라 소득 기준이므로 "not_required"입니다.
+  대상 값: newlywed 혼인 7년(완화 시 10년) 이내 부부, engaged 예비신혼부부, married 혼인 기간과 무관한 부부, youngChild 6세(완화 9세) 이하 자녀가 있는 가구,
+  newborn 2년 이내 출산·신생아 가구, minorChild 미성년 자녀가 있는 가구, multiChild 미성년 자녀 2명 이상, singleParent 한부모가족,
+  youth 만 19~39세 미혼 청년, student 대학생, jobSeeker 취업준비생, worker 사회초년생·산업단지·중소기업 등 근로자, founder (예비)창업인,
+  senior 만 65세 이상, disabled 장애인, veteran 국가유공자, recipient 생계·의료급여 수급자나 차상위계층, housingBenefit 주거급여 수급자,
+  female 여성, male 남성, other 그 밖의 대상. 각 묶음의 quote는 그 대상을 말하는 공고문 문장 그대로, page는 그 쪽입니다.
 - 소득·자산·자동차 기준은 반드시 manualChecks에 숫자 그대로 넣으세요(예: '도시근로자 가구원수별 월평균소득 70% 이하', '총자산 3억 4,500만 원 이하').
 - 임대 공고에는 분양 특별공급이 없으므로 specialSupply는 모두 offered "no", basis "absent"로 둡니다."""
 
@@ -138,6 +155,16 @@ def _check_schema(kinds, with_values=False, with_amount=False, with_age=False, w
     if with_areas:
         props['areas'] = {'type': 'array', 'items': {'type': 'string'}}
     return {'type': 'object', 'properties': props, 'required': list(props), 'additionalProperties': False}
+
+
+def _target_schema():
+    schema = _check_schema(['groups', 'not_required', 'unknown'])
+    clause = {'anyOf': {'type': 'array', 'items': {'type': 'string', 'enum': TARGETS}},
+              'page': {'type': 'integer'}, 'quote': {'type': 'string'}}
+    schema['properties']['allOf'] = {'type': 'array', 'items': {
+        'type': 'object', 'properties': clause, 'required': list(clause), 'additionalProperties': False}}
+    schema['required'] = list(schema['properties'])
+    return schema
 
 
 SPECIAL_KEYS = ['multiChild', 'newlywed', 'firstLife', 'oldParent', 'newborn', 'youth', 'institution', 'relocated']
@@ -172,8 +199,9 @@ SCHEMA = {
                 'householder': _check_schema(['required', 'not_required', 'unknown']),
                 'age': _check_schema(['range', 'not_required', 'unknown'], with_age=True),
                 'marriage': _check_schema(['married', 'single', 'not_required', 'unknown']),
+                'target': _target_schema(),
             },
-            'required': ['housing', 'residence', 'deposit', 'householder', 'age', 'marriage'],
+            'required': ['housing', 'residence', 'deposit', 'householder', 'age', 'marriage', 'target'],
             'additionalProperties': False,
         },
         'manualChecks': {
@@ -377,6 +405,16 @@ def verify(raw, pages):
             if readable:
                 checks[key] = {'kind': 'not_required', 'basis': 'absent', 'page': 0, 'quote': ''}
             continue
+        if check['kind'] == 'groups':
+            # 근거를 못 찾은 묶음이 하나라도 있으면 통째로 '모름'으로 둔다. 일부만 남기면 제한이 풀린 것처럼 보인다.
+            clauses = []
+            for clause in check.get('allOf') or []:
+                targets = [t for t in TARGETS if t in (clause.get('anyOf') or [])]
+                at = locate(str(clause.get('quote') or ''), clause.get('page') or 0)
+                clauses.append({'anyOf': targets, 'page': at, 'quote': str(clause.get('quote') or '').strip()[:200]} if targets and at else None)
+            if clauses and all(clauses):
+                checks[key] = {'kind': 'groups', 'page': clauses[0]['page'], 'quote': clauses[0]['quote'], 'allOf': clauses[:4]}
+            continue
         if not is_sentence(check.get('quote')):
             continue
         page = locate(check.get('quote', ''), check.get('page', 0))
@@ -493,9 +531,11 @@ class Fetcher:
         return pdf_bytes(url, urlopen)
 
 
-def run(listings, cache, fetcher, client, now, max_new=MAX_NEW_PER_RUN, log=print, max_new_lh=MAX_NEW_LH_PER_RUN):
+def run(listings, cache, fetcher, client, now, max_new=MAX_NEW_PER_RUN, log=print, max_new_lh=MAX_NEW_LH_PER_RUN,
+        clock=time.monotonic):
     """listings를 제자리에서 갱신하고 (새 캐시, 집계)를 돌려준다."""
     today = now.date()
+    stop_at = clock() + ANALYSIS_LIMIT.total_seconds()
     entries = cache.get('entries', {}) if cache.get('schemaVersion') == 1 else {}
     fresh, counts, used = {}, {'auto': 0, 'autoSkipped': 0}, {False: 0, True: 0}
     for listing in listings:
@@ -528,12 +568,15 @@ def run(listings, cache, fetcher, client, now, max_new=MAX_NEW_PER_RUN, log=prin
                       and date.fromisoformat(cached['analyzedAt'][:10]) >= today - timedelta(days=31))
             same_notice = (cached and cached['sha256'] == digest and cached.get('announceDate') == listing.get('announceDate')
                            and date.fromisoformat(cached['analyzedAt'][:10]) >= today - timedelta(days=31))
-            if not usable and same_notice and CORE <= set(cached.get('checks') or {}):
+            # LH 임대는 신청 대상(신혼·다자녀 등) 판정이 없던 예전 분석을 다시 분석한다.
+            needed = CORE | {'target'} if listing.get('category') == 'lh_rent' else CORE
+            full = used[lh_only] >= budget or clock() >= stop_at
+            if not usable and same_notice and needed <= set(cached.get('checks') or {}):
                 usable = True  # 네 가지 기본 조건이 모두 판정된 분석은 지침이 바뀌어도 다시 분석하지 않는다.
-            if not usable and (client is None or used[lh_only] >= budget) and same_notice:
+            if not usable and (client is None or full) and same_notice:
                 usable = True  # 지침만 바뀐 경우 다시 분석할 차례가 올 때까지 이전 분석을 계속 보여 준다.
             if not usable:
-                if client is None or used[lh_only] >= budget:
+                if client is None or full:
                     counts['autoSkipped'] += 1
                     continue
                 used[lh_only] += 1
@@ -542,11 +585,19 @@ def run(listings, cache, fetcher, client, now, max_new=MAX_NEW_PER_RUN, log=prin
                     log(f'{key}: 텍스트를 추출할 수 없는 공고문 (스캔본)')
                     counts['autoSkipped'] += 1
                     continue
-                raw = ask_claude(client, listing, pages)
+                try:
+                    raw = ask_claude(client, listing, pages)
+                except Exception as exc:
+                    if not same_notice:
+                        raise
+                    log(f'{key}: 다시 분석하지 못함 ({type(exc).__name__})')
+                    raw = None
                 if raw is None:
                     log(f'{key}: 분석 응답을 받지 못함')
-                    counts['autoSkipped'] += 1
-                    continue
+                    if not same_notice:
+                        counts['autoSkipped'] += 1
+                        continue
+            if not usable and raw is not None:
                 checks, manual, special = verify(raw, pages)
                 cached = {'sourceUrl': url, 'sha256': digest, 'announceDate': listing.get('announceDate'),
                           'analyzedAt': now.isoformat(timespec='seconds'), 'model': MODEL,
@@ -554,7 +605,7 @@ def run(listings, cache, fetcher, client, now, max_new=MAX_NEW_PER_RUN, log=prin
                           'summary': str(raw.get('summary') or '')[:300], 'specialSupply': special}
             # 예전 기준으로 저장된 분석에도 같은 근거 기준을 적용한다.
             cached['checks'] = {k: v for k, v in cached['checks'].items()
-                                if is_sentence(v.get('quote')) or is_absent(v)}
+                                if is_sentence(v.get('quote')) or is_absent(v) or v.get('kind') == 'groups'}
             apply_law_defaults(listing, cached['checks'])
             fresh[key] = cached
             if not cached['checks']:

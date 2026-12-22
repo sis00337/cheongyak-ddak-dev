@@ -388,6 +388,38 @@ class LhRentalTests(unittest.TestCase):
         self.assertEqual(client.calls, 3)
         self.assertEqual(sum(1 for x in items if x['eligibility']['state'] == 'auto'), 3)
 
+    def test_target_groups_need_every_quote(self):
+        good = {'anyOf': ['newlywed', 'singleParent', 'bogus'], 'page': 1, 'quote': '만19세 이상 무주택세대구성원'}
+        bad = {'anyOf': ['disabled'], 'page': 1, 'quote': '공고문에 없는 장애인 전용 문장'}
+        data = {'checks': {'target': {'kind': 'groups', 'basis': 'quote', 'page': 1, 'quote': '', 'allOf': [good]}}, 'manualChecks': []}
+        target = auto.verify(data, PAGES)[0]['target']
+        self.assertEqual(target['allOf'], [{'anyOf': ['newlywed', 'singleParent'], 'page': 2, 'quote': good['quote']}])
+        data['checks']['target']['allOf'] = [good, bad]
+        self.assertNotIn('target', auto.verify(data, PAGES)[0])
+
+    def test_rental_without_target_is_reanalysed_and_failure_keeps_old_analysis(self):
+        def go(client, cache, **kw):
+            item = lh_listing()
+            with mock.patch.object(auto, 'extract_pages', return_value=PAGES):
+                return item, *auto.run([item], cache, LhFetcher(), client, NOW, log=lambda m: None, **kw)
+        _, cache, _ = go(FakeClient(raw()), {})
+        entry = cache['entries']['lh-2015122300021160']
+        entry['promptVersion'] = auto.PROMPT_VERSION - 1
+        failed = FakeClient(raw(), stop='refusal')
+        item, kept, counts = go(failed, cache)
+        self.assertEqual((failed.calls, counts['auto'], item['eligibility']['state']), (1, 1, 'auto'))
+        ticks = iter([0, 10 ** 6])
+        late = FakeClient(raw())
+        go(late, kept, clock=lambda: next(ticks))
+        self.assertEqual(late.calls, 0)  # 시간 한도가 지나면 새 분석을 시작하지 않는다.
+        payload = raw()
+        payload['checks']['target'] = {'kind': 'not_required', 'basis': 'absent', 'page': 0, 'quote': '', 'allOf': []}
+        again = FakeClient(payload)
+        item, done, _ = go(again, kept)
+        self.assertEqual(again.calls, 1)
+        self.assertEqual(item['eligibility']['checks']['target']['kind'], 'not_required')
+        self.assertEqual(done['entries']['lh-2015122300021160']['promptVersion'], auto.PROMPT_VERSION)
+
     def test_lh_without_pdf_is_skipped(self):
         item = dict(lh_listing(), pdfUrl='')
         cache, counts = auto.run([item], {}, LhFetcher(), FakeClient(raw()), NOW, log=lambda m: None)
