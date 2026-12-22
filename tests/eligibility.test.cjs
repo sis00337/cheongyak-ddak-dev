@@ -119,7 +119,9 @@ test('auto-analysed listing uses its evidence and computes the standard deposit'
   assert.equal(ok.reviewUsable, true);
   const short = evaluate(listing, { housing: '무주택', residence: '서울', deposit: 2000000, householder: '세대주' }, {}, now);
   assert.equal(short.ok, false);
-  assert.match(short.fails[0].text, /1,000,000원 부족/);
+  assert.match(short.fails[0].text, /예치금 100만 원 부족/);
+  const odd = evaluate(listing, { housing: '무주택', residence: '서울', deposit: 1234567, householder: '세대주' }, {}, now);
+  assert.match(odd.fails[0].text, /예치금 1,765,433원 부족/);
 });
 test('rental notice without residence limit, with age and marriage rules', () => {
   const rental = { housing: rule('none'), residence: rule('not_required'), deposit: rule('not_required'),
@@ -281,6 +283,21 @@ test('relaxed homelessness passes the homeless and leaves owners to the notice',
   const owner = evaluate(listing(relaxed), { ...profile, housing: '1주택' }, {}, now).checks[0];
   assert.equal(owner.status, 'unknown');
   assert.ok(!owner.needsInput);
+  assert.match(owner.text, /완화 기준이 있어요\. 자세한 기준은 ‘추가로 확인할 것’/);
+});
+test('relaxed homelessness tells owners which homes are fine in plain words', () => {
+  const text = (quote, note, housing) => {
+    const l = listing({ ...checks, housing: rule('none_relaxed', { quote }) });
+    l.eligibility.manualChecks = [{ label: '무주택 완화 범위', note }, { label: '중복 신청', note: '1세대 1주택 신청이 원칙이며 2호 이상 신청하면 무효입니다.' }];
+    return evaluate(l, { ...profile, housing }, {}, now).checks[0].text;
+  };
+  const iksan = ['∘해당지역(익산시) 또는 연접지역에 주택이 없을 경우 허용', '소형·저가주택(60㎡ 이하·1억원 이하)은 무주택으로 보고, 세대원이 익산시와 연접지역(전주·군산·김제·논산시, 완주·부여·서천군)에 주택이 없으면 신청할 수 있습니다.'];
+  assert.equal(text(...iksan, '1주택'), '집이 있어도 이 지역과 이웃 지역에 없으면 신청할 수 있어요. 작고 값싼 집(소형·저가주택)도 괜찮아요. 자세한 기준은 ‘추가로 확인할 것’에 있어요.');
+  assert.doesNotMatch(text(...iksan, '2주택+'), /2채 이상/);
+  const donghae = ['단, 2호 이상의 주택 또는 분양권을 소유하고 있는 사람은 제외 (세대원 전원 기준)', '해당지역과 연접지역에 주택이 없거나 전용 60㎡ 이하·가격 1억원 이하 소형·저가주택이면 1호에 한해 무주택으로 봅니다.'];
+  assert.match(text(...donghae, '2주택+'), /이웃 지역에 없으면 신청할 수 있어요\. .*집이 2채 이상이면 안 될 수 있어요\./);
+  assert.doesNotMatch(text(...donghae, '1주택'), /2채 이상/);
+  assert.match(text('소형·저가주택을 소유한 경우 무주택으로 간주', '전용 60㎡ 이하이면서 1억원 이하인 집은 무주택으로 봅니다.', '1주택'), /^집이 있어도 작고 값싼 집\(소형·저가주택\)이면 신청할 수 있어요\./);
 });
 
 /* 신청 대상(LH 임대) */
@@ -359,6 +376,8 @@ test('onsite and post-only notices are told apart from ones that also take inter
   const method = (note) => require('../app.js').applyMethod({ eligibility: { manualChecks: [{ label: '신청 방법', note }] } });
   assert.equal(method('인터넷 신청은 안 되고 관할 행정복지센터 현장접수만 가능합니다.'), 'onsite');
   assert.equal(method('현장접수만 받습니다.'), 'onsite');
+  assert.equal(method('오전 10시~오후 4시 선착순 현장접수로만 받고 조기 마감될 수 있습니다.'), 'onsite');
+  assert.equal(method('한 세대당 1개 단지 1개 형에만 현장접수로 신청할 수 있습니다.'), 'onsite');
   assert.equal(method('선정은 면접 점수순이며 우편접수만 받습니다.'), 'post');
   assert.equal(method('인터넷 신청이 원칙이고, 고령자는 현장접수도 가능합니다.'), '');
   assert.equal(method('소득 기준을 확인하세요.'), '');
@@ -707,12 +726,12 @@ test('a private apartment takes any account holder in the second rank even when 
   const short = evaluate(apt(), me, {}, now);
   const deposit = short.checks.find((r) => r.key === 'deposit');
   assert.deepEqual([short.ok, short.rank.status, short.myStep.key, deposit.status, deposit.secondOnly], [true, 'second', 'rank2', 'pass', true]);
-  assert.match(deposit.text, /예치금 2,000,000원 부족 · .*300만 원\. 지금 조건으로는 2순위로/);
+  assert.match(deposit.text, /예치금 200만 원 부족 · .*300만 원\. 지금 조건으로는 2순위로/);
   assert.match(short.rank.text, /예치금이 모자라 1순위가 아니에요\. 지금은 2순위로/);
   // 특별공급은 예치금을 채워야 한다
   const special = short.special.offered.find((o) => o.key === 'newlywed');
   assert.equal(special.status, 'fail');
-  assert.match(special.rows.find((r) => r.label === '청약통장').text, /^예치금 2,000,000원 부족/);
+  assert.match(special.rows.find((r) => r.label === '청약통장').text, /^예치금 200만 원 부족/);
   // 가입 기간을 몰라도 예치금이 모자라면 2순위이고, 채웠으면 1순위 기준으로 본다
   assert.equal(evaluate(apt(), { ...me, account: '' }, {}, now).rank.status, 'second');
   assert.deepEqual([evaluate(apt(), { ...me, deposit: 3000000 }, {}, now).rank.status, evaluate(apt(), { ...me, deposit: 3000000 }, {}, now).myStep.key], ['first', 'rank1']);

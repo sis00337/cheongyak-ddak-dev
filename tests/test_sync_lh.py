@@ -409,6 +409,69 @@ class SupplyTests(unittest.TestCase):
         self.assertEqual((len(items), items[0]['units']), (1, None))
 
 
+class ApplyWayTests(unittest.TestCase):
+    """2026-12-23에 열려 있던 LH 공고 66건의 접수처 안내에서 옮긴 문구들."""
+    def info(self, guide='', place=None, etc='', category='lh_rent', name='예비입주자 모집공고', timed='', start='2026-12-28', end='2026-12-30'):
+        detail = {'dsCtrtPlc': [{'SIL_OFC_GUD_FCTS': guide, **(place or {})}], 'dsEtcInfo': [{'ETC_CTS': etc}], 'dsSplScdl': [{'ACP_DTTM': timed}]}
+        return lh.apply_info(detail, category, name, start, end)
+
+    def test_community_center_notices_do_not_send_people_to_the_complex(self):
+        for guide in ('■ 신청장소 : 전주시 거주지 행정복지센터(구,주민센터)', '접수장소 : 주민등록거주지 관할 읍면동 행정복지센터',
+                      '관할 주민등록지 행정복지센터(주민센터)로 신청 접수하여 주시기 바랍니다.', '나주시 내 거주지 관할 동 주민센터에서 신청접수 받습니다.'):
+            out = self.info(guide, {'CTRT_PLC_ADR': '전북특별자치도 전주시 완산구 덕적골1길 5', 'SIL_OFC_TLNO': '063-531-5136'})
+            self.assertEqual((out['applyWay'], out.get('applyPlace'), out['applyTel']), ('center', None, '063-531-5136'), guide)
+
+    def test_onsite_and_post_only_notices(self):
+        out = self.info('* 참고사항 : 금회 공고는 현장접수만 가능하면 자세한 내용은 첨부파일을 참고하여 주시기 바랍니다.',
+                        {'CTRT_PLC_ADR': '전북특별자치도 김제시 하동1길 127(하동,김제하동주공아파트)', 'CTRT_PLC_DTL_ADR': '관리사무소'})
+        self.assertEqual((out['applyWay'], out['applyPlace']), ('onsite', '전북특별자치도 김제시 하동1길 127(하동,김제하동주공아파트) 관리사무소'))
+        self.assertEqual(self.info('접 수 방 법 : 현장접수(인터넷·모바일 청약 불가)')['applyWay'], 'onsite')
+        out = self.info(etc='본 모집공고는 상시모집 공고이며, 현장접수만 가능합니다.', place={'CTRT_PLC_DTL_ADR': '모집공고문 참조'})
+        self.assertEqual((out['applyWay'], out.get('applyPlace')), ('onsite', None))
+        out = self.info("우편접수만 가능 - 주소 : 서울시 양천구 목동로1길 24 사회복지법인 프리웰 ※ 우편 소인분(2026.12.28.)까지 유효")
+        self.assertEqual((out['applyWay'], out['applyPlace']), ('post', '서울시 양천구 목동로1길 24 사회복지법인 프리웰'))
+        self.assertIn('우편 소인분(2026.12.28.)까지 유효', out['applyGuide'])
+
+    def test_internet_notices_and_the_days_an_office_opens(self):
+        office = {'CTRT_PLC_ADR': '경상남도 양산시 물금읍 청운로 358', 'CTRT_PLC_DTL_ADR': '6층'}
+        timed = '2026.12.28 10:00 ~ 2026.12.30 16:10'
+        self.assertEqual(self.info('청약신청은 인터넷 또는 모바일 앱(LH청약플러스)으로 가능하며, 현장신청은 불가합니다.')['applyWay'], 'net')
+        self.assertEqual(self.info(place=office, timed=timed)['applyWay'], 'net')  # 접수 시각이 적힌 공고는 인터넷으로 받는다
+        out = self.info(place={**office, 'TSK_ST_DTTM': '2026.12.30', 'TSK_ED_DTTM': '2026.12.30'}, timed=timed)
+        self.assertEqual((out['applyWay'], out['applyPlaceDates']), ('both', ['2026-12-30', '2026-12-30']))
+        # 운영 기간 칸에 전체 접수 기간이 적혀 있으면 안내문의 날짜를 쓴다.
+        whole = {**office, 'TSK_ST_DTTM': '2026.12.28', 'TSK_ED_DTTM': '2026.12.30'}
+        for guide in ('현장 신청접수 2026.12.29.(화) 10:00-16:00 하루만 진행됩니다.', '현장접수는 12.29(화) 10:00~16:00 당일 하루만 가능합니다.',
+                      "인터넷/모바일 접수 : '26.12.28(월) 10:00 ■ 현장접수 : '26.12.29(화) 14:00~16:00", '현장 신청접수는 2026년 12월 29일(화)에 가능합니다.'):
+            out = self.info(guide, whole, timed=timed)
+            self.assertEqual((out['applyWay'], out.get('applyPlaceDates')), ('both', ['2026-12-29', '2026-12-29']), guide)
+        # 인터넷 접수 기간은 접수일 칸에 이미 있으므로 직접 가는 사람에게 필요한 줄만 옮긴다.
+        out = self.info('인터넷(PC, 모바일) 접수기간은 10.29(화)부터 12.30(수)까지입니다. 인터넷 접수가 어려우신 분에 한하여 현장접수를 도와드립니다.', whole, timed=timed)
+        self.assertEqual((out['applyWay'], out.get('applyPlaceDates')), ('both', None))
+        self.assertEqual(out['applyGuide'], ['인터넷 접수가 어려우신 분에 한하여 현장접수를 도와드립니다.'])
+        self.assertEqual(self.info('현장접수는 11.2(월) 하루만 받습니다. 인터넷 접수도 가능합니다.', whole).get('applyPlaceDates'), None)
+
+    def test_first_come_sales_and_silent_notices(self):
+        name = '영천해피포유 미분양매입 잔여세대 선착순 일반매각 공고'
+        out = self.info(place={'CTRT_PLC_ADR': '대구광역시 달서구 상화로 272(도원동)', 'SIL_OFC_TLNO': '053-603-2842'}, category='lh_sale', name=name)
+        self.assertEqual(out, {'applyWay': 'contract', 'applyPlace': '대구광역시 달서구 상화로 272(도원동)', 'applyTel': '053-603-2842'})
+        self.assertEqual(self.info(), {})
+        self.assertEqual(self.info('자세한 사항은 공고문을 반드시 확인하시길 바랍니다.'), {})
+        self.assertEqual(lh.apply_info({}, 'lh_rent', '청년 매입임대', None, None), {})
+
+    def test_guide_keeps_only_lines_about_applying(self):
+        lines = lh.guide_lines('■ 신청접수일 : 2026.12.22.(화) 10:00 ~ 15:00 ■ 전화문의는 장시간 통화대기 등의 불편이 있습니다. ■ 4 신청접수장소 : 정읍시 내 행정복지센터'
+                               ' ■ 본 주택은 도배·장판 등 별도의 보수공사 없이 공급합니다. ■ 동호지정 및 계약 일정')
+        self.assertEqual(lines, ['신청접수일 : 2026.12.22.(화) 10:00 ~ 15:00', '신청접수장소 : 정읍시 내 행정복지센터'])
+        self.assertLessEqual(len(lh.guide_lines('현장접수 ' + '가' * 300)[0]), 151)
+
+    def test_a_notice_carries_the_application_method(self):
+        notice = row(PAN_ID='2015122300021209', PAN_NM='괴산증평3 영구임대주택 예비입주자 모집 공고', UPP_AIS_TP_CD='06', AIS_TP_CD_NM='영구임대')
+        detail = [RENT_DETAIL[0], {**RENT_DETAIL[1], 'dsCtrtPlc': [{'SIL_OFC_GUD_FCTS': '접수장소 : 관할 읍면동 행정복지센터'}]}]
+        self.assertEqual(lh.normalize(notice, lh.blocks(detail), TODAY)['applyWay'], 'center')
+        self.assertNotIn('applyWay', lh.normalize(notice, lh.blocks(RENT_DETAIL), TODAY))
+
+
 class WinnersDateTests(unittest.TestCase):
     def test_first_come_and_closing_day_are_not_winner_dates(self):
         self.assertIsNone(lh.real_winners('잔여세대 일반매각 공고(선착순)', '2027-03-30', '2027-03-31'))

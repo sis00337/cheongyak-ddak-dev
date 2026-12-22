@@ -393,6 +393,116 @@ def requirements_of(detail):
     return out[:4]
 
 
+# ───────────── 신청 방법과 접수 장소 ─────────────
+# LH가 상세 응답의 접수처 안내(dsCtrtPlc)와 기타 안내(dsEtcInfo)에 적은 말로 정한다. 적혀 있지 않으면 비워 둔다.
+# 접수 일시(ACP_DTTM)에 시각까지 적힌 공고는 인터넷 접수를 받는다. 현장·주민센터·우편으로만 받는 공고에는 날짜만 있다
+# (2026-12-23 열려 있던 66건 확인: 인터넷을 받지 않는 33건 가운데 시각이 적힌 공고는 없었다).
+CENTER = r'(?:행정복지센터|주민센터)'
+NO_NET = re.compile(r'(?:인터넷|모바일|온라인)[^.]{0,14}(?:불가|안\s?[되됩돼]|없이|받지 않)')
+NET = re.compile(r'(?:접수|신청|청약)[^.]{0,30}(?:인터넷|모바일)|(?:인터넷|모바일)[^.]{0,40}(?:접수|신청|청약)')
+POST_ONLY = re.compile(r'우편\s*접수\s*만\s*(?:가능|유효|받)')
+ONSITE_ONLY = re.compile(r'현장\s*(?:방문)?\s*(?:접수|신청|계약)\s*만\s*(?:가능|유효|받)')
+AT_CENTER = re.compile(r'(?:신청|접수)[^.■◆◎○※□*]{0,8}[:：][^.■◆◎○※□*]{0,60}' + CENTER
+                       + '|' + CENTER + r'(?:\([^)]*\))?\s*(?:에서|로)\s*(?:방문\s*)?(?:신청|접수)')
+ONSITE_HELP = re.compile(r'현장\s*(?:방문|신청|청약)?\s*접수(?!\S{0,2}\s*불가)|방문\s*접수|청약\s?신청을 도와')
+CONTRACT_NAME = re.compile(r'일반매각|선착순|동\s?[·.]?\s?호\s?지정')
+POST_ADDRESS = re.compile(r'주소\s*[:：]\s*([^※■◆◎○□*]{6,80})')
+DAY = r"['’]?(?:(?:20)?\d{2}[.년]\s*)?(\d{1,2})[.월]\s*(\d{1,2})\s*[.일]?\s*(?:\([월화수목금토일]\))?"
+ONSITE_DAY = re.compile(r'현장\s*(?:방문|신청|청약)?\s*접수[^0-9]{0,16}?' + DAY + r'(?:[^~]{0,8}~\s*' + DAY + ')?')
+
+
+def flat(value):
+    return ' '.join(str(value or '').split())
+
+
+def apply_way(text, category, name, timed=False):
+    """신청 방법. net(인터넷) · both(인터넷과 현장) · onsite(현장만) · center(주민센터만) · post(우편만) · contract(현장 선착순 계약), 모르면 ''."""
+    if POST_ONLY.search(text):
+        return 'post'
+    if timed or NET.search(NO_NET.sub(' ', text)):
+        return 'both' if ONSITE_HELP.search(text) else 'net'
+    if AT_CENTER.search(text):
+        return 'center'
+    if category == 'lh_sale' and CONTRACT_NAME.search(name):
+        return 'contract'
+    return 'onsite' if NO_NET.search(text) or ONSITE_ONLY.search(text) else ''
+
+
+def onsite_dates(text, start, end):
+    """'현장접수는 12.30(수)'처럼 적힌 날. 접수 기간 안의 날짜가 아니면 쓰지 않는다."""
+    found = ONSITE_DAY.search(text)
+    if not found or not start or not end:
+        return None
+    days = []
+    for month, day in ((found[1], found[2]), (found[3] or found[1], found[4] or found[2])):
+        days.append(next((d for d in (f'{year}-{int(month):02d}-{int(day):02d}' for year in (start[:4], end[:4])) if start <= d <= end), None))
+    return days if all(days) and days[0] <= days[1] else None
+
+
+GUIDE_SPLIT = re.compile(r'[\r\n]+|[■◆◎○●※□▣▶√❍•]|(?<=\s)[*·ㅇ-](?=\s)|^[*·ㅇ-]\s|(?<=[다요오]\.)\s+'
+                         r'|\s(?=\d{1,2}[.)]?\s(?:신청|접수|현장|참고|문의|당첨|예비))')
+GUIDE_KEEP = re.compile(r'인터넷|모바일|우편|현장\s*(?:방문)?\s*(?:신청|접수|계약)|방문\s*접수|신청을 도와|신청접수를? 받'
+                        r'|(?:접수|신청|계약|동호지정)[^.]{0,6}(?:장소|처\b|처\s?[:：]|일정|시간|기간|일\s?[:：])|' + CENTER
+                        + r'|예약|도착|조기\s?마감|방문하시|장\s?소\s?[:：]')
+GUIDE_DROP = re.compile(r'전화\s?문의|통화|하자|보수공사|현장\s?확인|발급|개인정보|현장방문 등을 통해|주차|무관|발표일|배점|임대조건|잔여주택|서명'
+                        r'|등기우편|서류\s?제출|상이|(?:일정|장소|방법)$|공고문을? ?(?:을|를)? ?(?:필히|반드시)|공고문 ?참조')
+
+
+GUIDE_VISIT = re.compile(r'현장|방문|장\s?소|접수처|도와')
+
+
+def guide_lines(text, visit=False):
+    """접수 안내에서 신청 방법·장소·날짜를 적은 줄만 골라 최대 4줄로 줄인다. visit이면 직접 가는 사람에게 필요한 줄만 남긴다."""
+    lines = []
+    for part in GUIDE_SPLIT.split(str(text or '')):
+        line = re.sub(r'^[\s*·ㅇ\-–:,.)]+|^\d{1,2}[.)]?\s+(?=[가-힣])', '', flat(part)).strip()
+        if len(line) < 8 or not GUIDE_KEEP.search(line) or GUIDE_DROP.search(line) or any(line in x or x in line for x in lines):
+            continue
+        if visit and not GUIDE_VISIT.search(line):
+            continue
+        lines.append(line[:150] + ('…' if len(line) > 150 else ''))
+    return lines[:4]
+
+
+def apply_info(detail, category, name, start, end):
+    """공고에 붙일 신청 방법(applyWay)·접수 장소(applyPlace)·접수처를 여는 날(applyPlaceDates)·전화(applyTel)·LH 안내(applyGuide)."""
+    place = next((row for row in detail.get('dsCtrtPlc', []) if any(flat(v) for v in row.values())), {})
+    texts = [str(place.get('SIL_OFC_GUD_FCTS') or '')]
+    for row in detail.get('dsEtcInfo', []):
+        texts += [str(row.get(key) or '') for key in ('ETC_CTS', 'PAN_DTL_CTS', 'CAU_FCTS')]
+    text = ' ■ '.join(flat(t) for t in texts)
+    timed = any(':' in str(row.get('ACP_DTTM') or '') for row in detail.get('dsSplScdl', []))
+    way = apply_way(text, category, name, timed)
+    where, sub = flat(place.get('CTRT_PLC_ADR')), flat(place.get('CTRT_PLC_DTL_ADR')).lstrip(',. ')
+    if '참조' in sub or '참고' in sub:  # '모집공고문 참조'
+        sub = ''
+    where = flat(where + ' ' + sub)
+    if way == 'post':
+        address = POST_ADDRESS.search(text)
+        where = flat(address[1]).rstrip(' -') if address else ''
+    elif way == 'center':
+        where = ''  # 신청은 각자 사는 곳의 주민센터에서 받는다. LH가 적은 주소는 단지 관리사무소다.
+    days = None
+    if way in ('net', 'both') and where:
+        # 접수처는 접수 기간 가운데 며칠만 여는 곳이 많다. 운영 기간 칸에 공고일이나 전체 기간을 적어 둔 공고는 안내문의 날짜를 쓴다.
+        opened, closed = lh_date(place.get('TSK_ST_DTTM')), lh_date(place.get('TSK_ED_DTTM'))
+        inside = opened and closed and start and end and start <= opened <= closed <= end
+        days = [opened, closed] if inside and (opened, closed) != (start, end) else onsite_dates(text, start, end)
+        if days == [start, end]:
+            days = None
+        if days:
+            way = 'both'  # 접수 기간 가운데 접수처를 여는 날을 따로 정한 공고
+    out = {**({'applyWay': way} if way else {}), **({'applyPlace': where} if where else {}),
+           **({'applyPlaceDates': days} if days else {})}
+    guide = guide_lines('\n'.join(texts), visit=way in ('net', 'both'))
+    if guide:
+        out['applyGuide'] = guide
+    phone = re.search(r'\d{2,4}-\d{3,4}(?:-\d{4})?', flat(place.get('SIL_OFC_TLNO')))
+    if phone:
+        out['applyTel'] = phone[0]
+    return out
+
+
 def count_of(value):
     text = str(value or '').replace(',', '').strip()
     return int(text) if text.isdigit() and int(text) > 0 else None
@@ -524,6 +634,7 @@ def normalize(row, detail, today):
         **({'steps': steps} if steps else {}),
         **({'specialStart': special['start'], 'specialEnd': special['end']} if special else {}),
         **({'openTime': opens} if opens else {}), **({'closeTime': closes} if closes else {}),
+        **apply_info(detail, category, name, start, end),
         'announceDate': lh_date(row.get('PAN_NT_ST_DT')) or lh_date(row.get('PAN_DT')),
         'winnersDate': real_winners(name, end, winners), 'contractStart': None, 'moveIn': None,
         'builder': '한국토지주택공사(LH)', 'tel': None, 'detailUrl': detail_url, 'applyUrl': '',

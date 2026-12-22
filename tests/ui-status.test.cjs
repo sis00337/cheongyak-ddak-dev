@@ -164,6 +164,15 @@ test('cards show one prompt instead of repeated missing-input lines before any i
   assert.match(nodes.get('#condGo').innerHTML, /0\/6 입력/);
 });
 
+test('a relaxed rental tells owners on the card which homes are fine instead of only naming the condition', async () => {
+  const eased = autoListing('a', '익산 국민임대 자격완화', '전북');
+  eased.eligibility.checks.housing = { kind: 'none_relaxed', page: 5, quote: '해당지역(익산시) 또는 연접지역에 주택이 없을 경우 허용' };
+  const { nodes } = await render({ status: 'not_configured' }, {}, [eased], { housing: '1주택', residence: '전북', depositWon: 3000000, householder: '세대주', favs: [], filter: 'all' });
+  const html = nodes.get('#cards').innerHTML;
+  assert.match(html, /집이 있어도 이 지역과 이웃 지역에 없으면 신청할 수 있어요\./);
+  assert.doesNotMatch(html, /공고문 확인 필요: 주택 수|자세한 기준은/);
+});
+
 test('a complete saved profile opens on matching listings with a one-line summary', async () => {
   const listings = [autoListing('a', '서울 공고', '서울'), autoListing('b', '부산 공고', '부산')];
   const profile = { housing: '무주택', residence: '서울', depositWon: 3000000, householder: '세대주', favs: [] };
@@ -520,6 +529,37 @@ test('LH rentals show deposit, monthly rent, waiting-list units and onsite appli
   assert.match(drawer, /평화1 26A형/);
   assert.match(drawer, /인터넷으로 신청할 수 없어요/);
   assert.match(drawer, /fileid=1#page=2/);
+});
+
+test('LH notices say where to go when they do not take internet applications, and where to get help when they do', async () => {
+  const make = (id, extra) => ({ ...autoListing(id, id + ' 예비입주자 모집', '전북'), origin: 'lh', category: 'lh_rent', supplyType: '영구임대', priceMin: null, ...extra });
+  const office = '전북특별자치도 익산시 선화로3길 16-10(모현동1가) 5층';
+  const view = await render({ status: 'ok' }, {}, [
+    make('lh1', { applyWay: 'center', applyTel: '063-531-5136', applyGuide: ['신청장소 : 거주지 <b>행정복지센터</b>'] }),
+    make('lh2', { applyWay: 'onsite', applyPlace: office }),
+    make('lh3', { applyWay: 'post', applyPlace: '서울시 양천구 목동로1길 24' }),
+    make('lh4', { applyWay: 'contract' }),
+    make('lh5', { applyWay: 'both', applyPlace: office, applyPlaceDates: ['2026-12-29', '2026-12-29'] }),
+    make('lh6', { applyWay: 'net', applyPlace: office }),
+    make('lh7', { applyWay: 'net', applyGuide: ['청약신청은 인터넷으로 가능합니다.'] })
+  ], full);
+  const chips = [...view.nodes.get('#cards').innerHTML.matchAll(/chip-method">([^<]+)</g)].map((m) => m[1]);
+  assert.deepEqual(chips.sort(), ['우편접수', '주민센터 접수', '현장계약', '현장접수']);
+  const drawer = (id) => { view.openCard(id); return view.nodes.get('#drawer').innerHTML; };
+  const center = drawer('lh1');
+  assert.match(center, /사는 곳 주민센터에서 신청/);
+  assert.match(center, /주민등록이 된 동네의 주민센터/);
+  assert.match(center, /tel:0635315136/);
+  assert.match(center, /거주지 &lt;b&gt;행정복지센터/);
+  assert.doesNotMatch(center, /LH 청약플러스에서 (신청|공고·신청)/);
+  const onsite = drawer('lh2');
+  assert.match(onsite, /인터넷으로 신청할 수 없어요/);
+  assert.ok(onsite.includes('map.kakao.com/link/search/' + encodeURIComponent('전북특별자치도 익산시 선화로3길 16-10') + '"'));
+  assert.match(drawer('lh3'), /서류 보낼 곳<\/dt><dd>서울시 양천구 목동로1길 24<\/dd>/);
+  assert.match(drawer('lh4'), /직접 가서 남은 집 가운데 골라 계약해요[\s\S]*장소와 시간은 공고문에 적혀 있어요/);
+  assert.match(drawer('lh5'), /LH 청약플러스에서 신청[\s\S]*인터넷 신청이 어려운 분은 12\/29\(화\)에 여기서도 신청할 수 있어요/);
+  assert.match(drawer('lh6'), /신청은 인터넷으로 받아요[\s\S]*LH 접수처/);
+  assert.doesNotMatch(drawer('lh7'), /apply-place/);
 });
 
 test('a rental whose monthly rent was not found says so instead of looking rent-free', async () => {
