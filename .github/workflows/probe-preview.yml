@@ -1,0 +1,35 @@
+name: Preview new collectors (temporary)
+on:
+  push:
+    branches: [claude/project-thread-s0diqv]
+    paths: ['.github/workflows/probe-preview.yml']
+permissions:
+  contents: read
+jobs:
+  applyhome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env:
+          APPLYHOME_SERVICE_KEY: ${{ secrets.APPLYHOME_SERVICE_KEY }}
+        run: |
+          python scripts/sync_applyhome.py --output /tmp/ah.json --status /tmp/ah-status.json
+          echo "BEGIN-AH"; gzip -9c /tmp/ah.json | base64 -w 4000; echo "END-AH"
+  lh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: {copy: [1, 2]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - env:
+          APPLYHOME_SERVICE_KEY: ${{ secrets.APPLYHOME_SERVICE_KEY }}
+        run: |
+          python -u scripts/sync_lh.py --collect-to /tmp/lh.json
+          echo "BEGIN-LH"; gzip -9c /tmp/lh.json | base64 -w 4000; echo "END-LH"
