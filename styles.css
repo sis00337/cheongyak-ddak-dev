@@ -1046,6 +1046,28 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
 }
 .apply-alt { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
 
+/* LH 공고를 신청하러 갈 곳 */
+.apply-place {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: var(--r-md);
+  background: #f7f8fa;
+  border: 1px solid var(--line);
+  font-size: 13px; line-height: 1.55; color: var(--ink);
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.apply-place--off { background: #fff8ee; border-color: #ffe0b2; }
+.ap-lead { font-weight: 700; }
+.ap-dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 10px 0 0; }
+.ap-dl dt { color: var(--ink-3); white-space: nowrap; }
+.ap-dl dd { margin: 0; }
+.ap-no { white-space: nowrap; }  /* 번지(246-7)가 줄 끝에서 나뉘지 않게 */
+.ap-dl a { color: var(--blue-deep); font-weight: 700; white-space: nowrap; }
+.ap-guide { margin-top: 10px; }
+.ap-guide summary { cursor: pointer; font-weight: 700; color: var(--ink-2); padding: 4px 0; }
+.ap-guide ul { margin: 4px 0 0; padding-left: 18px; list-style: disc; color: var(--ink-2); }
+.ap-guide li + li { margin-top: 5px; }
+
 /* 청약홈 로그인 → 신청 화면 → 공고 선택 3단계 */
 .apply-steps {
   margin-top: 12px;

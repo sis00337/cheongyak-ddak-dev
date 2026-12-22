@@ -55,8 +55,9 @@
       if (key === 'housing' && rule.kind === 'none_relaxed') {
         if (['무주택', '1주택', '2주택+'].indexOf(input) === -1) { row.text = '무주택이 원칙이에요. 주택 수를 고르면 비교해 드려요.'; row.needsInput = true; return row; }
         if (input !== '무주택') {
-          /* 소형·저가주택 등을 무주택으로 보는 완화 공고라 주택이 있어도 신청할 수 있는지는 공고문 기준을 봐야 한다. */
-          row.text = '무주택이 원칙이지만 이 공고는 소형·저가주택 등을 무주택으로 보는 완화 기준이 있어요. 공고문에서 내 집이 해당하는지 확인해 주세요.';
+          /* 집이 어디에 있는지와 크기·가격은 묻지 않으므로 판정하지 않고, 스스로 가늠할 수 있게 기준을 풀어서 알려 준다. */
+          row.brief = easedHome(rule, review.manualChecks, input);
+          row.text = row.brief + ' 자세한 기준은 ‘추가로 확인할 것’에 있어요.';
           return row;
         }
         pass = true; row.text = '무주택이라 신청할 수 있어요.';
@@ -94,7 +95,7 @@
         var least = '예치금이 ' + formatManwon(rule.amountWon / 10000) + ' 이상이어야 해요.';
         if (!Number.isSafeInteger(input) || input < 0) { row.text = least + ' 예치금을 넣으면 비교해 드려요.'; row.needsInput = true; return row; }
         pass = input >= rule.amountWon;
-        row.text = pass ? '예치금 기준(' + formatManwon(rule.amountWon / 10000) + ')을 채웠어요.' : '예치금 ' + (rule.amountWon - input).toLocaleString('ko-KR') + '원 부족 · ' + least;
+        row.text = pass ? '예치금 기준(' + formatManwon(rule.amountWon / 10000) + ')을 채웠어요.' : '예치금 ' + lackText(rule.amountWon - input) + ' 부족 · ' + least;
       } else if (key === 'deposit' && rule.kind === 'standard_table') {
         var area = smallestArea(listing);
         var need = regions.indexOf(profile.residence) === -1 || area == null ? null : standardDeposit(profile.residence, area);
@@ -102,7 +103,7 @@
         var basis = profile.residence + ' 거주, 가장 작은 주택형(전용 ' + area + '㎡) 기준 ' + (need / 10000).toLocaleString('ko-KR') + '만 원';
         if (!Number.isSafeInteger(input) || input < 0) { row.text = '예치금이 필요해요(' + basis + '). 예치금을 넣으면 비교해 드려요.'; row.needsInput = true; return row; }
         pass = input >= need;
-        row.text = pass ? '예치금 기준을 채웠어요(' + basis + ').' : '예치금 ' + (need - input).toLocaleString('ko-KR') + '원 부족 · ' + basis;
+        row.text = pass ? '예치금 기준을 채웠어요(' + basis + ').' : '예치금 ' + lackText(need - input) + ' 부족 · ' + basis;
       } else if (key === 'householder' && rule.kind === 'required') {
         if (['세대주', '세대원'].indexOf(input) === -1) { row.text = only + '세대주만 신청할 수 있어요. 세대주 여부를 고르면 비교해 드려요.'; row.needsInput = true; return row; }
         pass = input === '세대주'; row.text = pass ? '세대주라 ' + (only ? '1순위로 ' : '') + '신청할 수 있어요.' : only + '세대주만 신청할 수 있어요.';
@@ -485,7 +486,7 @@
       var t = texts[i];
       if (/(인터넷|모바일|온라인)/.test(t) && !noNet.test(t)) continue;   /* 인터넷 신청을 함께 받을 수 있는 공고 */
       if (/우편\s?접수만/.test(t)) return 'post';
-      if (noNet.test(t) || /현장\s?(접수|계약|신청)(으로)?만/.test(t) || /현장에서만|현장에서 선착순으로|방문해야만/.test(t) ||
+      if (noNet.test(t) || /현장\s?(접수|계약|신청)(으?로)?만|현장\s?접수로\s?(신청|받)/.test(t) || /현장에서만|현장에서 선착순으로|방문해야만/.test(t) ||
           /선착순\s?현장\s?(접수|계약)|현장\s?선착순/.test(t) || /(직접 방문해|직접 가서|현장에 가서)/.test(t)) return 'onsite';
     }
     return '';
@@ -776,6 +777,17 @@
     if (man) parts.push(man.toLocaleString('ko-KR') + '만');
     return parts.join(' ') + ' 원';
   }
+  /* 입주자격을 완화한 LH 임대가 집이 있는 세대를 받아 주는 조건 */
+  function easedHome(rule, notes, housing) {
+    var text = [rule.quote].concat((notes || []).filter(function (c) { return /주택/.test(c.label) && /완화|무주택으로/.test(c.label + c.note); })
+      .map(function (c) { return c.note; })).join(' ');
+    var near = /(연접|인접)\s*지역/.test(text) && /주택[^.]{0,20}없/.test(text), small = /소형|저가|60㎡/.test(text);
+    return (near ? '집이 있어도 이 지역과 이웃 지역에 없으면 신청할 수 있어요.' + (small ? ' 작고 값싼 집(소형·저가주택)도 괜찮아요.' : '')
+      : small ? '집이 있어도 작고 값싼 집(소형·저가주택)이면 신청할 수 있어요.' : '무주택이 원칙이지만, 집이 있어도 받아 주는 완화 기준이 있어요.') +
+      (housing === '2주택+' && /2\s*(호|세대|채)[^.]{0,12}이상/.test(text) ? ' 집이 2채 이상이면 안 될 수 있어요.' : '');
+  }
+  /* 모자란 금액은 '250만 원'처럼 적고, 만 원으로 떨어지지 않을 때만 원 단위까지 적는다. */
+  function lackText(won) { return won % 10000 === 0 ? formatManwon(won / 10000) : won.toLocaleString('ko-KR') + '원'; }
   function formatPriceRange(min, max) {
     if (min == null) return '';
     if (max == null || max === min) return formatManwon(min);
@@ -1053,7 +1065,20 @@
   ];
   /* 공고를 올린 곳. LH 청약플러스에서만 받은 공고는 신청도 LH에서 한다. */
   function isLh(L) { return L.origin === 'lh'; }
-  function applyMethod(L) { return isLh(L) ? E.applyMethod(L) : ''; }
+  /* LH 공고를 신청하는 방법. LH가 접수처 안내에 적은 것(수집 단계의 applyWay)이 먼저고, 없으면 공고문 분석에 적힌 말로 본다. */
+  function applyWay(L) { return isLh(L) ? L.applyWay || E.applyMethod(L) : ''; }
+  /* 인터넷으로 신청할 수 없는 방법과 화면에 쓰는 말 */
+  var OFFLINE = {
+    onsite: { chip: '현장접수', note: '현장에서만 신청', where: '신청하러 갈 곳',
+      lead: '인터넷으로 신청할 수 없어요. 서류를 챙겨 직접 가야 해요.' },
+    center: { chip: '주민센터 접수', note: '사는 곳 주민센터에서 신청', where: '신청하러 갈 곳',
+      lead: '인터넷으로 신청할 수 없어요. 서류를 챙겨 주민센터에 직접 가야 해요.' },
+    post: { chip: '우편접수', note: '우편으로만 신청', where: '서류 보낼 곳',
+      lead: '인터넷으로 신청할 수 없어요. 서류를 우편으로 보내야 해요.' },
+    contract: { chip: '현장계약', note: '현장에서 선착순 계약', where: '계약하러 갈 곳',
+      lead: '인터넷으로 청약하는 공고가 아니에요. 직접 가서 남은 집 가운데 골라 계약해요.' }
+  };
+  function applyMethod(L) { var way = applyWay(L); return OFFLINE[way] ? way : ''; }
   function siteName(L) { return isLh(L) ? 'LH 청약플러스' : '청약홈'; }
   /* 신청을 받는 곳. LH 공공분양은 청약홈에도 공고가 올라오지만 신청은 LH 청약플러스에서 받는다(수집 단계의 applySite).
      청약홈도 LH도 아닌 곳('other')은 어디인지 공고문을 봐야 안다. */
@@ -1820,10 +1845,10 @@
       var need = e.checks.filter(function (r) { return r.status === 'unknown' && r.needsInput; });
       var open = e.checks.filter(function (r) { return r.status === 'unknown' && !r.needsInput; });
       var pass = e.checks.filter(function (r) { return (r.status === 'pass' || r.status === 'not_applicable') && !r.secondOnly; });
-      /* 신청 대상은 이름만 적으면 뜻이 전해지지 않아 누구만 되는지 문장으로 보여 준다. */
+      /* 신청 대상과 집이 있어도 되는 조건은 이름만 적으면 뜻이 전해지지 않아 문장으로 보여 준다. */
       open = open.filter(function (r) {
-        if (r.key !== 'target' || !r.quote) return true;
-        shown.push({ t: 'warn', text: r.text });
+        if (!r.brief && (r.key !== 'target' || !r.quote)) return true;
+        shown.push({ t: 'warn', text: r.brief || r.text });
         return false;
       });
       if (open.length) shown.push({ t: 'warn', text: '공고문 확인 필요: ' + open.map(function (r) { return SHORT[r.key]; }).join(' · ') });
@@ -1913,8 +1938,7 @@
       if (w.until === todayISO()) bits.push('오늘 ' + closeTime(L) + '까지');
       else if (atApplyhome(L)) bits.push('접수 시간 09:00~17:30');
     }
-    if (method === 'onsite') bits.push('현장에서만 신청 · 장소와 시간은 공고문 확인');
-    else if (method === 'post') bits.push('우편으로만 신청 · 보낼 곳은 공고문 확인');
+    if (method && st.key !== 'closed') bits.push(OFFLINE[method].note);
     else if (atLh(L) && st.key !== 'closed') bits.push('LH 청약플러스에서 신청');
     else if (!atApplyhome(L) && st.key !== 'closed') bits.push('신청하는 곳은 공고문 확인');
     return bits.join(' · ');
@@ -2073,7 +2097,8 @@
       return '<div class="applied-mark is-on">' +
         '<p class="am-title">✓ ' + esc(md(state.applied[L.id])) + ' 신청 완료로 표시했어요</p>' +
         '<p class="am-text">' + (L.winnersDate ? '당첨자 발표는 <b>' + esc(mdw(L.winnersDate)) + '</b>이에요. ' : '') +
-          (atLh(L) ? '결과는 LH 청약플러스 <b>당첨·계약 조회</b>에서 확인할 수 있어요.</p>'
+          (applyMethod(L) === 'contract' ? '계약 뒤 일정은 공고문에 적혀 있어요.</p>'
+            : atLh(L) && !applyMethod(L) ? '결과는 LH 청약플러스 <b>당첨·계약 조회</b>에서 확인할 수 있어요.</p>'
             : atApplyhome(L) ? '결과는 청약홈 <b>청약당첨조회</b>에서 확인할 수 있어요.</p>' : '결과 확인 방법은 공고문에 적혀 있어요.</p>') +
         '<button type="button" class="am-btn am-btn--undo" data-applied="' + esc(L.id) + '">표시 취소</button>' +
       '</div>';
@@ -2100,11 +2125,35 @@
 
   function applyFineHTML(L) {
     if (statusOf(L).key === 'closed') return '';
-    var method = applyMethod(L);
-    return '<p class="apply-fine">' + (method === 'onsite' ? '이 공고는 인터넷으로 신청할 수 없어요. 공고문에 적힌 장소로 서류를 챙겨 직접 가야 해요.'
-      : method === 'post' ? '이 공고는 인터넷으로 신청할 수 없어요. 공고문에 적힌 서류를 우편으로 보내야 해요.'
+    return '<p class="apply-fine">' + (applyMethod(L) ? '필요한 서류는 공고문에서 확인해 주세요.'
       : applySiteName(L) ? '신청·전자서명은 ' + applySiteName(L) + '에서 본인 인증 후 직접 해야 해요.'
       : '신청하는 곳과 방법은 공고문에서 확인해 주세요.') + ' 이 앱은 신청을 대신하지 않아요.</p>';
+  }
+
+  /* 카카오맵은 도로명과 건물 번호까지만 넣어야 잘 찾는다. 뒤에 붙은 동·단지 이름과 층은 뺀다. */
+  function mapLink(address) {
+    var query = address.replace(/\s*[(,].*$/, '').replace(/((?:로|길)\s?\d+(?:-\d+)?)\s.*$/, '$1');
+    return ' <a href="https://map.kakao.com/link/search/' + encodeURIComponent(query) + '" target="_blank" rel="noopener">지도 ↗</a>';
+  }
+
+  /* LH 공고를 신청하러 갈 곳. 인터넷으로 받지 않는 공고는 어디로 가는지, 인터넷으로 받는 공고는 인터넷이 어려운 사람이 갈 곳을 보여 준다. */
+  function applyPlaceHTML(L) {
+    var way = applyWay(L), off = OFFLINE[way], days = L.applyPlaceDates;
+    if (!isLh(L) || statusOf(L).key === 'closed' || (!off && !L.applyPlace)) return '';
+    var lead = off ? off.lead
+      : way === 'both' ? '인터넷 신청이 어려운 분은 ' + (days ? mdw(days[0]) + (days[1] === days[0] ? '' : '~' + mdw(days[1])) + '에 ' : '') +
+        '여기서도 신청할 수 있어요. ' + (!days ? '여는 날과 시간은 가기 전에 확인하세요.' : days[1] === days[0] ? '그날 하루만 열어요.' : '그 밖의 날은 열지 않아요.')
+      : way === 'net' ? '신청은 인터넷으로 받아요. 인터넷이 어려우면 직접 가서 신청할 수 있는지 먼저 물어보세요.'
+      : '인터넷으로도 신청할 수 있는지는 공고문에서 확인하세요.';
+    var where = way === 'center' ? '주민등록이 된 동네의 주민센터(행정복지센터)'
+      : L.applyPlace ? esc(L.applyPlace).replace(/\d+-\d+/g, '<span class="ap-no">$&</span>') + (way === 'post' ? '' : mapLink(L.applyPlace)) : '장소와 시간은 공고문에 적혀 있어요';
+    var guide = (L.applyGuide || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    return '<div class="apply-place' + (off ? ' apply-place--off' : '') + '">' +
+      '<p class="ap-lead">' + esc(lead) + '</p>' +
+      '<dl class="ap-dl"><dt>' + (off ? off.where : way === 'both' ? '직접 갈 곳' : 'LH 접수처') + '</dt><dd>' + where + '</dd>' +
+        '<dt>문의</dt><dd>' + (L.applyTel ? telHTML(L.applyTel) : 'LH 콜센터 ' + telHTML('16001004')) + '</dd></dl>' +
+      (guide ? '<details class="ap-guide"' + (off ? ' open' : '') + '><summary>LH가 적어 둔 안내</summary><ul>' + guide + '</ul></details>' : '') +
+    '</div>';
   }
 
   function applyBoxHTML(e) {
@@ -2129,6 +2178,7 @@
         '<span class="apply-cta-label">' + esc(cta.label) + '</span><span class="apply-cta-arrow" aria-hidden="true">↗</span>' +
       '</a>' +
       (cta.note ? '<p class="apply-note">' + esc(cta.note) + '</p>' : '') +
+      applyPlaceHTML(L) +
       (alt.length ? '<div class="apply-alt">' + alt.join('') + '</div>' : '') +
       (st.key === 'open' ? applyStepsHTML(L, st) : '') +
       appliedMarkHTML(L, st) +
@@ -2282,7 +2332,7 @@
       '<span class="chip chip-region">' + esc(regionText(L)) + '</span>' +
       typeChipHTML(L) +
       (isLh(L) || L.lhUrl ? '<span class="chip chip-src">LH</span>' : '') +
-      (method ? '<span class="chip chip-method">' + (method === 'post' ? '우편접수' : '현장접수') + '</span>' : '');
+      (method ? '<span class="chip chip-method">' + OFFLINE[method].chip + '</span>' : '');
     if (row.conflict) chips += '<span class="chip chip-warn">발표일 중복</span>';
     if (!L.verified && !over) chips += '<span class="chip chip-muted">원문 미확인</span>';
 
@@ -2996,9 +3046,9 @@
             info('청약통장', depositCell) +
             info('세대주', L.householderOnly === true ? '세대주만' : L.householderOnly === false ? '세대원도 돼요' : '공고문 확인')) +
           info('규제', zoneHTML(L)) +
-          info('위치', esc(L.address || L.district || '') + (L.address ? ' <a href="https://map.kakao.com/link/search/' + encodeURIComponent(L.address.replace(/\s*[(,].*$/, '')) + '" target="_blank" rel="noopener">지도 ↗</a>' : '')) +
+          info('위치', esc(L.address || L.district || '') + (L.address ? mapLink(L.address) : '')) +
           info('시행·시공', esc(L.builder || '')) +
-          info('문의처', L.tel ? telHTML(L.tel) : isLh(L) ? 'LH 콜센터 ' + telHTML('16001004') : '') +
+          info('문의처', L.tel ? telHTML(L.tel) : !isLh(L) ? '' : L.applyTel && !/^1600-?1004/.test(L.applyTel) ? telHTML(L.applyTel) : 'LH 콜센터 ' + telHTML('16001004')) +
         '</dl>') +
         '<section class="d-sec">' +
           '<h3 class="d-sec-title">원문 보기</h3>' +
@@ -3318,7 +3368,7 @@
   var KEPT_KEY = 'cheongyakddak:kept';
   var KEPT_DAYS = 30;
   var KEPT_FIELDS = ['id', 'origin', 'category', 'houseSecd', 'houseManageNo', 'name', 'region', 'regions', 'district', 'address', 'supplyType',
-    'applySite', 'applyStart', 'applyEnd', 'specialStart', 'specialEnd', 'steps', 'openTime', 'closeTime', 'announceDate', 'winnersDate', 'contractStart', 'contractEnd', 'moveIn',
+    'applySite', 'applyWay', 'applyStart', 'applyEnd', 'specialStart', 'specialEnd', 'steps', 'openTime', 'closeTime', 'announceDate', 'winnersDate', 'contractStart', 'contractEnd', 'moveIn',
     'units', 'recruits', 'types', 'supply', 'priceLabel', 'priceMin', 'priceMax', 'priceNote', 'rent', 'pricePage', 'builder', 'tel', 'detailUrl', 'pdfUrl', 'lhUrl', 'source'];
   function keptOver(L) {
     var last = parseDate(L.winnersDate) || parseDate(L.applyEnd);
