@@ -778,6 +778,196 @@
     },
     "units": 30
    }
+  },
+  "2015122300021159": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69670449",
+   "promptVersion": 1,
+   "readAt": "2026-12-22T21:05:37+09:00",
+   "price": {
+    "deposit": {
+     "min": 2518000,
+     "max": 4070000,
+     "page": 2
+    },
+    "rent": {
+     "min": 50100,
+     "max": 90550,
+     "page": 2
+    }
+   }
+  },
+  "2015122300021170": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69779135",
+   "promptVersion": 1,
+   "readAt": "2026-12-22T21:05:37+09:00",
+   "price": {
+    "deposit": {
+     "min": 2520000,
+     "max": 8800000,
+     "page": 2
+    },
+    "rent": {
+     "min": 50160,
+     "max": 133930,
+     "page": 2
+    }
+   }
+  },
+  "2015122300021209": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69910268",
+   "promptVersion": 1,
+   "readAt": "2026-12-22T21:05:37+09:00",
+   "price": {
+    "deposit": {
+     "min": 2520000,
+     "max": 8580000,
+     "page": 2
+    },
+    "rent": {
+     "min": 50160,
+     "max": 129470,
+     "page": 2
+    },
+    "units": 118
+   }
+  },
+  "2015122300020581": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68195754",
+   "promptVersion": 1,
+   "readAt": "2026-12-22T21:05:37+09:00",
+   "price": {
+    "deposit": {
+     "min": 5504000,
+     "max": 24546000,
+     "page": 2
+    },
+    "rent": {
+     "min": 92720,
+     "max": 161840,
+     "page": 2
+    }
+   }
+  },
+  "2015122300019811": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=66508277",
+   "promptVersion": 1,
+   "readAt": "2026-12-22T21:05:37+09:00",
+   "price": {
+    "sale": {
+     "min": 139246000,
+     "max": 144496000,
+     "page": 1
+    },
+    "units": 19
+   }
+  },
+  "2015122300020248": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67470761",
+   "promptVersion": 1,
+   "readAt": "2026-12-22T21:05:37+09:00",
+   "price": {
+    "sale": {
+     "min": 106500000,
+     "max": 115500000,
+     "page": 2
+    },
+    "units": 55
+   }
+  },
+  "0000061097": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=66970504",
+   "promptVersion": 1,
+   "readAt": "2026-12-22T21:05:37+09:00",
+   "price": {
+    "sale": {
+     "min": 94374000,
+     "max": 96300000,
+     "page": 2
+    },
+    "units": 15
+   }
+  },
+  "2015122300020064": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67129412",
+   "promptVersion": 1,
+   "readAt": "2026-12-22T21:05:37+09:00",
+   "price": {
+    "sale": {
+     "min": 193000000,
+     "max": 201000000,
+     "page": 1
+    },
+    "units": 4
+   }
+  },
+  "0000061145": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67727303",
+   "promptVersion": 1,
+   "readAt": "2026-12-22T21:05:37+09:00",
+   "price": {
+    "sale": {
+     "min": 288580000,
+     "max": 329050000,
+     "page": 2
+    },
+    "units": 648
+   }
+  },
+  "2015122300020453": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67837147",
+   "promptVersion": 1,
+   "readAt": "2026-12-22T21:05:37+09:00",
+   "price": {
+    "deposit": {
+     "min": 6664000,
+     "max": 29477000,
+     "page": 4
+    },
+    "rent": {
+     "min": 55970,
+     "max": 96910,
+     "page": 4
+    }
+   }
+  },
+  "2015122300020823": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68731064",
+   "promptVersion": 1,
+   "readAt": "2026-12-22T21:05:37+09:00",
+   "price": {
+    "sale": {
+     "min": 184500000,
+     "max": 202000000,
+     "page": 2
+    },
+    "units": 15
+   }
+  },
+  "2015122300021169": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69762874",
+   "promptVersion": 1,
+   "readAt": "2026-12-22T21:05:37+09:00",
+   "price": {
+    "sale": {
+     "min": 125500000,
+     "max": 185000000,
+     "page": 2
+    },
+    "units": 37
+   }
+  },
+  "0000061234": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69937925",
+   "promptVersion": 1,
+   "readAt": "2026-12-22T21:05:37+09:00",
+   "price": {
+    "sale": {
+     "min": 342500000,
+     "max": 555900000,
+     "page": 3
+    },
+    "units": 659
+   }
   }
  }
 }
