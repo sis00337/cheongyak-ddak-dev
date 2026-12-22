@@ -1,0 +1,19 @@
+name: LH probe (temporary)
+on:
+  push:
+    branches: ['claude/project-thread-s0diqv']
+    paths: ['.github/workflows/lh-probe.yml', 'scripts/lh_probe.py']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - env:
+          APPLYHOME_SERVICE_KEY: ${{ secrets.APPLYHOME_SERVICE_KEY }}
+        run: python -u scripts/lh_probe.py
