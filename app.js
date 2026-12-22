@@ -1476,6 +1476,26 @@
     termAnchor = null;
   }
 
+  /* LH 임대는 보증금·월임대료, LH 분양은 분양가를 보여 준다. 금액 없이 기준만 있는 공고(시세의 몇 % 등)는 그 안내를 적는다. */
+  function wonRange(range, unit) {
+    var lo = unit(range[0]), hi = unit(range[1]);
+    return lo === hi ? lo : lo + '~' + hi;
+  }
+  function monthlyLabel(w) { return num(Math.round(w / 1000) / 10) + '만'; }
+  function depositWonLabel(w) { return E.formatManwon(w / 10000).replace(/ 원$/, ''); }
+  function priceText(L) {
+    if (L.rent && L.rent.deposit) {
+      return '보증금 ' + wonRange(L.rent.deposit, depositWonLabel) + (L.rent.monthly ? ' · 월 ' + wonRange(L.rent.monthly, monthlyLabel) : '');
+    }
+    if (L.priceMin != null) return E.formatPriceRange(L.priceMin, L.priceMax) || L.priceRange;
+    return L.priceNote || (isLh(L) ? '공고문 확인' : '가격 미확인');
+  }
+  /* 예비입주자 모집은 지금 빈 집이 아니라 대기 순번을 뽑는 수라서 '예비'를 붙인다. */
+  function unitsText(L) {
+    if (!L.units) return '물량 미확인';
+    return (isLh(L) && /예비/.test(L.name) ? '예비 ' : '') + num(L.units) + (L.recruits ? '호 · ' + num(L.recruits) + '명' : '세대');
+  }
+
   function cardHTML(row) {
     var e = row.e, L = e.l, st = e.status;
     var isFav = state.favs.indexOf(L.id) !== -1;
@@ -1492,9 +1512,9 @@
     if (!L.verified) chips += '<span class="chip chip-muted">원문 미확인</span>';
     else if (L.eligibility && L.eligibility.state === 'auto' && e.reviewUsable) chips += '<span class="chip chip-auto">AI 공고문 분석</span>';
 
-    var price = L.priceMin == null ? (isLh(L) ? '공고문 확인' : '가격 미확인') : (E.formatPriceRange(L.priceMin, L.priceMax) || L.priceRange);
+    var price = priceText(L);
     var priceLabel = L.priceLabel || '분양가';
-    var units = L.units == null ? '물량 미확인' : num(L.units) + '세대';
+    var units = unitsText(L);
     var dep = depositLabel(e) || (accountOnly(e) ? '가입만' : L.requiredDeposit == null ? '확인 필요' : L.requiredDeposit > 0 ? num(L.requiredDeposit) + '만' : '없음');
 
     var reasonsHTML = rs.shown.map(function (r) {
@@ -1819,7 +1839,24 @@
     }).join('');
   }
 
+  function supplyHTML(L) {
+    var rows = L.supply || [];
+    var link = L.pricePage && L.pdfUrl ? ' <a href="' + esc(L.pdfUrl + '#page=' + L.pricePage) + '" target="_blank" rel="noopener">공고문 ' + L.pricePage + '쪽 ↗</a>' : '';
+    var known = L.rent || L.priceMin != null || L.priceNote;
+    var html = '<p class="fund-note"><b>' + esc(L.priceLabel || '금액') + '</b> ' + esc(known ? priceText(L) : '공고문에서 확인해 주세요.') + link +
+      (L.rent ? '<br>전환하기 전 기본 금액이에요. 주택형·계층마다 달라서 가장 낮은 값과 높은 값을 적었어요.' : '') +
+      (L.pricePage ? '<br>AI가 공고문에서 읽은 금액이라 신청 전에 한 번 확인해 주세요.' : '') + '</p>';
+    if (!rows.length) return html;
+    var several = rows.some(function (r) { return r.place !== rows[0].place; });
+    return html + '<div class="d-table-wrap"><table class="d-table"><thead><tr><th>주택형</th><th>물량</th></tr></thead><tbody>' + rows.map(function (r) {
+      var name = [several || !r.label ? r.place : '', r.label ? r.label + (/^[\d.]+[A-Za-z]*$/.test(r.label) ? '형' : '') : ''].filter(Boolean).join(' ');
+      return '<tr><td>' + esc(name || '주택') + (r.area ? ' <small>전용 ' + esc(r.area) + '㎡</small>' : '') + '</td><td>' +
+        num(r.count) + (r.recruits ? '호 · ' + num(r.recruits) + '명 모집' : '세대') + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+  }
+
   function typesHTML(L) {
+    if (isLh(L)) return supplyHTML(L);
     if (!L.types || !L.types.length) {
       return '<p class="fund-note">' + esc(L.priceRange || '공급 금액은 공고문·사업주체 문의로 확인해야 합니다.') + '</p>';
     }
@@ -1967,7 +2004,7 @@
         '</div>' +
         '<h2 class="drawer-title" id="drawerTitle">' + esc(L.name) + '</h2>' +
         '<p class="drawer-loc">' + esc(L.region) + ' ' + esc(L.district || '') + ' · ' +
-          esc(L.units ? num(L.units) + '세대' : '물량 미확인') + '</p>' +
+          esc(unitsText(L)) + '</p>' +
         '<div class="drawer-verdict ' + (e.unknown ? 'review' : e.ok ? 'ok' : 'no') + '">' +
           '<p class="dv-title">' + (e.unknown ? '! 신청 자격 확인 필요' : e.ok ? '✓ 입력 조건 부합 · 추가 자격 확인 필요' : '✕ 입력 조건 ' + e.fails.length + '가지 미달') + '</p>' +
           verdictLines +
@@ -1991,7 +2028,7 @@
           '<div class="d-timeline">' + timelineHTML(L, st) + '</div>' +
         '</section>' +
         '<section class="d-sec">' +
-          '<h3 class="d-sec-title">공급 금액</h3>' +
+          '<h3 class="d-sec-title">' + (isLh(L) ? '금액과 물량' : '공급 금액') + '</h3>' +
           typesHTML(L) +
         '</section>' +
         '<section class="d-sec">' +

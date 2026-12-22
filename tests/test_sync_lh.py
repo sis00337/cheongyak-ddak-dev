@@ -37,14 +37,18 @@ RENT_DETAIL = [{'dsSch': [{}]}, {
 
 
 class FakeClient:
-    def __init__(self, lists, details):
-        self.lists, self.details = lists, details
+    def __init__(self, lists, details, supplies=None):
+        self.lists, self.details, self.supplies, self.supply_calls = lists, details, supplies or {}, []
 
     def notices(self, upper, start, end):
         return self.lists.get(upper, [])
 
     def detail(self, r):
         return lh.blocks(self.details.get(r['PAN_ID'], []))
+
+    def supply(self, r):
+        self.supply_calls.append(r['PAN_ID'])
+        return lh.blocks(self.supplies.get(r['PAN_ID'], []))
 
 
 def applyhome(**changes):
@@ -271,6 +275,48 @@ class LhTests(unittest.TestCase):
             self.assertEqual(status, 'error')
             self.assertEqual(len(json.loads(listings.read_text(encoding='utf-8'))['listings']), 6)
             self.assertEqual(len(json.loads(cache.read_text(encoding='utf-8'))['listings']), 6)
+
+
+class SupplyTests(unittest.TestCase):
+    TITLES = {'NOW_HSH_CNT': '금회공급 세대수', 'HTY_NNA': '주택형', 'LS_GMY': '임대보증금(원)'}
+
+    def test_rental_rows_give_units_but_no_price(self):
+        data = lh.blocks([{'dsSch': [{}]}, {'dsList01Nm': [self.TITLES], 'dsList01': [
+            {'NOW_HSH_CNT': '11', 'HSH_CNT': '35', 'HTY_NNA': '16형(청년)', 'LS_GMY': '공고문 참조', 'RFE': '공고문 참조', 'SBD_LGO_NM': '가 단지', 'DDO_AR': '16.77'},
+            {'NOW_HSH_CNT': '1,200', 'HTY_NNA': '084.0000', 'SBD_LGO_NM': '나 단지', 'DDO_AR': '84.9'},
+            {'NOW_HSH_CNT': '0', 'HTY_NNA': '29형'}]}])
+        rows = lh.supply_of(data)
+        self.assertEqual([(r['place'], r['label'], r['count']) for r in rows], [('가 단지', '16형(청년)', 11), ('나 단지', '84', 1200)])
+        item = {'category': 'lh_rent', 'priceMin': None}
+        lh.apply_supply(item, rows)
+        self.assertEqual((item['units'], item['priceMin']), (1211, None))
+
+    def test_purchase_rental_rows_give_homes_and_recruits(self):
+        rows = lh.supply_of({'dsList02': [{'DNG_HS_ADR': '경남 창원시(진해)', 'LTR_SPL_RMNO': '7', 'QUP_CNT': '21'},
+                                          {'DNG_HS_ADR': '경남 창원시(창원)', 'LTR_SPL_RMNO': '6', 'QUP_CNT': '18'}]})
+        item = {'category': 'lh_rent'}
+        lh.apply_supply(item, rows)
+        self.assertEqual((item['units'], item['recruits']), (13, 39))
+
+    def test_sale_price_in_thousand_won_and_won_are_the_same(self):
+        for amount in ('502000000', '502000'):
+            item = {'category': 'lh_sale'}
+            lh.apply_supply(item, lh.supply_of({'dsList01': [{'SIL_HSH_CNT': '146', 'SIL_AMT': amount, 'HTY_NM': '59.0000A'}]}))
+            self.assertEqual((item['priceMin'], item['units'], item['supply'][0]['label']), (50200, 146, '59A'))
+
+    def test_known_supply_is_reused_and_failure_keeps_notice(self):
+        supply = [{}, {'dsList01': [{'SIL_HSH_CNT': '5', 'HTY_NM': '59'}]}]
+        client = FakeClient({'05': [row()]}, {'0000061222': SALE_DETAIL}, {'0000061222': supply})
+        first, _ = lh.collect(client, TODAY, log=lambda *_: None)
+        self.assertEqual((first[0]['units'], len(client.supply_calls)), (5, 1))
+        again, _ = lh.collect(client, TODAY, log=lambda *_: None, cached=first)
+        self.assertEqual((again[0]['units'], len(client.supply_calls)), (5, 1))
+
+        class NoSupply(FakeClient):
+            def supply(self, r):
+                raise lh.LhError('연결 실패')
+        items, _ = lh.collect(NoSupply({'05': [row()]}, {'0000061222': SALE_DETAIL}), TODAY, log=lambda *_: None)
+        self.assertEqual((len(items), items[0]['units']), (1, None))
 
 
 class WinnersDateTests(unittest.TestCase):
