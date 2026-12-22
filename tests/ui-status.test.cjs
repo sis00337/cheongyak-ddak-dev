@@ -670,7 +670,7 @@ test('a shared link to a listing that is gone explains itself', async () => {
 });
 
 test('clearing my conditions takes two taps and keeps favourites', async () => {
-  const store = storage({ 'cheongyakddak:v4': JSON.stringify({ ...full, favs: ['fixture-1'] }) });
+  const store = storage({ 'cheongyakddak:v4': JSON.stringify({ ...full, members: 3, income: 620, favs: ['fixture-1'] }) });
   const view = await render({ status: 'ok' }, {}, original.listings, null, { context: { localStorage: store } });
   view.clickId('resetBtn');
   assert.match(view.nodes.get('#resetBtn').textContent, /한 번 더/);
@@ -680,6 +680,7 @@ test('clearing my conditions takes two taps and keeps favourites', async () => {
   assert.equal(saved.housing, '');
   assert.equal(saved.depositWon, null);
   assert.equal(saved.traitsDone, false);
+  assert.deepEqual([saved.members, saved.income], [null, null]);
   assert.deepEqual(saved.favs, ['fixture-1']);
 });
 
@@ -776,4 +777,36 @@ test('favourites warn about my own application day, not just the first and last 
   const view = await render({ status: 'ok' }, {}, [L], { ...full, favs: ['f1'] });
   assert.match(view.nodes.get('#alertBanner').innerHTML, /<b>내일 1순위 접수<\/b> 관심 아파트/);
   assert.doesNotMatch(view.nodes.get('#alertBanner').innerHTML, /특별공급/);
+});
+
+test('household size and monthly income are optional, stay on the device, and are compared with rental limits', async () => {
+  const store = storage({ 'cheongyakddak:v4': JSON.stringify(full) });
+  const saved = () => JSON.parse(store.data['cheongyakddak:v4']);
+  const rental = { ...autoListing('r1', '행복주택 공고', '서울'), category: 'lh_rent', origin: 'lh', supplyType: '행복주택', announceDate: '2026-12-10' };
+  rental.eligibility = { ...rental.eligibility, checks: { ...rental.eligibility.checks, target: { kind: 'not_required', basis: 'absent', page: 0, quote: '' } },
+    manualChecks: [{ label: '소득 기준', note: '도시근로자 월평균소득 100% 이하(1인 120%, 2인 110%)여야 합니다.', page: 4 }, { label: '자산 기준', note: '총자산 25,100만원 이하여야 합니다.', page: 4 }] };
+  const view = await render({ status: 'ok' }, {}, [rental], null, { context: { localStorage: store } });
+  const type = (sel, value) => { const input = view.nodes.get(sel); input.value = value; input.fire('input'); return input; };
+  view.clickFilter('all');
+  assert.match(view.nodes.get('#cards').innerHTML, /소득·자산 기준이 있어요. 월 소득을 넣으면 소득은 바로 비교해 드려요/);
+  assert.match(view.nodes.get('#incomeResult').textContent, /둘 다 넣으면/);
+  view.openCard('r1');
+  assert.match(view.nodes.get('#drawer').innerHTML, /data-ask="income">월 소득 넣기/);
+
+  type('#membersInput', '1');
+  type('#incomeInput', '400만');
+  assert.equal(view.nodes.get('#incomeInput').value, '400');
+  assert.match(view.nodes.get('#incomeResult').innerHTML, /도시근로자 1인 가구 월평균소득의 <b>105%<\/b>예요.*3명 이하 가구 기준으로 <b>54%<\/b>/);
+  assert.match(view.nodes.get('#spSummary').textContent, /1인 월 400만/);
+  assert.match(view.nodes.get('#cards').innerHTML, /조건 모두 부합: .*소득/);
+  assert.match(view.nodes.get('#cards').innerHTML, /자산·자동차 기준은 자세히에서/);
+  view.openCard('r1');
+  assert.match(view.nodes.get('#drawer').innerHTML, /mc-mine--pass">우리 집은 1인 가구 월평균소득의 105%라 소득 기준\(120% 이하\) 안이에요/);
+  assert.deepEqual([saved().members, saved().income], [1, 400]);
+
+  type('#incomeInput', '500');
+  assert.match(view.nodes.get('#cards').innerHTML, /소득: 1인 가구 월평균소득의 132%라 소득 기준\(120% 이하\)을 넘어요/);
+  type('#incomeInput', '');
+  assert.equal(saved().income, null);
+  assert.match(view.nodes.get('#incomeResult').textContent, /둘 다 넣으면/);
 });
