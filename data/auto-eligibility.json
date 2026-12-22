@@ -1,346 +1,6 @@
 {
  "schemaVersion": 1,
  "entries": {
-  "2026000635-2026000635": {
-   "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000635&pblancNo=2026000635&atchmnflSeqNo=2048067&atchmnflSn=5",
-   "sha256": "f9b635811a2e4aa6dca6a318400d6b4ec63b3f5f1555b09a3419aca30a0960f9",
-   "announceDate": "2026-12-11",
-   "analyzedAt": "2026-12-12T06:33:30+09:00",
-   "model": "claude-opus-5-5",
-   "promptVersion": 5,
-   "checks": {
-    "housing": {
-     "kind": "not_required",
-     "page": 5,
-     "quote": "본 주택은 수도권 비투기과열지구 및 비청약과열지역의 민간택지에서 공급하는 분양가상한제 미적용 민영주택으로"
-    },
-    "residence": {
-     "kind": "regions",
-     "page": 9,
-     "quote": "경기도 시흥시에 거주하거나 수도권(서울특별시, 인천광역시, 경기도)에 거주하는 만19세 이상인 분",
-     "values": [
-      "서울",
-      "경기",
-      "인천"
-     ]
-    },
-    "deposit": {
-     "kind": "standard_table",
-     "page": 9,
-     "quote": "주택청약종합저축에 가입하여 12개월이 경과하고, 지역별·면적별 예치금액 이상인 분"
-    },
-    "householder": {
-     "kind": "not_required",
-     "basis": "absent",
-     "page": 0,
-     "quote": ""
-    },
-    "age": {
-     "kind": "range",
-     "page": 9,
-     "quote": "수도권(서울특별시, 인천광역시, 경기도)에 거주하는 만19세 이상인 분 또는 세대주인 미성년자",
-     "minAge": 19,
-     "maxAge": 0
-    },
-    "marriage": {
-     "kind": "not_required",
-     "basis": "absent",
-     "page": 0,
-     "quote": ""
-    }
-   },
-   "manualChecks": [
-    {
-     "label": "지역 우선공급",
-     "note": "경쟁이 있으면 2025.12.11. 이전부터 시흥시에 1년 이상 계속 거주한 사람이 먼저 당첨되고, 기타 수도권 거주자는 그다음 순위입니다.",
-     "page": 4
-    },
-    {
-     "label": "미성년자 신청",
-     "note": "만19세 미만이라도 자녀를 키우거나 형제자매를 부양하는 세대주라면 신청할 수 있습니다.",
-     "page": 9
-    },
-    {
-     "label": "해외 체류",
-     "note": "해외에 계속 90일을 넘게 또는 1년에 183일을 넘게 머문 사람은 해당지역(시흥시) 우선공급으로 신청할 수 없습니다.",
-     "page": 3
-    },
-    {
-     "label": "가점제 제한",
-     "note": "입주자모집공고일 기준 최근 2년 안에 가점제로 당첨된 본인이나 세대원은 가점제로 청약할 수 없습니다.",
-     "page": 12
-    },
-    {
-     "label": "중복 청약·전매",
-     "note": "당첨자 발표일이 같은 주택에는 1인 1건만 신청할 수 있고, 당첨 후 전매제한 기간은 1년입니다.",
-     "page": 2
-    }
-   ],
-   "summary": "비규제지역 민영주택(조합원 취소분 3세대)으로, 서울·인천·경기에 사는 만19세 이상(세대주인 미성년자 포함)이면 신청할 수 있습니다. 1순위는 청약통장 가입 12개월 이상과 지역별·면적별 예치금 충족이 조건이며, 세대주 여부와 주택 소유 여부는 따지지 않습니다. 시흥시에 1년 이상 거주한 사람이 우선 당첨됩니다.",
-   "specialSupply": {
-    "multiChild": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "newlywed": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "firstLife": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "oldParent": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "newborn": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "youth": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "institution": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "relocated": {
-     "offered": "no",
-     "basis": "absent"
-    }
-   }
-  },
-  "2026850059-2026850059": {
-   "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026850059&pblancNo=2026850059&atchmnflSeqNo=2054022&atchmnflSn=3",
-   "sha256": "35db07e4f43bc37aa4025fe0ecdf76665e6ce5942fc6854580e71f3109f9e00f",
-   "announceDate": "2026-12-14",
-   "analyzedAt": "2026-12-16T04:50:17+09:00",
-   "model": "claude-opus-5-5",
-   "promptVersion": 5,
-   "checks": {
-    "housing": {
-     "kind": "not_required",
-     "page": 1,
-     "quote": "일반공급분에 한하여 “유주택자” 청약 및 계약이 가능합니다."
-    },
-    "residence": {
-     "kind": "not_required",
-     "page": 5,
-     "quote": "임차인모집공고일[2026.12.14.(월)] 현재 19세 이상인 대한민국 국적을 가진 자(국내거소 외국인, 법인 청약신청 불가)"
-    },
-    "deposit": {
-     "kind": "not_required",
-     "page": 5,
-     "quote": "청약통장 가입여부, 소득 및 자산보유액 등에 관계없이 청약 신청 가능 합니다."
-    },
-    "householder": {
-     "kind": "not_required",
-     "page": 5,
-     "quote": "세대주 및 세대원 모두 청약신청은 가능하나"
-    },
-    "age": {
-     "kind": "range",
-     "page": 1,
-     "quote": "가. 일반공급 대상자 : 만 19세 이상 대한민국 국적을 가진 자",
-     "minAge": 19,
-     "maxAge": 0
-    },
-    "marriage": {
-     "kind": "not_required",
-     "basis": "absent",
-     "page": 0,
-     "quote": ""
-    }
-   },
-   "manualChecks": [
-    {
-     "label": "중복청약 제한",
-     "note": "세대당 1건(세대주 또는 세대원 중 1인)만 신청할 수 있고, 세대당 2건 이상 또는 1인 2건 이상 신청하면 신청과 당첨이 모두 무효가 됩니다.",
-     "page": 2
-    },
-    {
-     "label": "중복입주 퇴거",
-     "note": "다른 공공임대주택이나 공공지원민간임대주택에 이미 입주했거나 계약한 경우, 이 주택에 입주할 수 있게 되는 시점부터 기존 주택의 입주나 계약이 취소될 수 있습니다.",
-     "page": 7
-    },
-    {
-     "label": "청약신청금",
-     "note": "청약통장이 아니라 주택청약 참가은행의 입출금계좌에 청약신청금 10만원 이상을 넣어 두어야 하며, 신청금은 당첨자 발표 다음 영업일에 돌려받습니다.",
-     "page": 6
-    },
-    {
-     "label": "실입주 요건",
-     "note": "청약자, 계약자, 입주자가 같은 사람이어야 하며, 다를 경우 퇴거 등 불이익을 받을 수 있습니다.",
-     "page": 2
-    },
-    {
-     "label": "국적",
-     "note": "대한민국 국적자만 신청할 수 있으며, 국내거소 외국인과 법인은 신청할 수 없습니다.",
-     "page": 5
-    }
-   ],
-   "summary": "공고일(2026.12.14.) 기준 만 19세 이상 대한민국 국적자라면 누구나 신청할 수 있습니다. 주택 소유, 세대주 여부, 혼인, 거주지역, 청약통장, 소득·자산 요건은 없으며, 추첨으로 입주자를 정하는 공공지원민간임대입니다(세대당 1건만 신청 가능).",
-   "specialSupply": {
-    "multiChild": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "newlywed": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "firstLife": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "oldParent": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "newborn": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "youth": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "institution": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "relocated": {
-     "offered": "no",
-     "basis": "absent"
-    }
-   }
-  },
-  "2026910324-2026910324": {
-   "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910324&pblancNo=2026910324&atchmnflSeqNo=2059056&atchmnflSn=1",
-   "sha256": "0531c3793bd91a7eb28d2ba2e54a567d657c838cd013ef3e1e1e2f1b7022b849",
-   "announceDate": "2026-12-17",
-   "analyzedAt": "2026-12-18T14:51:40+09:00",
-   "model": "claude-opus-5-5",
-   "promptVersion": 5,
-   "checks": {
-    "housing": {
-     "kind": "none",
-     "page": 3,
-     "quote": "무순위(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원"
-    },
-    "residence": {
-     "kind": "regions",
-     "page": 2,
-     "quote": "거주지역 요건이 전국 단위로 부여되어, 무순위(사후) 입주자모집공고일 현재 전국에 거주하는 무주택세대구성원을 대상으로 공급합니다",
-     "values": [
-      "서울",
-      "경기",
-      "인천",
-      "부산",
-      "울산",
-      "경남",
-      "대구",
-      "경북",
-      "대전",
-      "세종",
-      "충북",
-      "충남",
-      "광주",
-      "전북",
-      "전남",
-      "강원",
-      "제주"
-     ]
-    },
-    "deposit": {
-     "kind": "not_required",
-     "page": 3,
-     "quote": "청약통장 가입여부와 무관하게 신청가능"
-    },
-    "householder": {
-     "kind": "not_required",
-     "basis": "absent",
-     "page": 0,
-     "quote": ""
-    },
-    "age": {
-     "kind": "not_required",
-     "basis": "absent",
-     "page": 0,
-     "quote": ""
-    },
-    "marriage": {
-     "kind": "not_required",
-     "basis": "absent",
-     "page": 0,
-     "quote": ""
-    }
-   },
-   "manualChecks": [
-    {
-     "label": "해외 체류",
-     "note": "장기해외체류자(계속 90일 초과 해외 체류)는 무순위(사후) 청약을 신청할 수 없습니다.",
-     "page": 1
-    },
-    {
-     "label": "외국인 불가",
-     "note": "외국인은 무주택세대구성원으로 인정되지 않아 청약할 수 없습니다.",
-     "page": 3
-    },
-    {
-     "label": "청약신청 제한",
-     "note": "이 주택에 당첨되어 계약했거나 계약하지 않은 분, 부적격 당첨자·공급질서교란자로서 제한기간 중인 분은 신청할 수 없습니다.",
-     "page": 3
-    },
-    {
-     "label": "주택 소유 간주",
-     "note": "재당첨 제한은 받지 않지만, 당첨되어 계약하면 이후 청약에서 주택을 소유한 것으로 봅니다.",
-     "page": 6
-    },
-    {
-     "label": "중복 청약·잔금",
-     "note": "1인 1건만 신청할 수 있고(2건 이상이면 모두 무효), 계약일로부터 60일 이내에 잔금을 완납해야 합니다.",
-     "page": 2
-    }
-   ],
-   "summary": "부산 사하구 두산위브더제니스 센트럴 사하 잔여 1세대(84B)를 무순위(사후)로 공급하는 비규제지역 공고입니다. 공고일 현재 전국에 거주하는 무주택세대구성원이면 청약통장·세대주 여부·나이·혼인과 관계없이 신청할 수 있습니다. 외국인과 장기해외체류자는 신청할 수 없습니다.",
-   "specialSupply": {
-    "multiChild": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "newlywed": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "firstLife": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "oldParent": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "newborn": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "youth": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "institution": {
-     "offered": "no",
-     "basis": "absent"
-    },
-    "relocated": {
-     "offered": "no",
-     "basis": "absent"
-    }
-   }
-  },
   "2026000447-2026000447": {
    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000447&pblancNo=2026000447&atchmnflSeqNo=2050138&atchmnflSn=5",
    "sha256": "b190ba80927d18453a1dfa66ce3503193cf1f2b9c4874065651ce5c59b47ae58",
@@ -4466,6 +4126,122 @@
        "quote": "신청자 본인 (6개월, 6회 이상) ※ 국가유공자, 장애인, 철거민 등 불필요"
       }
      ]
+    },
+    "relocated": {
+     "offered": "no",
+     "basis": "absent"
+    }
+   }
+  },
+  "2026910325-2026910325": {
+   "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910325&pblancNo=2026910325&atchmnflSeqNo=2068993&atchmnflSn=3",
+   "sha256": "ac1a58b7ba7a64270394c6ab88aea38a103a3af4abd82a13e7ed8c36a91442f0",
+   "announceDate": "2026-12-22",
+   "analyzedAt": "2026-12-23T02:37:56+09:00",
+   "model": "claude-opus-5-5",
+   "promptVersion": 7,
+   "checks": {
+    "housing": {
+     "kind": "none",
+     "page": 2,
+     "quote": "부산광역시·울산광역시·경상남도에 거주하는 무주택세대구성원을 대상으로 공급합니다"
+    },
+    "residence": {
+     "kind": "regions",
+     "page": 2,
+     "quote": "부산광역시·울산광역시·경상남도에 거주하는 무주택세대구성원을 대상으로 공급합니다",
+     "values": [
+      "부산",
+      "울산",
+      "경남"
+     ]
+    },
+    "deposit": {
+     "kind": "not_required",
+     "page": 4,
+     "quote": "청약통장 가입여부와 무관하게 신청가능"
+    },
+    "householder": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    },
+    "age": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    },
+    "marriage": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    },
+    "target": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    }
+   },
+   "manualChecks": [
+    {
+     "label": "청약신청 제한",
+     "note": "이 주택에 이미 당첨된 분(계약 여부 무관), 추가입주자로 선정된 분, 부적격 당첨자·공급질서교란자로 제한기간 중인 분은 신청할 수 없습니다.",
+     "page": 4
+    },
+    {
+     "label": "해외 체류",
+     "note": "해외 체류기간이 계속하여 90일을 초과하면 국내 거주로 인정되지 않아 신청할 수 없으며, 세대원 중 신청자만 생업으로 국외에 체류하는 경우는 예외입니다.",
+     "page": 1
+    },
+    {
+     "label": "외국인 신청 불가",
+     "note": "외국인은 무주택세대구성원으로 인정되지 않아 신청할 수 없습니다.",
+     "page": 4
+    },
+    {
+     "label": "중복 청약 제한",
+     "note": "1인 1건만 신청할 수 있고, 2건 이상 신청하면 모두 무효 처리됩니다.",
+     "page": 2
+    },
+    {
+     "label": "무주택 판정 기준",
+     "note": "신청자와 세대원 전원의 주택·분양권등 소유 여부를 검색하며, 소형·저가주택 등 무주택으로 보는 예외에 해당하는지 확인해야 합니다.",
+     "page": 11
+    }
+   ],
+   "summary": "2026년 12월 22일 현재 부산·울산·경남에 거주하는 무주택세대구성원이면 청약통장 없이 신청할 수 있는 무순위(사후) 공고입니다. 세대주·혼인 요건과 별도의 나이 기준은 공고문에 없으며, 외국인과 이 주택에 이미 당첨된 분 등은 신청할 수 없습니다.",
+   "specialSupply": {
+    "multiChild": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "newlywed": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "firstLife": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "oldParent": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "newborn": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "youth": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "institution": {
+     "offered": "no",
+     "basis": "absent"
     },
     "relocated": {
      "offered": "no",
