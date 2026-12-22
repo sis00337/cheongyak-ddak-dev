@@ -696,3 +696,29 @@ test('in regulated zones head-of-household and one-home limits only cost the fir
   assert.deepEqual(run(seoul('none'), { householder: '세대원' }).slice(0, 1), [false]);
   assert.deepEqual(run(seoul(undefined), { housing: '2주택+' }).slice(0, 1), [false]);
 });
+
+/* ── 2순위 ── */
+test('a private apartment takes any account holder in the second rank even when the deposit is short', () => {
+  const table = rule('standard_table', { quote: '주택청약종합저축에 가입하여 12개월이 경과하고, 지역별·면적별 예치금액 이상인 분' });
+  const apt = (extra) => ({ category: 'apt', publicHousing: false, region: '서울', zone: 'none', types: [{ label: '059.6300A' }], specialUnits: { newlywed: 3, total: 3 },
+    steps: [{ key: 'special', start: '2027-01-03', end: '2027-01-03' }, { key: 'rank1', start: '2027-01-04', end: '2027-01-04' }, { key: 'rank2', start: '2027-01-06', end: '2027-01-06' }],
+    ...listing({ housing: rule('not_required'), residence: rule('regions', { values: ['서울'] }), deposit: table, householder: rule('not_required') }), ...extra });
+  const me = { housing: '무주택', residence: '서울', deposit: 1000000, householder: '세대원', account: '24', marriage: '신혼' };
+  const short = evaluate(apt(), me, {}, now);
+  const deposit = short.checks.find((r) => r.key === 'deposit');
+  assert.deepEqual([short.ok, short.rank.status, short.myStep.key, deposit.status, deposit.secondOnly], [true, 'second', 'rank2', 'pass', true]);
+  assert.match(deposit.text, /예치금 2,000,000원 부족 · .*300만 원\. 지금 조건으로는 2순위로/);
+  assert.match(short.rank.text, /예치금이 모자라 1순위가 아니에요\. 지금은 2순위로/);
+  // 특별공급은 예치금을 채워야 한다
+  const special = short.special.offered.find((o) => o.key === 'newlywed');
+  assert.equal(special.status, 'fail');
+  assert.match(special.rows.find((r) => r.label === '청약통장').text, /^예치금 2,000,000원 부족/);
+  // 가입 기간을 몰라도 예치금이 모자라면 2순위이고, 채웠으면 1순위 기준으로 본다
+  assert.equal(evaluate(apt(), { ...me, account: '' }, {}, now).rank.status, 'second');
+  assert.deepEqual([evaluate(apt(), { ...me, deposit: 3000000 }, {}, now).rank.status, evaluate(apt(), { ...me, deposit: 3000000 }, {}, now).myStep.key], ['first', 'rank1']);
+  // 통장이 없으면 2순위도 안 되고, 민영 아파트가 아니면 예치금 부족은 그대로 미달이다
+  assert.equal(evaluate(apt(), { ...me, deposit: 0 }, {}, now).fails.length, 1);
+  for (const other of [{ category: 'other' }, { publicHousing: undefined }, { publicHousing: true }]) {
+    assert.equal(evaluate(apt(other), me, {}, now).ok, false);
+  }
+});

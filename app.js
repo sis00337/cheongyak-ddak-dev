@@ -122,7 +122,10 @@
         pass = rule.kind === 'married' ? MARRIED.indexOf(input) !== -1 : MARRIED.indexOf(input) === -1;
         row.text = !pass ? who : rule.kind === 'married' ? '혼인신고를 한 부부라 신청할 수 있어요.' : '미혼이라 신청할 수 있어요.';
       } else return row;
-      if (!pass && only) { row.secondOnly = true; row.text += ' 지금 조건으로는 2순위로 신청할 수 있어요.'; pass = true; }
+      if (!pass && only && (key !== 'deposit' || input > 0)) {
+        row.secondOnly = true; row.lack = row.text; pass = true;
+        row.text = row.text.replace(/([^.])$/, '$1.') + ' 지금 조건으로는 2순위로 신청할 수 있어요.';
+      }
       row.status = pass ? 'pass' : 'fail';
       return row;
     });
@@ -152,11 +155,13 @@
       special: evaluateSpecial(listing, profile, usable, rows) };
   }
 
-  /* 규제지역 아파트의 '세대주만'·'1주택까지'는 1순위에만 붙는 조건이다(주택공급에 관한 규칙 제27조·제28조 1항).
-     못 맞춰도 청약통장이 있으면 2순위로 신청할 수 있어서 '미달'로 보지 않는다. */
+  /* 1순위에만 붙는 조건인지. 2순위는 1순위가 아닌 청약통장 가입자 모두라서(주택공급에 관한 규칙 제27조·제28조 1항,
+     공고문의 '2순위: 예치금액과 관계없이 …에 가입한 분') 민영 아파트의 예치금 기준과 규제지역의 '세대주만'·'1주택까지'는
+     못 맞춰도 '미달'이 아니라 2순위로 본다. 특별공급은 예치금을 채워야 하므로 따로 본다(accountCheck). */
   function firstOnly(listing, key, rule) {
-    return listing.category === 'apt' && listing.zone in ZONES &&
-      ((key === 'householder' && rule.kind === 'required') || (key === 'housing' && rule.kind === 'max_one'));
+    if (listing.category !== 'apt') return false;
+    if (key === 'deposit') return listing.publicHousing === false && (rule.kind === 'standard_table' || rule.kind === 'minimum');
+    return listing.zone in ZONES && ((key === 'householder' && rule.kind === 'required') || (key === 'housing' && rule.kind === 'max_one'));
   }
 
   /* ── 일반공급 1순위 가입 기간 ──
@@ -181,9 +186,14 @@
   var ACCOUNT_SPAN = { '0': [0, 6], '6': [6, 12], '12': [12, 24], '24': [24, Infinity] };
   function termText(months) { return months % 12 ? months + '개월' : months / 12 + '년'; }
   function evaluateRank(listing, profile, rows) {
-    var rule = rankRule(listing);
+    var rule = rankRule(listing), second = rows.filter(function (r) { return r.secondOnly; });
+    if (second.length && (profile.deposit > 0 || (profile.deposit !== 0 && ACCOUNT_SPAN[profile.account]))) {
+      var zone = second.filter(function (r) { return r.key !== 'deposit'; }).map(function (r) { return r.key === 'householder' ? '세대주' : '1주택 이하'; });
+      return { months: rule ? rule.months : 0, payments: null, quote: '', page: 0, status: 'second', other: true,
+        text: (zone.length ? '규제지역이라 1순위는 ' + zone.join('·') + '만 돼요. ' : '') + (second.length > zone.length ? '예치금이 모자라 1순위가 아니에요. ' : '') +
+          '지금은 2순위로 신청할 수 있어요.' };
+    }
     if (!rule) return null;
-    var second = rows.filter(function (r) { return r.secondOnly; });
     var term = termText(rule.months);
     var out = { months: rule.months, payments: rule.payments, quote: rule.quote, page: rule.page, status: 'input',
       text: '통장에 가입한 지 ' + term + '이 지나야 1순위예요. 내 조건에 가입 기간을 넣으면 비교해 드려요.' };
@@ -191,10 +201,7 @@
     var deposit = rows.filter(function (r) { return r.key === 'deposit'; })[0];
     if (!span || profile.deposit === 0 || (deposit && deposit.status === 'fail')) return out;
     var pay = rule.payments ? ' 월 납입금도 ' + rule.payments + '회 이상 냈는지 확인해 주세요.' : '';
-    if (second.length) {
-      out.status = 'second'; out.zone = true; out.quote = ''; out.page = 0;
-      out.text = '규제지역이라 1순위는 ' + second.map(function (r) { return r.key === 'householder' ? '세대주' : '1주택 이하'; }).join('·') + '만 돼요. 지금은 2순위로 신청할 수 있어요.';
-    } else if (span[0] >= rule.months) {
+    if (span[0] >= rule.months) {
       out.status = 'first'; out.text = '1순위 가입 기간(' + term + ')을 채웠어요.' + pay;
     } else if (span[1] <= rule.months) {
       out.status = 'second'; out.text = '1순위는 가입한 지 ' + term + '이 지나야 해요. 지금은 2순위로 신청할 수 있어요.';
@@ -675,7 +682,7 @@
   function accountCheck(key, listing, profile, depositRow) {
     if (key === 'institution' || key === 'relocated') return null;
     if (profile.deposit === 0) return { label: '청약통장', status: 'fail', text: '청약통장에 가입해 있어야 신청할 수 있어요.' };
-    if (depositRow && depositRow.status === 'fail') return { label: '청약통장', status: 'fail', text: depositRow.text };
+    if (depositRow && (depositRow.status === 'fail' || depositRow.secondOnly)) return { label: '청약통장', status: 'fail', text: depositRow.lack || depositRow.text };
     var rule = key === 'firstLife' || key === 'oldParent' ? rankRule(listing) : { months: 6 };
     if (!rule) return null;
     var term = termText(rule.months), span = ACCOUNT_SPAN[profile.account];
@@ -1812,7 +1819,7 @@
       e.checks.forEach(function (r) { if (r.status === 'fail') shown.push({ t: 'no', text: r.label + ': ' + r.text }); });
       var need = e.checks.filter(function (r) { return r.status === 'unknown' && r.needsInput; });
       var open = e.checks.filter(function (r) { return r.status === 'unknown' && !r.needsInput; });
-      var pass = e.checks.filter(function (r) { return r.status === 'pass' || r.status === 'not_applicable'; });
+      var pass = e.checks.filter(function (r) { return (r.status === 'pass' || r.status === 'not_applicable') && !r.secondOnly; });
       /* 신청 대상은 이름만 적으면 뜻이 전해지지 않아 누구만 되는지 문장으로 보여 준다. */
       open = open.filter(function (r) {
         if (r.key !== 'target' || !r.quote) return true;
@@ -2245,12 +2252,13 @@
       (note ? '<p class="step-note step-note--' + note.t + '">' + esc(note.text) + '</p>' : '');
   }
 
+  function isSecond(e) { return !!e.rank && e.rank.status === 'second'; }
   function verdictOf(e, idle) {
     if (e.l.gone && e.status.key !== 'closed') return { t: 'idle', text: '지금 목록에 없는 공고' };
     if (e.status.key === 'closed') return { t: 'idle', text: '접수 마감' };
     if (idle) return { t: 'idle', text: '조건 입력 전' };
     if (e.unknown) return e.asks.length ? { t: 'ask', text: '조건을 더 넣으면 확인돼요' } : { t: 'review', text: '! 공고문 확인 필요' };
-    return e.ok ? { t: 'ok', text: '✓ 입력 조건 부합' } : { t: 'no', text: '✕ 입력 조건 미달' };
+    return e.ok ? { t: 'ok', text: isSecond(e) ? '✓ 2순위로 신청 가능' : '✓ 입력 조건 부합' } : { t: 'no', text: '✕ 입력 조건 미달' };
   }
 
   function announceText(L) {
@@ -2786,7 +2794,7 @@
       var source = r.quote ? '<blockquote>' + esc(r.quote) + '</blockquote>' : '';
       if (r.page && r.sourceUrl) source += '<a href="' + esc(r.sourceUrl + '#page=' + r.page) + '" target="_blank" rel="noopener">공고문 ' + r.page + '쪽에서 확인 ↗</a>';
       var ask = r.status === 'unknown' && r.needsInput;
-      return '<li class="condition-check condition-check--' + (ask ? 'ask' : r.status) + '"><div class="check-heading"><b>' + esc(r.label) + '</b><span>' + (ask ? '입력하면 확인돼요' : labels[r.status]) + '</span></div><p>' + esc(r.text) + '</p>' +
+      return '<li class="condition-check condition-check--' + (ask ? 'ask' : r.secondOnly ? 'not_applicable' : r.status) + '"><div class="check-heading"><b>' + esc(r.label) + '</b><span>' + (ask ? '입력하면 확인돼요' : r.secondOnly ? '2순위' : labels[r.status]) + '</span></div><p>' + esc(r.text) + '</p>' +
         (ask ? '<p class="ask-row">' + (r.asks || [r.key]).map(askBtnHTML).join('') + '</p>' : '') + source + '</li>';
     }).join('') + rankHTML(e) + scoreHTML(e) + '</ul>';
   }
@@ -2802,7 +2810,7 @@
     var rule = E.scoreRule(e.l);
     if (!rule) return '';
     var s = E.scoreOf(state), done = s.total != null;
-    var second = e.rank && e.rank.status === 'second', barred = s.owner && rule.ownerOut, lottery = second || rule.lottery || barred;
+    var second = isSecond(e), barred = s.owner && rule.ownerOut, lottery = second || rule.lottery || barred;
     var text = second ? '가점은 1순위에서만 써요. 지금은 2순위라서 추첨으로 뽑혀요.'
       : rule.lottery ? '전용 85㎡가 넘는 집만 있어서 1순위를 모두 추첨으로 뽑아요.'
       : barred ? '집이 있는 세대는 ' + rule.zone + '에서 가점제로 신청할 수 없어요. 추첨제로만 뽑혀요.'
@@ -2819,7 +2827,7 @@
     var label = { first: '기간 충족', second: '2순위', unknown: '가입일 확인', input: '입력하면 확인돼요' }[k.status];
     var tone = { first: 'pass', second: 'not_applicable', unknown: 'unknown', input: 'ask' }[k.status];
     var url = (e.l.eligibility || {}).sourceUrl;
-    return '<li class="condition-check condition-check--' + tone + '"><div class="check-heading"><b>' + (k.zone ? '1순위 조건' : '1순위 통장 가입 기간') + termBtn('1순위·2순위') + '</b><span>' + label + '</span></div><p>' + esc(k.text) + '</p>' +
+    return '<li class="condition-check condition-check--' + tone + '"><div class="check-heading"><b>' + (k.other ? '1순위 조건' : '1순위 통장 가입 기간') + termBtn('1순위·2순위') + '</b><span>' + label + '</span></div><p>' + esc(k.text) + '</p>' +
       (k.status === 'input' ? '<p class="ask-row"><button type="button" class="ask-inline" data-ask="' + (state.deposit == null ? 'deposit' : 'account') + '">통장 정보 넣기</button></p>' : '') +
       (k.quote ? '<blockquote>' + esc(k.quote) + '</blockquote>' : '') +
       (k.page && url ? '<a href="' + esc(url + '#page=' + k.page) + '" target="_blank" rel="noopener">공고문 ' + k.page + '쪽에서 확인 ↗</a>' : '') + '</li>';
@@ -2895,8 +2903,12 @@
       lines = e.checks.filter(function (r) { return r.status === 'unknown'; }).map(function (r) { return '! ' + r.label + ': ' + r.text; });
       if (!e.reviewUsable) lines = [e.warns[0]];
     } else if (e.ok) {
-      tone = 'ok'; title = '✓ 입력한 조건에 맞아요';
-      lines = e.checks.filter(function (r) { return r.status === 'pass'; }).map(function (r) { return '✓ ' + r.label + ': ' + r.text; });
+      tone = 'ok'; title = isSecond(e) ? '✓ 2순위로 신청할 수 있어요' : '✓ 입력한 조건에 맞아요';
+      lines = e.checks.filter(function (r) { return r.status === 'pass'; }).map(function (r) { return (r.secondOnly ? 'i ' : '✓ ') + r.label + ': ' + r.text; });
+      if (isSecond(e)) {
+        lines.unshift('i 1순위 신청자가 많으면 2순위는 뽑지 않을 수 있어요.');
+        if (!e.rank.other) lines.unshift('i 통장: ' + e.rank.text);
+      }
       if (!lines.length) lines = ['주택 수·거주지·청약통장·세대주 제한이 없는 공고예요.'];
       if (((L.eligibility || {}).manualChecks || []).some(function (c) { return /소득|자산|자동차/.test(c.label + c.note); })) {
         var k = e.income ? e.income.status : '';
