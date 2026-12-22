@@ -204,9 +204,48 @@ class LhTests(unittest.TestCase):
         self.assertIn('공통신청자격: 무주택자인 미혼 청년 19세 이상 39세 이하', item['extraRequirements'])
         self.assertEqual(item['lhRequirements'], ['공통신청자격: 무주택자인 미혼 청년 19세 이상 39세 이하'])
         self.assertTrue(item['name'].startswith('[서울지역본부]'))
-        nationwide = lh.normalize(dict(r, CNP_CD_NM='전국'), {}, TODAY)
-        self.assertEqual(nationwide['region'], '서울')
-        self.assertEqual(lh.normalize(dict(r, CNP_CD_NM='전국', PAN_NM='[광주전남지역본부] 고령자 매입임대'), {}, TODAY)['region'], '전국')
+
+    def test_vague_region_is_read_from_the_notice_name(self):
+        """LH는 지역 칸을 '전국'이나 'OO 외'로 뭉뚱그려 주는 일이 많다(2026-12-22 실제 응답)."""
+        def regions(raw, name, **extra):
+            item = lh.normalize(row(PAN_ID='2015122300021183', UPP_AIS_TP_CD='13', AIS_TP_CD_NM=extra.pop('kind', '매입임대'),
+                                    CNP_CD_NM=raw, PAN_NM=name), {}, TODAY)
+            return lh.regions_of(dict(item, **extra))
+        self.assertEqual(regions('전국', '[서울지역본부] 청년 매입임대주택 예비입주자 모집공고'), ['서울'])
+        self.assertEqual(regions('전국', '[광주전남지역본부] 고령자 매입임대'), ['광주', '전남'])
+        self.assertEqual(regions('대전광역시 외', '[대전충남] 2026년 12월 청년 매입임대주택 예비입주자 모집공고'), ['대전', '충남'])
+        self.assertEqual(regions('인천광역시 외', '[인천지역본부]26년 2차 신혼·신생아Ⅰ 예비입주자 모집공고(인천,부천)'), ['경기', '인천'])
+        self.assertEqual(regions('전국', '[청주시 상당구,서원구]일반 매입임대주택 예비입주자 모집 공고'), ['충북'])
+        self.assertEqual(regions('전국', '장애인 자립특화형 주택 여기가 입주자 모집공고(경기도 김포시)'), ['경기'])
+        self.assertEqual(regions('전국', '2026년 경기남부지역본부 기존주택 등 매입임대주택 모집'), ['경기'])
+        # 전세임대는 '서울특별시 외'로 오지만 전국에서 받는다.
+        self.assertEqual(regions('서울특별시 외', '2026 다자녀 전세임대 입주자 수시모집 공고', kind='전세임대'), ['전국'])
+        # 알 수 없으면(강원·경남에 모두 있는 고성군, 낱말 '고령자'·'무주택') 전국으로 두어 숨기지 않는다.
+        self.assertEqual(regions('전국', '고성군 고령자 무주택 매입임대주택 예비입주자 모집'), ['전국'])
+        # 한 시도로 온 공고는 이름에 다른 지역처럼 보이는 말이 있어도 그대로 둔다.
+        self.assertEqual(regions('부산광역시', '중동 경남아너스빌 잔여세대 일반매각 공고'), ['부산'])
+        self.assertEqual(regions('경상북도', '구미화성파크드림 잔여세대 일반매각 공고'), ['경북'])
+        three = [{'place': '광주우산 행복주택'}, {'place': '광주하남 행복주택'}, {'place': '영광단주 행복주택'}]
+        self.assertEqual(regions('전남광주통합특별시', '광주하남·우산·영광단주 행복주택', supply=three, region='광주'), ['광주', '전남'])
+        self.assertEqual(regions('전남광주통합특별시', '광주전남혁신 빛가람LH1단지', supply=[{'place': '광주전남혁신 1단지(빛가람)'}], region='전남'), ['전남'])
+
+    def test_lease_support_notice_uses_its_own_date_columns(self):
+        detail = {'dsSplScdl': [{'UST_ACP_ST_DTTM': '2026-03-24 10:00', 'UST_ACP_CLSG_DTTM': '2026-12-31 18:00', 'PZWR_ANC_DT': ''}]}
+        self.assertEqual(lh.schedule(detail), ('2026-03-24', '2026-12-31', None))
+
+    def test_notice_dates_are_removed_from_the_shown_name(self):
+        for name, shown in (('20261207_부천시 행복주택 예비입주자 모집공고', '부천시 행복주택 예비입주자 모집공고'),
+                            ("충주시지역 국민(매입)임대주택 입주자 모집 공고('26.12.18)", '충주시지역 국민(매입)임대주택 입주자 모집 공고'),
+                            ('나주용산1 영구임대주택 예비입주자 모집 (입주자모집공고일 : 2026.11.30.)', '나주용산1 영구임대주택 예비입주자 모집'),
+                            ('괴산증평3 영구임대주택 예비입주자 모집 공고[2026.12.14]', '괴산증평3 영구임대주택 예비입주자 모집 공고'),
+                            ('[충북지역본부]청년 매입임대주택 예비입주자 모집 공고(261215)', '[충북지역본부]청년 매입임대주택 예비입주자 모집 공고'),
+                            ('양산시 사송A1 및 사송A2 예비입주자 모집공고(2026.12.15.공고)', '양산시 사송A1 및 사송A2 예비입주자 모집공고'),
+                            ('2026년 청년 전세임대 1순위 입주자 수시모집', '2026년 청년 전세임대 1순위 입주자 수시모집')):
+            self.assertEqual(lh.display_name(name), shown)
+        # 원래 이름은 따로 남겨 같은 공고를 찾을 때 쓴다.
+        item = lh.normalize(row(PAN_NM='[정정공고]태백궁전 국민임대 상시모집(26.02.02 공고)'), {}, TODAY)
+        self.assertEqual((item['name'], item['noticeName']), ('태백궁전 국민임대 상시모집', '태백궁전 국민임대 상시모집(26.02.02 공고)'))
+        self.assertNotIn('noticeName', lh.normalize(row(), {}, TODAY))
 
     def test_non_housing_and_foreign_links_are_dropped(self):
         self.assertIsNone(lh.normalize(row(UPP_AIS_TP_CD='06', AIS_TP_CD_NM='가정어린이집'), {}, TODAY))
@@ -328,8 +367,14 @@ class WinnersDateTests(unittest.TestCase):
     def test_saved_notices_are_cleaned_when_merged(self):
         old = {'id': 'lh1', 'origin': 'lh', 'lhPanId': '1', 'category': 'lh_sale', 'name': '잔여세대 선착순 공고', 'region': '전남',
                'applyEnd': '2026-12-31', 'winnersDate': '2026-12-31', 'detailUrl': ''}
-        merged, _ = lh.merge([], [old])
+        lease = {'id': 'lh2', 'origin': 'lh', 'lhPanId': '2', 'category': 'lh_rent', 'name': '2026 다자녀 전세임대 수시모집(26.03.24 공고)', 'region': '서울',
+                 'supplyType': '전세임대', 'applyEnd': '2026-12-31', 'winnersDate': None, 'detailUrl': ''}
+        merged, _ = lh.merge([], [old, lease])
         self.assertIsNone(merged[0]['winnersDate'])
+        self.assertEqual((merged[0]['regions'], merged[1]['regions'], merged[1]['region']), (['전남'], ['전국'], '전국'))
+        self.assertEqual(merged[1]['name'], '2026 다자녀 전세임대 수시모집')
+        again, _ = lh.merge([], merged)
+        self.assertEqual((again[1]['name'], again[1]['noticeName']), ('2026 다자녀 전세임대 수시모집', '2026 다자녀 전세임대 수시모집(26.03.24 공고)'))
 
 
 if __name__ == '__main__':
