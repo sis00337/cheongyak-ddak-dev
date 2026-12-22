@@ -40,7 +40,7 @@
       row.page = rule.page;
       row.sourceUrl = review.sourceUrl;
       var input = profile[key];
-      var pass;
+      var pass, only = firstOnly(listing, key, rule) ? '1순위는 ' : '';
       if (key === 'target' && rule.kind === 'groups') {
         var t = evaluateTarget(rule, profile, relaxedFamily(listing));
         row.status = t.status; row.text = t.text; row.targets = t.targets;
@@ -61,7 +61,7 @@
         }
         pass = true; row.text = '무주택이라 신청할 수 있어요.';
       } else if (key === 'housing' && ['none', 'max_one'].indexOf(rule.kind) !== -1) {
-        var limit = rule.kind === 'none' ? '온 가족이 집이 없어야(무주택) 신청할 수 있어요.' : '1주택까지 신청할 수 있어요.';
+        var limit = rule.kind === 'none' ? '온 가족이 집이 없어야(무주택) 신청할 수 있어요.' : only + '1주택까지 신청할 수 있어요.';
         if (['무주택', '1주택', '2주택+'].indexOf(input) === -1) { row.text = limit + ' 주택 수를 고르면 비교해 드려요.'; row.needsInput = true; return row; }
         pass = rule.kind === 'none' ? input === '무주택' : input !== '2주택+';
         row.text = !pass ? limit : input === '무주택' ? '무주택이라 신청할 수 있어요.' : limit;
@@ -104,8 +104,8 @@
         pass = input >= need;
         row.text = pass ? '예치금 기준을 채웠어요(' + basis + ').' : '예치금 ' + (need - input).toLocaleString('ko-KR') + '원 부족 · ' + basis;
       } else if (key === 'householder' && rule.kind === 'required') {
-        if (['세대주', '세대원'].indexOf(input) === -1) { row.text = '세대주만 신청할 수 있어요. 세대주 여부를 고르면 비교해 드려요.'; row.needsInput = true; return row; }
-        pass = input === '세대주'; row.text = pass ? '세대주라 신청할 수 있어요.' : '세대주만 신청할 수 있어요.';
+        if (['세대주', '세대원'].indexOf(input) === -1) { row.text = only + '세대주만 신청할 수 있어요. 세대주 여부를 고르면 비교해 드려요.'; row.needsInput = true; return row; }
+        pass = input === '세대주'; row.text = pass ? '세대주라 ' + (only ? '1순위로 ' : '') + '신청할 수 있어요.' : only + '세대주만 신청할 수 있어요.';
       } else if (key === 'age' && rule.kind === 'range' && Number.isInteger(rule.minAge) && Number.isInteger(rule.maxAge) && (rule.minAge || rule.maxAge)) {
         var range = rule.maxAge ? '만 ' + rule.minAge + '~' + rule.maxAge + '세' : '만 ' + rule.minAge + '세 이상';
         if (!Number.isInteger(input) || input < 0 || input > 120) {
@@ -122,6 +122,7 @@
         pass = rule.kind === 'married' ? MARRIED.indexOf(input) !== -1 : MARRIED.indexOf(input) === -1;
         row.text = !pass ? who : rule.kind === 'married' ? '혼인신고를 한 부부라 신청할 수 있어요.' : '미혼이라 신청할 수 있어요.';
       } else return row;
+      if (!pass && only) { row.secondOnly = true; row.text += ' 지금 조건으로는 2순위로 신청할 수 있어요.'; pass = true; }
       row.status = pass ? 'pass' : 'fail';
       return row;
     });
@@ -151,6 +152,13 @@
       special: evaluateSpecial(listing, profile, usable, rows) };
   }
 
+  /* 규제지역 아파트의 '세대주만'·'1주택까지'는 1순위에만 붙는 조건이다(주택공급에 관한 규칙 제27조·제28조 1항).
+     못 맞춰도 청약통장이 있으면 2순위로 신청할 수 있어서 '미달'로 보지 않는다. */
+  function firstOnly(listing, key, rule) {
+    return listing.category === 'apt' && listing.zone in ZONES &&
+      ((key === 'householder' && rule.kind === 'required') || (key === 'housing' && rule.kind === 'max_one'));
+  }
+
   /* ── 일반공급 1순위 가입 기간 ──
      기준 개월 수는 공고문 분석에서 읽는다: 예치금 근거 문장('가입하여 12개월이 경과하고')이나 1순위 설명('가입 후 12개월·월 납입금 12회').
      기간이 모자라도 통장이 있으면 2순위로 신청할 수 있어서 '미달'로 보지 않고 따로 알려 준다. */
@@ -175,6 +183,7 @@
   function evaluateRank(listing, profile, rows) {
     var rule = rankRule(listing);
     if (!rule) return null;
+    var second = rows.filter(function (r) { return r.secondOnly; });
     var term = termText(rule.months);
     var out = { months: rule.months, payments: rule.payments, quote: rule.quote, page: rule.page, status: 'input',
       text: '통장에 가입한 지 ' + term + '이 지나야 1순위예요. 내 조건에 가입 기간을 넣으면 비교해 드려요.' };
@@ -182,7 +191,10 @@
     var deposit = rows.filter(function (r) { return r.key === 'deposit'; })[0];
     if (!span || profile.deposit === 0 || (deposit && deposit.status === 'fail')) return out;
     var pay = rule.payments ? ' 월 납입금도 ' + rule.payments + '회 이상 냈는지 확인해 주세요.' : '';
-    if (span[0] >= rule.months) {
+    if (second.length) {
+      out.status = 'second'; out.zone = true; out.quote = ''; out.page = 0;
+      out.text = '규제지역이라 1순위는 ' + second.map(function (r) { return r.key === 'householder' ? '세대주' : '1주택 이하'; }).join('·') + '만 돼요. 지금은 2순위로 신청할 수 있어요.';
+    } else if (span[0] >= rule.months) {
       out.status = 'first'; out.text = '1순위 가입 기간(' + term + ')을 채웠어요.' + pay;
     } else if (span[1] <= rule.months) {
       out.status = 'second'; out.text = '1순위는 가입한 지 ' + term + '이 지나야 해요. 지금은 2순위로 신청할 수 있어요.';
@@ -359,6 +371,46 @@
       (rule.raffle ? '가진 부동산이 ' + rule.raffle + ' 이하면 추첨공급으로 신청할 수 있어요.' : '소득과 관계없이 뽑는 물량이 있는지 공고문에서 확인해 주세요.') };
   }
 
+  /* ── 청약 가점 ──
+     민영주택 1순위 가점제는 무주택 기간(32점)·부양가족 수(35점)·통장 가입 기간(17점)을 더한 84점 만점이다(주택공급에 관한 규칙 별표 1).
+     만 30세 미만 미혼과 집이 있는 세대는 무주택 기간이 0점이다. 배우자 통장은 1~3점을 더하되 통장 점수는 17점까지만 인정한다.
+     profile.points: home·years는 꽉 채운 햇수, family는 나를 뺀 사람 수, spouse는 배우자 통장 구간이다. */
+  function scoreOf(profile) {
+    var p = profile.points || {}, out = { missing: [], owner: !!profile.housing && profile.housing !== '무주택' };
+    var married = MARRIED.indexOf(profile.marriage) !== -1;
+    out.young = !married && !!profile.marriage && Number.isInteger(profile.age) && profile.age < 30;
+    out.home = out.young || out.owner ? 0 : Number.isInteger(p.home) ? Math.min(32, 2 + p.home * 2) : null;
+    out.family = Number.isInteger(p.family) ? Math.min(35, 5 + p.family * 5) : null;
+    var mine = { '0': 1, '6': 2, '12': 3 }[profile.account] || (profile.account === '24' && p.years >= 2 ? p.years + 2 : 0);
+    out.account = mine ? Math.min(17, mine + (married && { '0': 1, '12': 2, '24': 3 }[p.spouse] || 0)) : null;
+    ['home', 'family', 'account'].forEach(function (k) { if (out[k] === null) out.missing.push(k); });
+    out.total = out.missing.length ? null : out.home + out.family + out.account;
+    return out;
+  }
+  /* 1순위에서 가점이 높은 순서로 뽑는 비율(%, 같은 규칙 제28조 2항·4항). [이 넓이까지, 비율]이다.
+     규제지역이 아니면 시장·군수·구청장이 40% 안에서 정하므로 '최대'이고, 85㎡가 넘으면 모두 추첨이다. */
+  var SCORE_SHARE = {
+    speculative: [[60, 40], [85, 70], [Infinity, 80]],
+    adjusted: [[60, 40], [85, 70], [Infinity, 50]],
+    none: [[85, 40], [Infinity, 0]]
+  };
+  var ZONES = { speculative: '투기과열지구', adjusted: '조정대상지역' };
+  /* 이 공고가 1순위를 가점제로도 뽑는지와 그 비율. 공공분양은 저축 총액·납입 횟수로 뽑으므로 null이다.
+     shares가 비어 있으면 규제지역인지 모르는 공고다. ownerOut은 집이 있는 세대를 가점제에서 빼는지(규제지역만, 28조 6항). */
+  function scoreRule(listing) {
+    var deposit = listing.eligibility && listing.eligibility.checks && listing.eligibility.checks.deposit || {};
+    if (listing.category !== 'apt' || listing.publicHousing !== false || (deposit.kind !== 'standard_table' && deposit.kind !== 'minimum')) return null;
+    var table = SCORE_SHARE[listing.zone], areas = typeAreas(listing), from = 0, shares = [];
+    (table || []).forEach(function (band) {
+      var low = from, high = band[0];
+      from = high;
+      if (areas.length && !areas.some(function (a) { return a > low && a <= high; })) return;
+      shares.push({ size: '전용 ' + (high === Infinity ? low + '㎡ 초과' : low ? low + '~' + high + '㎡' : high + '㎡ 이하'), percent: band[1] });
+    });
+    return { zone: ZONES[listing.zone] || '', known: !!table, upTo: listing.zone === 'none', shares: shares,
+      lottery: !!table && shares.every(function (s) { return !s.percent; }), ownerOut: listing.zone in ZONES };
+  }
+
   /* ── 아파트 접수 순서 ──
      특별공급 → 1순위 → 2순위로 접수일이 다르고, 같은 순위도 해당지역(집을 짓는 시·군)과 그 밖의 지역 날짜가 다를 수 있다.
      수집 단계에서 날짜가 모두 같은 순위는 지역 없이 하나로 합쳐 온다.
@@ -382,6 +434,15 @@
     return String(listing.address || listing.district || '').split(/\s+/).filter(function (w) {
       return /[가-힣]{2,}(시|군)$/.test(w) && !/(특별|광역|자치)시$/.test(w);
     })[0] || '';
+  }
+  /* 해당지역으로 인정받으려면 그 지역에 계속 살아야 하는 기간(예: '서울 2년 이상 계속 거주자가 우선'). 공고문 설명에 없으면 ''. */
+  function localTerm(listing) {
+    var notes = (listing.eligibility || {}).manualChecks || [];
+    for (var i = 0; i < notes.length; i++) {
+      var m = /우선|해당지역/.test(notes[i].label + notes[i].note) && String(notes[i].note).match(/(\d{1,2})\s*(년|개월)\s*이상\s*(?:계속\s*(?:해서\s*)?)?거주/);
+      if (m) return m[1] + m[2];
+    }
+    return '';
   }
   /* 내가 사는 곳이 이 공고의 해당지역(local)·경기지역(gg)·기타지역(other) 가운데 어디인지. 모르면 ''. */
   function homeArea(listing, profile) {
@@ -686,11 +747,14 @@
     return DEPOSIT_TABLE[group][idx];
   }
   /* 주택형 라벨(예: "059.7100A")에서 전용면적을 읽어 가장 작은 값을 쓴다. */
-  function smallestArea(listing) {
-    var areas = (listing.types || []).map(function (t) {
+  function typeAreas(listing) {
+    return (listing.types || []).map(function (t) {
       var m = String(t.label || '').match(/^0*(\d+(?:\.\d+)?)/);
       return m ? Number(m[1]) : NaN;
     }).filter(function (n) { return isFinite(n) && n > 10 && n < 400; });
+  }
+  function smallestArea(listing) {
+    var areas = typeAreas(listing);
     return areas.length ? Math.round(Math.min.apply(null, areas) * 100) / 100 : null;
   }
 
@@ -815,6 +879,7 @@
     { term: '예치금', group: '자격 용어', text: '청약통장에 넣어 둔 금액이에요. 민영주택은 사는 지역과 집 크기(전용면적)에 따라 1순위에 필요한 금액이 정해져 있어요.' },
     { term: '해당지역·기타지역', group: '자격 용어', text: '해당지역은 집을 짓는 시·군에 사는 사람, 기타지역은 그 밖의 신청 가능한 지역에 사는 사람이에요. 경쟁이 있으면 해당지역이 먼저 뽑혀요.' },
     { term: '규제지역', group: '자격 용어', text: '투기과열지구·청약과열지역을 말해요. 여기서는 1순위 조건(세대주·무주택 등)과 재당첨 제한이 더 엄격해요.' },
+    { term: '분양가상한제', group: '자격 용어', text: '땅값과 건축비로 계산한 금액보다 비싸게 팔 수 없게 막은 제도예요. 주변 시세보다 싼 경우가 많지만, 당첨되면 10년 동안 규제지역 아파트와 공공분양에 다시 당첨될 수 없고 일정 기간 팔 수 없어요.' },
     { term: '재당첨 제한', group: '자격 용어', text: '한 번 당첨되면 정해진 기간(공고마다 다름) 동안 다른 청약에 당첨될 수 없는 규칙이에요.' },
     { term: '자산 기준', group: '자격 용어', text: '집·땅·예금·주식·자동차 등을 모두 더하고 빚을 뺀 금액의 한도예요. 공공분양·공공임대에 있고, 자동차 가격에는 따로 한도가 있어요. 금액은 해마다 바뀌어서 공고문에 적힌 값을 봐야 해요.' },
     { term: '기준 중위소득', group: '자격 용어', text: '우리나라 모든 가구를 소득 순서로 세웠을 때 한가운데 가구의 소득이에요. 통합공공임대나 수급자 기준에 써요. ' +
@@ -824,7 +889,7 @@
       WORKER_INCOME[0].year + '년 통계로 100%는 한 달에 ' + tableText(WORKER_INCOME[0].won) + '이고, 분양은 3명 이하 가구를 ' + inMan(WORKER_INCOME[0].sale3) + '만 원으로 봐요.' }
   ];
 
-  return { evaluate: evaluate, regions: regions, special: SPECIAL, glossary: GLOSSARY, standardDeposit: standardDeposit, smallestArea: smallestArea, applyMethod: applyMethod, applySteps: applySteps, localArea: localArea, asks: ASKS, incomeBase: incomeBase, percentOf: percentOf, evaluateIncome: evaluateIncome, formatManwon: formatManwon, formatPriceRange: formatPriceRange, buildICS: buildICS };
+  return { evaluate: evaluate, regions: regions, special: SPECIAL, glossary: GLOSSARY, standardDeposit: standardDeposit, smallestArea: smallestArea, applyMethod: applyMethod, applySteps: applySteps, localArea: localArea, asks: ASKS, incomeBase: incomeBase, percentOf: percentOf, evaluateIncome: evaluateIncome, scoreOf: scoreOf, scoreRule: scoreRule, zones: ZONES, localTerm: localTerm, formatManwon: formatManwon, formatPriceRange: formatPriceRange, buildICS: buildICS };
 });
 
 /* =========================================================
@@ -860,6 +925,13 @@
   var ACCOUNT = [
     { v: '0', l: '6개월 미만' },
     { v: '6', l: '6개월~1년' },
+    { v: '12', l: '1년~2년' },
+    { v: '24', l: '2년 이상' }
+  ];
+  /* 배우자 통장 가입 기간. 가점에 1년 미만 1점, 1년~2년 2점, 2년 이상 3점을 더한다. */
+  var SPOUSE = [
+    { v: '', l: '없음' },
+    { v: '0', l: '1년 미만' },
     { v: '12', l: '1년~2년' },
     { v: '24', l: '2년 이상' }
   ];
@@ -943,6 +1015,8 @@
     traitsDone: false,      /* '해당하는 것'을 훑어봤는지. 그래야 고르지 않은 항목을 '해당 없음'으로 본다 */
     members: null,          /* 가구원 수(명). 소득 기준을 비교할 때만 쓴다 */
     income: null,           /* 우리 집 월 소득(만 원, 세전) */
+    points: {},             /* 청약 가점: home(무주택 햇수)·family(부양가족)·years(통장 햇수, 2년부터)·spouse(배우자 통장) */
+    scoreOpen: false,       /* 가점 계산 펼침 */
     specialOpen: null,      /* 추가 조건 펼침. null이면 고른 항목이 있을 때만 펼친다 */
     filter: 'all',
     sort: 'deadline',
@@ -1108,6 +1182,7 @@
         gender: state.gender,
         members: state.members,
         income: state.income,
+        points: state.points,
         special: state.special,
         traitsDone: state.traitsDone,
         specialOpen: state.specialOpen,
@@ -1159,6 +1234,13 @@
       if (GENDER.some(function (o) { return o.v === s.gender; })) state.gender = s.gender;
       if (Number.isInteger(s.members) && s.members >= 1 && s.members <= 10) state.members = s.members;
       if (Number.isInteger(s.income) && s.income >= 0 && s.income <= 99999) state.income = s.income;
+      if (s.points && typeof s.points === 'object') {
+        [['home', 0, 15], ['family', 0, 6], ['years', 2, 15]].forEach(function (f) {
+          var n = s.points[f[0]];
+          if (Number.isInteger(n) && n >= f[1] && n <= f[2]) state.points[f[0]] = n;
+        });
+        if (SPOUSE.some(function (o) { return o.v === s.points.spouse; })) state.points.spouse = s.points.spouse;
+      }
       state.traitsDone = s.traitsDone === true;
       if (SORTS.some(function (o) { return o.v === s.sort; })) state.sort = s.sort;
       if (typeof s.specialOpen === 'boolean') state.specialOpen = s.specialOpen;
@@ -1212,6 +1294,7 @@
     $('#segHouseholder').innerHTML = segHTML(HOUSEHOLDER, state.householder, 'householder');
     $('#segMarriage').innerHTML = segHTML(MARRIAGE, state.marriage, 'marriage');
     renderExtra();
+    renderScore();
     var ageInput = $('#ageInput');
     if (ageInput && document.activeElement !== ageInput) ageInput.value = state.age == null ? '' : String(state.age);
     $('#segResidence').innerHTML = regionHTML();
@@ -1274,6 +1357,49 @@
     box.innerHTML = '도시근로자 ' + state.members + '인 가구 월평균소득의 <b>' + percent(at(false)) + '</b>예요.' +
       (state.members <= 3 ? ' 아파트 특별공급에서는 3명 이하 가구 기준으로 <b>' + percent(at(true)) + '</b>예요.' : '') + ' <small>' + at(false).year + '년 기준</small>';
   }
+
+  /* 민영 아파트 1순위 가점 계산. 이미 넣은 나이·혼인·통장 기간을 그대로 쓰고 모자란 것만 묻는다. */
+  function yearOptions(from, to, first) {
+    var out = first || '';
+    for (var y = from; y <= to; y++) out += '<option value="' + y + '">' + y + (y === to ? '년 이상' : '년') + '</option>';
+    return out;
+  }
+  function fillScoreOptions() {
+    var pick = '<option value="">골라 주세요</option>';
+    $('#scoreHome').innerHTML = pick + '<option value="0">1년 미만</option>' + yearOptions(1, 15);
+    $('#scoreFamily').innerHTML = pick + [0, 1, 2, 3, 4, 5, 6].map(function (n) {
+      return '<option value="' + n + '">' + (n ? n + (n === 6 ? '명 이상' : '명') : '없음') + '</option>';
+    }).join('');
+    $('#scoreAccount').innerHTML = pick + ACCOUNT.slice(0, 3).map(function (o) { return '<option value="a' + o.v + '">' + o.l + '</option>'; }).join('') + yearOptions(2, 15);
+    $('#scoreSpouse').innerHTML = SPOUSE.map(function (o) { return '<option value="' + o.v + '">' + o.l + '</option>'; }).join('');
+  }
+  function renderScore() {
+    var s = E.scoreOf(state), p = state.points, married = state.marriage === '신혼' || state.marriage === '기혼7+';
+    $('#scoreToggle').setAttribute('aria-expanded', String(state.scoreOpen));
+    $('#scoreBody').hidden = !state.scoreOpen;
+    $('#scoreSummary').textContent = s.total != null ? '내 가점 ' + s.total + '점' : '선택 · 민영 아파트 1순위 점수';
+    $('#scoreHome').value = s.young || s.owner || p.home == null ? '' : String(p.home);
+    $('#scoreHome').disabled = s.young || s.owner;
+    $('#scoreFamily').value = p.family == null ? '' : String(p.family);
+    $('#scoreAccount').value = state.account === '24' ? (p.years ? String(p.years) : '') : state.account ? 'a' + state.account : '';
+    $('#scoreSpouse').value = p.spouse || '';
+    $('#scoreSpouseRow').hidden = !married;
+    var single = state.marriage === '미혼' && state.age >= 30 ? Math.min(15, state.age - 30) : null;
+    $('#scoreHomeHint').textContent = s.owner ? '집이 있는 세대는 이 점수가 0점이에요.'
+      : s.young ? '만 30세가 안 된 미혼은 이 점수가 0점이에요.'
+      : '만 30세 생일부터 꽉 채운 햇수예요. 그 전에 결혼했으면 혼인신고한 날부터, 집을 판 적이 있으면 판 날부터 세요.' +
+        (single == null ? '' : ' 집을 가진 적이 없다면 ' + (single ? single + (single === 15 ? '년 이상' : '년') : '1년 미만') + '이에요.');
+    var kids = Number(state.children === '3+' ? 3 : state.children || 0), family = (married ? 1 : 0) + kids;
+    $('#scoreFamilyHint').textContent = '나를 빼고 배우자, 결혼 안 한 자녀, 3년 넘게 함께 산 부모님(내가 세대주일 때)을 세요. 집이 있는 부모님은 빼요.' +
+      (state.marriage && state.children && family ? ' ' + (married && kids ? '배우자와 자녀' : married ? '배우자' : '자녀') + '만 세면 ' + family + '명' + (state.children === '3+' ? ' 이상' : '') + '이에요.' : '');
+    var box = $('#scoreResult');
+    box.innerHTML = s.total == null ? '모두 고르면 점수를 계산해 드려요.'
+      : '내 가점은 <b>' + s.total + '점</b>이에요 <small>(84점 만점)</small><br>' + scoreParts(s) +
+        '<span class="score-note">' + (s.owner ? '투기과열지구·조정대상지역에서는 집이 있는 세대가 가점제로 신청할 수 없어요. ' : '') +
+        '같은 세대에 최근 2년 안에 가점제로 당첨된 사람이 있으면 가점제로 신청할 수 없어요.</span>';
+    box.classList.toggle('is-empty', s.total == null);
+  }
+  function scoreParts(s) { return '집 없이 지낸 기간 ' + s.home + '점 + 부양가족 ' + s.family + '점 + 통장 ' + s.account + '점'; }
 
   /* 추가 조건은 접었다 펼 수 있다. 접혀 있어도 고른 내용을 한 줄로 보여 준다. */
   function pickedChecks() { return visibleChecks().filter(function (o) { return state.special[o.k] === true; }); }
@@ -1732,6 +1858,14 @@
     var city = E.localArea(L);
     return s.label + (city ? '(' + city + ')' : '');
   }
+  /* 해당지역과 기타지역의 접수일이 다를 때, 해당지역 날짜는 그 지역에 오래 산 사람의 날짜다. 기간이 모자라면 언제 신청하는지 함께 적는다. */
+  function localHint(e) {
+    var mine = e.ok ? e.myStep : null, term = mine && mine.area === 'local' ? E.localTerm(e.l) : '';
+    if (!term) return '';
+    var rest = E.applySteps(e.l).filter(function (s) { return s.key === mine.key && s.area && s.area !== 'local' && s.end >= todayISO(); });
+    return (E.localArea(e.l) || '해당지역') + '에 ' + term + ' 이상 계속 살았을 때 날짜예요.' +
+      (rest.length ? ' 아니라면 ' + rest.map(function (s) { return s.label + ' ' + stepDates(s); }).join(' · ') + '에 신청하세요.' : '');
+  }
   function stepDates(s) { return s.start === s.end ? mdw(s.start) : mdw(s.start) + '~' + mdw(s.end); }
   /* 조건이 맞는 아파트 공고에 붙는 한 줄: 오늘 신청할 수 있는지, 아니면 내 접수일이 언제인지 */
   function stepNote(e) {
@@ -2021,6 +2155,14 @@
     if (!TERMS[term]) return '';
     return '<button type="button" class="term-q" data-term="' + esc(term) + '" aria-label="' + esc((label || term) + ' 뜻 보기') + '">?</button>';
   }
+  /* 규제지역과 분양가상한제. 수집할 때 값이 없던 공고는 적지 않는다. */
+  function zoneHTML(L) {
+    var out = [];
+    if (E.zones[L.zone]) out.push('규제지역(' + E.zones[L.zone] + ')' + termBtn('규제지역'));
+    else if (L.zone === 'none') out.push('규제지역 아님');
+    if (L.priceCap) out.push('분양가상한제' + termBtn('분양가상한제'));
+    return out.join(' · ');
+  }
   function typeChipHTML(L) {
     var label = L.supplyType === 'APT' ? '아파트' : L.supplyType;
     return '<span class="chip chip-type">' + esc(label) + termBtn(typeTerm(L), label) + '</span>';
@@ -2149,7 +2291,7 @@
       ? '<p class="card-applied">✓ ' + esc(md(state.applied[L.id])) + ' 신청 완료로 표시했어요</p>'
       : cta.kind === 'apply'
       ? '<a class="card-apply" data-apply data-ah-login="' + esc(L.id) + '" href="' + esc(cta.url) + '" target="' + AH_WIN + '"' +
-        ' aria-label="' + esc(L.name) + ' — 청약홈에서 신청">청약홈에서 신청하기 <b>→</b></a>'
+        ' aria-label="청약홈에서 신청하기 — ' + esc(L.name) + '">청약홈에서 신청하기 <b aria-hidden="true">→</b></a>'
       : '';
 
     return '' +
@@ -2178,7 +2320,7 @@
             '</button>' +
             (applied || canMarkApplied(L, st)
               ? '<button type="button" class="mark-applied" data-applied="' + esc(L.id) + '" aria-pressed="' + applied + '"' +
-                ' aria-label="' + esc(L.name) + (applied ? ' 신청 완료 표시 취소' : ' 신청 완료로 표시') + '">' +
+                ' aria-label="' + (applied ? '신청함' : '신청했어요') + ' — ' + esc(L.name) + '">' +
                 (applied ? '✓ 신청함' : '신청했어요') + '</button>'
               : '') +
             '<span class="detail-btn" aria-hidden="true">자세히 →</span>' +
@@ -2189,7 +2331,7 @@
 
   /* 조건만 더 넣으면 판정되는 공고: 무엇을 넣으면 몇 건이 확인되는지 알려 주고, 누르면 그 입력칸으로 데려간다. */
   var ASK_FIELD = { housing: '#segHousing', residence: '#segResidence', district: '#districtInput', deposit: '#depositInput', householder: '#segHouseholder',
-    age: '#ageInput', marriage: '#segMarriage', children: '#segChildren', youngest: '#segYoungest', traits: '#specialChecks', gender: '#segGender', income: '#membersInput' };
+    age: '#ageInput', marriage: '#segMarriage', children: '#segChildren', youngest: '#segYoungest', traits: '#specialChecks', gender: '#segGender', income: '#membersInput', score: '#scoreBody' };
   var ASK_EXTRA = ['children', 'youngest', 'traits', 'gender', 'income'];
   function askBoxHTML(c) {
     if (!c.askable || !filledCount() || ['unknown', 'eligible'].indexOf(state.filter) === -1) return '';
@@ -2207,6 +2349,7 @@
     if (!ASK_FIELD[k]) return;
     condOpen = true;
     if (ASK_EXTRA.indexOf(k) !== -1) { state.specialOpen = true; renderSpecialToggle(); }
+    if (k === 'score') { state.scoreOpen = true; renderScore(); }
     renderCondGo(counts());
     var el = $(ASK_FIELD[k]);
     if (!el) return;
@@ -2216,7 +2359,7 @@
       field.classList.add('is-asked');
       setTimeout(function () { field.classList.remove('is-asked'); }, 2600);
     }
-    var first = el.tagName === 'INPUT' ? el : el.querySelector && el.querySelector('button');
+    var first = el.tagName === 'INPUT' ? el : el.querySelector && el.querySelector('button, select');
     if (first && first.focus) first.focus({ preventScroll: true });
   }
 
@@ -2645,7 +2788,28 @@
       var ask = r.status === 'unknown' && r.needsInput;
       return '<li class="condition-check condition-check--' + (ask ? 'ask' : r.status) + '"><div class="check-heading"><b>' + esc(r.label) + '</b><span>' + (ask ? '입력하면 확인돼요' : labels[r.status]) + '</span></div><p>' + esc(r.text) + '</p>' +
         (ask ? '<p class="ask-row">' + (r.asks || [r.key]).map(askBtnHTML).join('') + '</p>' : '') + source + '</li>';
-    }).join('') + rankHTML(e) + '</ul>';
+    }).join('') + rankHTML(e) + scoreHTML(e) + '</ul>';
+  }
+  /* 1순위에서 가점으로 뽑는 비율. 이 공고에 있는 집 크기만 적는다. */
+  function shareText(rule) {
+    if (!rule.known) return '1순위가 몰리면 일부는 가점이 높은 순서로, 나머지는 추첨으로 뽑아요. 비율은 공고문에서 확인해 주세요.';
+    var scored = rule.shares.filter(function (s) { return s.percent; }), rest = rule.shares.length > scored.length;
+    return (rule.zone ? rule.zone + '에서는 ' : '') + '1순위가 몰리면 ' + scored.map(function (s) {
+      return (rule.shares.length > 1 ? s.size + '는 ' : '') + (rule.upTo ? '최대 ' : '') + s.percent + '%';
+    }).join(', ') + '를 가점이 높은 순서로 뽑고 나머지는 추첨해요.' + (rest ? ' 85㎡가 넘는 집은 모두 추첨이에요.' : '');
+  }
+  function scoreHTML(e) {
+    var rule = E.scoreRule(e.l);
+    if (!rule) return '';
+    var s = E.scoreOf(state), done = s.total != null;
+    var second = e.rank && e.rank.status === 'second', barred = s.owner && rule.ownerOut, lottery = second || rule.lottery || barred;
+    var text = second ? '가점은 1순위에서만 써요. 지금은 2순위라서 추첨으로 뽑혀요.'
+      : rule.lottery ? '전용 85㎡가 넘는 집만 있어서 1순위를 모두 추첨으로 뽑아요.'
+      : barred ? '집이 있는 세대는 ' + rule.zone + '에서 가점제로 신청할 수 없어요. 추첨제로만 뽑혀요.'
+      : (done ? scoreParts(s) + '이에요. ' : '') + shareText(rule) + (s.owner && !rule.known ? ' 규제지역이면 집이 있는 세대는 가점제로 신청할 수 없어요.' : '');
+    return '<li class="condition-check condition-check--' + (done || lottery ? 'not_applicable' : 'ask') + '"><div class="check-heading"><b>내 청약 가점' + termBtn('가점제·추첨제') + '</b>' +
+      '<span>' + (second ? '2순위는 추첨' : lottery ? '추첨제만' : done ? s.total + '점 / 84점' : '입력하면 계산돼요') + '</span></div><p>' + esc(text) + '</p>' +
+      (done || lottery ? '' : '<p class="ask-row"><button type="button" class="ask-inline" data-ask="score">가점 계산하기</button></p>') + '</li>';
   }
 
   /* 1순위 가입 기간은 자격 '미달'과 달라 조건 목록 끝에 따로 적는다. */
@@ -2655,7 +2819,7 @@
     var label = { first: '기간 충족', second: '2순위', unknown: '가입일 확인', input: '입력하면 확인돼요' }[k.status];
     var tone = { first: 'pass', second: 'not_applicable', unknown: 'unknown', input: 'ask' }[k.status];
     var url = (e.l.eligibility || {}).sourceUrl;
-    return '<li class="condition-check condition-check--' + tone + '"><div class="check-heading"><b>1순위 통장 가입 기간' + termBtn('1순위·2순위') + '</b><span>' + label + '</span></div><p>' + esc(k.text) + '</p>' +
+    return '<li class="condition-check condition-check--' + tone + '"><div class="check-heading"><b>' + (k.zone ? '1순위 조건' : '1순위 통장 가입 기간') + termBtn('1순위·2순위') + '</b><span>' + label + '</span></div><p>' + esc(k.text) + '</p>' +
       (k.status === 'input' ? '<p class="ask-row"><button type="button" class="ask-inline" data-ask="' + (state.deposit == null ? 'deposit' : 'account') + '">통장 정보 넣기</button></p>' : '') +
       (k.quote ? '<blockquote>' + esc(k.quote) + '</blockquote>' : '') +
       (k.page && url ? '<a href="' + esc(url + '#page=' + k.page) + '" target="_blank" rel="noopener">공고문 ' + k.page + '쪽에서 확인 ↗</a>' : '') + '</li>';
@@ -2743,11 +2907,11 @@
       tone = 'no'; title = '✕ 맞지 않는 조건이 ' + e.fails.length + '가지 있어요';
       lines = e.fails.map(function (f) { return '✕ ' + f.text; });
     }
-    var note = stepNote(e);
+    var note = stepNote(e), hint = note ? localHint(e) : '';
     return '<div class="drawer-verdict ' + tone + '"><p class="dv-title">' + esc(title) + '</p>' +
       lines.slice(0, 7).map(function (t) { return '<p class="dv-line">' + esc(t) + '</p>'; }).join('') + asks +
       (e.fails.length && canSpecial(e) ? '<p class="dv-line dv-special">✓ 특별공급(' + esc(specialNames(e)) + ')은 지원할 수 있어 보여요.</p>' : '') +
-      '</div>' + (note ? '<p class="step-note step-note--' + note.t + '">' + esc(note.text) + '</p>' : '');
+      '</div>' + (note ? '<p class="step-note step-note--' + note.t + '">' + esc(note.text) + (hint ? '<small>' + esc(hint) + '</small>' : '') + '</p>' : '');
   }
 
   function telHTML(tel) {
@@ -2819,6 +2983,7 @@
             info('사는 곳', esc(residence)) +
             info('청약통장', depositCell) +
             info('세대주', L.householderOnly === true ? '세대주만' : L.householderOnly === false ? '세대원도 돼요' : '공고문 확인')) +
+          info('규제', zoneHTML(L)) +
           info('위치', esc(L.address || L.district || '') + (L.address ? ' <a href="https://map.kakao.com/link/search/' + encodeURIComponent(L.address.replace(/\s*[(,].*$/, '')) + '" target="_blank" rel="noopener">지도 ↗</a>' : '')) +
           info('시행·시공', esc(L.builder || '')) +
           info('문의처', L.tel ? telHTML(L.tel) : isLh(L) ? 'LH 콜센터 ' + telHTML('16001004') : '') +
@@ -2834,7 +2999,7 @@
       '<div class="drawer-actions">' +
         '<button type="button" class="btn-secondary" id="drawerFav" aria-pressed="' + fav + '">' +
           (fav ? '관심 담김 ✓' : '관심 담기') + '</button>' +
-        (st.key === 'closed' && !(L.winnersDate && L.winnersDate >= todayISO()) ? '' : '<button type="button" class="btn-secondary" id="drawerCal" aria-label="캘린더에 추가">캘린더</button>') +
+        (st.key === 'closed' && !(L.winnersDate && L.winnersDate >= todayISO()) ? '' : '<button type="button" class="btn-secondary" id="drawerCal" aria-label="캘린더 일정 추가">캘린더</button>') +
         (cta.kind === 'apply'
           ? '<button type="button" class="btn-primary" data-ah-login="' + esc(L.id) + '">청약홈 로그인 →</button>'
           : '<a class="btn-primary" href="' + esc(cta.url) + '" target="_blank" rel="noopener">' + esc(cta.short) + '</a>') +
@@ -3276,6 +3441,7 @@
         save(); renderSpecialToggle();
         return;
       }
+      if (ev.target.closest('#scoreToggle')) { state.scoreOpen = !state.scoreOpen; renderScore(); return; }
       var sp = ev.target.closest('[data-sp]');
       if (sp) {
         var spk = sp.getAttribute('data-sp');
@@ -3532,6 +3698,18 @@
       save(); refresh();
     });
 
+    [['Home', 'home'], ['Family', 'family'], ['Account', 'years'], ['Spouse', 'spouse']].forEach(function (f) {
+      var pick = $('#score' + f[0]);
+      pick.addEventListener('change', function () {
+        var v = pick.value, bucket = /^a(\d+)$/.exec(v);
+        if (f[1] === 'spouse') state.points.spouse = v;
+        else state.points[f[1]] = v === '' || bucket ? null : Number(v);
+        /* 통장 가입 기간은 위쪽 네 구간 입력과 같은 값이다. */
+        if (f[1] === 'years' && v !== '') state.account = bucket ? bucket[1] : '24';
+        save(); refresh();
+      });
+    });
+
     [['members', 2, 10], ['income', 5, 99999]].forEach(function (f) {
       var input = $('#' + f[0] + 'Input');
       input.addEventListener('input', function () {
@@ -3586,7 +3764,7 @@
     if (!resetArmed) { armReset(true); return; }
     armReset(false);
     ['housing', 'residence', 'district', 'account', 'householder', 'marriage', 'children', 'youngest', 'gender'].forEach(function (k) { state[k] = ''; });
-    state.deposit = null; state.age = null; state.members = null; state.income = null; state.special = {}; state.traitsDone = false; state.specialOpen = null;
+    state.deposit = null; state.age = null; state.members = null; state.income = null; state.points = {}; state.scoreOpen = false; state.special = {}; state.traitsDone = false; state.specialOpen = null;
     wasComplete = false;
     if (state.filter === 'eligible' || state.filter === 'special') state.filter = 'all';
     save(); refresh();
@@ -3614,6 +3792,8 @@
     restoreKept();
     var sel = $('#sortSel');
     if (sel) sel.innerHTML = SORTS.map(function (o) { return '<option value="' + o.v + '">' + esc(o.l) + '</option>'; }).join('');
+    /* 선택지가 있어야 저장해 둔 값을 골라 보여 줄 수 있다. 그래서 그리기 전에 채운다. */
+    fillScoreOptions();
     renderCondition();
     var gl = $('#glossary');
     if (gl) gl.innerHTML = glossaryHTML();

@@ -622,3 +622,77 @@ test('special supply shows which income stage I am in and never rejects by incom
   assert.equal(alone[0], 'pass');
   assert.match(alone[1], /160% 이하\) 안이에요. 1인 가구는 추첨공급으로만/);
 });
+
+/* ── 청약 가점 ── */
+test('subscription score adds up to 84 and follows the special cases', () => {
+  const { scoreOf } = require('../app.js');
+  const who = (points, extra) => scoreOf({ housing: '무주택', age: 45, marriage: '기혼7+', account: '24', points, ...extra });
+  const parts = (s) => [s.home, s.family, s.account, s.total];
+  assert.deepEqual(parts(who({ home: 15, family: 6, years: 15 })), [32, 35, 17, 84]);
+  assert.deepEqual(parts(who({ home: 0, family: 0, years: 2 })), [2, 5, 4, 11]);
+  assert.deepEqual(parts(who({ home: 14, family: 3, years: 14 })), [30, 20, 16, 66]);
+  // 통장 2년 미만은 이미 고른 구간으로 계산한다
+  assert.deepEqual(['0', '6', '12'].map((account) => who({ home: 1, family: 1 }, { account }).account), [1, 2, 3]);
+  assert.deepEqual(who({ home: 1, family: 1 }).missing, ['account']);
+  assert.deepEqual(who({}, { account: '' }).missing, ['home', 'family', 'account']);
+  // 배우자 통장은 결혼한 사람만 더하고, 통장 점수는 17점을 넘지 않는다
+  assert.deepEqual(['', '0', '12', '24'].map((spouse) => who({ home: 1, family: 1, years: 5, spouse }).account), [7, 8, 9, 10]);
+  assert.equal(who({ home: 1, family: 1, years: 14, spouse: '24' }).account, 17);
+  assert.equal(who({ home: 1, family: 1, years: 5, spouse: '24' }, { marriage: '미혼' }).account, 7);
+  // 만 30세가 안 된 미혼은 무주택 기간이 0점, 결혼했으면 혼인신고일부터 센다
+  assert.equal(who({ home: 5, family: 0, years: 2 }, { age: 29, marriage: '미혼' }).home, 0);
+  assert.equal(who({ family: 0, years: 2 }, { age: 29, marriage: '예비' }).total, 9);
+  assert.equal(who({ home: 3, family: 1, years: 2 }, { age: 29, marriage: '신혼' }).home, 8);
+  assert.deepEqual(who({ family: 0, years: 2 }, { age: 29, marriage: '' }).missing, ['home']);
+  // 집이 있으면 무주택 기간만 0점이고 나머지는 그대로 더한다
+  const owner = who({ family: 1, years: 5 }, { housing: '1주택' });
+  assert.deepEqual([owner.owner, ...parts(owner)], [true, 0, 10, 7, 17]);
+});
+
+test('the share drawn by score follows the zone and the sizes on offer', () => {
+  const { scoreRule } = require('../app.js');
+  const apt = (zone, labels, extra) => scoreRule({ category: 'apt', publicHousing: false, zone, types: labels.map((label) => ({ label })),
+    eligibility: { checks: { deposit: rule('standard_table') } }, ...extra });
+  const share = (r) => r.shares.map((s) => s.size + ' ' + s.percent);
+  const all = ['059.9900', '075.9900A', '084.9900A', '104.9900'];
+  assert.deepEqual(share(apt('speculative', all)), ['전용 60㎡ 이하 40', '전용 60~85㎡ 70', '전용 85㎡ 초과 80']);
+  assert.deepEqual(share(apt('adjusted', all)), ['전용 60㎡ 이하 40', '전용 60~85㎡ 70', '전용 85㎡ 초과 50']);
+  assert.deepEqual(share(apt('speculative', ['054.0800', '059.6300A'])), ['전용 60㎡ 이하 40']);
+  assert.deepEqual([apt('speculative', all).ownerOut, apt('none', all).ownerOut], [true, false]);
+  // 규제지역이 아니면 85㎡ 이하만 최대 40%, 넘으면 모두 추첨이다
+  assert.deepEqual(share(apt('none', all)), ['전용 85㎡ 이하 40', '전용 85㎡ 초과 0']);
+  assert.deepEqual([apt('none', all).upTo, apt('none', all).lottery, apt('none', ['101.2000']).lottery], [true, false, true]);
+  // 규제지역인지 모르면 비율을 말하지 않는다. 공공분양·예치금 없는 공고는 가점제가 없다
+  assert.deepEqual([apt(undefined, all).known, share(apt(undefined, all)), apt(undefined, all).lottery], [false, [], false]);
+  assert.equal(apt('none', all, { publicHousing: true }), null);
+  assert.equal(apt('none', all, { eligibility: { checks: { deposit: rule('account') } } }), null);
+});
+
+test('reads how long one must have lived in the local area from the notice', () => {
+  const { localTerm } = require('../app.js');
+  const term = (label, note) => localTerm({ eligibility: { manualChecks: [{ label: '기타', note: '1년 이상 거주' }, { label, note }] } });
+  assert.equal(term('해당지역 우선', '경쟁이 생기면 성남시에 2년 이상 계속 거주한 사람(2024.12.11. 이전부터 거주)이 먼저 선정됩니다.'), '2년');
+  assert.equal(term('거주기간', '서울 2년 이상 계속 거주자가 우선하며, 연간 183일 초과 해외체류 기간은 인정되지 않습니다.'), '2년');
+  assert.equal(term('지역우선공급', '인천광역시 거주자가 우선하며 서울·경기 거주자는 기타지역으로 신청합니다.'), '');
+  assert.equal(localTerm({}), '');
+});
+
+/* ── 규제지역 ── */
+test('in regulated zones head-of-household and one-home limits only cost the first rank', () => {
+  const table = rule('standard_table', { quote: '주택청약종합저축에 가입하여 24개월이 경과하고, 지역별·면적별 예치금액 이상인 분' });
+  const seoul = (zone, extra) => ({ category: 'apt', publicHousing: false, region: '서울', types: [{ label: '059.6300A' }], zone,
+    steps: [{ key: 'rank1', start: '2027-01-04', end: '2027-01-04' }, { key: 'rank2', start: '2027-01-06', end: '2027-01-06' }],
+    ...listing({ housing: rule('max_one'), residence: rule('regions', { values: ['서울'] }), deposit: table, householder: rule('required') }), ...extra });
+  const me = { housing: '무주택', residence: '서울', deposit: 3000000, householder: '세대주', account: '24' };
+  const run = (l, p) => { const e = evaluate(l, { ...me, ...p }, {}, now); return [e.ok, e.rank.status, e.myStep && e.myStep.key]; };
+  assert.deepEqual(run(seoul('speculative')), [true, 'first', 'rank1']);
+  assert.deepEqual(run(seoul('speculative'), { householder: '세대원' }), [true, 'second', 'rank2']);
+  assert.deepEqual(run(seoul('adjusted'), { housing: '2주택+' }), [true, 'second', 'rank2']);
+  const both = evaluate(seoul('speculative'), { ...me, householder: '세대원', housing: '2주택+' }, {}, now);
+  assert.match(both.rank.text, /1순위는 1주택 이하·세대주만 돼요. 지금은 2순위/);
+  assert.match(both.checks.find((r) => r.key === 'householder').text, /1순위는 세대주만 .*2순위로 신청할 수 있어요/);
+  // 통장이 없으면 2순위도 안 되고, 규제지역이 아닌 공고의 '세대주만'은 그대로 미달이다
+  assert.equal(evaluate(seoul('speculative'), { ...me, householder: '세대원', deposit: 0 }, {}, now).ok, false);
+  assert.deepEqual(run(seoul('none'), { householder: '세대원' }).slice(0, 1), [false]);
+  assert.deepEqual(run(seoul(undefined), { housing: '2주택+' }).slice(0, 1), [false]);
+});

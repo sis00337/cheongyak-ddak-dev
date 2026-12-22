@@ -5,15 +5,16 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 :root {
-  --blue: #2272eb;
+  /* 글자로 쓰는 색은 흰 바탕과 옅은 바탕에서 모두 명도 대비 4.5:1을 넘는다(웹 접근성 기준 AA). */
+  --blue: #1f6ee6;
   --blue-deep: #1b64da;
   --blue-soft: #e8f2ff;
   --blue-line: #cfe2ff;
 
   --ink: #191f28;
   --ink-2: #4e5968;
-  --ink-3: #667080;
-  --ink-4: #727c89;
+  --ink-3: #616b7a;
+  --ink-4: #66707d;
 
   --bg: #f7f8fa;
   --card: #ffffff;
@@ -22,7 +23,7 @@
 
   --ok: #0a7d53;
   --ok-bg: #e6f7ef;
-  --no: #d92c3c;
+  --no: #cf2637;
   --no-bg: #feefef;
   --warn: #966000;
   --warn-bg: #fff6e6;
@@ -116,7 +117,7 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
 .brand-name { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
 .brand-tag {
   font-size: 10px; font-weight: 700; letter-spacing: .04em;
-  color: var(--blue); background: var(--blue-soft);
+  color: var(--blue-deep); background: var(--blue-soft);
   padding: 2px 6px; border-radius: 6px; text-transform: uppercase;
 }
 .topbar-meta {
@@ -1733,6 +1734,7 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
 .step-note--past { color: var(--ink-3); font-weight: 600; }
 .drawer-head .step-note { margin-top: 10px; padding: 11px 14px; border-radius: 12px; background: var(--blue-soft); font-size: 13px; }
 .drawer-head .step-note--go { background: #fff0f0; }
+.step-note small { display: block; margin-top: 3px; font-size: 12px; font-weight: 500; color: var(--ink-2); }
 .drawer-head .step-note--past { background: var(--line-soft); }
 
 /* ───────────── 조건을 더 넣으면 확인되는 공고 ───────────── */
@@ -1795,6 +1797,21 @@ button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focu
 .income-result b { color: var(--blue-deep); }
 .income-result small { color: var(--ink-3); white-space: nowrap; }
 .income-result.is-empty { background: var(--line-soft); color: var(--ink-3); }
+.score-row { display: grid; grid-template-columns: minmax(0, 1fr) 132px; align-items: center; gap: 6px 10px; }
+.score-row + .score-row { margin-top: 14px; }
+.score-row label { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+.score-row .field-note { grid-column: 1 / -1; margin: 0; line-height: 1.55; }
+.score-row select {
+  appearance: none; -webkit-appearance: none;
+  width: 100%; padding: 10px 28px 10px 12px;
+  border: 1px solid var(--line); border-radius: 11px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238B95A1' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;
+  color: var(--ink); font-family: inherit; font-size: 13.5px; font-weight: 700;
+}
+.score-note { display: block; margin-top: 5px; font-size: 12px; font-weight: 500; line-height: 1.55; color: var(--ink-2); }
+.score-row select:disabled { background-color: var(--line-soft); color: var(--ink-4); }
+.score-row select:focus-visible { outline: 2px solid #a5ccff; outline-offset: 1px; }
+#scoreResult { margin-top: 14px; }
 .sp-none-btn { grid-column: 1 / -1; align-items: center; margin-top: 6px; background: var(--line-soft); border-color: transparent; }
 .cond-foot p + .reset-btn { margin-top: 10px; }
 .reset-btn {
@@ -1867,4 +1884,9 @@ a.empty-btn { display: inline-block; text-decoration: none; }
   .drawer-head-top { padding-right: 112px; }
   .chip-btn, .region-btn { min-height: 40px; }
   .di-field input, .district-input input { font-size: 16px; } /* iOS 확대 방지 */
+}
+
+/* 아이폰은 글자가 16px보다 작은 입력칸을 누르면 화면을 저절로 확대한다. */
+@supports (-webkit-touch-callout: none) {
+  input[type="text"], input[type="search"], select { font-size: 16px !important; }
 }

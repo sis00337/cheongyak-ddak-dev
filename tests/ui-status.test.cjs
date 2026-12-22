@@ -25,7 +25,13 @@ async function render(report, meta = {}, listings = original.listings, stored = 
   const windowHandlers = {};
   function element() {
     const attrs = {}, on = {};
-    return { textContent: '', innerHTML: '', hidden: true, style: { setProperty() {} }, children: [], value: '',
+    let html = '', value = '';
+    return { textContent: '', hidden: true, style: { setProperty() {} }, children: [],
+      // 선택 칸(select)은 선택지를 다시 채우면 첫 항목으로 돌아가고, 없는 값은 고를 수 없다.
+      get innerHTML() { return html; },
+      set innerHTML(v) { html = v; const first = /<option value="([^"]*)"/.exec(v); if (first) value = first[1]; },
+      get value() { return value; },
+      set value(v) { value = html.includes('<option ') && !html.includes('<option value="' + v + '"') ? '' : v; },
       classList: { add() {}, remove() {}, toggle() {} },
       setAttribute(k, v) { attrs[k] = String(v); }, removeAttribute(k) { delete attrs[k]; }, getAttribute(k) { return k in attrs ? attrs[k] : ''; },
       addEventListener(type, fn) { on[type] = fn; }, fire(type) { on[type]({ target: this }); }, querySelectorAll() { return []; },
@@ -54,6 +60,11 @@ async function render(report, meta = {}, listings = original.listings, stored = 
   }, click(attr, value) {
     handlers.click({ target: { closest(selector) {
       return selector === '[' + attr + ']' ? { getAttribute() { return value; } } : null;
+    } } });
+  }, clickSeg(name, value) {
+    const attrs = { 'data-seg': name, 'data-value': value };
+    handlers.click({ target: { closest(selector) {
+      return selector === '[data-seg]' ? { getAttribute(k) { return attrs[k]; } } : null;
     } } });
   }, clickFilter(value) {
     handlers.click({ target: { closest(selector) {
@@ -607,6 +618,12 @@ test('apartment cards show each application step and my own day', async () => {
   view.openCard('ap1');
   assert.match(view.nodes.get('#drawer').innerHTML, /오늘 17:30까지/);
   assert.match(view.nodes.get('#drawer').innerHTML, /내 접수일<\/em>/);
+  assert.doesNotMatch(view.nodes.get('#drawer').innerHTML, /계속 살았을 때 날짜/);
+  // 해당지역에 거주 기간 조건이 있으면, 기간이 모자랄 때 신청하는 날도 함께 알려 준다
+  const long = { ...L, eligibility: { ...L.eligibility, manualChecks: [{ label: '해당지역 우선', note: '서울특별시 2년 이상 계속 거주자가 우선합니다.', page: 3 }] } };
+  view = await render({ status: 'ok' }, {}, [long], full);
+  view.openCard('ap1');
+  assert.match(view.nodes.get('#drawer').innerHTML, /서울에 2년 이상 계속 살았을 때 날짜예요\. 아니라면 1순위 기타지역 [^<]+에 신청하세요/);
   // 내 순위의 날이 아니면 오늘 접수 중인 단계가 있어도 신청 버튼을 띄우지 않는다
   view = await render({ status: 'ok' }, {}, [L], { ...full, account: '0' });
   html = view.nodes.get('#cards').innerHTML;
@@ -809,4 +826,52 @@ test('household size and monthly income are optional, stay on the device, and ar
   type('#incomeInput', '');
   assert.equal(saved().income, null);
   assert.match(view.nodes.get('#incomeResult').textContent, /둘 다 넣으면/);
+});
+
+test('the score calculator fills in what it knows, saves on the device, and shows the score on private apartments only', async () => {
+  const store = storage({ 'cheongyakddak:v4': JSON.stringify({ ...full, age: 41, marriage: '기혼7+', children: '2', youngest: '10' }) });
+  const saved = () => JSON.parse(store.data['cheongyakddak:v4']);
+  const apt = { ...aptListing('p1', '민영 아파트', [day('rank1', 1), day('rank2', 2)]), category: 'apt', publicHousing: false };
+  apt.eligibility = { ...apt.eligibility, checks: { ...apt.eligibility.checks, deposit: { kind: 'standard_table', page: 3, quote: '지역별 면적별 예치금액' } } };
+  const view = await render({ status: 'ok' }, {}, [apt, { ...apt, id: 'p2', name: '공공분양', publicHousing: true }], null, { context: { localStorage: store } });
+  const pick = (sel, value) => { const el = view.nodes.get(sel); el.value = value; el.fire('change'); };
+  const drawer = (id) => { view.openCard(id); return view.nodes.get('#drawer').innerHTML; };
+  assert.match(view.nodes.get('#scoreFamilyHint').textContent, /배우자와 자녀만 세면 3명이에요/);
+  assert.equal(view.nodes.get('#scoreAccount').value, '');            // '2년 이상'이면 몇 년인지 골라야 한다
+  assert.match(drawer('p1'), /data-ask="score">가점 계산하기/);
+  assert.doesNotMatch(drawer('p2'), /내 청약 가점/);
+  view.clickId('scoreToggle');
+  assert.equal(view.nodes.get('#scoreBody').hidden, false);
+  pick('#scoreHome', '11'); pick('#scoreFamily', '3'); pick('#scoreAccount', '9'); pick('#scoreSpouse', '24');
+  assert.match(view.nodes.get('#scoreResult').innerHTML, /<b>58점<\/b>.*집 없이 지낸 기간 24점 \+ 부양가족 20점 \+ 통장 14점/);
+  assert.equal(view.nodes.get('#scoreSummary').textContent, '내 가점 58점');
+  assert.deepEqual(saved().points, { home: 11, family: 3, years: 9, spouse: '24' });
+  assert.match(drawer('p1'), /58점 \/ 84점/);
+  // 다시 열어도 골라 둔 값이 칸에 그대로 보인다
+  const again = await render({ status: 'ok' }, {}, [apt], null, { context: { localStorage: storage({ 'cheongyakddak:v4': store.data['cheongyakddak:v4'] }) } });
+  assert.deepEqual(['#scoreHome', '#scoreFamily', '#scoreAccount', '#scoreSpouse'].map(s => again.nodes.get(s).value), ['11', '3', '9', '24']);
+  // 통장 기간은 위쪽 입력과 같은 값이라 한쪽을 바꾸면 함께 바뀐다
+  pick('#scoreAccount', 'a6');
+  assert.equal(saved().account, '6');
+  view.clickSeg('account', '24');
+  assert.equal(view.nodes.get('#scoreAccount').value, '');
+  view.clickSeg('housing', '1주택');
+  assert.equal(view.nodes.get('#scoreHome').disabled, true);
+  assert.match(view.nodes.get('#scoreHomeHint').textContent, /집이 있는 세대는 이 점수가 0점/);
+  // 규제지역이 아니면 집이 있어도 가점제로 신청할 수 있고, 규제지역이면 추첨제만 된다
+  const zoned = async (zone, extra) => {
+    const v = await render({ status: 'ok' }, {}, [{ ...apt, zone, priceCap: true, types: [{ label: '059.9900' }, { label: '084.9900' }], ...extra }],
+      { ...full, account: '24', age: 41, marriage: '기혼7+', housing: '1주택', points: { family: 3, years: 9, spouse: '24' } });
+    v.openCard('p1');
+    return v.nodes.get('#drawer').innerHTML;
+  };
+  const free = await zoned('none');
+  assert.match(free, /34점 \/ 84점/);
+  assert.match(free, /1순위가 몰리면 최대 40%를 가점이 높은 순서로/);
+  assert.match(free, /<dt>규제<\/dt><dd>규제지역 아님 · 분양가상한제/);
+  const tight = await zoned('speculative');
+  assert.match(tight, /추첨제만.*투기과열지구에서 가점제로 신청할 수 없어요/);
+  assert.match(tight, /규제지역\(투기과열지구\)/);
+  view.clickId('resetBtn'); view.clickId('resetBtn');
+  assert.deepEqual(saved().points, {});
 });
