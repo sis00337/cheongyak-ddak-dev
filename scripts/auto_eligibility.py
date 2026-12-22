@@ -320,15 +320,16 @@ class CliClient:
     """Claude 구독 토큰으로 Claude Code CLI를 비대화형으로 실행한다. 도구는 모두 끈다."""
     model = 'opus'
 
-    def __init__(self, binary='claude', runner=subprocess.run):
-        self.binary, self.runner = binary, runner
+    def __init__(self, binary='claude', runner=subprocess.run, system=SYSTEM, schema=SCHEMA, model=None):
+        self.binary, self.runner, self.system, self.schema = binary, runner, system, schema
+        self.model = model or self.model
 
     def analyze(self, document):
         env = dict(os.environ)
         env.pop('ANTHROPIC_API_KEY', None)  # 비어 있는 키가 구독 토큰보다 우선하지 않게 한다.
         cmd = [self.binary, '-p', '표준 입력의 공고문 텍스트를 지침대로 분석해 스키마에 맞춰 답하세요.',
                '--model', self.model, '--tools', '', '--max-turns', '3',
-               '--system-prompt', SYSTEM, '--output-format', 'json', '--json-schema', json.dumps(SCHEMA, ensure_ascii=False)]
+               '--system-prompt', self.system, '--output-format', 'json', '--json-schema', json.dumps(self.schema, ensure_ascii=False)]
         done = self.runner(cmd, input=document, capture_output=True, text=True, timeout=900, env=env)
         if done.returncode != 0:
             return None

@@ -2,8 +2,12 @@ name: Sync official Applyhome data
 
 on:
   schedule:
-    # UTC 00:37 / 06:37 = 한국시간 09:37 / 15:37. 실행은 지연될 수 있습니다.
-    - cron: '37 0,6 * * *'
+    # 한국시간 04:17 / 07:47 / 12:17 예약. GitHub 예약 실행은 5~9시간씩 밀린다(2026-12 실측).
+    # 오전 9시대에 새 공고가 보이도록 미리 예약한다. 밀리지 않고 새벽에 돌아 목록이 비어 있으면 직전 공고를 유지하고,
+    # 07:47 예약이 다시 받는다. 자정~07:30은 청약홈 API 목록이 비는 때라 저녁 실행이 자정을 넘지 않게 12:17로 둔다.
+    - cron: '17 19 * * *'
+    - cron: '47 22 * * *'
+    - cron: '17 3 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -47,7 +51,7 @@ jobs:
     # LH를 끝내 받지 못해도 청약홈 갱신·배포는 한다.
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -94,11 +98,19 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: python scripts/auto_eligibility.py
+      # LH API가 '공고문 참조'로만 주는 분양가·임대료를 공고문 PDF에서 읽는다. 한 번 읽은 공고는 다시 읽지 않는다.
+      - name: Read LH prices from notices
+        continue-on-error: true
+        timeout-minutes: 30
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: python scripts/lh_prices.py
       - name: Save data and status
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/listings.json data/sync-status.json data/auto-eligibility.json data/lh-listings.json
+          git add data/listings.json data/sync-status.json data/auto-eligibility.json data/lh-listings.json data/lh-prices.json
           if ! git diff --cached --quiet; then
             git commit -m 'chore: refresh official listings and sync status'
             # 실행 중에 다른 커밋이 main에 올라왔으면 그 위로 다시 쌓은 뒤 push한다.

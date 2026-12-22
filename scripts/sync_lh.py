@@ -2,7 +2,9 @@
 
 청약홈 수집(sync_applyhome.py)이 끝난 뒤에 실행한다.
 - 공공데이터포털 'LH 분양임대공고문 조회'(15058530)로 공고 목록을,
-  'LH 분양임대공고별 상세정보 조회'(15057999)로 접수 일정·공고문 PDF를 받는다.
+  'LH 분양임대공고별 상세정보 조회'(15057999)로 접수 일정·공고문 PDF를,
+  'LH 분양임대공고별 공급정보 조회'(15056765)로 주택형별 물량을 받는다. 금액은 대부분 '공고문 참조'로 와서
+  scripts/lh_prices.py가 공고문 PDF에서 따로 읽는다.
   인증키는 청약홈과 같은 APPLYHOME_SERVICE_KEY(포털 계정 키)를 쓴다. 서비스마다 활용신청이 필요하다.
 - 청약홈에도 올라오는 LH 공공분양은 새 공고로 넣지 않고, 청약홈 공고에 LH 링크·공고문 PDF만 붙인다.
 - 받은 LH 공고는 data/lh-listings.json에 따로 보관한다. LH 수집이 실패하거나 갑자기 0건이면
@@ -28,6 +30,7 @@ KST = timezone(timedelta(hours=9))
 BASE = 'https://apis.data.go.kr/B552555/'
 LIST_PATH = 'lhLeaseNoticeInfo1/lhLeaseNoticeInfo1'
 DETAIL_PATH = 'lhLeaseNoticeDtlInfo1/getLeaseNoticeDtlInfo1'
+SUPPLY_PATH = 'lhLeaseNoticeSplInfo1/getLeaseNoticeSplInfo1'
 SOURCE = 'https://www.data.go.kr/data/15058530/openapi.do'
 SOURCE_NAME = 'LH 청약플러스 분양·임대 공고 (한국토지주택공사)'
 LH_HOME = 'https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026'
@@ -197,9 +200,15 @@ class Client:
         raise LhError('LH API 페이지 한도 초과')
 
     def detail(self, row):
+        return self.notice(DETAIL_PATH, row)
+
+    def supply(self, row):
+        return self.notice(SUPPLY_PATH, row)
+
+    def notice(self, path, row):
         params = {k: row.get(k) for k in ('SPL_INF_TP_CD', 'CCR_CNNT_SYS_DS_CD', 'PAN_ID', 'UPP_AIS_TP_CD', 'AIS_TP_CD')
                   if row.get(k) not in (None, '')}
-        return blocks(self.request(DETAIL_PATH, params))
+        return blocks(self.request(path, params))
 
 
 def schedule(detail):
@@ -278,6 +287,57 @@ def requirements_of(detail):
     return out[:4]
 
 
+def count_of(value):
+    text = str(value or '').replace(',', '').strip()
+    return int(text) if text.isdigit() and int(text) > 0 else None
+
+
+def won_of(value):
+    """분양가(원). 같은 칸에 천 원 단위(502000)로 적힌 공고가 있어 1천만 원 미만이면 천 원 단위로 본다. '공고문 참조'는 None."""
+    amount = count_of(value)
+    if amount is None:
+        return None
+    amount = amount * 1000 if amount < 10_000_000 else amount
+    return amount if 10_000_000 <= amount <= 5_000_000_000 else None
+
+
+def supply_of(data):
+    """공급정보 응답에서 주택형별 물량을 뽑는다. 유형마다 블록(dsList01~06)과 열 이름이 달라 열 이름으로 구분한다.
+    매입임대는 주택형 대신 지역별 공급호수(LTR_SPL_RMNO)와 모집인원(QUP_CNT)을 준다."""
+    rows = []
+    for name in sorted(data):
+        if not re.fullmatch(r'dsList\d+', name):
+            continue
+        for row in data[name]:
+            text = lambda *keys: next((' '.join(str(row[k]).split()) for k in keys if str(row.get(k) or '').strip()), '')
+            count = count_of(row.get('NOW_HSH_CNT')) or count_of(row.get('SIL_HSH_CNT')) or count_of(row.get('LTR_SPL_RMNO'))
+            if not count:
+                continue
+            label = text('HTY_NNA', 'HTY_NM')
+            number = re.fullmatch(r'0*(\d+)\.(\d+)([A-Za-z]*)', label)
+            if number:  # '084.0000' -> '84', '059.9800A' -> '59.98A'
+                label = number[1] + ('.' + number[2].rstrip('0') if number[2].strip('0') else '') + number[3]
+            item = {'place': text('SBD_LGO_NM', 'BZDT_NM', 'DNG_HS_ADR'), 'label': label,
+                    'area': text('DDO_AR', 'RSDN_DDO_AR'), 'count': count, 'recruits': count_of(row.get('QUP_CNT')),
+                    'price': won_of(row.get('SIL_AMT'))}
+            rows.append({k: v for k, v in item.items() if v})
+    return rows
+
+
+def apply_supply(item, rows):
+    if not rows:
+        return
+    item['supply'] = rows
+    item['units'] = sum(r['count'] for r in rows)
+    if all(r.get('recruits') for r in rows):
+        item['recruits'] = sum(r['recruits'] for r in rows)
+    prices = [r['price'] for r in rows if r.get('price')]
+    if item['category'] == 'lh_sale' and len(prices) == len(rows):
+        item['priceMin'], item['priceMax'] = (round(p / 10000) for p in (min(prices), max(prices)))
+        item['priceLabel'] = '평균 분양가'
+        item['priceRange'] = f"{item['priceMin']:,}만 원 ~ {item['priceMax']:,}만 원"
+
+
 def clean_name(name):
     name = re.sub(r'\[[^\]]*정정[^\]]*\]', ' ', str(name or ''))  # [정정공고] 표시는 뺀다.
     return ' '.join(name.split())
@@ -338,7 +398,7 @@ def normalize(row, detail, today):
         'announceDate': lh_date(row.get('PAN_NT_ST_DT')) or lh_date(row.get('PAN_DT')),
         'winnersDate': real_winners(name, end, winners), 'contractStart': None, 'moveIn': None,
         'builder': '한국토지주택공사(LH)', 'tel': None, 'detailUrl': detail_url, 'applyUrl': '',
-        'applyPath': 'LH 청약플러스 인터넷 청약', 'pdfUrl': pdf or '',
+        'applyPath': 'LH 청약플러스', 'pdfUrl': pdf or '',
         'source': SOURCE_NAME, 'sourceUrl': SOURCE, 'sourceEndpoint': LIST_PATH, 'sources': ['LH'],
     }
 
@@ -348,6 +408,7 @@ def collect(client, today, log=print, cached=()):
     모든 유형이 실패하면 LhError."""
     start, end = today - timedelta(days=365), today
     listings, scanned, details_failed = [], {}, 0
+    source_rows = {}
     previous = {x.get('lhPanId'): x for x in cached}
     seen, error = set(), None
     for upper in UPPER_TYPES:
@@ -363,6 +424,7 @@ def collect(client, today, log=print, cached=()):
         for row in rows:
             pan = str(row.get('PAN_ID') or '').strip()
             seen.add(pan)
+            source_rows[pan] = row
             status = str(row.get('PAN_SS') or '').strip()
             closing = lh_date(row.get('CLSG_DT'))
             if status not in OPEN_STATES or (closing and closing < today.isoformat()):
@@ -387,7 +449,26 @@ def collect(client, today, log=print, cached=()):
     unique = {}
     for item in sorted(listings, key=lambda x: (x.get('announceDate') or '', x['id']), reverse=True):
         unique.setdefault(name_key(item['name']) + '|' + item['region'], item)
+    add_supply(client, list(unique.values()), source_rows, previous, log)
     return sorted(unique.values(), key=lambda x: (x['applyEnd'] or '9999', x['id'])), scanned
+
+
+def add_supply(client, listings, source_rows, previous, log=print):
+    """주택형별 물량을 붙인다. 목록·접수일을 모두 받은 뒤 마지막에 하고, 실패해도 공고는 그대로 둔다.
+    정정하면 공고 번호가 바뀌므로 같은 번호의 물량은 다시 묻지 않는다."""
+    failed = 0
+    for item in listings:
+        if item.get('supply'):
+            continue
+        known = (previous.get(item['lhPanId']) or {}).get('supply')
+        row = source_rows.get(item['lhPanId'])
+        try:
+            if known or row:
+                apply_supply(item, known or supply_of(client.supply(row)))
+        except LhError:
+            failed += 1
+    if failed:
+        log(f'LH 물량 정보 {failed}건을 받지 못했습니다. 다음 실행에서 다시 받습니다.')
 
 
 # ───────────── 청약홈 공고와 합치기 ─────────────

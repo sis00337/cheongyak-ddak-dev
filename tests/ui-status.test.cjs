@@ -484,3 +484,21 @@ test('on a phone a complete profile folds into a one-line summary above the list
   assert.match(html, /무주택 · 서울 · 예치금/);
   assert.doesNotMatch(html, /data-go-results/);
 });
+
+test('LH rentals show deposit, monthly rent, waiting-list units and onsite application', async () => {
+  const L = { ...autoListing('lh1', '전주 영구임대 예비입주자 모집', '전북'), origin: 'lh', category: 'lh_rent', supplyType: '영구임대', region: '전북',
+    priceLabel: '임대보증금·월임대료', priceMin: null, units: 250, rent: { deposit: [2345000, 12345000], monthly: [56500, 123000] }, pricePage: 2,
+    pdfUrl: 'https://apply.lh.or.kr/lhapply/lhFile.do?fileid=1',
+    supply: [{ place: '평화1', label: '26A', area: '26.37', count: 200 }, { place: '평화4', label: '31A', area: '31.32', count: 50 }] };
+  L.eligibility.manualChecks = [{ label: '신청 방법', note: '인터넷 신청은 안 되고 행정복지센터 현장접수만 가능합니다.' }];
+  const view = await render({ status: 'ok' }, {}, [L]);
+  const card = view.nodes.get('#cards').innerHTML;
+  assert.match(card, /보증금 235만~1,235만 · 월 5\.7만~12\.3만/);
+  assert.match(card, /예비 250세대/);
+  assert.match(card, /현장접수/);
+  view.openCard('lh1');
+  const drawer = view.nodes.get('#drawer').innerHTML;
+  assert.match(drawer, /평화1 26A형/);
+  assert.match(drawer, /인터넷으로 신청할 수 없어요/);
+  assert.match(drawer, /fileid=1#page=2/);
+});

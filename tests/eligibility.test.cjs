@@ -305,3 +305,37 @@ test('province-wide areas accept every district, and look-alike district names d
   assert.equal(at(['경기'], ['광주시'], '경기', '광주시'), 'pass');
   assert.equal(at(['부산'], ['동구'], '부산', '강동구'), 'fail');
 });
+
+test('account age decides first or second priority without failing the listing', () => {
+  const quote = '주택청약종합저축에 가입하여 12개월이 경과하고, 지역별·면적별 예치금액 이상인 분';
+  const L = listing({ ...checks, deposit: rule('minimum', { amountWon: 2000000, quote }) });
+  for (const [account, expected] of [['', 'input'], ['0', 'second'], ['6', 'second'], ['12', 'first'], ['24', 'first']]) {
+    const e = evaluate(L, { ...profile, account }, {}, now);
+    assert.equal(e.rank.status, expected, account);
+    assert.equal(e.rank.months, 12);
+    assert.equal(e.ok, true);
+  }
+  assert.equal(evaluate(L, { ...profile, deposit: 0, account: '24' }, {}, now).rank.status, 'input');
+});
+test('public-sale notices read months and payment count from the first-priority note', () => {
+  const L = listing({ ...checks, deposit: rule('account') }, { manualChecks: [
+    { label: '전매제한', note: '전매제한은 6개월입니다.' },
+    { label: '1순위 청약통장 조건', note: '1순위는 입주자저축 가입 1년(12개월) 경과, 월 납입금 12회 이상 납입해야 하며, 2순위는 가입만 하면 됩니다.' }] });
+  const { rank } = evaluate(L, { ...profile, account: '12' }, {}, now);
+  assert.equal(rank.status, 'first');
+  assert.equal(rank.payments, 12);
+  assert.match(rank.text, /12회 이상/);
+});
+test('no account-age row when the notice states none or needs no account', () => {
+  assert.equal(evaluate(listing(checks), { ...profile, account: '24' }, {}, now).rank, null);
+  const L = listing({ ...checks, deposit: rule('not_required') }, { manualChecks: [{ label: '1순위', note: '가입 후 12개월이 지난 분' }] });
+  assert.equal(evaluate(L, { ...profile, account: '24' }, {}, now).rank, null);
+});
+test('onsite and post-only notices are told apart from ones that also take internet applications', () => {
+  const method = (note) => require('../app.js').applyMethod({ eligibility: { manualChecks: [{ label: '신청 방법', note }] } });
+  assert.equal(method('인터넷 신청은 안 되고 관할 행정복지센터 현장접수만 가능합니다.'), 'onsite');
+  assert.equal(method('현장접수만 받습니다.'), 'onsite');
+  assert.equal(method('선정은 면접 점수순이며 우편접수만 받습니다.'), 'post');
+  assert.equal(method('인터넷 신청이 원칙이고, 고령자는 현장접수도 가능합니다.'), '');
+  assert.equal(method('소득 기준을 확인하세요.'), '');
+});
