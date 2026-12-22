@@ -1485,7 +1485,7 @@
   function depositWonLabel(w) { return E.formatManwon(w / 10000).replace(/ 원$/, ''); }
   function priceText(L) {
     if (L.rent && L.rent.deposit) {
-      return '보증금 ' + wonRange(L.rent.deposit, depositWonLabel) + (L.rent.monthly ? ' · 월 ' + wonRange(L.rent.monthly, monthlyLabel) : '');
+      return '보증금 ' + wonRange(L.rent.deposit, depositWonLabel) + (L.rent.monthly ? ' · 월 ' + wonRange(L.rent.monthly, monthlyLabel) : ' · 월세는 공고문 확인');
     }
     if (L.priceMin != null) return E.formatPriceRange(L.priceMin, L.priceMax) || L.priceRange;
     return L.priceNote || (isLh(L) ? '공고문 확인' : '가격 미확인');

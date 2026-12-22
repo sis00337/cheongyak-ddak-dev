@@ -502,3 +502,9 @@ test('LH rentals show deposit, monthly rent, waiting-list units and onsite appli
   assert.match(drawer, /인터넷으로 신청할 수 없어요/);
   assert.match(drawer, /fileid=1#page=2/);
 });
+
+test('a rental whose monthly rent was not found says so instead of looking rent-free', async () => {
+  const L = { ...autoListing('lh2', '청년 매입임대', '경기'), origin: 'lh', category: 'lh_rent', priceMin: null, rent: { deposit: [1000000, 2000000], monthly: null } };
+  const view = await render({ status: 'ok' }, {}, [L]);
+  assert.match(view.nodes.get('#cards').innerHTML, /보증금 100만~200만 · 월세는 공고문 확인/);
+});
