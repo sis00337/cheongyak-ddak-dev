@@ -8,6 +8,10 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        copy: [1, 2, 3]
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4

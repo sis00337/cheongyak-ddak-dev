@@ -14,7 +14,7 @@ today = datetime.now(s.KST).date()
 seen = {}
 for upper in s.UPPER_TYPES:
     try:
-        rows = client.notices(upper, today - timedelta(days=150), today)
+        rows = client.notices(upper, today - timedelta(days=60), today)
     except s.LhError as exc:
         print('LIST', upper, exc)
         continue
