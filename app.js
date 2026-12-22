@@ -1390,7 +1390,7 @@
   }
 
   /* 카드에는 요약만 보여 준다. 조건별 전체 문장과 근거는 상세(드로어)에 그대로 남긴다. */
-  var SHORT = { housing: '주택 수', residence: '거주지', deposit: '예치금', householder: '세대주', age: '나이', marriage: '혼인', target: '신청 대상' };
+  var SHORT = { housing: '주택 수', residence: '거주지', deposit: '청약통장', householder: '세대주', age: '나이', marriage: '혼인', target: '신청 대상' };
   /* 조건 카드의 진행 상황. 앞의 네 가지는 거의 모든 공고가, 나이·혼인은 임대와 특별공급이 본다. */
   var INPUTS = [
     { k: 'housing', l: '주택 수' }, { k: 'residence', l: '거주지' }, { k: 'householder', l: '세대주 여부' },
@@ -1862,7 +1862,7 @@
   }
 
   function announceText(L) {
-    if (!L.winnersDate) return alwaysOpen(L) ? '상시 모집 · 발표일 없음' : '발표일은 공고문 확인';
+    if (!L.winnersDate) return alwaysOpen(L) ? (/선착순/.test((L.name || '') + (L.noticeName || '')) ? '선착순' : '상시 모집') + ' · 발표일 없음' : '발표일은 공고문 확인';
     var left = diffDays(parseDate(L.winnersDate), startOfToday());
     var when = left < 0 ? ' · 발표했어요' : left === 0 ? ' · 오늘' : left <= 30 ? ' · D-' + left : '';
     return '발표 <b>' + mdw(L.winnersDate) + '</b>' + when;
@@ -2257,9 +2257,11 @@
       });
     } else {
       /* LH는 첫날 시작 시각과 마지막 날 마감 시각이 공고마다 다르다. */
-      var at = function (iso, time) { return longDate(iso) + (iso && time && !atApplyhome(L) ? ' ' + time : ''); };
-      rows.push({ k: '접수', v: L.applyStart && L.applyEnd && L.applyStart !== L.applyEnd ? at(L.applyStart, L.openTime) + ' ~ ' + at(L.applyEnd, L.closeTime)
-        : longRange(L.applyStart, L.applyEnd), side: st.label, on: st.key === 'open', past: st.key === 'closed' });
+      var open = !atApplyhome(L) && L.openTime || '', close = !atApplyhome(L) && L.closeTime || '', when = longRange(L.applyStart, L.applyEnd);
+      if (L.applyStart && L.applyEnd && open && close) {
+        when = L.applyStart === L.applyEnd ? when + ' ' + open + '~' + close : longDate(L.applyStart) + ' ' + open + ' ~ ' + longDate(L.applyEnd) + ' ' + close;
+      }
+      rows.push({ k: '접수', v: when, side: st.label, on: st.key === 'open', past: st.key === 'closed' });
     }
     var left = L.winnersDate ? diffDays(parseDate(L.winnersDate), startOfToday()) : null;
     rows.push({ k: '당첨자 발표', v: L.winnersDate ? longDate(L.winnersDate) : alwaysOpen(L) ? '따로 없어요' : '공고문 확인',
@@ -2274,7 +2276,7 @@
     if (steps.length && st.key !== 'closed') {
       var local = E.localArea(L);
       html += '<p class="d-tl-note">' + (atApplyhome(L) ? '청약홈 접수 시간은 오전 9시~오후 5시 30분이에요.'
-        : L.openTime && L.closeTime ? '접수는 첫날 ' + esc(L.openTime) + '에 시작해 마지막 날 ' + esc(L.closeTime) + '에 끝나요.' : '접수 시간은 공고문에서 확인해 주세요.') +
+        : L.openTime && L.closeTime ? '단계마다 첫날 ' + esc(L.openTime) + '에 시작해 마지막 날 ' + esc(L.closeTime) + '에 끝나요.' : '접수 시간은 공고문에서 확인해 주세요.') +
         (steps.some(function (s) { return s.area; }) && local ? ' 해당지역은 ' + esc(local) + '에 사는 분이에요(거주 기간 조건이 있을 수 있어요).' : '') +
         (steps.some(function (s) { return s.key === 'rank2'; }) ? ' 1순위에 신청자가 많으면 2순위는 뽑지 않을 수 있어요.' : '') + '</p>';
     }

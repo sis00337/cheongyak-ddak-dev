@@ -171,7 +171,7 @@ test('partial input names only the conditions still to enter', async () => {
   const { nodes } = await render({ status: 'not_configured' }, {}, [autoListing('a', '서울 공고', '서울')], profile);
   const html = nodes.get('#cards').innerHTML;
   assert.match(html, /입력하면 확인돼요: 세대주/);
-  assert.match(html, /부합: 주택 수 · 거주지 · 예치금/);
+  assert.match(html, /부합: 주택 수 · 거주지 · 청약통장/);
   assert.equal(nodes.get('#eligibleCount').textContent, 1);
 });
 
