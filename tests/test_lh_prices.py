@@ -65,6 +65,12 @@ class PriceTests(unittest.TestCase):
             lp.run(again, cache, fetcher, None, now, log=lambda *_: None)
             self.assertEqual((ask.call_count, again[0]['rent']), (1, items[0]['rent']))
 
+    def test_leftover_sales_do_not_show_the_whole_complex_as_stock(self):
+        for name, expected in (('가 블록 잔여세대 추가 입주자모집', None), ('나 예비입주자 모집', 648)):
+            listing = {'name': name, 'units': None}
+            lp.attach(listing, {'units': 648})
+            self.assertEqual(listing['units'], expected)
+
     def test_failed_reading_is_retried_next_time(self):
         items = [{'origin': 'lh', 'lhPanId': '7', 'category': 'lh_rent', 'name': '가', 'pdfUrl': 'https://apply.lh.or.kr/lhapply/lhFile.do?fileid=1'}]
         fetcher = mock.Mock()
