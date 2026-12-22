@@ -222,6 +222,13 @@ def schedule(detail):
     return (min(starts) if starts else None, max(ends) if ends else None, min(winners) if winners else None)
 
 
+def real_winners(name, end, winners):
+    """선착순 계약 공고는 당첨자 발표가 없는데 LH가 접수 마감일(또는 그 무렵)을 발표일로 넣는다. 그런 날짜는 쓰지 않는다."""
+    if not winners or '선착순' in str(name or '') or (end and winners <= end):
+        return None
+    return winners
+
+
 NOT_NOTICE = ('양식', '동의서', '서약서', '신청서', '위임장', '확인서', '가격', '배치도', '평면도', '안내문', '체크리스트')
 
 
@@ -329,7 +336,7 @@ def normalize(row, detail, today):
         'priceMin': None, 'priceMax': None, 'priceRange': '공고문 확인', 'units': None, 'types': [],
         'applyStart': start, 'applyEnd': end, 'applyDates': f'{start or "미정"} ~ {end or "미정"}',
         'announceDate': lh_date(row.get('PAN_NT_ST_DT')) or lh_date(row.get('PAN_DT')),
-        'winnersDate': winners, 'contractStart': None, 'moveIn': None,
+        'winnersDate': real_winners(name, end, winners), 'contractStart': None, 'moveIn': None,
         'builder': '한국토지주택공사(LH)', 'tel': None, 'detailUrl': detail_url, 'applyUrl': '',
         'applyPath': 'LH 청약플러스 인터넷 청약', 'pdfUrl': pdf or '',
         'source': SOURCE_NAME, 'sourceUrl': SOURCE, 'sourceEndpoint': LIST_PATH, 'sources': ['LH'],
@@ -435,6 +442,8 @@ def strip_lh(listings):
 def merge(listings, lh_listings):
     """청약홈 공고 목록에 LH 공고를 합친다. 같은 공고면 청약홈 공고에 LH 링크만 붙인다."""
     base = strip_lh(listings)
+    for lh in lh_listings:  # 예전에 받아 둔 공고에도 같은 기준을 적용한다.
+        lh['winnersDate'] = real_winners(lh.get('name'), lh.get('applyEnd'), lh.get('winnersDate'))
     added, linked = [], 0
     for lh in lh_listings:
         matches = [ah for ah in base if same_notice(lh, ah)]

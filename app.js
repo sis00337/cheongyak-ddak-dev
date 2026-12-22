@@ -7,7 +7,7 @@
   var regions = ['서울', '경기', '인천', '부산', '울산', '경남', '대구', '경북', '대전', '세종', '충북', '충남', '광주', '전북', '전남', '강원', '제주'];
   var labels = { housing: '세대 주택 수', residence: '거주 시도', deposit: '청약통장 예치금', householder: '세대주 여부' };
   /* 나이·혼인은 공고문에 기준이 있을 때만 비교 항목에 넣는다. */
-  var extraLabels = { age: '나이', marriage: '혼인 여부' };
+  var extraLabels = { age: '나이', marriage: '혼인 여부', target: '신청 대상' };
 
   function evaluate(listing, profile, status, now) {
     now = now || new Date();
@@ -17,7 +17,10 @@
     var usable = (review.state === 'reviewed' || review.state === 'auto') && review.validUntil >= today &&
       isFinite(checked) && now.getTime() - checked <= 30 * 3600000 && checked <= now.getTime() + 60000;
     var definitions = usable ? review.checks || {} : {};
-    var keys = Object.keys(labels).concat(Object.keys(extraLabels).filter(function (k) { return definitions[k]; }));
+    var keys = Object.keys(labels).concat(Object.keys(extraLabels).filter(function (k) {
+      /* LH 임대는 대상이 정해진 공고가 많아, 아직 판정하지 못했으면 '확인 필요'로 남긴다. */
+      return k === 'target' ? usable && listing.category === 'lh_rent' : definitions[k];
+    }));
     var rows = keys.map(function (key) {
       var rule = definitions[key];
       var row = { key: key, label: labels[key] || extraLabels[key], status: 'unknown', text: '공고문에서 이 조건을 확인해야 합니다.' };
@@ -33,6 +36,13 @@
       row.sourceUrl = review.sourceUrl;
       var input = profile[key];
       var pass;
+      if (key === 'target' && rule.kind === 'groups') {
+        var t = evaluateTarget(rule, profile);
+        row.status = t.status; row.text = t.text;
+        if (t.needsInput) row.needsInput = true;
+        if (t.clause) { row.quote = t.clause.quote; row.page = t.clause.page; }
+        return row;
+      }
       if (rule.kind === 'not_required') {
         row.status = 'not_applicable'; row.text = '이 공고는 해당 요건을 요구하지 않습니다.'; return row;
       }
@@ -58,6 +68,8 @@
         if (regions.indexOf(input) === -1) { row.text = '공고일 기준 거주 시도를 선택해 주세요 (' + areaText + ' 거주자만 신청).'; row.needsInput = true; return row; }
         if (rule.values.indexOf(input) === -1) {
           pass = false; row.text = areaText + ' 거주자만 신청할 수 있어요.';
+        } else if (coversResidence(input, rule.areas)) {
+          pass = true; row.text = '입력한 거주 시도가 확인된 지역 조건에 부합합니다.';
         } else {
           var district = normDistrict(profile.district);
           if (!district) { row.text = areaText + ' 거주자만 신청할 수 있어요. 내 조건에 시·군·구를 입력하면 바로 확인돼요.'; row.needsInput = true; return row; }
@@ -138,12 +150,66 @@
 
   /* 시·군·구 입력값 비교: 공백을 지우고, '전주'·'전주시'·'전주시 완산구'를 모두 전주시로 본다. */
   function normDistrict(v) { return String(v || '').replace(/\s+/g, ' ').trim(); }
+  /* '서울특별시'·'인천광역시'처럼 시도 전체를 가리키는 이름. '광주시'는 경기도 광주시일 수 있어 넣지 않는다. */
+  var WHOLE_AREA = { '서울특별시': ['서울'], '서울시': ['서울'], '부산광역시': ['부산'], '부산시': ['부산'], '대구광역시': ['대구'], '대구시': ['대구'],
+    '인천광역시': ['인천'], '인천시': ['인천'], '광주광역시': ['광주'], '대전광역시': ['대전'], '대전시': ['대전'], '울산광역시': ['울산'], '울산시': ['울산'],
+    '세종특별자치시': ['세종'], '세종시': ['세종'], '전남광주통합특별시': ['광주', '전남'] };
+  function coversResidence(residence, areas) {
+    return areas.some(function (a) { return (WHOLE_AREA[a] || []).indexOf(residence) !== -1; });
+  }
   function matchesArea(district, areas) {
-    var words = district.split(' '), whole = district.replace(/ /g, '');
+    /* 앞에 붙은 시도 이름을 떼고 첫머리만 비교한다. '남양주시'가 '양주시'로, '강동구'가 '동구'로 읽히면 안 된다. */
+    var words = district.split(' ');
+    var whole = district.replace(/ /g, '').replace(/^[가-힣]{2,4}?(특별자치시|특별자치도|통합특별시|특별시|광역시|도)(?=[가-힣]{2})/, '');
     return areas.some(function (a) {
       var stem = a.replace(/(시|군|구)$/, '');
-      return whole.indexOf(a) !== -1 || words.some(function (w) { return w === a || (stem.length >= 2 && w === stem); });
+      return whole.indexOf(a) === 0 || words.some(function (w) { return w === a || (stem.length >= 2 && w === stem); });
     });
+  }
+
+  /* 신청 대상(LH 임대). 입력값으로 알 수 있는 대상은 비교하고, 장애인·수급자·성별처럼 입력받지 않는 대상은 '확인 필요'로 둔다. */
+  var TARGET_LABELS = { newlywed: '신혼부부', engaged: '예비신혼부부', married: '혼인가구', youngChild: '6세 이하 자녀가 있는 가구', newborn: '신생아 가구',
+    minorChild: '미성년 자녀가 있는 가구', multiChild: '미성년 자녀 2명 이상 가구', singleParent: '한부모가족', youth: '만 19~39세 미혼 청년', student: '대학생',
+    jobSeeker: '취업준비생', worker: '사회초년생·근로자', founder: '창업인', senior: '만 65세 이상', disabled: '장애인', veteran: '국가유공자',
+    recipient: '수급자·차상위계층', housingBenefit: '주거급여 수급자', female: '여성', male: '남성', other: '공고문이 정한 대상' };
+  function targetStatus(key, profile) {
+    var m = profile.marriage, c = profile.children, age = profile.age;
+    var baby = specialFlags(profile).newborn === true;
+    function by(known, yes) { return !known ? 'input' : yes ? 'pass' : 'fail'; }
+    if (key === 'newlywed') return m === '기혼7+' ? 'unknown' : by(m, m === '신혼');   /* 완화 공고는 10년까지라 7년이 넘어도 단정하지 않는다 */
+    if (key === 'engaged') return by(m, m === '예비');
+    if (key === 'married') return by(m, MARRIED.indexOf(m) !== -1);
+    if (key === 'multiChild') return by(c, c === '2' || c === '3+');
+    if (key === 'minorChild') return baby ? 'pass' : by(c, c !== '0');
+    if (key === 'youngChild' || key === 'newborn') return baby ? 'pass' : !c ? 'input' : c === '0' ? 'fail' : 'unknown';
+    if (key === 'singleParent') return MARRIED.indexOf(m) !== -1 || (c === '0' && !baby) ? 'fail' : !m || (!c && !baby) ? 'input' : 'unknown';
+    if (key === 'senior') return by(Number.isInteger(age), age >= 65);
+    if (key === 'youth') {
+      if ((Number.isInteger(age) && (age < 19 || age > 39)) || MARRIED.indexOf(m) !== -1) return 'fail';
+      return by(Number.isInteger(age) && m, true);
+    }
+    return 'unknown';
+  }
+  function evaluateTarget(rule, profile) {
+    var worst = null, rank = { fail: 3, unknown: 2, input: 1, pass: 0 };
+    var clauses = Array.isArray(rule.allOf) ? rule.allOf : [];
+    if (!clauses.length) return { status: 'unknown', text: '공고문에서 신청 대상을 확인해 주세요.' };
+    clauses.forEach(function (clause) {
+      var keys = clause.anyOf || [];
+      var st = keys.map(function (k) { return targetStatus(k, profile); });
+      var names = keys.map(function (k) { return TARGET_LABELS[k] || TARGET_LABELS.other; }).join('·');
+      var r;
+      if (st.indexOf('pass') !== -1) r = { status: 'pass', text: '신청 대상(' + TARGET_LABELS[keys[st.indexOf('pass')]] + ')에 해당해요.' };
+      else if (st.indexOf('input') !== -1) r = { status: 'input', text: names + '만 신청할 수 있어요. 나이·혼인 여부·자녀 수를 입력하면 확인돼요.' };
+      else if (st.indexOf('unknown') !== -1) {
+        var left = keys.filter(function (k, i) { return st[i] === 'unknown'; }).map(function (k) { return TARGET_LABELS[k] || TARGET_LABELS.other; }).join('·');
+        r = { status: 'unknown', text: left + '에 해당해야 신청할 수 있어요. 해당하는지 확인해 주세요.' };
+      } else r = { status: 'fail', text: names + '만 신청할 수 있어요.' };
+      r.clause = clause;
+      if (!worst || rank[r.status] > rank[worst.status]) worst = r;
+    });
+    if (worst.status === 'input') { worst.status = 'unknown'; worst.needsInput = true; }
+    return worst;
   }
 
   function personalCheck(key, profile, touched) {
@@ -956,7 +1022,7 @@
   }
 
   /* 카드에는 요약만 보여 준다. 조건별 전체 문장과 근거는 상세(드로어)에 그대로 남긴다. */
-  var SHORT = { housing: '주택 수', residence: '거주지', deposit: '예치금', householder: '세대주', age: '나이', marriage: '혼인' };
+  var SHORT = { housing: '주택 수', residence: '거주지', deposit: '예치금', householder: '세대주', age: '나이', marriage: '혼인', target: '신청 대상' };
   function filledCount() {
     return (state.housing ? 1 : 0) + (state.residence ? 1 : 0) + (state.deposit != null ? 1 : 0) + (state.householder ? 1 : 0);
   }
@@ -996,9 +1062,19 @@
       var need = e.checks.filter(function (r) { return r.status === 'unknown' && r.needsInput; });
       var open = e.checks.filter(function (r) { return r.status === 'unknown' && !r.needsInput; });
       var pass = e.checks.filter(function (r) { return r.status === 'pass' || r.status === 'not_applicable'; });
+      /* 신청 대상은 이름만 적으면 뜻이 전해지지 않아 누구만 되는지 문장으로 보여 준다. */
+      open = open.filter(function (r) {
+        if (r.key !== 'target' || !r.quote) return true;
+        shown.push({ t: 'warn', text: r.text });
+        return false;
+      });
       if (open.length) shown.push({ t: 'warn', text: '공고문 확인 필요: ' + open.map(function (r) { return SHORT[r.key]; }).join(' · ') });
       if (need.length) shown.push({ t: 'warn', text: '입력하면 확인돼요: ' + need.map(function (r) { return SHORT[r.key]; }).join(' · ') });
       if (pass.length) shown.push({ t: 'ok', text: (pass.length === e.checks.length ? e.checks.length + '가지 조건 모두 부합: ' : '부합: ') + pass.map(function (r) { return SHORT[r.key]; }).join(' · ') });
+      /* 소득·자산은 입력받지 않으므로, 기준이 있는 임대 공고에는 따로 봐야 한다고 적는다. */
+      if (e.ok && e.l.category === 'lh_rent' && ((e.l.eligibility || {}).manualChecks || []).some(function (c) { return /소득|자산|자동차/.test(c.label + c.note); })) {
+        shown.push({ t: 'info', text: '소득·자산 기준은 비교하지 않았어요. 자세히에서 확인해 주세요.' });
+      }
       return { shown: shown, extra: 0 };
     }
     var items = [];
@@ -1345,7 +1421,7 @@
     }).join('');
     if (rs.extra > 0) reasonsHTML += '<li class="r-more">외 ' + rs.extra + '가지 조건</li>';
 
-    var announce = L.winnersDate ? '발표 <b>' + mdw(L.winnersDate) + '</b>' : '발표일 미정';
+    var announce = L.winnersDate ? '발표 <b>' + mdw(L.winnersDate) + '</b>' : /선착순/.test(L.name) ? '선착순 · 발표 없음' : '발표일 미정';
     var cta = applyMeta(L, st, e.ok);
     var applyRow = applied
       ? '<p class="card-applied">✓ ' + esc(md(state.applied[L.id])) + ' 신청 완료로 표시했어요' +

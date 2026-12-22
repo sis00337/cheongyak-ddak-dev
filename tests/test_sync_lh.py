@@ -273,5 +273,18 @@ class LhTests(unittest.TestCase):
             self.assertEqual(len(json.loads(cache.read_text(encoding='utf-8'))['listings']), 6)
 
 
+class WinnersDateTests(unittest.TestCase):
+    def test_first_come_and_closing_day_are_not_winner_dates(self):
+        self.assertIsNone(lh.real_winners('잔여세대 일반매각 공고(선착순)', '2027-03-30', '2027-03-31'))
+        self.assertIsNone(lh.real_winners('매입임대 잔여주택 공고', '2026-12-31', '2026-12-31'))
+        self.assertEqual(lh.real_winners('행복주택 모집공고', '2026-12-30', '2027-04-27'), '2027-04-27')
+
+    def test_saved_notices_are_cleaned_when_merged(self):
+        old = {'id': 'lh1', 'origin': 'lh', 'lhPanId': '1', 'category': 'lh_sale', 'name': '잔여세대 선착순 공고', 'region': '전남',
+               'applyEnd': '2026-12-31', 'winnersDate': '2026-12-31', 'detailUrl': ''}
+        merged, _ = lh.merge([], [old])
+        self.assertIsNone(merged[0]['winnersDate'])
+
+
 if __name__ == '__main__':
     unittest.main()

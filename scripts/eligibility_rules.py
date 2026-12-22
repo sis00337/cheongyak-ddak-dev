@@ -15,7 +15,12 @@ AREA = re.compile(r'[가-힣]{1,10}(?:시|군|구)')
 KINDS = {'housing': {'none', 'none_relaxed', 'max_one', 'not_required'}, 'residence': {'regions', 'local', 'not_required'},
          'deposit': {'minimum', 'not_required', 'standard_table', 'account'}, 'householder': {'required', 'not_required'},
          # 나이·혼인은 공고문에 있을 때만 붙는 추가 조건이다.
-         'age': {'range', 'not_required'}, 'marriage': {'married', 'single', 'not_required'}}
+         'age': {'range', 'not_required'}, 'marriage': {'married', 'single', 'not_required'},
+         # 신청 대상: 정해진 사람만 신청할 수 있는 공고(신혼·다자녀·장애인 전용 등). allOf의 묶음을 모두 만족해야 하고, 묶음마다 anyOf 중 하나면 된다.
+         'target': {'groups', 'not_required'}}
+TARGETS = ['newlywed', 'engaged', 'married', 'youngChild', 'newborn', 'minorChild', 'multiChild', 'singleParent',
+           'youth', 'student', 'jobSeeker', 'worker', 'founder', 'senior', 'disabled', 'veteran', 'recipient', 'housingBenefit',
+           'female', 'male', 'other']
 
 
 def validate_rule(rule):
@@ -57,6 +62,12 @@ def validate_rule(rule):
             raise ValueError('거주 시·군·구 오류')
         if check['kind'] == 'minimum' and (type(check.get('amountWon')) is not int or check['amountWon'] <= 0):
             raise ValueError('예치금 단위·금액 오류')
+        if check['kind'] == 'groups':
+            clauses = check.get('allOf')
+            if not isinstance(clauses, list) or not clauses or not all(
+                    isinstance(c, dict) and c.get('anyOf') and set(c['anyOf']) <= set(TARGETS)
+                    and type(c.get('page')) is int and c['page'] >= 1 and str(c.get('quote') or '').strip() for c in clauses):
+                raise ValueError('신청 대상 오류')
         if check['kind'] == 'range':
             low, high = check.get('minAge'), check.get('maxAge')
             if (type(low) is not int or type(high) is not int or not 0 <= low <= 100 or not 0 <= high <= 120
