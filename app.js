@@ -121,7 +121,63 @@
     return { l: listing, status: status, checks: rows, fails: fails, passes: passes, warns: warnings,
       ok: !fails.length && !missing.length, unknown: !fails.length && !!missing.length,
       reviewUsable: usable, reviewedCount: Object.keys(definitions).length,
+      rank: usable ? evaluateRank(listing, profile, rows) : null,
       special: evaluateSpecial(listing, profile, usable, residenceRow) };
+  }
+
+  /* ── 일반공급 1순위 가입 기간 ──
+     기준 개월 수는 공고문 분석에서 읽는다: 예치금 근거 문장('가입하여 12개월이 경과하고')이나 1순위 설명('가입 후 12개월·월 납입금 12회').
+     기간이 모자라도 통장이 있으면 2순위로 신청할 수 있어서 '미달'로 보지 않고 따로 알려 준다. */
+  function rankRule(listing) {
+    var review = listing.eligibility || {};
+    var deposit = (review.checks || {}).deposit || {};
+    if (['account', 'minimum', 'standard_table'].indexOf(deposit.kind) === -1) return null;
+    var texts = [{ text: deposit.quote || '', quote: deposit.quote, page: deposit.page }].concat((review.manualChecks || [])
+      .filter(function (c) { return /1순위/.test(c.label + c.note); })
+      .map(function (c) { return { text: c.note }; }));
+    for (var i = 0; i < texts.length; i++) {
+      var m = texts[i].text.match(/가입[^.]{0,16}?(\d{1,2})\s*개월/);
+      if (!m || !(Number(m[1]) > 0)) continue;
+      var pay = texts[i].text.match(/(\d{1,2})\s*회\s*이상/);
+      return { months: Number(m[1]), payments: pay ? Number(pay[1]) : null, quote: texts[i].quote || '', page: texts[i].page || 0 };
+    }
+    return null;
+  }
+  /* 가입 기간은 구간으로 고른다. 값은 구간의 시작 개월 수이고, 여기서는 [시작, 끝)으로 비교한다. */
+  var ACCOUNT_SPAN = { '0': [0, 6], '6': [6, 12], '12': [12, 24], '24': [24, Infinity] };
+  function evaluateRank(listing, profile, rows) {
+    var rule = rankRule(listing);
+    if (!rule) return null;
+    var term = rule.months % 12 ? rule.months + '개월' : rule.months / 12 + '년';
+    var out = { months: rule.months, payments: rule.payments, quote: rule.quote, page: rule.page, status: 'input',
+      text: '통장에 가입한 지 ' + term + '이 지나야 1순위예요. 내 조건에 가입 기간을 넣으면 비교해 드려요.' };
+    var span = ACCOUNT_SPAN[profile.account];
+    var deposit = rows.filter(function (r) { return r.key === 'deposit'; })[0];
+    if (!span || profile.deposit === 0 || (deposit && deposit.status === 'fail')) return out;
+    var pay = rule.payments ? ' 월 납입금도 ' + rule.payments + '회 이상 냈는지 확인해 주세요.' : '';
+    if (span[0] >= rule.months) {
+      out.status = 'first'; out.text = '1순위 가입 기간(' + term + ')을 채웠어요.' + pay;
+    } else if (span[1] <= rule.months) {
+      out.status = 'second'; out.text = '1순위는 가입한 지 ' + term + '이 지나야 해요. 지금은 2순위로 신청할 수 있어요.';
+    } else {
+      out.status = 'unknown'; out.text = '가입한 지 ' + term + '이 지났으면 1순위예요. 정확한 가입일을 확인해 주세요.' + pay;
+    }
+    return out;
+  }
+
+  /* 인터넷 신청을 받지 않는 공고. 공고문 분석 내용에 분명히 적혀 있을 때만 'onsite'(현장)·'post'(우편)로 본다. */
+  function applyMethod(listing) {
+    var review = listing.eligibility || {};
+    var texts = (review.manualChecks || []).map(function (c) { return c.label + ': ' + c.note; }).concat(review.summary || '');
+    var noNet = /(인터넷|모바일|온라인)[^.]{0,14}(안 되|안 돼|안 됩|불가|없이|받지 않)/;
+    for (var i = 0; i < texts.length; i++) {
+      var t = texts[i];
+      if (/(인터넷|모바일|온라인)/.test(t) && !noNet.test(t)) continue;   /* 인터넷 신청을 함께 받을 수 있는 공고 */
+      if (/우편\s?접수만/.test(t)) return 'post';
+      if (noNet.test(t) || /현장\s?(접수|계약|신청)(으로)?만/.test(t) || /현장에서만|현장에서 선착순으로|방문해야만/.test(t) ||
+          /선착순\s?현장\s?(접수|계약)|현장\s?선착순/.test(t) || /(직접 방문해|직접 가서|현장에 가서)/.test(t)) return 'onsite';
+    }
+    return '';
   }
 
   /* ── 특별공급 ──
@@ -413,7 +469,7 @@
     { term: '도시근로자 월평균소득', group: '자격 용어', text: '특별공급 소득 기준을 정할 때 쓰는 통계 금액이에요. 공고문에 "월평균소득 140% 이하"처럼 나오면, 가구원 수별 표의 금액과 우리 집 월 소득을 비교하면 돼요.' }
   ];
 
-  return { evaluate: evaluate, regions: regions, special: SPECIAL, glossary: GLOSSARY, standardDeposit: standardDeposit, smallestArea: smallestArea, formatManwon: formatManwon, formatPriceRange: formatPriceRange, buildICS: buildICS };
+  return { evaluate: evaluate, regions: regions, special: SPECIAL, glossary: GLOSSARY, standardDeposit: standardDeposit, smallestArea: smallestArea, applyMethod: applyMethod, formatManwon: formatManwon, formatPriceRange: formatPriceRange, buildICS: buildICS };
 });
 
 /* =========================================================
@@ -444,6 +500,13 @@
     { v: '예비', l: '결혼 예정' },
     { v: '신혼', l: '기혼 7년 이내' },
     { v: '기혼7+', l: '기혼 7년 넘음' }
+  ];
+  /* 청약통장 가입 기간. 1순위 기준이 6개월·1년·2년이라 그 경계로 나눈다. */
+  var ACCOUNT = [
+    { v: '0', l: '6개월 미만' },
+    { v: '6', l: '6개월~1년' },
+    { v: '12', l: '1년~2년' },
+    { v: '24', l: '2년 이상' }
   ];
   var CHILDREN = [
     { v: '0', l: '없음' },
@@ -482,6 +545,7 @@
     residence: '',
     district: '',           /* 시·군·구(선택). 시·군 단위 거주 제한 공고에서만 쓴다 */
     deposit: null,          /* 원 단위. 미입력과 0원을 구분한다. */
+    account: '',            /* 청약통장 가입 기간 구간(선택). 1순위 안내에만 쓴다 */
     householder: '',
     age: null,              /* 만 나이. 미입력은 null */
     marriage: '',
@@ -515,6 +579,7 @@
   ];
   /* 공고를 올린 곳. LH 청약플러스에서만 받은 공고는 신청도 LH에서 한다. */
   function isLh(L) { return L.origin === 'lh'; }
+  function applyMethod(L) { return isLh(L) ? E.applyMethod(L) : ''; }
   function siteName(L) { return isLh(L) ? 'LH 청약플러스' : '청약홈'; }
   var TYPE_KEYS = TYPES.map(function (o) { return o.v; });
 
@@ -609,6 +674,7 @@
         residence: state.residence,
         district: state.district,
         depositWon: state.deposit,
+        account: state.account,
         householder: state.householder,
         age: state.age,
         marriage: state.marriage,
@@ -645,6 +711,7 @@
       if (typeof s.depositWon === 'number' && isFinite(s.depositWon) && s.depositWon >= 0) {
         state.deposit = Math.min(Math.round(s.depositWon), 999999999);
       }
+      if (ACCOUNT.some(function (o) { return o.v === s.account; })) state.account = s.account;
       if (HOUSEHOLDER.some(function (o) { return o.v === s.householder; })) state.householder = s.householder;
       if (Number.isInteger(s.age) && s.age >= 0 && s.age <= 120) state.age = s.age;
       if (MARRIAGE.some(function (o) { return o.v === s.marriage; })) state.marriage = s.marriage;
@@ -703,6 +770,7 @@
 
   function renderCondition() {
     $('#segHousing').innerHTML = segHTML(HOUSING, state.housing, 'housing');
+    $('#segAccount').innerHTML = segHTML(ACCOUNT, state.account, 'account');
     $('#segHouseholder').innerHTML = segHTML(HOUSEHOLDER, state.householder, 'householder');
     $('#segMarriage').innerHTML = segHTML(MARRIAGE, state.marriage, 'marriage');
     $('#segChildren').innerHTML = segHTML(CHILDREN, state.children, 'children');
@@ -783,6 +851,7 @@
       '<span class="mini-chip"><b>' + esc(state.residence || '거주지 미입력') + '</b></span>' +
       '<span class="mini-chip"><b>' + esc(state.housing || '주택 수 미입력') + '</b></span>' +
       '<span class="mini-chip"><b>' + (state.deposit == null ? '예치금 미입력' : '예치금 ' + moneyChip(state.deposit)) + '</b></span>' +
+      (state.account ? '<span class="mini-chip">통장 ' + esc(ACCOUNT.filter(function (o) { return o.v === state.account; })[0].l) + '</span>' : '') +
       '<span class="mini-chip">' + esc(state.householder || '세대주 여부 미입력') + '</span>' +
       (state.age == null ? '' : '<span class="mini-chip">만 ' + state.age + '세</span>') +
       (state.marriage ? '<span class="mini-chip">' + esc(MARRIAGE.filter(function (o) { return o.v === state.marriage; })[0].l) + '</span>' : '') +
@@ -1071,6 +1140,9 @@
       if (open.length) shown.push({ t: 'warn', text: '공고문 확인 필요: ' + open.map(function (r) { return SHORT[r.key]; }).join(' · ') });
       if (need.length) shown.push({ t: 'warn', text: '입력하면 확인돼요: ' + need.map(function (r) { return SHORT[r.key]; }).join(' · ') });
       if (pass.length) shown.push({ t: 'ok', text: (pass.length === e.checks.length ? e.checks.length + '가지 조건 모두 부합: ' : '부합: ') + pass.map(function (r) { return SHORT[r.key]; }).join(' · ') });
+      if (e.rank && e.rank.status !== 'input' && !e.fails.length) {
+        shown.push({ t: e.rank.status === 'first' ? 'ok' : 'info', text: e.rank.text });
+      }
       /* 소득·자산은 입력받지 않으므로, 기준이 있는 임대 공고에는 따로 봐야 한다고 적는다. */
       if (e.ok && e.l.category === 'lh_rent' && ((e.l.eligibility || {}).manualChecks || []).some(function (c) { return /소득|자산|자동차/.test(c.label + c.note); })) {
         shown.push({ t: 'info', text: '소득·자산 기준은 비교하지 않았어요. 자세히에서 확인해 주세요.' });
@@ -1113,9 +1185,11 @@
       bits.push(range ? '접수 ' + range + ' 마감' : '접수 마감');
     } else if (range) {
       bits.push('접수 ' + range);
-      if (st.key === 'open' && st.days === 0) bits.push('오늘 17:30까지');
+      if (st.key === 'open' && st.days === 0) bits.push(isLh(L) ? '오늘 마감' : '오늘 17:30까지');
     }
-    bits.push(siteName(L) + ' 로그인 후 신청');
+    var method = applyMethod(L);
+    bits.push(method === 'onsite' ? '현장에서만 신청 · 장소와 시간은 공고문 확인' : method === 'post' ? '우편으로만 신청 · 보낼 곳은 공고문 확인'
+      : isLh(L) ? 'LH 청약플러스에서 신청 · 접수 방법은 공고문 확인' : siteName(L) + ' 로그인 후 신청');
     return bits.join(' · ');
   }
 
@@ -1280,7 +1354,7 @@
     }
     if (!canMarkApplied(L, st)) return '';
     return '<div class="applied-mark">' +
-      '<p class="am-title">' + siteName(L) + '에서 신청을 마치셨나요?</p>' +
+      '<p class="am-title">' + (applyMethod(L) ? '' : siteName(L) + '에서 ') + '신청을 마치셨나요?</p>' +
       '<p class="am-text">표시해 두면 목록에서 한눈에 보이고, 원하면 숨길 수도 있어요. 이 기기에만 저장돼요.</p>' +
       '<button type="button" class="am-btn" data-applied="' + esc(L.id) + '">✓ 신청 완료로 표시</button>' +
     '</div>';
@@ -1298,6 +1372,13 @@
     '</section>';
   }
 
+  function applyFineHTML(L) {
+    var method = applyMethod(L);
+    return '<p class="apply-fine">' + (method === 'onsite' ? '이 공고는 인터넷으로 신청할 수 없어요. 공고문에 적힌 장소로 서류를 챙겨 직접 가야 해요.'
+      : method === 'post' ? '이 공고는 인터넷으로 신청할 수 없어요. 공고문에 적힌 서류를 우편으로 보내야 해요.'
+      : '신청·전자서명은 ' + siteName(L) + '에서 본인 인증 후 직접 해야 해요.') + ' 이 앱은 신청을 대신하지 않아요.</p>';
+  }
+
   function applyBoxHTML(e) {
     var L = e.l, st = e.status;
     var cta = applyMeta(L, st, e.ok);
@@ -1308,7 +1389,7 @@
         applyStepsHTML(L, st) +
         '<div class="apply-alt"><a class="d-link" href="' + esc(L.detailUrl || '') + '" target="_blank" rel="noopener">청약홈 공고 상세 ↗</a></div>' +
         appliedMarkHTML(L, st) +
-        '<p class="apply-fine">신청·전자서명은 ' + siteName(L) + '에서 본인 인증 후 직접 해야 해요. 이 앱은 신청을 대신하지 않아요.</p>' +
+        applyFineHTML(L) +
       '</section>';
     }
     if (L.applyUrl && L.applyUrl !== cta.url) {
@@ -1324,7 +1405,7 @@
       (alt.length ? '<div class="apply-alt">' + alt.join('') + '</div>' : '') +
       (st.key === 'open' ? applyStepsHTML(L, st) : '') +
       appliedMarkHTML(L, st) +
-      '<p class="apply-fine">신청·전자서명은 ' + siteName(L) + '에서 본인 인증 후 직접 해야 해요. 이 앱은 신청을 대신하지 않아요.</p>' +
+      applyFineHTML(L) +
     '</section>';
   }
 
@@ -1405,7 +1486,8 @@
       (isNew(L.id) && !applied ? '<span class="chip chip-new">NEW</span>' : '') +
       '<span class="chip chip-region">' + esc(L.region) + '</span>' +
       typeChipHTML(L) +
-      (isLh(L) || L.lhUrl ? '<span class="chip chip-src">LH</span>' : '');
+      (isLh(L) || L.lhUrl ? '<span class="chip chip-src">LH</span>' : '') +
+      (applyMethod(L) ? '<span class="chip chip-method">' + (applyMethod(L) === 'post' ? '우편접수' : '현장접수') + '</span>' : '');
     if (row.conflict) chips += '<span class="chip chip-warn">발표일 중복</span>';
     if (!L.verified) chips += '<span class="chip chip-muted">원문 미확인</span>';
     else if (L.eligibility && L.eligibility.state === 'auto' && e.reviewUsable) chips += '<span class="chip chip-auto">AI 공고문 분석</span>';
@@ -1785,7 +1867,19 @@
       var source = r.quote ? '<blockquote>' + esc(r.quote) + '</blockquote>' : '';
       if (r.page && r.sourceUrl) source += '<a href="' + esc(r.sourceUrl + '#page=' + r.page) + '" target="_blank" rel="noopener">공고문 ' + r.page + '쪽에서 확인 ↗</a>';
       return '<li class="condition-check condition-check--' + r.status + '"><div class="check-heading"><b>' + esc(r.label) + '</b><span>' + labels[r.status] + '</span></div><p>' + esc(r.text) + '</p>' + source + '</li>';
-    }).join('') + '</ul>';
+    }).join('') + rankHTML(e) + '</ul>';
+  }
+
+  /* 1순위 가입 기간은 자격 '미달'과 달라 조건 목록 끝에 따로 적는다. */
+  function rankHTML(e) {
+    var k = e.rank;
+    if (!k) return '';
+    var label = { first: '기간 충족', second: '2순위', unknown: '확인 필요', input: '입력 전' }[k.status];
+    var tone = { first: 'pass', second: 'not_applicable', unknown: 'unknown', input: 'not_applicable' }[k.status];
+    var url = (e.l.eligibility || {}).sourceUrl;
+    return '<li class="condition-check condition-check--' + tone + '"><div class="check-heading"><b>1순위 통장 가입 기간' + termBtn('1순위·2순위') + '</b><span>' + label + '</span></div><p>' + esc(k.text) + '</p>' +
+      (k.quote ? '<blockquote>' + esc(k.quote) + '</blockquote>' : '') +
+      (k.page && url ? '<a href="' + esc(url + '#page=' + k.page) + '" target="_blank" rel="noopener">공고문 ' + k.page + '쪽에서 확인 ↗</a>' : '') + '</li>';
   }
 
   function specialHTML(e) {

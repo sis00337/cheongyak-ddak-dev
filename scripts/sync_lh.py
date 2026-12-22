@@ -338,7 +338,7 @@ def normalize(row, detail, today):
         'announceDate': lh_date(row.get('PAN_NT_ST_DT')) or lh_date(row.get('PAN_DT')),
         'winnersDate': real_winners(name, end, winners), 'contractStart': None, 'moveIn': None,
         'builder': '한국토지주택공사(LH)', 'tel': None, 'detailUrl': detail_url, 'applyUrl': '',
-        'applyPath': 'LH 청약플러스 인터넷 청약', 'pdfUrl': pdf or '',
+        'applyPath': 'LH 청약플러스', 'pdfUrl': pdf or '',
         'source': SOURCE_NAME, 'sourceUrl': SOURCE, 'sourceEndpoint': LIST_PATH, 'sources': ['LH'],
     }
 
