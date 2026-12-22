@@ -51,4 +51,5 @@ python -m http.server 8000
 - 응답의 `…Nm` 블록은 열 제목 줄이라 쓰지 않는다. 임대 접수일은 `SBSC_ACP_ST_DT`/`SBSC_ACP_CLSG_DT`, 분양은 공급 유형별 `ACP_DTTM`에서 고른다. `9999` 날짜는 '미정'이다.
 - 청약홈에도 있는 LH 공공분양(같은 지역·공고일 14일 이내·같은 블록)은 새 공고로 넣지 않고 청약홈 공고에 `lhUrl`·`lhPdfUrl`을 붙인다. 청약홈 상세에 공고문 PDF가 없으면 자동 분석은 LH 첨부 PDF(`apply.lh.or.kr/lhapply/lhFile.do`)를 쓴다.
 - LH에서만 받은 공고(`origin: "lh"`, 유형 `lh_sale`·`lh_rent`)는 자동 자격 분석을 하지 않고, LH가 올린 공통 신청자격 요약만 보여 준다.
-- `scripts/sync_lh.py`는 청약홈 수집 뒤에 돌고, 받은 LH 공고를 `data/lh-listings.json`에 보관한다. LH 수집 실패·활용신청 누락·갑작스러운 0건이면 보관해 둔 공고를 다시 합치고 청약홈 갱신은 계속한다. 상태는 `listings.json`의 `meta.lh`에 남는다.
+- GitHub 실행 컴퓨터(IP) 일부는 LH API 서버에 연결되지 않는다. 그래서 LH 공고는 `collect-lh.yml` 작업에서 따로 받고(`--collect-to`), 받지 못하면 새 컴퓨터에서 최대 4번까지 시도한다. 결과는 청약홈 수집 뒤에 합친다(`--merge-from`).
+- `scripts/sync_lh.py`는 받은 LH 공고를 `data/lh-listings.json`에 보관한다. LH 수집 실패·활용신청 누락·갑작스러운 0건이면 보관해 둔 공고를 다시 합치고 청약홈 갱신은 계속한다. 상태는 `listings.json`의 `meta.lh`에 남는다.

@@ -79,26 +79,34 @@ class LhTests(unittest.TestCase):
         with self.assertRaises(lh.LhError):
             lh.Client('k', opener=always_down, sleep=lambda *_: None).request('x', {})
 
-    def test_client_waits_out_long_outage_for_lists(self):
-        import io
-        now, calls = [0], []
+    def test_reachable_gives_up_quickly(self):
+        tries = []
 
-        class Resp(io.BytesIO):
-            def __enter__(self): return self
-            def __exit__(self, *a): return False
+        def blocked(address, timeout):
+            tries.append(address)
+            raise TimeoutError()
 
-        def sleep(seconds):
-            now[0] += seconds
+        class Sock:
+            def close(self): pass
+        self.assertFalse(lh.reachable(connect=blocked, sleep=lambda *_: None))
+        self.assertEqual(tries, [('apis.data.go.kr', 443)] * 3)
+        self.assertTrue(lh.reachable(connect=lambda *a, **k: Sock()))
 
-        def opener(req, timeout):
-            calls.append(1)
-            if now[0] < 300:  # 5분 동안 응답 없음
-                now[0] += timeout
-                raise TimeoutError()
-            return Resp(b'[{"dsList": [{"PAN_ID": "1", "ALL_CNT": "1"}], "resHeader": [{"SS_CODE": "Y"}]}]')
-
-        client = lh.Client('k', opener=opener, sleep=sleep, clock=lambda: now[0])
-        self.assertEqual(len(client.notices('05', TODAY, TODAY)), 1)
+    def test_collected_file_is_merged_and_missing_file_keeps_previous(self):
+        now = datetime(2026, 12, 9, 10, tzinfo=lh.KST)
+        rent = lh.normalize(row(PAN_ID='5', UPP_AIS_TP_CD='06', AIS_TP_CD_NM='국민임대', PAN_NM='김제 국민임대'), {}, TODAY)
+        with tempfile.TemporaryDirectory() as tmp:
+            listings, cache, out = (Path(tmp) / n for n in ('listings.json', 'lh.json', 'out.json'))
+            listings.write_text(json.dumps({'meta': {}, 'listings': []}), encoding='utf-8')
+            cache.write_text(json.dumps({'meta': {'lastSuccessAt': 'x'}, 'listings': [rent]}), encoding='utf-8')
+            load = lambda: json.loads(listings.read_text(encoding='utf-8'))
+            self.assertEqual(lh.merge_collected(out, listings, cache, now)[0], 'error')
+            self.assertEqual([x['lhPanId'] for x in load()['listings']], ['5'])
+            self.assertEqual(load()['meta']['lh']['lastSuccessAt'], 'x')
+            self.assertEqual(lh.fetch(FakeClient({'05': [row()]}, {'0000061222': SALE_DETAIL}), out, now, lambda *_: None)[0], 'ok')
+            self.assertEqual(lh.merge_collected(out, listings, cache, now), ('ok', 'LH 공고 1건 수집'))
+            self.assertEqual([x['lhPanId'] for x in load()['listings']], ['0000061222'])
+            self.assertEqual(load()['meta']['lh']['lastSuccessAt'], now.isoformat(timespec='seconds'))
 
     def test_client_stops_at_time_budget_and_names_error_without_key(self):
         from urllib.error import URLError
