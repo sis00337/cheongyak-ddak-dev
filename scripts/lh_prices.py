@@ -139,7 +139,8 @@ def ask(client, document):
 
 def attach(listing, price):
     """읽은 금액을 공고에 붙인다. API가 준 값이 있으면 그것을 먼저 쓴다."""
-    if listing.get('units') is None and price.get('units'):
+    # 잔여세대·추가 모집 공고문에는 단지 전체 세대수가 더 크게 적혀 있어, 남은 물량으로 잘못 보일 수 있으므로 쓰지 않는다.
+    if listing.get('units') is None and price.get('units') and not re.search(r'잔여|추가', listing['name']):
         listing['units'] = price['units']
     if price.get('sale') and listing.get('priceMin') is None:
         listing['priceMin'], listing['priceMax'] = (round(price['sale'][k] / 10000) for k in ('min', 'max'))
