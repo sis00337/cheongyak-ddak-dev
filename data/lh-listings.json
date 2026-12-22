@@ -1,7 +1,7 @@
 {
   "meta": {
-    "updatedAt": "2026-12-22T19:12:35+09:00",
-    "lastSuccessAt": "2026-12-22T19:12:35+09:00",
+    "updatedAt": "2026-12-22T19:55:19+09:00",
+    "lastSuccessAt": "2026-12-22T19:55:19+09:00",
     "status": "ok",
     "message": "LH 공고 68건 수집",
     "count": 68,
@@ -52,7 +52,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 45,
       "types": [],
       "applyStart": "2026-07-23",
       "applyEnd": "2026-12-23",
@@ -65,13 +65,27 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020325&ccrCnntSysDsCd=03&uppAisTpCd=05&aisTpCd=05&mi=1027",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67610820",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "부산연지자이2차(재개발매입)",
+          "label": "39.9857",
+          "area": "39.9857",
+          "count": 20
+        },
+        {
+          "place": "부산연지자이2차(재개발매입)",
+          "label": "59.9074",
+          "area": "59.9074",
+          "count": 25
+        }
       ]
     },
     {
@@ -111,7 +125,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 8,
       "types": [],
       "applyStart": "2026-09-01",
       "applyEnd": "2026-12-23",
@@ -124,13 +138,21 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020518&ccrCnntSysDsCd=03&uppAisTpCd=05&aisTpCd=05&mi=1027",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68108157",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "울산중산디아채",
+          "label": "084.9921A, 084.9805B",
+          "area": "84.9805",
+          "count": 8
+        }
       ]
     },
     {
@@ -170,7 +192,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 8,
       "types": [],
       "applyStart": "2026-11-16",
       "applyEnd": "2026-12-23",
@@ -183,13 +205,21 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021006&ccrCnntSysDsCd=03&uppAisTpCd=05&aisTpCd=05&mi=1027",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69298078",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "중동 경남아너스빌(재개발매입)",
+          "label": "39.6602",
+          "area": "39.6602",
+          "count": 8
+        }
       ]
     },
     {
@@ -249,7 +279,7 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021086&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69507232",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
@@ -315,7 +345,7 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021105&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69515805",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
@@ -361,7 +391,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 150,
       "types": [],
       "applyStart": "2026-12-18",
       "applyEnd": "2026-12-23",
@@ -374,13 +404,33 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021116&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=48&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69740110",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "고흥도양 통합공공임대",
+          "label": "31AS",
+          "area": "31.74",
+          "count": 56
+        },
+        {
+          "place": "고흥도양 통합공공임대",
+          "label": "31BS",
+          "area": "31.74",
+          "count": 14
+        },
+        {
+          "place": "고흥도양 통합공공임대",
+          "label": "41AS",
+          "area": "41.62",
+          "count": 80
+        }
       ]
     },
     {
@@ -429,7 +479,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 1,
       "types": [],
       "applyStart": "2026-12-21",
       "applyEnd": "2026-12-23",
@@ -442,14 +492,22 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021150&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69851501",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
-      ]
+      ],
+      "supply": [
+        {
+          "place": "구리시 수택동(구리더케이타워_남성전용)",
+          "count": 1,
+          "recruits": 3
+        }
+      ],
+      "recruits": 3
     },
     {
       "id": "lh2015122300021154",
@@ -497,7 +555,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 77,
       "types": [],
       "applyStart": "2026-12-21",
       "applyEnd": "2026-12-23",
@@ -510,14 +568,92 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021154&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69849211",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
-      ]
+      ],
+      "supply": [
+        {
+          "place": "동두천시 보산동",
+          "count": 2,
+          "recruits": 6
+        },
+        {
+          "place": "동두천시 생연동",
+          "count": 4,
+          "recruits": 12
+        },
+        {
+          "place": "고양시 덕양구 향동동",
+          "count": 1,
+          "recruits": 3
+        },
+        {
+          "place": "고양시 일산동구 식사동",
+          "count": 6,
+          "recruits": 18
+        },
+        {
+          "place": "구리시",
+          "count": 8,
+          "recruits": 24
+        },
+        {
+          "place": "남양주시 진접읍",
+          "count": 1,
+          "recruits": 3
+        },
+        {
+          "place": "하남시 덕풍동",
+          "count": 3,
+          "recruits": 9
+        },
+        {
+          "place": "파주시 금촌동(시티라이프)",
+          "count": 7,
+          "recruits": 21
+        },
+        {
+          "place": "파주시 금촌동(에이스큐브)",
+          "count": 7,
+          "recruits": 21
+        },
+        {
+          "place": "파주시 금촌동(천년가골든뷰)",
+          "count": 7,
+          "recruits": 21
+        },
+        {
+          "place": "김포시 구래동(원폴리오)",
+          "count": 3,
+          "recruits": 9
+        },
+        {
+          "place": "김포시 운양동",
+          "count": 3,
+          "recruits": 9
+        },
+        {
+          "place": "김포시 구래동(스위트엠 아크라시티)",
+          "count": 7,
+          "recruits": 21
+        },
+        {
+          "place": "김포시 풍무동",
+          "count": 7,
+          "recruits": 21
+        },
+        {
+          "place": "김포시 구래동(세종헤르메스)",
+          "count": 11,
+          "recruits": 33
+        }
+      ],
+      "recruits": 231
     },
     {
       "id": "lh2015122300021179",
@@ -569,7 +705,7 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021179&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69822583",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
@@ -615,7 +751,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 17,
       "types": [],
       "applyStart": "2026-12-22",
       "applyEnd": "2026-12-23",
@@ -628,13 +764,27 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021184&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69849844",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "김제하동 고령자용 국민임대주택",
+          "label": "60",
+          "area": "34.28",
+          "count": 7
+        },
+        {
+          "place": "김제하동 고령자용 국민임대주택",
+          "label": "75",
+          "area": "42.87",
+          "count": 10
+        }
       ]
     },
     {
@@ -674,7 +824,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 268,
       "types": [],
       "applyStart": "2026-12-21",
       "applyEnd": "2026-12-23",
@@ -687,14 +837,62 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021186&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69858993",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
-      ]
+      ],
+      "supply": [
+        {
+          "place": "대전 동구(홍도동,용운동,자양동,가양동,용전동)",
+          "count": 40,
+          "recruits": 80
+        },
+        {
+          "place": "대전 중구(용두동,오류동,중촌동,대사동 외)",
+          "count": 36,
+          "recruits": 72
+        },
+        {
+          "place": "대전 서구(둔산동, 만년동, 탄방동, 용문동, 도마동 외)",
+          "count": 109,
+          "recruits": 218
+        },
+        {
+          "place": "대전 유성구(봉명동,도룡동,구암동,장대동)",
+          "count": 22,
+          "recruits": 44
+        },
+        {
+          "place": "대전 대덕구(중리동,오정동,덕암동)",
+          "count": 11,
+          "recruits": 22
+        },
+        {
+          "place": "충남 천안시 서북구(성정동,불당동,두정동)",
+          "count": 8,
+          "recruits": 16
+        },
+        {
+          "place": "충남 천안시 동남구(신방동,신부동,원성동)",
+          "count": 25,
+          "recruits": 50
+        },
+        {
+          "place": "충남 아산시(온천동,용화동)",
+          "count": 8,
+          "recruits": 16
+        },
+        {
+          "place": "충남 논산(내동)",
+          "count": 9,
+          "recruits": 18
+        }
+      ],
+      "recruits": 536
     },
     {
       "id": "lh2015122300021191",
@@ -733,7 +931,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 420,
       "types": [],
       "applyStart": "2026-12-21",
       "applyEnd": "2026-12-23",
@@ -746,13 +944,81 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021191&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69866330",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "부천상동 행복주택",
+          "label": "16 대학생/청년",
+          "area": "16.98",
+          "count": 70
+        },
+        {
+          "place": "부천상동 행복주택",
+          "label": "26A 대학생/청년",
+          "area": "26.77",
+          "count": 40
+        },
+        {
+          "place": "부천상동 행복주택",
+          "label": "36A 신혼부부·한부모가족",
+          "area": "36.96",
+          "count": 20
+        },
+        {
+          "place": "부천상동 행복주택",
+          "label": "36A 청년",
+          "area": "36.96",
+          "count": 35
+        },
+        {
+          "place": "부천상동 행복주택",
+          "label": "44 신혼부부·한부모가족",
+          "area": "44.98",
+          "count": 120
+        },
+        {
+          "place": "부천옥길 행복주택",
+          "label": "16형 대학생 사회초년생",
+          "area": "16.75",
+          "count": 30
+        },
+        {
+          "place": "부천옥길 행복주택",
+          "label": "36형 신혼부부",
+          "area": "36.14",
+          "count": 60
+        },
+        {
+          "place": "부천도당 A1블록 행복주택",
+          "label": "44(신혼부부·한부모가족)",
+          "area": "44.41",
+          "count": 10
+        },
+        {
+          "place": "부천중동1 행복주택",
+          "label": "16A 청년",
+          "area": "16.34",
+          "count": 10
+        },
+        {
+          "place": "부천중동1 행복주택",
+          "label": "36A 신혼부부",
+          "area": "36.79",
+          "count": 20
+        },
+        {
+          "place": "부천원종 행복주택(LH참여형 가로주택정비사업)",
+          "label": "26A(대학생,청년)",
+          "area": "26.95",
+          "count": 5
+        }
       ]
     },
     {
@@ -808,7 +1074,7 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021213&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69926742",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
@@ -854,7 +1120,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 60,
       "types": [],
       "applyStart": "2026-12-28",
       "applyEnd": "2026-12-29",
@@ -867,13 +1133,57 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021199&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69931847",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "광주우산 행복주택",
+          "label": "26형(주거급여수급자)",
+          "area": "26.41",
+          "count": 5
+        },
+        {
+          "place": "광주하남 행복주택",
+          "label": "26형(고령자주거약자용)",
+          "area": "26.03",
+          "count": 10
+        },
+        {
+          "place": "광주하남 행복주택",
+          "label": "26형(주거급여수급자)",
+          "area": "26.03",
+          "count": 10
+        },
+        {
+          "place": "광주하남 행복주택",
+          "label": "36형(신혼부부계층)",
+          "area": "36.02",
+          "count": 10
+        },
+        {
+          "place": "영광단주 행복주택",
+          "label": "26A(주거급여수급자)",
+          "area": "26.98",
+          "count": 10
+        },
+        {
+          "place": "영광단주 행복주택",
+          "label": "26B(고령자(주거약자용))",
+          "area": "26.98",
+          "count": 5
+        },
+        {
+          "place": "영광단주 행복주택",
+          "label": "44(신혼부부·한부모가족, 청년)",
+          "area": "44.58",
+          "count": 10
+        }
       ]
     },
     {
@@ -913,7 +1223,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 10,
       "types": [],
       "applyStart": "2026-12-28",
       "applyEnd": "2026-12-29",
@@ -926,13 +1236,21 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021200&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69931360",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "광주선운2 신혼희망타운 행복주택 A-1",
+          "label": "A-1(주거약자)",
+          "area": "55.83",
+          "count": 10
+        }
       ]
     },
     {
@@ -972,7 +1290,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 85,
       "types": [],
       "applyStart": "2026-12-28",
       "applyEnd": "2026-12-29",
@@ -985,13 +1303,33 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021219&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69952991",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "양산사송 H-1BL 행복주택",
+          "label": "26형 고령자(주거약자용)",
+          "area": "26.07",
+          "count": 15
+        },
+        {
+          "place": "양산 물금LH천년나무",
+          "label": "26형 고령자(주거약자외)",
+          "area": "26.17",
+          "count": 20
+        },
+        {
+          "place": "양산 물금LH천년나무",
+          "label": "39형 신혼부부,한부모,고령자,주거급여수급자(주거약자외)",
+          "area": "39.68",
+          "count": 50
+        }
       ]
     },
     {
@@ -1031,7 +1369,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 65,
       "types": [],
       "applyStart": "2026-12-28",
       "applyEnd": "2026-12-29",
@@ -1044,13 +1382,51 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021220&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69952705",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "양산 사송A-1BL(트루엘)",
+          "label": "55A 신혼부부(주거약자)",
+          "area": "55.81",
+          "count": 5
+        },
+        {
+          "place": "양산 사송A-1BL(트루엘)",
+          "label": "55B 신혼부부",
+          "area": "55.96",
+          "count": 30
+        },
+        {
+          "place": "양산 사송A-1BL(트루엘)",
+          "label": "55B 신혼부부(주거약자)",
+          "area": "55.96",
+          "count": 5
+        },
+        {
+          "place": "양산사송 A-2블록(신혼희망타운,행복주택)",
+          "label": "55A 신혼부부(주거약자)",
+          "area": "55.92",
+          "count": 10
+        },
+        {
+          "place": "양산사송 A-2블록(신혼희망타운,행복주택)",
+          "label": "55B 신혼부부",
+          "area": "55.91",
+          "count": 5
+        },
+        {
+          "place": "양산사송 A-2블록(신혼희망타운,행복주택)",
+          "label": "55B 신혼부부(주거약자)",
+          "area": "55.96",
+          "count": 10
+        }
       ]
     },
     {
@@ -1086,11 +1462,11 @@
       "extraRequirements": [
         "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
       ],
-      "priceLabel": "분양가",
-      "priceMin": null,
-      "priceMax": null,
-      "priceRange": "공고문 확인",
-      "units": null,
+      "priceLabel": "평균 분양가",
+      "priceMin": 50200,
+      "priceMax": 70000,
+      "priceRange": "50,200만 원 ~ 70,000만 원",
+      "units": 394,
       "types": [],
       "applyStart": "2026-12-28",
       "applyEnd": "2026-12-30",
@@ -1103,13 +1479,36 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061239&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70098414",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "수원당수 B3",
+          "label": "59A",
+          "area": "59.98",
+          "count": 146,
+          "price": 502000000
+        },
+        {
+          "place": "수원당수 B3",
+          "label": "74A",
+          "area": "74.95",
+          "count": 150,
+          "price": 612000000
+        },
+        {
+          "place": "수원당수 B3",
+          "label": "84A",
+          "area": "84.77",
+          "count": 98,
+          "price": 700000000
+        }
       ]
     },
     {
@@ -1149,7 +1548,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 245,
       "types": [],
       "applyStart": "2026-06-24",
       "applyEnd": "2026-12-30",
@@ -1162,13 +1561,45 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020090&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67181881",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "정선고한 국민임대(285호)",
+          "label": "21(TA)",
+          "area": "51.99",
+          "count": 55
+        },
+        {
+          "place": "삼척건지",
+          "label": "19평",
+          "area": "46.9",
+          "count": 60
+        },
+        {
+          "place": "삼척건지",
+          "label": "21평",
+          "area": "51.93",
+          "count": 80
+        },
+        {
+          "place": "삼척원조",
+          "label": "45.432",
+          "area": "45.432",
+          "count": 10
+        },
+        {
+          "place": "삼척원조",
+          "label": "59.526",
+          "area": "59.526",
+          "count": 40
+        }
       ]
     },
     {
@@ -1208,7 +1639,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 150,
       "types": [],
       "applyStart": "2026-12-29",
       "applyEnd": "2026-12-30",
@@ -1221,13 +1652,27 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021167&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=08&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69761258",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "동해천곡5",
+          "label": "16평(503동)",
+          "area": "37.67",
+          "count": 50
+        },
+        {
+          "place": "동해천곡5",
+          "label": "20평(504~507동)",
+          "area": "49.69",
+          "count": 100
+        }
       ]
     },
     {
@@ -1267,7 +1712,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 342,
       "types": [],
       "applyStart": "2026-12-28",
       "applyEnd": "2026-12-30",
@@ -1280,13 +1725,45 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021178&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69948406",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "과천주암 C2블록 신혼희망타운 행복주택",
+          "label": "46A",
+          "area": "46.79",
+          "count": 30
+        },
+        {
+          "place": "과천주암 C2블록 신혼희망타운 행복주택",
+          "label": "55A",
+          "area": "55.98",
+          "count": 209
+        },
+        {
+          "place": "과천주암 C2블록 신혼희망타운 행복주택",
+          "label": "55AS(주거약자)",
+          "area": "55.96",
+          "count": 28
+        },
+        {
+          "place": "과천주암 C2블록 신혼희망타운 행복주택",
+          "label": "55B",
+          "area": "55.99",
+          "count": 51
+        },
+        {
+          "place": "과천주암 C2블록 신혼희망타운 행복주택",
+          "label": "55C",
+          "area": "55.99",
+          "count": 24
+        }
       ]
     },
     {
@@ -1326,7 +1803,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 30,
       "types": [],
       "applyStart": "2026-12-28",
       "applyEnd": "2026-12-30",
@@ -1339,13 +1816,21 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021181&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69827696",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "영암남풍 고령자복지주택",
+          "label": "26형",
+          "area": "26.99",
+          "count": 30
+        }
       ]
     },
     {
@@ -1385,7 +1870,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 90,
       "types": [],
       "applyStart": "2026-12-29",
       "applyEnd": "2026-12-30",
@@ -1398,13 +1883,21 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021185&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69857412",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "원주태장8 행복주택",
+          "label": "21(청년)",
+          "area": "21.12",
+          "count": 90
+        }
       ]
     },
     {
@@ -1453,7 +1946,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 7,
       "types": [],
       "applyStart": "2026-12-28",
       "applyEnd": "2026-12-30",
@@ -1466,14 +1959,27 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021204&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69902402",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
-      ]
+      ],
+      "supply": [
+        {
+          "place": "신혼신생아매입임대Ⅱ(전세형)(청주시 서원구)_20261215 공고",
+          "count": 6,
+          "recruits": 18
+        },
+        {
+          "place": "신혼신생아매입임대Ⅱ(전세형)(청주시 흥덕구)_20261215 공고",
+          "count": 1,
+          "recruits": 3
+        }
+      ],
+      "recruits": 21
     },
     {
       "id": "lh2015122300021210",
@@ -1512,7 +2018,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 10,
       "types": [],
       "applyStart": "2026-12-29",
       "applyEnd": "2026-12-30",
@@ -1525,13 +2031,21 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021210&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69921688",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "광주첨단 창업지원주택",
+          "label": "21형(창업(주거약자용))",
+          "area": "21.88",
+          "count": 10
+        }
       ]
     },
     {
@@ -1571,7 +2085,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 30,
       "types": [],
       "applyStart": "2026-12-29",
       "applyEnd": "2026-12-30",
@@ -1584,13 +2098,27 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021211&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69921818",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "장성삼계 행복주택",
+          "label": "16(대학생계층,청년계층)",
+          "area": "16.98",
+          "count": 10
+        },
+        {
+          "place": "장성삼계 행복주택",
+          "label": "36(청년계층, 신혼부부 및 한부모가족, 고령자)",
+          "area": "36.65",
+          "count": 20
+        }
       ]
     },
     {
@@ -1639,7 +2167,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 52,
       "types": [],
       "applyStart": "2026-12-28",
       "applyEnd": "2026-12-30",
@@ -1652,14 +2180,37 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021212&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69922279",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
-      ]
+      ],
+      "supply": [
+        {
+          "place": "청년매입임대(청주시 서원구)_20261215 공고",
+          "count": 5,
+          "recruits": 15
+        },
+        {
+          "place": "청년매입임대(청주시 청원구)_20261215 공고",
+          "count": 5,
+          "recruits": 15
+        },
+        {
+          "place": "청년매입임대(청주시 상당구)_20261215 공고",
+          "count": 12,
+          "recruits": 36
+        },
+        {
+          "place": "청년매입임대(청주시 흥덕구)_20261215 공고",
+          "count": 30,
+          "recruits": 90
+        }
+      ],
+      "recruits": 156
     },
     {
       "id": "lh2015122300021216",
@@ -1707,7 +2258,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 6,
       "types": [],
       "applyStart": "2026-12-28",
       "applyEnd": "2026-12-30",
@@ -1720,14 +2271,22 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021216&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69968725",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
-      ]
+      ],
+      "supply": [
+        {
+          "place": "경남 창원시(상우더헤라우스)",
+          "count": 6,
+          "recruits": 18
+        }
+      ],
+      "recruits": 18
     },
     {
       "id": "lh2015122300021221",
@@ -1775,7 +2334,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 44,
       "types": [],
       "applyStart": "2026-12-28",
       "applyEnd": "2026-12-30",
@@ -1788,14 +2347,47 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021221&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69968697",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
-      ]
+      ],
+      "supply": [
+        {
+          "place": "경남 창원시(공동거주형)",
+          "count": 2,
+          "recruits": 10
+        },
+        {
+          "place": "경남 창원시(마산)",
+          "count": 2,
+          "recruits": 10
+        },
+        {
+          "place": "경남 창원시(창원)",
+          "count": 6,
+          "recruits": 18
+        },
+        {
+          "place": "경남 창원시(진해)",
+          "count": 7,
+          "recruits": 21
+        },
+        {
+          "place": "경남 진주시",
+          "count": 15,
+          "recruits": 60
+        },
+        {
+          "place": "경남 김해시",
+          "count": 12,
+          "recruits": 48
+        }
+      ],
+      "recruits": 167
     },
     {
       "id": "lh2015122300021228",
@@ -1834,7 +2426,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 24,
       "types": [],
       "applyStart": "2026-12-28",
       "applyEnd": "2026-12-30",
@@ -1847,13 +2439,57 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021228&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70006954",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "양산사송 A-8BL 행복주택",
+          "label": "21A(대학생, 청년)",
+          "area": "21.82",
+          "count": 9
+        },
+        {
+          "place": "양산사송 A-8BL 행복주택",
+          "label": "21A(주거급여수급자)",
+          "area": "21.82",
+          "count": 2
+        },
+        {
+          "place": "양산사송 A-8BL 행복주택",
+          "label": "29A(대학생, 청년)",
+          "area": "29.94",
+          "count": 3
+        },
+        {
+          "place": "양산사송 A-8BL 행복주택",
+          "label": "29A(신혼부부)",
+          "area": "29.94",
+          "count": 3
+        },
+        {
+          "place": "양산사송 A-8BL 행복주택",
+          "label": "29B(고령자)",
+          "area": "29.94",
+          "count": 2
+        },
+        {
+          "place": "양산사송 A-8BL 행복주택",
+          "label": "29B(주거급여수급자)",
+          "area": "29.94",
+          "count": 1
+        },
+        {
+          "place": "양산사송 A-8BL 행복주택",
+          "label": "44A(신혼부부)",
+          "area": "44.45",
+          "count": 4
+        }
       ]
     },
     {
@@ -1893,7 +2529,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 80,
       "types": [],
       "applyStart": "2026-12-29",
       "applyEnd": "2026-12-30",
@@ -1906,13 +2542,33 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021229&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70019927",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "충주호암부강",
+          "label": "26,27㎡형",
+          "area": "26.01",
+          "count": 17
+        },
+        {
+          "place": "더푸른리버뷰(구.충주쉼터리버타운)",
+          "label": "28",
+          "area": "28.56",
+          "count": 46
+        },
+        {
+          "place": "더푸른리버뷰(구.충주쉼터리버타운)",
+          "label": "38",
+          "area": "38.65",
+          "count": 17
+        }
       ]
     },
     {
@@ -1961,7 +2617,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 87,
       "types": [],
       "applyStart": "2026-12-28",
       "applyEnd": "2026-12-30",
@@ -1974,14 +2630,62 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021231&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70050980",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
-      ]
+      ],
+      "supply": [
+        {
+          "place": "경남 창원시(마산합포구)",
+          "count": 1,
+          "recruits": 5
+        },
+        {
+          "place": "경남 창원시(마산회원구)",
+          "count": 1,
+          "recruits": 5
+        },
+        {
+          "place": "경남 창원시(성산구)",
+          "count": 3,
+          "recruits": 15
+        },
+        {
+          "place": "경남 창원시(의창구)",
+          "count": 4,
+          "recruits": 20
+        },
+        {
+          "place": "경남 창원시(진해구)",
+          "count": 16,
+          "recruits": 48
+        },
+        {
+          "place": "경남 진주시",
+          "count": 2,
+          "recruits": 12
+        },
+        {
+          "place": "경남 사천시",
+          "count": 5,
+          "recruits": 20
+        },
+        {
+          "place": "경남 김해시",
+          "count": 50,
+          "recruits": 150
+        },
+        {
+          "place": "경남 양산시",
+          "count": 5,
+          "recruits": 20
+        }
+      ],
+      "recruits": 295
     },
     {
       "id": "lh2015122300021233",
@@ -2020,7 +2724,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 80,
       "types": [],
       "applyStart": "2026-12-29",
       "applyEnd": "2026-12-30",
@@ -2033,13 +2737,33 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021233&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70064748",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "충주호암부강",
+          "label": "26,27㎡형",
+          "area": "26.01",
+          "count": 17
+        },
+        {
+          "place": "더푸른리버뷰(구.충주쉼터리버타운)",
+          "label": "28",
+          "area": "28.56",
+          "count": 46
+        },
+        {
+          "place": "더푸른리버뷰(구.충주쉼터리버타운)",
+          "label": "38",
+          "area": "38.65",
+          "count": 17
+        }
       ]
     },
     {
@@ -2079,7 +2803,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 109,
       "types": [],
       "applyStart": "2025-01-09",
       "applyEnd": "2026-12-31",
@@ -2092,13 +2816,201 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019177&ccrCnntSysDsCd=03&uppAisTpCd=05&aisTpCd=05&mi=1027",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=64791644",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "남중노블빌",
+          "label": "46.23",
+          "area": "46.23",
+          "count": 2
+        },
+        {
+          "place": "남중노블빌",
+          "label": "56.12",
+          "area": "56.12",
+          "count": 8
+        },
+        {
+          "place": "남중노블빌",
+          "label": "59.29",
+          "area": "59.29",
+          "count": 4
+        },
+        {
+          "place": "더푸른채(전주 중화산동)",
+          "label": "50.68",
+          "area": "50.68",
+          "count": 1
+        },
+        {
+          "place": "더푸른채(전주 중화산동)",
+          "label": "56.06",
+          "area": "56.06",
+          "count": 6
+        },
+        {
+          "place": "드림빌 1단지",
+          "label": "46.04A",
+          "area": "46.04",
+          "count": 2
+        },
+        {
+          "place": "드림빌 1단지",
+          "label": "46.04B",
+          "area": "46.04",
+          "count": 3
+        },
+        {
+          "place": "드림빌 1단지",
+          "label": "56.07B",
+          "area": "56.07",
+          "count": 3
+        },
+        {
+          "place": "드림빌 1단지",
+          "label": "56.07C",
+          "area": "56.07",
+          "count": 2
+        },
+        {
+          "place": "드림빌 1단지",
+          "label": "56.31A",
+          "area": "56.31",
+          "count": 1
+        },
+        {
+          "place": "드림빌 1단지",
+          "label": "59.23A",
+          "area": "59.23",
+          "count": 3
+        },
+        {
+          "place": "드림빌 2단지",
+          "label": "51.77A",
+          "area": "51.77",
+          "count": 3
+        },
+        {
+          "place": "드림빌 2단지",
+          "label": "51.77B",
+          "area": "51.77",
+          "count": 3
+        },
+        {
+          "place": "드림빌 2단지",
+          "label": "56.11D",
+          "area": "56.11",
+          "count": 3
+        },
+        {
+          "place": "드림빌 2단지",
+          "label": "56.11F",
+          "area": "56.11",
+          "count": 2
+        },
+        {
+          "place": "드림빌 2단지",
+          "label": "56.16E",
+          "area": "56.16",
+          "count": 2
+        },
+        {
+          "place": "드림빌 2단지",
+          "label": "59.23B",
+          "area": "59.23",
+          "count": 3
+        },
+        {
+          "place": "우아연립",
+          "label": "52.5508",
+          "area": "52.5508",
+          "count": 4
+        },
+        {
+          "place": "우아연립",
+          "label": "53.7265",
+          "area": "53.7265",
+          "count": 4
+        },
+        {
+          "place": "우아연립",
+          "label": "54.6538",
+          "area": "54.6538",
+          "count": 4
+        },
+        {
+          "place": "우아연립",
+          "label": "55.2131A",
+          "area": "55.2131",
+          "count": 3
+        },
+        {
+          "place": "우아연립",
+          "label": "55.5754B",
+          "area": "55.5754",
+          "count": 4
+        },
+        {
+          "place": "우아연립",
+          "label": "56.6554",
+          "area": "56.6574",
+          "count": 2
+        },
+        {
+          "place": "우아연립",
+          "label": "57.2523A",
+          "area": "57.2523",
+          "count": 3
+        },
+        {
+          "place": "우아연립",
+          "label": "57.2852B",
+          "area": "57.2852",
+          "count": 2
+        },
+        {
+          "place": "우아연립",
+          "label": "58.0914",
+          "area": "58.0914",
+          "count": 4
+        },
+        {
+          "place": "우아연립",
+          "label": "59.6093",
+          "area": "59.6093",
+          "count": 4
+        },
+        {
+          "place": "위너스빌",
+          "label": "55.46",
+          "area": "55.46",
+          "count": 3
+        },
+        {
+          "place": "위너스빌",
+          "label": "59.801A",
+          "area": "59.801",
+          "count": 2
+        },
+        {
+          "place": "위너스빌",
+          "label": "59.93C",
+          "area": "59.933",
+          "count": 8
+        },
+        {
+          "place": "위너스빌",
+          "label": "59.933B",
+          "area": "59.933",
+          "count": 11
+        }
       ]
     },
     {
@@ -2138,7 +3050,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 274,
       "types": [],
       "applyStart": "2025-04-16",
       "applyEnd": "2026-12-31",
@@ -2151,13 +3063,141 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019178&ccrCnntSysDsCd=03&uppAisTpCd=05&aisTpCd=05&mi=1027",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=64791818",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "삼천리버빌",
+          "label": "59",
+          "area": "59.89",
+          "count": 5
+        },
+        {
+          "place": "금암행복빌",
+          "label": "55.69",
+          "area": "55.69",
+          "count": 1
+        },
+        {
+          "place": "금암행복빌",
+          "label": "57.32",
+          "area": "57.32",
+          "count": 1
+        },
+        {
+          "place": "금암행복빌",
+          "label": "59A",
+          "area": "59",
+          "count": 2
+        },
+        {
+          "place": "금암행복빌",
+          "label": "59.26B",
+          "area": "59.26",
+          "count": 1
+        },
+        {
+          "place": "인후휴먼빌",
+          "label": "53.8755",
+          "area": "53.8755",
+          "count": 2
+        },
+        {
+          "place": "인후휴먼빌",
+          "label": "57.8713",
+          "area": "57.8713",
+          "count": 6
+        },
+        {
+          "place": "인후휴먼빌",
+          "label": "59.2099",
+          "area": "59.2099",
+          "count": 2
+        },
+        {
+          "place": "리버빌",
+          "label": "45.9768",
+          "area": "45.9768",
+          "count": 3
+        },
+        {
+          "place": "리버빌",
+          "label": "46.3801",
+          "area": "46.3801",
+          "count": 10
+        },
+        {
+          "place": "리버빌",
+          "label": "56.096",
+          "area": "56.096",
+          "count": 14
+        },
+        {
+          "place": "리버빌",
+          "label": "59.8271",
+          "area": "59.8271",
+          "count": 6
+        },
+        {
+          "place": "문화그린빌A",
+          "label": "46.1197",
+          "area": "46.1197",
+          "count": 34
+        },
+        {
+          "place": "문화그린빌A",
+          "label": "59.1576",
+          "area": "59.1576",
+          "count": 23
+        },
+        {
+          "place": "문화그린빌B",
+          "label": "46.1197",
+          "area": "46.1197",
+          "count": 34
+        },
+        {
+          "place": "문화그린빌B",
+          "label": "59.1576",
+          "area": "59.1576",
+          "count": 23
+        },
+        {
+          "place": "문화그린빌C",
+          "label": "46.1197",
+          "area": "46.1197",
+          "count": 34
+        },
+        {
+          "place": "문화그린빌C",
+          "label": "59.1576",
+          "area": "59.1576",
+          "count": 23
+        },
+        {
+          "place": "경암에코빌",
+          "label": "47",
+          "area": "47.5",
+          "count": 8
+        },
+        {
+          "place": "경암에코빌",
+          "label": "56.47",
+          "area": "56.47",
+          "count": 4
+        },
+        {
+          "place": "나운파인빌",
+          "label": "56",
+          "area": "56.85",
+          "count": 38
+        }
       ]
     },
     {
@@ -2197,7 +3237,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 750,
       "types": [],
       "applyStart": "2026-03-03",
       "applyEnd": "2026-12-31",
@@ -2210,13 +3250,27 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019241&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65558441",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "전주평화4 영구임대주택",
+          "label": "39.6011",
+          "area": "26.37",
+          "count": 300
+        },
+        {
+          "place": "전주평화주공1단지",
+          "label": "39.88",
+          "area": "26.37",
+          "count": 450
+        }
       ]
     },
     {
@@ -2256,7 +3310,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 100,
       "types": [],
       "applyStart": "2026-02-12",
       "applyEnd": "2026-12-31",
@@ -2269,13 +3323,21 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019307&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65464835",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "태백궁전",
+          "label": "39",
+          "area": "39.72",
+          "count": 100
+        }
       ]
     },
     {
@@ -2315,7 +3377,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 85,
       "types": [],
       "applyStart": "2026-02-12",
       "applyEnd": "2026-12-31",
@@ -2328,13 +3390,33 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019312&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65499745",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "동해유성",
+          "label": "24.84",
+          "area": "24.84",
+          "count": 20
+        },
+        {
+          "place": "동해유성",
+          "label": "39.24",
+          "area": "39.24",
+          "count": 40
+        },
+        {
+          "place": "태백철암장미",
+          "label": "58",
+          "area": "58.137",
+          "count": 25
+        }
       ]
     },
     {
@@ -2392,7 +3474,7 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019376&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=17&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68869885",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
@@ -2451,7 +3533,7 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019412&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65965106",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
@@ -2519,7 +3601,7 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019546&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=17&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68868379",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
@@ -2587,7 +3669,7 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019550&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=17&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68868733",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
@@ -2655,7 +3737,7 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019551&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=17&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68869337",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
@@ -2701,7 +3783,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 18,
       "types": [],
       "applyStart": "2026-06-24",
       "applyEnd": "2026-12-31",
@@ -2714,13 +3796,27 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020037&ccrCnntSysDsCd=03&uppAisTpCd=05&aisTpCd=05&mi=1027",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67048725",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "신원아침도시",
+          "label": "84.9811",
+          "area": "84.9811",
+          "count": 16
+        },
+        {
+          "place": "일동미라주",
+          "label": "84.88",
+          "area": "84.88",
+          "count": 2
+        }
       ]
     },
     {
@@ -2760,7 +3856,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 2,
       "types": [],
       "applyStart": "2026-06-23",
       "applyEnd": "2026-12-31",
@@ -2773,13 +3869,27 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020098&ccrCnntSysDsCd=03&uppAisTpCd=05&aisTpCd=05&mi=1027",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67196486",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "진해청안해오름(공임)",
+          "label": "84.917",
+          "area": "84.917",
+          "count": 1
+        },
+        {
+          "place": "우림필유",
+          "label": "84.99",
+          "area": "84.99",
+          "count": 1
+        }
       ]
     },
     {
@@ -2819,7 +3929,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 30,
       "types": [],
       "applyStart": "2026-09-28",
       "applyEnd": "2026-12-31",
@@ -2832,13 +3942,21 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020730&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68561929",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "태백장성 국민임대주택",
+          "label": "29(주거약자용)",
+          "area": "29.37",
+          "count": 30
+        }
       ]
     },
     {
@@ -2878,7 +3996,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 101,
       "types": [],
       "applyStart": "2026-09-29",
       "applyEnd": "2026-12-31",
@@ -2891,13 +4009,33 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020799&ccrCnntSysDsCd=03&uppAisTpCd=05&aisTpCd=05&mi=1027",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68655119",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "광주전남혁신 1단지(빛가람1)",
+          "label": "74.91A",
+          "area": "74.91",
+          "count": 40
+        },
+        {
+          "place": "광주전남혁신 1단지(빛가람1)",
+          "label": "84.94B",
+          "area": "84.94",
+          "count": 6
+        },
+        {
+          "place": "광주전남혁신 1단지(빛가람1)",
+          "label": "84.96A",
+          "area": "84.96",
+          "count": 55
+        }
       ]
     },
     {
@@ -2937,7 +4075,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 141,
       "types": [],
       "applyStart": "2026-10-28",
       "applyEnd": "2026-12-31",
@@ -2950,13 +4088,45 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020906&ccrCnntSysDsCd=03&uppAisTpCd=05&aisTpCd=05&mi=1027",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68963717",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "광주전남혁신 3단지(빛가람3)",
+          "label": "59.89B",
+          "area": "59.89",
+          "count": 2
+        },
+        {
+          "place": "광주전남혁신 3단지(빛가람3)",
+          "label": "59.9A",
+          "area": "59.9",
+          "count": 27
+        },
+        {
+          "place": "광주전남혁신 3단지(빛가람3)",
+          "label": "74.91A",
+          "area": "74.91",
+          "count": 50
+        },
+        {
+          "place": "광주전남혁신 3단지(빛가람3)",
+          "label": "84.72B",
+          "area": "84.72",
+          "count": 27
+        },
+        {
+          "place": "광주전남혁신 3단지(빛가람3)",
+          "label": "84.96A",
+          "area": "84.96",
+          "count": 35
+        }
       ]
     },
     {
@@ -2996,7 +4166,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 170,
       "types": [],
       "applyStart": "2026-09-21",
       "applyEnd": "2026-12-31",
@@ -3009,13 +4179,27 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020988&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69191063",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "남원노암",
+          "label": "39.63",
+          "area": "26.37",
+          "count": 120
+        },
+        {
+          "place": "남원노암",
+          "label": "45.16",
+          "area": "31.32",
+          "count": 50
+        }
       ]
     },
     {
@@ -3055,7 +4239,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 42,
       "types": [],
       "applyStart": "2026-12-28",
       "applyEnd": "2026-12-31",
@@ -3068,13 +4252,57 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021176&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=48&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69850830",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "제천서부 통합공공임대주택",
+          "label": "31A",
+          "area": "31.15",
+          "count": 12
+        },
+        {
+          "place": "제천서부 통합공공임대주택",
+          "label": "41A",
+          "area": "41.3",
+          "count": 10
+        },
+        {
+          "place": "제천서부 통합공공임대주택",
+          "label": "41AS(주거약자)",
+          "area": "41.3",
+          "count": 2
+        },
+        {
+          "place": "제천서부 통합공공임대주택",
+          "label": "41B",
+          "area": "41.92",
+          "count": 6
+        },
+        {
+          "place": "제천서부 통합공공임대주택",
+          "label": "46A",
+          "area": "46.09",
+          "count": 8
+        },
+        {
+          "place": "제천서부 통합공공임대주택",
+          "label": "46B",
+          "area": "46.71",
+          "count": 3
+        },
+        {
+          "place": "제천서부 통합공공임대주택",
+          "label": "46BS(주거약자)",
+          "area": "46.71",
+          "count": 1
+        }
       ]
     },
     {
@@ -3110,11 +4338,11 @@
       "extraRequirements": [
         "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
       ],
-      "priceLabel": "분양가",
-      "priceMin": null,
-      "priceMax": null,
-      "priceRange": "공고문 확인",
-      "units": null,
+      "priceLabel": "평균 분양가",
+      "priceMin": 39860,
+      "priceMax": 46337,
+      "priceRange": "39,860만 원 ~ 46,337만 원",
+      "units": 301,
       "types": [],
       "applyStart": "2026-12-21",
       "applyEnd": "2027-01-05",
@@ -3127,13 +4355,36 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061230&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69923907",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "시흥거모(공공주택) A10",
+          "label": "51A",
+          "area": "51.97",
+          "count": 56,
+          "price": 398604000
+        },
+        {
+          "place": "시흥거모(공공주택) A10",
+          "label": "59A",
+          "area": "59.83",
+          "count": 127,
+          "price": 461839000
+        },
+        {
+          "place": "시흥거모(공공주택) A10",
+          "label": "59B",
+          "area": "59.73",
+          "count": 118,
+          "price": 463370000
+        }
       ]
     },
     {
@@ -3173,7 +4424,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 228,
       "types": [],
       "applyStart": "2027-01-04",
       "applyEnd": "2027-01-06",
@@ -3186,13 +4437,69 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021142&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70054538",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "서울공릉 행복주택",
+          "label": "16형(대학생/청년)",
+          "area": "16.77",
+          "count": 11
+        },
+        {
+          "place": "서울공릉 행복주택",
+          "label": "19형(대학생/청년)",
+          "area": "19.38",
+          "count": 6
+        },
+        {
+          "place": "서울공릉 행복주택",
+          "label": "29형(고령자)",
+          "area": "29.38",
+          "count": 3
+        },
+        {
+          "place": "서울공릉 행복주택",
+          "label": "36형(신혼부부)",
+          "area": "36.48",
+          "count": 12
+        },
+        {
+          "place": "서울공릉 행복주택",
+          "label": "40형(신혼부부)",
+          "area": "40.32",
+          "count": 5
+        },
+        {
+          "place": "서울양원 S1BL 행복주택",
+          "label": "14형 대학생/청년",
+          "area": "14.96",
+          "count": 160
+        },
+        {
+          "place": "서울양원 S1BL 행복주택",
+          "label": "26형 고령자(주거약자형)",
+          "area": "26.75",
+          "count": 7
+        },
+        {
+          "place": "서울양원 S1BL 행복주택",
+          "label": "26형 대학생/청년",
+          "area": "26.75",
+          "count": 7
+        },
+        {
+          "place": "서울양원 S1BL 행복주택",
+          "label": "26형 주거급여수급자",
+          "area": "26.75",
+          "count": 17
+        }
       ]
     },
     {
@@ -3232,7 +4539,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 11,
       "types": [],
       "applyStart": "2027-01-04",
       "applyEnd": "2027-01-06",
@@ -3245,13 +4552,33 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021143&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70033876",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "서울양원 S2BL 행복주택",
+          "label": "46A(신혼부부,한부모가족)",
+          "area": "46.89",
+          "count": 6
+        },
+        {
+          "place": "서울양원 S2BL 행복주택",
+          "label": "46AHS(신혼부부,한부모가족-주거약자)",
+          "area": "46.89",
+          "count": 3
+        },
+        {
+          "place": "서울양원 S2BL 행복주택",
+          "label": "55AH1S(신혼부부,한부모가족-주거약자)",
+          "area": "55.95",
+          "count": 2
+        }
       ]
     },
     {
@@ -3291,7 +4618,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 77,
       "types": [],
       "applyStart": "2027-01-05",
       "applyEnd": "2027-01-08",
@@ -3304,13 +4631,93 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021205&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69923631",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "구미송정 행복주택",
+          "label": "21A(대학생, 청년)",
+          "area": "21.99",
+          "count": 11
+        },
+        {
+          "place": "구미송정 행복주택",
+          "label": "26A(주거급여수급자)",
+          "area": "26.95",
+          "count": 3
+        },
+        {
+          "place": "구미송정 행복주택",
+          "label": "26B(고령자-주거약자)",
+          "area": "26.95",
+          "count": 3
+        },
+        {
+          "place": "구미송정 행복주택",
+          "label": "44A(신혼부부, 한부모가족)",
+          "area": "44.96",
+          "count": 5
+        },
+        {
+          "place": "김천평화 행복주택",
+          "label": "22A(대학생, 청년)",
+          "area": "22.69",
+          "count": 11
+        },
+        {
+          "place": "김천평화 행복주택",
+          "label": "27B(고령자-주거약자)",
+          "area": "27.01",
+          "count": 2
+        },
+        {
+          "place": "김천평화 행복주택",
+          "label": "44A(신혼부부, 한부모가족)",
+          "area": "44.23",
+          "count": 10
+        },
+        {
+          "place": "김천삼락 1블록 행복주택",
+          "label": "26A(주거급여수급자)",
+          "area": "26.95",
+          "count": 5
+        },
+        {
+          "place": "경북의성 행복주택",
+          "label": "26A(고령자)",
+          "area": "26.44",
+          "count": 4
+        },
+        {
+          "place": "경북의성 행복주택",
+          "label": "26A(주거급여수급자)",
+          "area": "26.44",
+          "count": 3
+        },
+        {
+          "place": "경북의성 행복주택",
+          "label": "26A(청년)",
+          "area": "26.44",
+          "count": 15
+        },
+        {
+          "place": "경북의성 행복주택",
+          "label": "44A(신혼부부)",
+          "area": "44.78",
+          "count": 3
+        },
+        {
+          "place": "경북의성 행복주택",
+          "label": "44A-1(고령자-주거약자)",
+          "area": "44.78",
+          "count": 2
+        }
       ]
     },
     {
@@ -3350,7 +4757,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 30,
       "types": [],
       "applyStart": "2027-01-05",
       "applyEnd": "2027-01-08",
@@ -3363,13 +4770,21 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021215&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69934708",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "김천삼락 1블록 행복주택",
+          "label": "16A(대학생, 청년)",
+          "area": "16.87",
+          "count": 30
+        }
       ]
     },
     {
@@ -3409,7 +4824,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 65,
       "types": [],
       "applyStart": "2026-12-15",
       "applyEnd": "2027-01-15",
@@ -3422,13 +4837,27 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021159&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69670449",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "나주용산",
+          "label": "26.34",
+          "area": "26.34",
+          "count": 60
+        },
+        {
+          "place": "나주용산",
+          "label": "30.48",
+          "area": "30.48",
+          "count": 5
+        }
       ]
     },
     {
@@ -3468,7 +4897,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 250,
       "types": [],
       "applyStart": "2027-01-11",
       "applyEnd": "2027-01-22",
@@ -3481,13 +4910,27 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021170&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69779135",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "정읍수성1단지",
+          "label": "37.13",
+          "area": "26.37",
+          "count": 200
+        },
+        {
+          "place": "정읍수성1단지",
+          "label": "42.19",
+          "area": "31.32",
+          "count": 50
+        }
       ]
     },
     {
@@ -3527,7 +4970,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 118,
       "types": [],
       "applyStart": "2026-12-28",
       "applyEnd": "2027-01-28",
@@ -3540,13 +4983,21 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021209&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69910268",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "괴산증평3",
+          "label": "36.4",
+          "area": "26.37",
+          "count": 118
+        }
       ]
     },
     {
@@ -3586,7 +5037,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 90,
       "types": [],
       "applyStart": "2026-09-15",
       "applyEnd": "2027-01-29",
@@ -3599,13 +5050,45 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020581&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68195754",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "정선신동 국민임대",
+          "label": "29A",
+          "area": "29.23",
+          "count": 15
+        },
+        {
+          "place": "정선신동 국민임대",
+          "label": "29B",
+          "area": "29.23",
+          "count": 5
+        },
+        {
+          "place": "정선신동 국민임대",
+          "label": "37A",
+          "area": "37.68",
+          "count": 15
+        },
+        {
+          "place": "정선신동 국민임대",
+          "label": "37B",
+          "area": "37.68",
+          "count": 5
+        },
+        {
+          "place": "삼척도계",
+          "label": "19평",
+          "area": "46.9",
+          "count": 50
+        }
       ]
     },
     {
@@ -3645,7 +5128,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 19,
       "types": [],
       "applyStart": "2026-05-01",
       "applyEnd": "2027-03-30",
@@ -3658,13 +5141,21 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019811&ccrCnntSysDsCd=03&uppAisTpCd=05&aisTpCd=05&mi=1027",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=66508277",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "대구노원1",
+          "label": "39.93",
+          "area": "39.93",
+          "count": 19
+        }
       ]
     },
     {
@@ -3704,7 +5195,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 55,
       "types": [],
       "applyStart": "2026-08-12",
       "applyEnd": "2027-04-30",
@@ -3717,13 +5208,21 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020248&ccrCnntSysDsCd=03&uppAisTpCd=05&aisTpCd=05&mi=1027",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67470761",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "영천해피포유(공임)",
+          "label": "84",
+          "area": "84.6824",
+          "count": 55
+        }
       ]
     },
     {
@@ -3776,7 +5275,7 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061097&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=66970504",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
@@ -3822,7 +5321,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 4,
       "types": [],
       "applyStart": "2026-06-10",
       "applyEnd": "2027-05-31",
@@ -3835,13 +5334,21 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020064&ccrCnntSysDsCd=03&uppAisTpCd=05&aisTpCd=05&mi=1027",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67129412",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "구미화성파크드림",
+          "label": "84",
+          "area": "84.4792",
+          "count": 4
+        }
       ]
     },
     {
@@ -3894,7 +5401,7 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061145&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67727303",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
@@ -3940,7 +5447,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 1000,
       "types": [],
       "applyStart": "2026-08-12",
       "applyEnd": "2027-07-31",
@@ -3953,13 +5460,75 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020453&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67837147",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "군산경암",
+          "label": "39",
+          "area": "39.95",
+          "count": 100
+        },
+        {
+          "place": "군산부향1차",
+          "label": "27",
+          "area": "27",
+          "count": 100
+        },
+        {
+          "place": "군산부향1차",
+          "label": "39",
+          "area": "39",
+          "count": 100
+        },
+        {
+          "place": "군산부향2차",
+          "label": "30",
+          "area": "30.4",
+          "count": 100
+        },
+        {
+          "place": "군산산북3차",
+          "label": "32",
+          "area": "32.81",
+          "count": 100
+        },
+        {
+          "place": "군산산북3차",
+          "label": "39",
+          "area": "39.95",
+          "count": 100
+        },
+        {
+          "place": "군산산북4차",
+          "label": "30",
+          "area": "30.26",
+          "count": 100
+        },
+        {
+          "place": "군산산북4차",
+          "label": "39",
+          "area": "39.08",
+          "count": 100
+        },
+        {
+          "place": "군산신풍부향",
+          "label": "35",
+          "area": "35.72",
+          "count": 100
+        },
+        {
+          "place": "군산조촌부향",
+          "label": "39",
+          "area": "39.96",
+          "count": 100
+        }
       ]
     },
     {
@@ -3999,7 +5568,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 15,
       "types": [],
       "applyStart": "2026-10-01",
       "applyEnd": "2027-08-31",
@@ -4012,13 +5581,21 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020823&ccrCnntSysDsCd=03&uppAisTpCd=05&aisTpCd=05&mi=1027",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68731064",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "경산진량우림필유",
+          "label": "84",
+          "area": "84.9019",
+          "count": 15
+        }
       ]
     },
     {
@@ -4058,7 +5635,7 @@
       "priceMin": null,
       "priceMax": null,
       "priceRange": "공고문 확인",
-      "units": null,
+      "units": 37,
       "types": [],
       "applyStart": "2027-01-07",
       "applyEnd": "2027-10-31",
@@ -4071,13 +5648,33 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021169&ccrCnntSysDsCd=03&uppAisTpCd=05&aisTpCd=05&mi=1027",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69762874",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ],
+      "supply": [
+        {
+          "place": "포항보운메트로타워",
+          "label": "84",
+          "area": "84.9052",
+          "count": 11
+        },
+        {
+          "place": "포항금호어울림",
+          "label": "84",
+          "area": "84.814",
+          "count": 14
+        },
+        {
+          "place": "포항세잔베르체",
+          "label": "84",
+          "area": "84.8103",
+          "count": 12
+        }
       ]
     },
     {
@@ -4130,7 +5727,7 @@
       "tel": null,
       "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061234&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
       "applyUrl": "",
-      "applyPath": "LH 청약플러스 인터넷 청약",
+      "applyPath": "LH 청약플러스",
       "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69937925",
       "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
       "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
