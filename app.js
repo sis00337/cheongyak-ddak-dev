@@ -11,7 +11,7 @@
 
   /* 판정에 쓰는 입력 항목. 결과가 '확인 필요'일 때 무엇을 더 넣으면 되는지 화면에 알려 준다. */
   var ASKS = { housing: '주택 수', residence: '거주지', district: '시·군·구', deposit: '예치금', householder: '세대주 여부', age: '나이',
-    marriage: '혼인 여부', children: '자녀 수', youngest: '막내 나이', traits: '해당하는 것', gender: '성별' };
+    marriage: '혼인 여부', children: '자녀 수', youngest: '막내 나이', traits: '해당하는 것', gender: '성별', income: '월 소득' };
   function askText(asks) { return '내 조건의 ' + asks.map(function (k) { return ASKS[k]; }).join('·') + ' 항목을 채우면 확인돼요.'; }
 
   function evaluate(listing, profile, status, now) {
@@ -125,6 +125,11 @@
       row.status = pass ? 'pass' : 'fail';
       return row;
     });
+    /* 소득은 넣었을 때만, 임대 공고에서 결과가 분명할 때만 조건 하나로 센다. */
+    var income = usable && listing.category === 'lh_rent' ? evaluateIncome(review.manualChecks, listing, profile) : null;
+    if (income && (income.status === 'pass' || income.status === 'fail')) {
+      rows.push({ key: 'income', label: '소득', status: income.status, text: income.text, page: income.page, sourceUrl: review.sourceUrl });
+    }
     rows.forEach(function (r) { if (r.needsInput && !r.asks) r.asks = [r.key]; });
     var fails = rows.filter(function (r) { return r.status === 'fail'; }).map(function (r) { return { text: r.label + ': ' + r.text }; });
     var passes = rows.filter(function (r) { return r.status === 'pass' || r.status === 'not_applicable'; }).map(function (r) { return r.label + ': ' + r.text; });
@@ -142,7 +147,7 @@
     return { l: listing, status: status, checks: rows, fails: fails, passes: passes, warns: warnings,
       ok: !fails.length && !missing.length, unknown: !fails.length && !!missing.length, asks: fails.length ? [] : asks,
       reviewUsable: usable, reviewedCount: Object.keys(definitions).length,
-      rank: rank, myStep: myStep(listing, profile, rank),
+      rank: rank, myStep: myStep(listing, profile, rank), income: income,
       special: evaluateSpecial(listing, profile, usable, rows) };
   }
 
@@ -185,6 +190,173 @@
       out.status = 'unknown'; out.text = '가입한 지 ' + term + '이 지났으면 1순위예요. 정확한 가입일을 확인해 주세요.' + pay;
     }
     return out;
+  }
+
+  /* ── 소득 ──
+     공고문은 소득 기준을 '도시근로자 월평균소득의 70% 이하'(통합공공임대는 '기준 중위소득 150% 이하')처럼 비율로 적는다.
+     가구원 수별 100% 금액으로 우리 집이 몇 %인지 계산해 비교한다.
+     도시근로자 표는 해마다 2월 말~3월 공고부터, 기준 중위소득은 1월부터 새 금액을 쓴다. until을 넘긴 공고는 표가 없는 것으로 보고
+     비교하지 않으므로(틀린 판정 방지), 새 표가 나오면 맨 앞에 한 줄을 더한다. docs/eligibility.md의 '소득' 참고.
+     임대는 1인·2인 가구 금액이 따로 있고, 분양은 3명 이하 가구에 한 금액(sale3)을 쓴다. */
+  var WORKER_INCOME = [
+    { from: '2026-03-15', until: '2027-02-25', year: 2025, won: [3813363, 5866270, 8168429, 8802202, 9326985, 9906263, 10485541, 11064819], sale3: 7533763 },
+    { from: '2025-03-15', until: '2026-03-14', year: 2024, won: [3598164, 5477003, 7626973, 8578088], sale3: 0 }
+  ];
+  var MEDIAN_INCOME = {
+    2026: [2564238, 4199292, 5359036, 6494738, 7556719, 8555952, 9515150],
+    2027: [2736042, 4480645, 5718091, 6929885, 8063019, 9129201, 10152665]
+  };
+  /* 표보다 식구가 많으면 한 명마다 같은 금액을 더한다(공고문의 '1인당 추가'와 같다). 확인하지 못한 칸은 0으로 둔다. */
+  function wonFor(list, members) {
+    var n = list.length;
+    return members <= n ? list[members - 1] : n < 7 ? 0 : list[n - 1] + (list[n - 1] - list[n - 2]) * (members - n);
+  }
+  function incomeBase(kind, members, sale, announced) {
+    var year = String(announced || '').slice(0, 4);
+    if (kind === 'median') {
+      return MEDIAN_INCOME[year] ? { won: wonFor(MEDIAN_INCOME[year], members), year: Number(year), label: members + '인 가구 기준 중위소득' } : null;
+    }
+    var t = announced ? WORKER_INCOME.filter(function (w) { return announced >= w.from && announced <= w.until; })[0] : WORKER_INCOME[0];
+    var small = sale && members <= 3, won = t ? (small ? t.sale3 : wonFor(t.won, members)) : 0;
+    return won ? { won: won, year: t.year, label: (small ? '3인 이하' : members + '인') + ' 가구 월평균소득' } : null;
+  }
+  /* 용어 풀이에 넣는 금액표: '1인 381만 · 2인 587만 · …만 원' */
+  function inMan(won) { return Math.round(won / 10000); }
+  function tableText(list) { return list.slice(0, 4).map(function (won, i) { return (i + 1) + '인 ' + inMan(won) + '만'; }).join(' · ') + ' 원'; }
+  /* 기준은 '이하'라서 100.2%를 100%로 줄여 보여 주지 않도록 올림한다. */
+  function percentOf(won, base) { return Math.ceil(won / base * 100 - 1e-6); }
+
+  /* 공고문 분석의 소득 문장에서 기준을 읽는다. 값마다 몇 인 가구(n)·맞벌이(dual)·우선공급(prio) 기준인지 함께 적는다.
+     '맞벌이 신혼부부는 120%(2인 130%)'처럼 괄호 안은 바로 앞 값의 성격을 물려받고, '100% 초과'의 100은 아래쪽 경계라 뺀다. */
+  function incomeRule(notes) {
+    var list = (Array.isArray(notes) ? notes : []).filter(function (c) {
+      return c && /소득/.test((c.label || '') + (c.note || '')) && !/임대료|재계약|소득세/.test(c.label || '');
+    });
+    if (!list.length) return null;
+    var page = list[0].page || 0, all = list.map(function (c) { return c.note || ''; }).join(' ');
+    if (/소득((?!검증|생략|이하여야|수급자)[^.]){0,60}(배제|적용하지 않|적용되지 않|(기준|제한|요건)[은이]? 없)/.test(all)) return { none: true, page: page };
+    var marked = /[1-8]인(?!당)|맞벌이|배우자|우선공급|일반공급/;
+    var mark = function (text, base) {
+      var size = text.match(/[1-8]인(?!당)/g);
+      return { n: size ? Number(size[size.length - 1].charAt(0)) : base.n, dual: base.dual || /맞벌이|배우자/.test(text),
+        prio: /우선공급/.test(text) || (base.prio && !/일반공급/.test(text)) };
+    };
+    var values = [];
+    list.forEach(function (c) {
+      var text = c.note || '', token = /[()]|(\d{2,3})\s?%(?!p)|(\d{1,2},\d{3},\d{3})원/g, m;
+      var plain = { n: 0, dual: false, prio: false }, last = plain, stack = [plain], from = 0, afterValue = false;
+      while ((m = token.exec(text))) {
+        var gap = text.slice(from, m.index), around = stack[stack.length - 1];
+        from = token.lastIndex;
+        if (m[0] === '(') { stack.push(marked.test(gap) ? mark(gap, around) : afterValue ? last : around); afterValue = false; continue; }
+        if (m[0] === ')') { if (stack.length > 1) stack.pop(); afterValue = false; continue; }
+        /* '90% 3,432,027원'이나 '120%·2인 130%'처럼 바로 이어진 값은 앞 값과 같은 기준이다. */
+        var joined = afterValue && (/^\s*·|그 밖은/.test(gap) || !/[가-힣]/.test(gap.replace(/기준|이하/g, '')));
+        last = mark(gap, joined ? last : around);
+        afterValue = true;
+        var v = Number(m[1] || 0), won = Number((m[2] || '0').replace(/,/g, ''));
+        if ((!won && (v < 50 || v > 200)) || /^[을를]?\s?(초과|넘)/.test(text.slice(from))) continue;
+        values.push({ v: v, won: won, n: last.n, dual: last.dual, prio: last.prio });
+      }
+    });
+    if (!values.some(function (x) { return x.v; })) return null;
+    var plus = /맞벌이[^.]{0,30}?(\d{2})\s?%p/.exec(all), asset = /부동산가액이?\s?([\d억,\s]+만원)\s?이하/.exec(all);
+    var rest = all.replace(/한부모/g, '').replace(/대학생[^,.;]*부모/g, '');
+    return { kind: /기준\s?중위소득/.test(all) ? 'median' : 'worker', page: page, values: values, plus: plus ? Number(plus[1]) : 0,
+      birth: /(출산|출생)[^.]*(가산|완화|추가|상향|올라)/.test(all),
+      raffle: /추첨/.test(all) && asset ? asset[1].trim() : '',
+      parents: /부모/.test(rest), own: /본인/.test(rest.replace(/본인(과|·|이나|\s?또는)\s?배우자/g, '')) };
+  }
+
+  /* 우리 집에 맞는 기준만 고른다. low~top은 외벌이 기준(peak는 다른 순위까지 본 최댓값), dual은 맞벌이 기준이고,
+     hard·hardDual은 1인·2인 가구 가산(LH 임대는 20%p·10%p)과 더 높은 기준을 쓰는 순위까지 더한 한계다. */
+  function incomeLimits(rule, members, sale, announced) {
+    var size = sale ? Math.max(members, 3) : members, extra = size === 1 ? 20 : size === 2 ? 10 : 0;
+    var list = rule.values.map(function (x) {
+      var b = x.won && x.n ? incomeBase(rule.kind, x.n, sale, announced) : null;
+      return { v: x.won ? (b ? Math.round(x.won / b.won * 100) : 0) : x.v, exact: !!x.won, n: x.n, dual: x.dual };
+    }).filter(function (x) { return x.v; });
+    var side = function (dual) {
+      var mine = list.filter(function (x) { return x.dual === dual && x.n === size; }), exact = mine.filter(function (x) { return x.exact; });
+      var any = list.filter(function (x) { return x.dual === dual && (x.n === 0 || (size > 2 && x.n > 2)); });
+      /* '1인 가구 100% 이하(4,576,036원)'처럼 비율과 금액이 다르면(가산을 이미 넣은 금액) 금액을 믿는다. */
+      if (exact.length) mine = exact;
+      var shown = (mine.length ? mine : any).map(function (x) { return x.v; });
+      var most = any.length ? Math.max.apply(null, any.map(function (x) { return x.v; })) : 0;
+      return { shown: shown, tagged: mine.length > 0, any: most, most: most ? most + extra : 0 };
+    };
+    var solo = side(false), dual = side(true);
+    if (!solo.shown.length) solo = dual;
+    if (!solo.shown.length) return null;
+    var top = Math.max.apply(null, solo.shown), hard = Math.max(top, solo.most), both = dual.shown.length ? Math.max.apply(null, dual.shown) : 0;
+    return { low: Math.min.apply(null, solo.shown), top: top, peak: Math.max(top, solo.any), hard: hard, higher: solo.tagged && hard > top,
+      dual: Math.max(both, rule.plus ? top + rule.plus : 0), hardDual: Math.max(both, dual.most, rule.plus ? hard + rule.plus : 0) };
+  }
+  function coupleOf(profile) { return profile.members > 1 && profile.marriage !== '미혼'; }
+  function onlyPrio(rule, prio) {
+    var kept = rule.values.filter(function (x) { return x.prio === prio; });
+    return kept.some(function (x) { return x.v; }) ? Object.assign({}, rule, { values: kept }) : null;
+  }
+
+  /* LH 임대의 소득 기준과 비교한다. 순위·계층에 따라 기준이 여러 개면 가장 낮은 기준 안일 때만 pass,
+     맞벌이와 출산 자녀 가산까지 더한 한계를 넘을 때만 fail이고, 그 사이는 기준을 적어 주고 판정하지 않는다(info). */
+  function evaluateIncome(notes, listing, profile) {
+    var rule = incomeRule(notes);
+    if (!rule) return null;
+    var out = { page: rule.page, status: 'info' };
+    var say = function (status, text) { out.status = status; out.text = text; return out; };
+    if (rule.none) return say('none', '이 공고는 소득 기준이 없어요.');
+    var members = profile.members, sale = listing.category !== 'lh_rent', f = specialFlags(profile);
+    if (!members || !Number.isInteger(profile.income)) return say('input', '가구원 수와 월 소득을 넣으면 소득 기준을 비교해 드려요.');
+    var young = MARRIED.indexOf(profile.marriage) === -1 && profile.marriage !== '예비' && !(profile.age >= 40);
+    var ownIncome = rule.parents || rule.own || (!sale && /행복주택|청년|대학생|기숙사/.test((listing.name || '') + (listing.supplyType || '')));
+    if (young && members > 1 && ownIncome) {
+      return say('info', '청년·대학생은 본인 소득만 보거나 부모님 소득까지 함께 보기도 해요. 공고문의 소득 기준과 비교해 주세요.');
+    }
+    var base = incomeBase(rule.kind, members, sale, listing.announceDate);
+    var lim = base && incomeLimits(onlyPrio(rule, false) || rule, members, sale, listing.announceDate);
+    if (!lim) return say('info', '가구원 수별 금액은 공고문의 소득 기준표에서 확인해 주세요.');
+    var couple = coupleOf(profile) && lim.dual > lim.top, kids = members > 1 && profile.children !== '0';
+    var pct = percentOf(profile.income * 10000, base.won), home = base.label + '의 ' + pct + '%', many = lim.top > lim.low;
+    var check = ' 공고문의 표와 비교해 주세요.';
+    out.percent = pct;
+    if (pct <= lim.low) return say('pass', home + '라 소득 기준(' + lim.low + '% 이하) 안이에요.');
+    /* 2023년 3월 28일 이후 태어난 자녀가 있으면 1명에 10%p를 더해 준다. 막내가 2세 미만이면 확실히 여기에 든다. */
+    if (rule.birth && kids && youngestOf(profile) === '2' && pct <= lim.low + 10) {
+      return say('pass', home + '라 최근 태어난 자녀 가산을 더한 소득 기준(' + (lim.low + 10) + '% 이하) 안이에요.');
+    }
+    if (young && rule.parents) return say('info', home + '라 본인 소득 기준(' + lim.top + '% 이하)은 넘어요. 부모님 소득까지 더해서 보는 순위가 있으니' + check);
+    var limit = '소득 기준(' + lim.top + '% 이하' + (couple ? ', 맞벌이면 ' + lim.dual + '%' : '') + ')';
+    if (pct > Math.max(lim.hard, coupleOf(profile) ? lim.hardDual : 0) + (kids ? 20 : 0) && f.recipient !== true && f.singleParent !== true) {
+      return say('fail', home + (many || lim.higher ? '라 가장 높은 소득 기준(' + Math.max(lim.hard, couple ? lim.hardDual : 0) + '%)도 넘어요.' : '라 ' + limit + '을 넘어요.'));
+    }
+    if (many) return say('info', home + '예요. 소득 기준이 순위나 계층에 따라 ' + lim.low + '~' + lim.peak + '%' + (couple && lim.dual > lim.peak ? '(맞벌이는 ' + lim.dual + '%까지)' : '') + '로 달라요.' + check);
+    if (couple && pct <= lim.dual) return say('info', home + '예요. 소득 기준은 ' + lim.top + '% 이하이고, 맞벌이면 ' + lim.dual + '%까지 돼요.');
+    return say('info', home + '라 ' + limit + '보다 높지만, ' + (lim.higher ? '순위나 계층에 따라 더 높은 기준을 쓰기도 해요.'
+      : kids ? '최근 태어난 자녀가 있으면 더 높여 주기도 해요.' : '가구원 수가 적으면 더 높여 주기도 해요.') + check);
+  }
+
+  /* 특별공급 소득은 우선공급 → 일반공급 → 추첨공급 순서로 뽑는 기준이라, 넘더라도 '해당 안 됨'으로 보지 않는다.
+     생애최초를 1인 가구로 신청하면(alone) 앞 단계 없이 추첨공급으로만 뽑는다. */
+  function specialIncome(notes, listing, profile, alone) {
+    var rule = incomeRule(notes), members = profile.members;
+    if (!rule || rule.none || !members || !Number.isInteger(profile.income)) return null;
+    var base = incomeBase(rule.kind, members, true, listing.announceDate);
+    if (!base) return null;
+    var limits = function (prio) { var r = onlyPrio(rule, prio); return r && incomeLimits(r, members, true, listing.announceDate); };
+    var first = limits(true), next = limits(false), lim = next || first;
+    if (!lim) return null;
+    var pct = percentOf(profile.income * 10000, base.won), home = base.label + '의 ' + pct + '%', couple = coupleOf(profile) && lim.dual > lim.top;
+    if (alone && pct <= lim.top) return { status: 'pass', text: home + '라 소득 기준(' + lim.top + '% 이하) 안이에요. 1인 가구는 추첨공급으로만 뽑아요.' };
+    if (first && pct <= first.top) return { status: 'pass', text: home + '라 우선공급 소득 기준(' + first.top + '% 이하) 안이에요. 먼저 뽑는 물량에 들어가요.' };
+    if (next && pct <= next.top) return { status: 'pass', text: home + '라 소득 기준(' + next.top + '% 이하) 안이에요.' };
+    var name = (next ? '' : '우선공급 ') + '소득 기준';
+    if (!next && !alone && !(couple && pct <= lim.dual)) {
+      return { status: 'info', text: home + '라 우선공급 소득 기준(' + lim.top + '% 이하' + (couple ? ', 맞벌이면 ' + lim.dual + '%' : '') + ')은 넘어요. 그다음에 뽑는 물량의 기준은 공고문에서 확인해 주세요.' };
+    }
+    if (couple && pct <= lim.dual) return { status: 'info', text: home + '예요. ' + name + '은 ' + lim.top + '% 이하이고, 맞벌이면 ' + lim.dual + '%까지 돼요.' };
+    return { status: 'info', text: home + '라 ' + name + '(' + lim.top + '% 이하' + (couple ? ', 맞벌이면 ' + lim.dual + '%' : '') + ')을 넘어요. ' +
+      (rule.raffle ? '가진 부동산이 ' + rule.raffle + ' 이하면 추첨공급으로 신청할 수 있어요.' : '소득과 관계없이 뽑는 물량이 있는지 공고문에서 확인해 주세요.') };
   }
 
   /* ── 아파트 접수 순서 ──
@@ -485,12 +657,16 @@
           : hh === '세대주' ? { label: '세대주', status: 'pass', text: '세대주 요건에 맞아요.' }
           : { label: '세대주', status: 'fail', text: '세대주만 신청할 수 있어요.' });
       }
+      /* 청년 특별공급은 본인 소득만 따로 보므로 가구 소득과 비교하지 않는다. */
+      var limited = a && t.key !== 'youth' ? incomeRule(a.requirements) : null, entered = profile.members && Number.isInteger(profile.income);
+      var income = limited && entered ? specialIncome(a.requirements, listing, profile, t.key === 'firstLife' && MARRIED.indexOf(profile.marriage) === -1 && !(profile.children && profile.children !== '0')) : null;
+      if (income) rows.push({ label: '소득', status: income.status, text: income.text });
       if (residenceRow && residenceRow.status === 'fail' && t.key !== 'institution' && t.key !== 'relocated') {
         rows.push({ label: '거주지', status: 'fail', text: '일반공급과 같은 거주지 요건에 맞지 않아요.' });
       }
       var status = rows.some(function (r) { return r.status === 'fail'; }) ? 'fail'
         : rows.some(function (r) { return r.status === 'unknown'; }) ? 'unknown' : 'pass';
-      offered.push({ key: t.key, label: t.label, units: n, status: status, rows: rows,
+      offered.push({ key: t.key, label: t.label, units: n, status: status, rows: rows, askIncome: !!limited && !limited.none && !entered,
         requirements: a && Array.isArray(a.requirements) ? a.requirements : [],
         quote: a && a.quote || '', page: a && a.page || 0, sourceUrl: sourceUrl });
     });
@@ -641,12 +817,14 @@
     { term: '규제지역', group: '자격 용어', text: '투기과열지구·청약과열지역을 말해요. 여기서는 1순위 조건(세대주·무주택 등)과 재당첨 제한이 더 엄격해요.' },
     { term: '재당첨 제한', group: '자격 용어', text: '한 번 당첨되면 정해진 기간(공고마다 다름) 동안 다른 청약에 당첨될 수 없는 규칙이에요.' },
     { term: '자산 기준', group: '자격 용어', text: '집·땅·예금·주식·자동차 등을 모두 더하고 빚을 뺀 금액의 한도예요. 공공분양·공공임대에 있고, 자동차 가격에는 따로 한도가 있어요. 금액은 해마다 바뀌어서 공고문에 적힌 값을 봐야 해요.' },
-    { term: '기준 중위소득', group: '자격 용어', text: '우리나라 모든 가구를 소득 순서로 세웠을 때 한가운데 가구의 소득이에요. 통합공공임대나 수급자 기준에 써요.' },
+    { term: '기준 중위소득', group: '자격 용어', text: '우리나라 모든 가구를 소득 순서로 세웠을 때 한가운데 가구의 소득이에요. 통합공공임대나 수급자 기준에 써요. ' +
+      '2026년에는 한 달에 ' + tableText(MEDIAN_INCOME[2026]) + '이에요.' },
     { term: '차상위계층', group: '자격 용어', text: '기초생활수급자는 아니지만 소득이 기준 중위소득의 50% 이하인 가구예요. 주민센터에서 확인서를 받을 수 있어요.' },
-    { term: '도시근로자 월평균소득', group: '자격 용어', text: '특별공급 소득 기준을 정할 때 쓰는 통계 금액이에요. 공고문에 "월평균소득 140% 이하"처럼 나오면, 가구원 수별 표의 금액과 우리 집 월 소득을 비교하면 돼요.' }
+    { term: '도시근로자 월평균소득', group: '자격 용어', text: '특별공급 소득 기준을 정할 때 쓰는 통계 금액이에요. 공고문에 "월평균소득 140% 이하"처럼 나오면, 가구원 수별 표의 금액과 우리 집 월 소득을 비교하면 돼요. ' +
+      WORKER_INCOME[0].year + '년 통계로 100%는 한 달에 ' + tableText(WORKER_INCOME[0].won) + '이고, 분양은 3명 이하 가구를 ' + inMan(WORKER_INCOME[0].sale3) + '만 원으로 봐요.' }
   ];
 
-  return { evaluate: evaluate, regions: regions, special: SPECIAL, glossary: GLOSSARY, standardDeposit: standardDeposit, smallestArea: smallestArea, applyMethod: applyMethod, applySteps: applySteps, localArea: localArea, asks: ASKS, formatManwon: formatManwon, formatPriceRange: formatPriceRange, buildICS: buildICS };
+  return { evaluate: evaluate, regions: regions, special: SPECIAL, glossary: GLOSSARY, standardDeposit: standardDeposit, smallestArea: smallestArea, applyMethod: applyMethod, applySteps: applySteps, localArea: localArea, asks: ASKS, incomeBase: incomeBase, percentOf: percentOf, evaluateIncome: evaluateIncome, formatManwon: formatManwon, formatPriceRange: formatPriceRange, buildICS: buildICS };
 });
 
 /* =========================================================
@@ -763,6 +941,8 @@
     gender: '',             /* 여성·남성만 받는 임대 공고가 있을 때만 물어본다 */
     special: {},            /* '해당하는 것' 체크 항목(SPECIAL_CHECKS의 k) → true */
     traitsDone: false,      /* '해당하는 것'을 훑어봤는지. 그래야 고르지 않은 항목을 '해당 없음'으로 본다 */
+    members: null,          /* 가구원 수(명). 소득 기준을 비교할 때만 쓴다 */
+    income: null,           /* 우리 집 월 소득(만 원, 세전) */
     specialOpen: null,      /* 추가 조건 펼침. null이면 고른 항목이 있을 때만 펼친다 */
     filter: 'all',
     sort: 'deadline',
@@ -926,6 +1106,8 @@
         children: state.children,
         youngest: state.youngest,
         gender: state.gender,
+        members: state.members,
+        income: state.income,
         special: state.special,
         traitsDone: state.traitsDone,
         specialOpen: state.specialOpen,
@@ -975,6 +1157,8 @@
       }
       if (YOUNGEST.some(function (o) { return o.v === s.youngest; })) state.youngest = s.youngest;
       if (GENDER.some(function (o) { return o.v === s.gender; })) state.gender = s.gender;
+      if (Number.isInteger(s.members) && s.members >= 1 && s.members <= 10) state.members = s.members;
+      if (Number.isInteger(s.income) && s.income >= 0 && s.income <= 99999) state.income = s.income;
       state.traitsDone = s.traitsDone === true;
       if (SORTS.some(function (o) { return o.v === s.sort; })) state.sort = s.sort;
       if (typeof s.specialOpen === 'boolean') state.specialOpen = s.specialOpen;
@@ -1054,6 +1238,11 @@
     $('#segYoungest').innerHTML = segHTML(YOUNGEST, state.youngest, 'youngest');
     $('#genderField').hidden = !needsGender();
     $('#segGender').innerHTML = segHTML(GENDER, state.gender, 'gender');
+    ['members', 'income'].forEach(function (k) {
+      var input = $('#' + k + 'Input');
+      if (input && document.activeElement !== input) input.value = state[k] == null ? '' : k === 'income' ? num(state[k]) : String(state[k]);
+    });
+    renderIncome();
     var groups = [], checks = visibleChecks();
     checks.forEach(function (o) { if (groups.indexOf(o.g) === -1) groups.push(o.g); });
     $('#specialChecks').innerHTML = groups.map(function (g) {
@@ -1070,6 +1259,22 @@
     renderSpecialToggle();
   }
 
+  /* 넣은 소득이 평균의 몇 %인지 바로 보여 준다. 공고문의 '월평균소득 70% 이하' 같은 기준과 견줄 수 있다. */
+  function renderIncome() {
+    var box = $('#incomeResult');
+    if (!box) return;
+    if (!state.members || state.income == null) {
+      box.textContent = '둘 다 넣으면 평균의 몇 %인지 계산해서 공고마다 비교해 드려요.';
+      box.classList.add('is-empty');
+      return;
+    }
+    box.classList.remove('is-empty');
+    var at = function (sale) { return E.incomeBase('worker', state.members, sale); };
+    var percent = function (base) { return E.percentOf(state.income * 10000, base.won) + '%'; };
+    box.innerHTML = '도시근로자 ' + state.members + '인 가구 월평균소득의 <b>' + percent(at(false)) + '</b>예요.' +
+      (state.members <= 3 ? ' 아파트 특별공급에서는 3명 이하 가구 기준으로 <b>' + percent(at(true)) + '</b>예요.' : '') + ' <small>' + at(false).year + '년 기준</small>';
+  }
+
   /* 추가 조건은 접었다 펼 수 있다. 접혀 있어도 고른 내용을 한 줄로 보여 준다. */
   function pickedChecks() { return visibleChecks().filter(function (o) { return state.special[o.k] === true; }); }
   function noneChosen() { return state.traitsDone && !pickedChecks().length; }
@@ -1080,6 +1285,7 @@
     pickedChecks().forEach(function (o) { picked.push(o.s); });
     if (noneChosen()) picked.push('해당 항목 없음');
     if (state.gender) picked.push(state.gender);
+    if (state.members && state.income != null) picked.push(state.members + '인 월 ' + num(state.income) + '만');
     return picked.length ? picked.join(' · ') : '선택 · 신혼부부·다자녀·LH 임대';
   }
   function labelOf(list, v) {
@@ -1088,7 +1294,7 @@
   }
   function specialOpen() {
     if (state.specialOpen !== null) return state.specialOpen;
-    return !!state.children || state.traitsDone || pickedChecks().length > 0;
+    return !!state.children || state.traitsDone || pickedChecks().length > 0 || state.members != null || state.income != null;
   }
   function renderSpecialToggle() {
     var open = specialOpen();
@@ -1426,7 +1632,7 @@
   }
 
   /* 카드에는 요약만 보여 준다. 조건별 전체 문장과 근거는 상세(드로어)에 그대로 남긴다. */
-  var SHORT = { housing: '주택 수', residence: '거주지', deposit: '청약통장', householder: '세대주', age: '나이', marriage: '혼인', target: '신청 대상' };
+  var SHORT = { housing: '주택 수', residence: '거주지', deposit: '청약통장', householder: '세대주', age: '나이', marriage: '혼인', target: '신청 대상', income: '소득' };
   /* 조건 카드의 진행 상황. 앞의 네 가지는 거의 모든 공고가, 나이·혼인은 임대와 특별공급이 본다. */
   var INPUTS = [
     { k: 'housing', l: '주택 수' }, { k: 'residence', l: '거주지' }, { k: 'householder', l: '세대주 여부' },
@@ -1451,6 +1657,16 @@
   }
   /* '만 65세 이상만 신청할 수 있어요. 나이를 넣으면 비교해 드려요.'에서 뒤의 입력 안내를 뺀 요건 문장 */
   function needText(r) { return r.text.replace(/\s[^.]*(넣으면|고르면|채우면)[^.]*\.$/, ''); }
+  /* 소득·자산 기준이 있는 공고에 덧붙이는 한 줄. 자산은 묻지 않으므로 공고문에서 보라고 적는다. */
+  function moneyNote(e) {
+    var checks = (e.l.eligibility || {}).manualChecks || [], has = function (re) { return checks.some(function (c) { return re.test(c.label + c.note); }); };
+    if (!has(/소득|자산|자동차/)) return '';
+    var rest = has(/자산|자동차/) ? '자산·자동차 기준은 자세히에서 확인해 주세요.' : '', k = e.income && e.income.status;
+    if (k === 'input') return (rest ? '소득·자산' : '소득') + ' 기준이 있어요. 월 소득을 넣으면 소득은 바로 비교해 드려요.';
+    if (k === 'none') return '소득 기준은 없어요. ' + rest;
+    if (k === 'info') return '소득: ' + e.income.text.replace(/ 공고문의 [^.]*비교해 주세요\.$/, ' 자세히에서 확인해 주세요.');
+    return k ? rest : (rest ? '소득·자산' : '소득') + ' 기준은 자세히에서 확인해 주세요.';
+  }
   function reasonsFor(e) {
     var r = baseReasons(e);
     var line = specialLine(e);
@@ -1484,10 +1700,8 @@
       if (e.rank && e.rank.status !== 'input' && !e.fails.length) {
         shown.push({ t: e.rank.status === 'first' ? 'ok' : 'info', text: e.rank.text });
       }
-      /* 소득·자산은 입력받지 않으므로, 기준이 있는 임대 공고에는 따로 봐야 한다고 적는다. */
-      if (e.ok && e.l.category === 'lh_rent' && ((e.l.eligibility || {}).manualChecks || []).some(function (c) { return /소득|자산|자동차/.test(c.label + c.note); })) {
-        shown.push({ t: 'info', text: '소득·자산 기준은 비교하지 않았어요. 자세히에서 확인해 주세요.' });
-      }
+      var money = e.ok && e.l.category === 'lh_rent' ? moneyNote(e) : '';
+      if (money) shown.push({ t: 'info', text: money });
       return { shown: shown, extra: 0 };
     }
     var items = [];
@@ -1975,8 +2189,8 @@
 
   /* 조건만 더 넣으면 판정되는 공고: 무엇을 넣으면 몇 건이 확인되는지 알려 주고, 누르면 그 입력칸으로 데려간다. */
   var ASK_FIELD = { housing: '#segHousing', residence: '#segResidence', district: '#districtInput', deposit: '#depositInput', householder: '#segHouseholder',
-    age: '#ageInput', marriage: '#segMarriage', children: '#segChildren', youngest: '#segYoungest', traits: '#specialChecks', gender: '#segGender' };
-  var ASK_EXTRA = ['children', 'youngest', 'traits', 'gender'];
+    age: '#ageInput', marriage: '#segMarriage', children: '#segChildren', youngest: '#segYoungest', traits: '#specialChecks', gender: '#segGender', income: '#membersInput' };
+  var ASK_EXTRA = ['children', 'youngest', 'traits', 'gender', 'income'];
   function askBoxHTML(c) {
     if (!c.askable || !filledCount() || ['unknown', 'eligible'].indexOf(state.filter) === -1) return '';
     var count = {};
@@ -2410,8 +2624,13 @@
   function manualChecksHTML(e) {
     var checks = e.reviewUsable && (e.l.eligibility || {}).manualChecks || [];
     if (!checks.length) return e.reviewUsable ? '' : '<p class="fund-note">' + esc(e.warns[0]) + '</p>';
-    return '<ul class="manual-checks">' + checks.map(function (c) {
-      return '<li><b>' + esc(c.label) + '</b><span>' + esc(c.note) + '</span></li>';
+    /* 소득 기준 아래에는 우리 집이 평균의 몇 %인지 함께 적는다. 순위별로 나눠 적힌 공고는 마지막 소득 항목에 한 번만 적는다. */
+    var mine = E.evaluateIncome(checks, e.l, state), at = -1;
+    if (mine && mine.status !== 'none') checks.forEach(function (c, i) { if (E.evaluateIncome([c], e.l, state)) at = i; });
+    return '<ul class="manual-checks">' + checks.map(function (c, i) {
+      return '<li><b>' + esc(c.label) + '</b><span>' + esc(c.note) + '</span>' +
+        (i !== at ? '' : mine.status === 'input' ? '<p class="ask-row">' + askBtnHTML('income') + '</p>'
+          : '<p class="mc-mine mc-mine--' + mine.status + '">' + (mine.percent ? '우리 집은 ' : '') + esc(mine.text) + '</p>') + '</li>';
     }).join('') + '</ul>';
   }
 
@@ -2446,7 +2665,7 @@
     var sp = e.special;
     var labels = { pass: '지원 가능해 보여요', fail: '해당 안 됨', unknown: '확인 필요' };
     var intro = '<p class="sp-intro">특별공급' + termBtn('특별공급') + '은 신혼부부·다자녀처럼 정해진 사람만 따로 신청하는 물량이에요. ' +
-      '아래는 내 조건으로 본 결과이고, 소득·자산 기준은 공고문에 적힌 대로 보여 드려요.</p>';
+      '아래는 내 조건으로 본 결과예요. 자산 기준은 공고문에 적힌 대로 보여 드려요.</p>';
     if (!sp.offered.length) {
       var msg = sp.absent.length && !sp.unknown.length ? '이 공고에는 특별공급이 없어요.'
         : '이 공고의 특별공급 정보를 아직 확인하지 못했어요. 공고문에서 특별공급 유형을 확인해 주세요.';
@@ -2460,6 +2679,7 @@
     var items = offered.map(function (o) {
       var rows = o.rows.map(function (r) {
         if (o.status === 'unknown' && r.status === 'unknown' && r.ask && asks.indexOf(r.ask) === -1) asks.push(r.ask);
+        if (o.status !== 'fail' && o.askIncome && asks.indexOf('income') === -1) asks.push('income');
         return '<li class="sp-row sp-row--' + r.status + '"><b>' + esc(r.label) + '</b> ' + esc(r.text) + '</li>';
       }).join('');
       var reqs = o.requirements.map(function (q) {
@@ -2514,7 +2734,11 @@
       tone = 'ok'; title = '✓ 입력한 조건에 맞아요';
       lines = e.checks.filter(function (r) { return r.status === 'pass'; }).map(function (r) { return '✓ ' + r.label + ': ' + r.text; });
       if (!lines.length) lines = ['주택 수·거주지·청약통장·세대주 제한이 없는 공고예요.'];
-      if (((L.eligibility || {}).manualChecks || []).some(function (c) { return /소득|자산|자동차/.test(c.label + c.note); })) lines.push('i 소득·자산 기준은 아래 ‘추가로 확인할 것’에서 봐 주세요.');
+      if (((L.eligibility || {}).manualChecks || []).some(function (c) { return /소득|자산|자동차/.test(c.label + c.note); })) {
+        var k = e.income ? e.income.status : '';
+        if (k === 'info') lines.push('i 소득: ' + e.income.text);
+        lines.push('i ' + (k && k !== 'input' ? '자산' : '소득·자산') + ' 기준은 아래 ‘추가로 확인할 것’에서 봐 주세요.');
+      }
     } else {
       tone = 'no'; title = '✕ 맞지 않는 조건이 ' + e.fails.length + '가지 있어요';
       lines = e.fails.map(function (f) { return '✕ ' + f.text; });
@@ -3308,6 +3532,19 @@
       save(); refresh();
     });
 
+    [['members', 2, 10], ['income', 5, 99999]].forEach(function (f) {
+      var input = $('#' + f[0] + 'Input');
+      input.addEventListener('input', function () {
+        var digits = input.value.replace(/\D/g, '').slice(0, f[1]);
+        if (digits !== input.value && !/^[\d,]+$/.test(input.value)) input.value = digits;
+        var n = digits === '' ? null : Number(digits);
+        state[f[0]] = n != null && n <= f[2] && (n > 0 || f[0] === 'income') ? n : null;
+        save(); renderIncome(); renderSpecialToggle(); refresh();
+      });
+      input.addEventListener('blur', renderExtra);
+      input.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); input.blur(); } });
+    });
+
     var sInput = $('#searchInput');
     var searchTimer = null;
     sInput.addEventListener('input', function (ev) {
@@ -3349,7 +3586,7 @@
     if (!resetArmed) { armReset(true); return; }
     armReset(false);
     ['housing', 'residence', 'district', 'account', 'householder', 'marriage', 'children', 'youngest', 'gender'].forEach(function (k) { state[k] = ''; });
-    state.deposit = null; state.age = null; state.special = {}; state.traitsDone = false; state.specialOpen = null;
+    state.deposit = null; state.age = null; state.members = null; state.income = null; state.special = {}; state.traitsDone = false; state.specialOpen = null;
     wasComplete = false;
     if (state.filter === 'eligible' || state.filter === 'special') state.filter = 'all';
     save(); refresh();

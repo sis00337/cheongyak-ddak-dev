@@ -508,3 +508,117 @@ test('special supply needs a subscription account: six months, or the first-prio
   L.eligibility.checks.deposit = { kind: 'minimum', amountWon: 5000000, page: 3, quote: '예치금 500만원' };
   assert.equal(st({ account: '24' }).newlywed, 'fail');
 });
+
+/* ── 소득 ── */
+const Income = require('../app.js');
+test('income tables: rentals split one and two person households, sales use one amount for up to three people', () => {
+  const won = (...a) => { const b = Income.incomeBase(...a); return b && b.won; };
+  assert.deepEqual([1, 2, 3, 4, 8, 9].map((n) => won('worker', n, false, '2026-12-10')), [3813363, 5866270, 8168429, 8802202, 11064819, 11644097]);
+  assert.deepEqual([1, 2, 3, 4].map((n) => won('worker', n, true, '2026-12-10')), [7533763, 7533763, 7533763, 8802202]);
+  assert.equal(won('median', 1, false, '2026-12-10'), 2564238);
+  assert.equal(won('median', 8, false, '2027-01-05'), 10152665 + (10152665 - 9129201));
+  assert.equal(won('worker', 1, false, '2026-02-02'), 3598164);       // 3월 전 공고는 지난해 표를 쓴다
+  // 확인하지 못한 표로는 비교하지 않는다: 새 표가 나올 때, 아직 고시되지 않은 해, 확인하지 못한 칸
+  assert.equal(won('worker', 1, false, '2027-04-01'), null);
+  assert.equal(won('median', 1, false, '2028-01-05'), null);
+  assert.equal(won('worker', 5, false, '2026-02-02'), null);
+  assert.equal(won('worker', 2, true, '2026-02-02'), null);
+  // 기준은 '이하'라서 100%를 조금만 넘어도 101%로 올린다
+  assert.equal(Income.percentOf(3813363, 3813363), 100);
+  assert.equal(Income.percentOf(3820000, 3813363), 101);
+});
+
+const rentIncome = (note, who = {}, extra = {}) => Income.evaluateIncome(Array.isArray(note) ? note : [{ label: '소득 기준', note, page: 4 }],
+  { category: 'lh_rent', name: '국민임대주택', announceDate: '2026-12-10', ...extra },
+  { marriage: '미혼', age: 45, children: '0', special: {}, ...who });
+test('rental income limits are read from the notice sentence by household size, two earners, and priority', () => {
+  const status = (note, who, extra) => { const r = rentIncome(note, who, extra); return r && [r.status, r.percent]; };
+  const happy = '전년도 도시근로자 가구원수별 월평균소득 100% 이하(1인 120%, 2인 110%)이고, 맞벌이 신혼부부는 120%(2인 130%) 이하이며, 출산 자녀가 있으면 기준이 가산됩니다.';
+  assert.deepEqual(status(happy, { members: 1, income: 450 }), ['pass', 119]);
+  assert.deepEqual(status(happy, { members: 1, income: 460 }), ['fail', 121]);
+  assert.deepEqual(status(happy, { members: 2, income: 640, marriage: '신혼' }), ['pass', 110]);
+  assert.deepEqual(status(happy, { members: 2, income: 700, marriage: '신혼' }), ['info', 120]);
+  assert.match(rentIncome(happy, { members: 2, income: 700, marriage: '신혼' }).text, /110% 이하이고, 맞벌이면 130%까지/);
+  assert.deepEqual(status(happy, { members: 2, income: 800, marriage: '신혼' }), ['fail', 137]);
+  // 자녀가 있으면 가산이 있을 수 있어 바로 떨어뜨리지 않고, 막내가 2세 미만이면 1명 가산(10%p)까지는 맞는 것으로 본다
+  assert.deepEqual(status(happy, { members: 3, income: 890, marriage: '기혼7+', children: '1', youngest: '2' }), ['pass', 109]);
+  assert.deepEqual(status(happy, { members: 3, income: 890, marriage: '기혼7+', children: '1', youngest: '10' }), ['info', 109]);
+  assert.deepEqual(status(happy, { members: 3, income: 1200, marriage: '기혼7+', children: '1', youngest: '2' }), ['fail', 147]);
+
+  const national = '세대 월평균소득이 도시근로자 가구원수별 월평균소득의 70% 이하(1인 가구 90% 3,432,027원, 2인 가구 80% 4,693,016원, 3인 가구 70% 5,717,900원)여야 하며, 출산자녀가 있으면 10~20% 가산됩니다.';
+  assert.deepEqual(status(national, { members: 1, income: 343 }), ['pass', 90]);
+  assert.deepEqual(status(national, { members: 1, income: 350 }), ['fail', 92]);
+  assert.deepEqual(status(national, { members: 4, income: 616 }), ['pass', 70]);
+
+  // 순위마다 다르면 가장 낮은 기준 안일 때만 맞다고 하고, 가장 높은 기준까지 넘어야 맞지 않다고 한다
+  const permanent = '일반입주자(2순위)는 50% 이하(1인 70%, 2인 60%), 국가유공자는 70% 이하(1인 90%, 2인 80%), 2순위 장애인은 100% 이하(1인 120%, 2인 110%)여야 합니다.';
+  assert.deepEqual(status(permanent, { members: 1, income: 260 }), ['pass', 69]);
+  assert.deepEqual(status(permanent, { members: 1, income: 350 }), ['info', 92]);
+  assert.match(rentIncome(permanent, { members: 1, income: 350 }).text, /70~120%로 달라요/);
+  assert.deepEqual(status(permanent, { members: 1, income: 480 }), ['fail', 126]);
+  // '1인 가구 100% 이하(4,576,036원)'는 가산을 이미 넣은 금액이라 비율보다 금액을 믿는다
+  const youth = '2순위는 본인과 부모 소득이 월평균소득 100% 이하(1인 4,576,036원, 2인 6,452,897원, 3인 8,168,429원), 3순위는 본인 소득이 1인가구 100% 이하(4,576,036원)여야 합니다.';
+  assert.deepEqual(status(youth, { members: 1, income: 450, age: 27 }), ['pass', 119]);
+  // 부모 소득까지 더해 보는 순위가 있으면 본인 소득만으로 떨어뜨리지 않는다
+  assert.deepEqual(status(youth, { members: 1, income: 500, age: 27 }), ['info', 132]);
+  assert.deepEqual(status(youth, { members: 4, income: 900, age: 27 }), ['info', undefined]);
+  assert.deepEqual(status(happy, { members: 4, income: 1200, age: 27 }, { name: '○○ 행복주택' }), ['info', undefined]);
+
+  const integrated = '일반공급은 세대 월평균소득이 기준 중위소득 150% 이하(1인 170%, 2인 160%)여야 하고, 우선공급은 100% 이하(1인 120%, 2인 110%)이며, 일반공급 맞벌이 (예비)신혼부부는 30%p가 가산됩니다.';
+  assert.deepEqual(status(integrated, { members: 1, income: 430 }), ['pass', 168]);
+  assert.deepEqual(status(integrated, { members: 1, income: 440 }), ['fail', 172]);
+  assert.deepEqual(status(integrated, { members: 2, income: 700, marriage: '예비' }), ['info', 167]);
+  assert.match(rentIncome(integrated, { members: 2, income: 700, marriage: '예비' }).text, /맞벌이면 190%까지/);
+});
+
+test('relaxed notices have no income limit, and notes without a limit are never judged', () => {
+  for (const note of ['소득과 총자산 요건은 배제되지만, 세대구성원 전원이 보유한 개별 자동차가액은 4,542만원 이하여야 합니다.',
+    '소득(본래 월평균소득 70%)과 총자산(본래 34,500만원 이하) 기준은 적용 배제되지만, 개별 자동차가액은 4,542만원 이하여야 합니다.',
+    '소득·자산 기준을 적용하지 않고, 재당첨 제한도 적용되지 않습니다.']) assert.equal(rentIncome(note, { members: 1, income: 900 }).status, 'none', note);
+  assert.equal(rentIncome('자산·소득 기준을 충족해야 하지만 상한 금액은 정식 공고문에서 확인해야 합니다.', { members: 1, income: 900 }), null);
+  assert.equal(rentIncome([{ label: '소득구간별 임대료', note: '기준 중위소득 170%(1인 4,359,205원)까지 나와 있습니다.' }], { members: 1, income: 900 }), null);
+  // 수급자의 소득 검증을 생략한다는 말은 소득 기준이 없다는 뜻이 아니다
+  assert.equal(rentIncome('월평균소득 70% 이하여야 하며, 수급자는 소득·자산 검증이 배제됩니다.', { members: 4, income: 900 }).status, 'fail');
+  assert.equal(rentIncome('월평균소득 70% 이하여야 합니다.', { members: 1 }).status, 'input');
+  assert.equal(rentIncome('월평균소득 70% 이하여야 합니다.', { members: 1, income: 100 }, { announceDate: '2027-04-01' }).status, 'info');
+});
+
+test('income counts as a condition of a rental only when it is entered and clear', () => {
+  const L = { category: 'lh_rent', name: '국민임대주택', announceDate: '2026-11-20', ...listing({ ...checks, target: { kind: 'not_required', basis: 'absent', page: 0, quote: '' } },
+    { manualChecks: [{ label: '소득 기준', note: '도시근로자 월평균소득 70% 이하(1인 90%, 2인 80%)여야 합니다.', page: 7 }] }) };
+  const run = (who, extra) => evaluate({ ...L, ...extra }, { ...profile, marriage: '미혼', age: 45, children: '0', ...who }, {}, now);
+  const row = (r) => r.checks.filter((x) => x.key === 'income').map((x) => [x.status, x.page]);
+  assert.deepEqual(row(run({})), []);
+  assert.equal(run({}).income.status, 'input');
+  assert.equal(run({}).ok, true);
+  assert.deepEqual(row(run({ members: 1, income: 300 })), [['pass', 7]]);
+  const over = run({ members: 1, income: 400 });
+  assert.deepEqual(row(over), [['fail', 7]]);
+  assert.equal(over.ok, false);
+  assert.match(over.fails[0].text, /1인 가구 월평균소득의 105%라 소득 기준\(90% 이하\)을 넘어요/);
+  // 수급자·한부모가족은 소득을 따지지 않는 순위가 있고, 분양 공고의 소득 문장은 일부 주택형에만 해당한다
+  assert.deepEqual(row(run({ members: 1, income: 400, special: { recipient: true } })), []);
+  assert.deepEqual(row(run({ members: 1, income: 2000 }, { category: 'apt' })), []);
+});
+
+test('special supply shows which income stage I am in and never rejects by income alone', () => {
+  const need = (note, asset = '소득 기준을 넘으면 부동산가액이 3억 3,100만원 이하일 때 추첨공급으로 신청할 수 있습니다.') => ({ offered: 'yes', page: 3, quote: '소득',
+    requirements: [{ label: '소득', note, page: 10 }, { label: '자산', note: asset, page: 10 }] });
+  const L = { ...special({ newlywed: 1, firstLife: 1, total: 2 }), publicHousing: false, announceDate: '2026-11-20', types: [{ label: '059.9000A' }] };
+  L.eligibility = { ...L.eligibility, specialSupply: { newlywed: need('우선공급은 월평균소득의 100% 이하(맞벌이는 120% 이하)이고, 일반공급은 100% 초과 140% 이하(맞벌이 160%)입니다.'),
+    firstLife: need('우선공급은 월평균소득의 130% 이하, 일반공급은 160% 이하입니다.') } };
+  const run = (who) => evaluate(L, { ...profile, residence: '서울', deposit: 3000000, account: '24', marriage: '신혼', children: '0', special: { firstLife: true }, ...who }, {}, now).special.offered;
+  const line = (who, i = 0) => run(who)[i].rows.filter((r) => r.label === '소득').map((r) => [r.status, r.text])[0];
+  assert.equal(line({}), undefined);
+  assert.equal(run({})[0].askIncome, true);
+  assert.deepEqual(line({ members: 2, income: 750 })[0], 'pass');
+  assert.match(line({ members: 2, income: 750 })[1], /3인 이하 가구 월평균소득의 100%라 우선공급 소득 기준\(100% 이하\)/);
+  assert.match(line({ members: 2, income: 1000 })[1], /133%라 소득 기준\(140% 이하\) 안이에요/);
+  assert.deepEqual(line({ members: 2, income: 1150 }), ['info', '3인 이하 가구 월평균소득의 153%예요. 소득 기준은 140% 이하이고, 맞벌이면 160%까지 돼요.']);
+  assert.match(line({ members: 4, income: 1600 })[1], /182%라 소득 기준\(140% 이하, 맞벌이면 160%\)을 넘어요. 가진 부동산이 3억 3,100만원 이하면 추첨공급/);
+  assert.deepEqual(run({ members: 4, income: 1600 }).map((o) => o.status), ['pass', 'pass']);
+  // 1인 가구의 생애최초는 앞 단계 없이 추첨으로만 뽑는다
+  const alone = line({ members: 1, income: 400, marriage: '미혼' }, 1);
+  assert.equal(alone[0], 'pass');
+  assert.match(alone[1], /160% 이하\) 안이에요. 1인 가구는 추첨공급으로만/);
+});
