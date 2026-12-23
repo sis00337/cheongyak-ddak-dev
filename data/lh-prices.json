@@ -40,30 +40,6 @@
     "units": 8
    }
   },
-  "2015122300021086": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69507232",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T20:21:04+09:00",
-   "price": {
-    "note": {
-     "text": "시중 시세 30% 수준",
-     "page": 7
-    },
-    "units": 215
-   }
-  },
-  "2015122300021105": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69515805",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T20:21:04+09:00",
-   "price": {
-    "note": {
-     "text": "시중 시세 40% 수준",
-     "page": 5
-    },
-    "units": 110
-   }
-  },
   "2015122300021116": {
    "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69740110",
    "promptVersion": 1,
@@ -967,6 +943,44 @@
      "page": 3
     },
     "units": 659
+   }
+  },
+  "2015122300021234": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70073583",
+   "promptVersion": 1,
+   "readAt": "2026-12-23T12:20:36+09:00",
+   "price": {
+    "deposit": {
+     "min": 1000000,
+     "max": 2000000,
+     "page": 2
+    },
+    "units": 82
+   }
+  },
+  "2015122300021235": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70073687",
+   "promptVersion": 1,
+   "readAt": "2026-12-23T12:20:36+09:00",
+   "price": {
+    "deposit": {
+     "min": 600000,
+     "max": 600000,
+     "page": 2
+    },
+    "units": 7
+   }
+  },
+  "2015122300021237": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70073840",
+   "promptVersion": 1,
+   "readAt": "2026-12-23T12:20:36+09:00",
+   "price": {
+    "note": {
+     "text": "시중 시세의 70~80% 수준의 보증금·임대료",
+     "page": 2
+    },
+    "units": 1
    }
   }
  }

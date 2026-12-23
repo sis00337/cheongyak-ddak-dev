@@ -1,14 +1,14 @@
 {
   "meta": {
-    "updatedAt": "2026-12-23T08:52:40+09:00",
-    "lastSuccessAt": "2026-12-23T08:52:40+09:00",
+    "updatedAt": "2026-12-23T11:58:18+09:00",
+    "lastSuccessAt": "2026-12-23T11:58:18+09:00",
     "status": "ok",
-    "message": "LH 공고 68건 수집",
-    "count": 68,
+    "message": "LH 공고 69건 수집",
+    "count": 69,
     "scannedCounts": {
       "05": 125,
-      "06": 1090,
-      "13": 450,
+      "06": 1088,
+      "13": 454,
       "39": 79
     },
     "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
@@ -235,152 +235,6 @@
           "area": "39.6602",
           "count": 8
         }
-      ]
-    },
-    {
-      "id": "lh2015122300021086",
-      "origin": "lh",
-      "lhPanId": "2015122300021086",
-      "houseManageNo": "",
-      "pblancNo": "",
-      "category": "lh_rent",
-      "houseSecd": null,
-      "name": "[서울지역본부] 일반 매입임대주택 예비입주자 모집공고",
-      "region": "전국",
-      "regionGroup": "전국",
-      "regionRaw": "전국",
-      "district": "",
-      "address": "",
-      "supplyType": "매입임대",
-      "lhStatus": "접수중",
-      "housingRequirement": "확인 필요",
-      "requiredDeposit": null,
-      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
-      "residenceRequirement": "확인 필요",
-      "eligibleRegions": [],
-      "priorityRegions": [],
-      "householderOnly": null,
-      "verified": false,
-      "eligibilityStatus": "needs_review",
-      "eligibility": {
-        "state": "needs_review",
-        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
-      },
-      "evidence": {},
-      "lhRequirements": [
-        "공통신청자격: 입주자모집공고일(2026.11.24.) 현재 사업대상지역(강동구, 강서구, 금천구, 노원구, 동대문구, 서대문구, 서초구, 성북구, 은평구)에 주민등록이 등재되어 있는 무주택세대구성원으로서 아래의 1, 2순위 자격을 갖춘 자",
-        "1순위: - 생계·의료 수급자 : 「국민기초생활보장법」 제7조제1항제1호에 따른 생계급여 수급자 또는 제7조제1항제3호에 따른 의료급여 수급자 - 지원대상 한부모가족 : 「한부모가족 지원법 시행규칙」 제3조의 규정에 따라 여성가족부장관이 정하는 기준에 해당하는 지원대상 한부모가족 - 주거지원 시급가구 : 「국민기초생활보장법」 제2…",
-        "2순위: - 가구원수별 월평균소득 50% 이하 : 해당 세대의 월평균소득이 전년도 도시근로자 가구원수별(태아를 포함한다) 가구당 월평균소득의 50% 이하인 자로 영구임대주택 자산기준을 충족한 자 - 가구원수별 월평균소득 100% 이하 장애인 : 「장애인복지법」 제32조제1항에 따라 장애인등록증이 교부된 자(지적장애인·정신장애인 및…"
-      ],
-      "extraRequirements": [
-        "공통신청자격: 입주자모집공고일(2026.11.24.) 현재 사업대상지역(강동구, 강서구, 금천구, 노원구, 동대문구, 서대문구, 서초구, 성북구, 은평구)에 주민등록이 등재되어 있는 무주택세대구성원으로서 아래의 1, 2순위 자격을 갖춘 자",
-        "1순위: - 생계·의료 수급자 : 「국민기초생활보장법」 제7조제1항제1호에 따른 생계급여 수급자 또는 제7조제1항제3호에 따른 의료급여 수급자 - 지원대상 한부모가족 : 「한부모가족 지원법 시행규칙」 제3조의 규정에 따라 여성가족부장관이 정하는 기준에 해당하는 지원대상 한부모가족 - 주거지원 시급가구 : 「국민기초생활보장법」 제2…",
-        "2순위: - 가구원수별 월평균소득 50% 이하 : 해당 세대의 월평균소득이 전년도 도시근로자 가구원수별(태아를 포함한다) 가구당 월평균소득의 50% 이하인 자로 영구임대주택 자산기준을 충족한 자 - 가구원수별 월평균소득 100% 이하 장애인 : 「장애인복지법」 제32조제1항에 따라 장애인등록증이 교부된 자(지적장애인·정신장애인 및…",
-        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
-      ],
-      "priceLabel": "임대보증금·월임대료",
-      "priceMin": null,
-      "priceMax": null,
-      "priceRange": "공고문 확인",
-      "units": null,
-      "types": [],
-      "applyStart": "2026-12-21",
-      "applyEnd": "2026-12-23",
-      "applyDates": "2026-12-21 ~ 2026-12-23",
-      "applyWay": "center",
-      "applyGuide": [
-        "관할 주민등록지 행정복지센터(주민센터)로 신청 접수하여 주시기 바랍니다.",
-        "신청접수 및 입주자 선정 : 주민등록지 행정복지센터(주민센터)",
-        "현장방문 접수만 유효(우편, 팩스 접수 불가)"
-      ],
-      "announceDate": "2026-11-24",
-      "winnersDate": null,
-      "contractStart": null,
-      "moveIn": null,
-      "builder": "한국토지주택공사(LH)",
-      "tel": null,
-      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021086&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-      "applyUrl": "",
-      "applyPath": "LH 청약플러스",
-      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69507232",
-      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-      "sources": [
-        "LH"
-      ]
-    },
-    {
-      "id": "lh2015122300021105",
-      "origin": "lh",
-      "lhPanId": "2015122300021105",
-      "houseManageNo": "",
-      "pblancNo": "",
-      "category": "lh_rent",
-      "houseSecd": null,
-      "name": "[서울지역본부] 고령자 매입임대주택 예비입주자 모집공고",
-      "region": "전국",
-      "regionGroup": "전국",
-      "regionRaw": "전국",
-      "district": "",
-      "address": "",
-      "supplyType": "매입임대",
-      "lhStatus": "접수중",
-      "housingRequirement": "확인 필요",
-      "requiredDeposit": null,
-      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
-      "residenceRequirement": "확인 필요",
-      "eligibleRegions": [],
-      "priorityRegions": [],
-      "householderOnly": null,
-      "verified": false,
-      "eligibilityStatus": "needs_review",
-      "eligibility": {
-        "state": "needs_review",
-        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
-      },
-      "evidence": {},
-      "lhRequirements": [
-        "공통신청자격: 입주자모집공고일(2026.11.24.) 현재 사업대상지역에 주민등록이 등재되어 있는 65세 이상(1961.11.24 이전 출생)의 무주택세대구성원으로서, 아래의 1, 2순위 자격을 갖춘 자(공고문 참조)",
-        "1순위: - 생계·의료 수급자 :「국민기초생활보장법」 제7조제1항제1호에 따른 생계급여 수급자 또는 제7조제1항제3호에 따른 의료급여 수급자 - 지원대상 한부모가족 :「한부모가족 지원법 시행규칙」 제3조에 따라 여성가족부장관이 정하는 기준에 해당하는 지원대상 한부모가족 - 주거지원 시급가구 :「국민기초생활보장법」 제2조제1호 또는…",
-        "2순위: - 가구원수별 월평균소득 50% 이하 : 해당 세대의 월평균소득이 전년도 도시근로자 가구원수별(태아를 포함한다) 가구당 월평균소득의 50% 이하인 자로 영구임대주택 자산기준을 충족한 자 - 가구원수별 월평균소득 100% 이하 장애인 :「장애인복지법」제32조제1항에 따라 장애인등록증이 교부된 자(지적장애인·정신장애인 및 장…"
-      ],
-      "extraRequirements": [
-        "공통신청자격: 입주자모집공고일(2026.11.24.) 현재 사업대상지역에 주민등록이 등재되어 있는 65세 이상(1961.11.24 이전 출생)의 무주택세대구성원으로서, 아래의 1, 2순위 자격을 갖춘 자(공고문 참조)",
-        "1순위: - 생계·의료 수급자 :「국민기초생활보장법」 제7조제1항제1호에 따른 생계급여 수급자 또는 제7조제1항제3호에 따른 의료급여 수급자 - 지원대상 한부모가족 :「한부모가족 지원법 시행규칙」 제3조에 따라 여성가족부장관이 정하는 기준에 해당하는 지원대상 한부모가족 - 주거지원 시급가구 :「국민기초생활보장법」 제2조제1호 또는…",
-        "2순위: - 가구원수별 월평균소득 50% 이하 : 해당 세대의 월평균소득이 전년도 도시근로자 가구원수별(태아를 포함한다) 가구당 월평균소득의 50% 이하인 자로 영구임대주택 자산기준을 충족한 자 - 가구원수별 월평균소득 100% 이하 장애인 :「장애인복지법」제32조제1항에 따라 장애인등록증이 교부된 자(지적장애인·정신장애인 및 장…",
-        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
-      ],
-      "priceLabel": "임대보증금·월임대료",
-      "priceMin": null,
-      "priceMax": null,
-      "priceRange": "공고문 확인",
-      "units": null,
-      "types": [],
-      "applyStart": "2026-12-21",
-      "applyEnd": "2026-12-23",
-      "applyDates": "2026-12-21 ~ 2026-12-23",
-      "applyWay": "center",
-      "applyGuide": [
-        "관할 주민등록지 행정복지센터(주민센터)로 신청 접수하여 주시기 바랍니다.",
-        "신청접수 및 입주자 선정 : 주민등록지 행정복지센터(주민센터)",
-        "현장방문 접수만 유효(우편, 팩스 접수 불가)"
-      ],
-      "announceDate": "2026-11-24",
-      "winnersDate": null,
-      "contractStart": null,
-      "moveIn": null,
-      "builder": "한국토지주택공사(LH)",
-      "tel": null,
-      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021105&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-      "applyUrl": "",
-      "applyPath": "LH 청약플러스",
-      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69515805",
-      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-      "sources": [
-        "LH"
       ]
     },
     {
@@ -1988,6 +1842,8 @@
       "applyStart": "2026-12-28",
       "applyEnd": "2026-12-30",
       "applyDates": "2026-12-28 ~ 2026-12-30",
+      "openTime": "10:00",
+      "closeTime": "16:10",
       "applyWay": "both",
       "applyPlace": "전남광주통합특별시 영암군 영암읍 잠곡동길 81 영암남풍 고령자복지주택 주거행복지원센터(구.관리사무소)",
       "applyPlaceDates": [
@@ -4986,6 +4842,234 @@
           "count": 2
         }
       ]
+    },
+    {
+      "id": "lh2015122300021234",
+      "origin": "lh",
+      "lhPanId": "2015122300021234",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "[부산]청년매입임대주택 예비입주자 모집 공고",
+      "region": "부산",
+      "regionGroup": "부산",
+      "regionRaw": "부산광역시",
+      "district": "",
+      "address": "",
+      "supplyType": "매입임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [],
+      "extraRequirements": [
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": 82,
+      "types": [],
+      "applyStart": "2027-01-04",
+      "applyEnd": "2027-01-06",
+      "applyDates": "2027-01-04 ~ 2027-01-06",
+      "openTime": "10:00",
+      "closeTime": "16:10",
+      "applyWay": "net",
+      "announceDate": "2026-12-23",
+      "winnersDate": "2027-03-12",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021234&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70073583",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "place": "부산 해운대구",
+          "count": 6,
+          "recruits": 18
+        },
+        {
+          "place": "부산 금정구",
+          "count": 60,
+          "recruits": 180
+        },
+        {
+          "place": "부산 수영구",
+          "count": 16,
+          "recruits": 48
+        }
+      ],
+      "recruits": 246
+    },
+    {
+      "id": "lh2015122300021235",
+      "origin": "lh",
+      "lhPanId": "2015122300021235",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "[부산]기숙사형 청년주택 예비입주자 모집 공고",
+      "region": "부산",
+      "regionGroup": "부산",
+      "regionRaw": "부산광역시",
+      "district": "",
+      "address": "",
+      "supplyType": "매입임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [],
+      "extraRequirements": [
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": 7,
+      "types": [],
+      "applyStart": "2027-01-04",
+      "applyEnd": "2027-01-06",
+      "applyDates": "2027-01-04 ~ 2027-01-06",
+      "openTime": "10:00",
+      "closeTime": "16:10",
+      "applyWay": "net",
+      "announceDate": "2026-12-23",
+      "winnersDate": "2027-03-12",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021235&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70073687",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "place": "부산 금정구",
+          "count": 2,
+          "recruits": 6
+        },
+        {
+          "place": "부산 금정구",
+          "count": 5,
+          "recruits": 15
+        }
+      ],
+      "recruits": 21
+    },
+    {
+      "id": "lh2015122300021237",
+      "origin": "lh",
+      "lhPanId": "2015122300021237",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "[부산]신혼부부Ⅱ(전세형) 매입임대주택 예비입주자 모집공고",
+      "region": "부산",
+      "regionGroup": "부산",
+      "regionRaw": "부산광역시",
+      "district": "",
+      "address": "",
+      "supplyType": "매입임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [],
+      "extraRequirements": [
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": 1,
+      "types": [],
+      "applyStart": "2027-01-04",
+      "applyEnd": "2027-01-06",
+      "applyDates": "2027-01-04 ~ 2027-01-06",
+      "openTime": "10:00",
+      "closeTime": "16:10",
+      "applyWay": "net",
+      "announceDate": "2026-12-23",
+      "winnersDate": "2027-03-12",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021237&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70073840",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "place": "부산금정구",
+          "count": 1,
+          "recruits": 3
+        }
+      ],
+      "recruits": 3
     },
     {
       "id": "lh2015122300021205",
