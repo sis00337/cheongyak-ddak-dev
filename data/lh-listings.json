@@ -1,14 +1,14 @@
 {
   "meta": {
-    "updatedAt": "2026-12-24T11:56:37+09:00",
-    "lastSuccessAt": "2026-12-24T11:56:37+09:00",
+    "updatedAt": "2026-12-24T19:15:40+09:00",
+    "lastSuccessAt": "2026-12-24T19:15:40+09:00",
     "status": "ok",
-    "message": "LH 공고 59건 수집",
-    "count": 59,
+    "message": "LH 공고 61건 수집",
+    "count": 61,
     "scannedCounts": {
       "05": 125,
       "06": 1090,
-      "13": 454,
+      "13": 457,
       "39": 80
     },
     "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
@@ -3934,6 +3934,207 @@
         }
       ],
       "recruits": 72
+    },
+    {
+      "id": "lh2015122300021225",
+      "origin": "lh",
+      "lhPanId": "2015122300021225",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "[전북지역본부]2026년 4차 청년매입임대주택 예비입주자 모집공고",
+      "region": "전북",
+      "regionGroup": "전북",
+      "regionRaw": "전북특별자치도",
+      "district": "",
+      "address": "",
+      "supplyType": "매입임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [
+        "공통신청자격: 공고일 현재(2026.12.24.) 무주택자인 미혼 청년으로서 소득 및 자산 기준을 충족하는, ① 19세 이상 39세 이하인 사람 (1986.12.25. ~ 2007.12.24. 출생자) ② 대학교 재학생(입학·복학 예정자 포함) ③ 취업준비생(고등학교·대학교 등을 졸업·중퇴 후 2년 이내인 사람으로서 미취업자) * ①에…",
+        "1순위: ○「국민기초생활보장법」 제7조에 따른 생계·의료·주거급여 중 어느 하나에 해당하는 급여를 받는 수급자 가구 * 신청자 본인이 수급자가 아닌 경우, 수급자인 부모와 동일 주민등록표에 등재되어 있어야 하며, 30세 미만인 경우에 한하여 수급자인 부모와 분리 거주 시에도 신청 가능 ** 시설에서 급여를 실시하는 보장시설 수급자…",
+        "2순위: 본인과 부모의 월평균 소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 100% 이하이고, 본인과 부모의 자산이 국민임대주택 자산기준을 충족하는 자",
+        "3순위: 본인의 월평균 소득이 전년도 도시근로자 1인 가구 월평균소득 100% 이하이고, 행복주택(청년) 자산기준을 충족하는 자"
+      ],
+      "extraRequirements": [
+        "공통신청자격: 공고일 현재(2026.12.24.) 무주택자인 미혼 청년으로서 소득 및 자산 기준을 충족하는, ① 19세 이상 39세 이하인 사람 (1986.12.25. ~ 2007.12.24. 출생자) ② 대학교 재학생(입학·복학 예정자 포함) ③ 취업준비생(고등학교·대학교 등을 졸업·중퇴 후 2년 이내인 사람으로서 미취업자) * ①에…",
+        "1순위: ○「국민기초생활보장법」 제7조에 따른 생계·의료·주거급여 중 어느 하나에 해당하는 급여를 받는 수급자 가구 * 신청자 본인이 수급자가 아닌 경우, 수급자인 부모와 동일 주민등록표에 등재되어 있어야 하며, 30세 미만인 경우에 한하여 수급자인 부모와 분리 거주 시에도 신청 가능 ** 시설에서 급여를 실시하는 보장시설 수급자…",
+        "2순위: 본인과 부모의 월평균 소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 100% 이하이고, 본인과 부모의 자산이 국민임대주택 자산기준을 충족하는 자",
+        "3순위: 본인의 월평균 소득이 전년도 도시근로자 1인 가구 월평균소득 100% 이하이고, 행복주택(청년) 자산기준을 충족하는 자",
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": 55,
+      "types": [],
+      "applyStart": "2027-01-04",
+      "applyEnd": "2027-01-06",
+      "applyDates": "2027-01-04 ~ 2027-01-06",
+      "openTime": "10:00",
+      "closeTime": "16:10",
+      "applyWay": "both",
+      "applyGuide": [
+        "청년 매입임대는 인터넷(https://apply.lh.or.kr) 또는 모바일 앱(LH청약플러스)으로 신청 가능하며, 현장접수는 받지 않습니다."
+      ],
+      "announceDate": "2026-12-24",
+      "winnersDate": "2027-03-11",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021225&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70116115",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "place": "전북 전주시",
+          "count": 24,
+          "recruits": 48
+        },
+        {
+          "place": "전북 군산시",
+          "count": 10,
+          "recruits": 20
+        },
+        {
+          "place": "전북 익산시",
+          "count": 19,
+          "recruits": 38
+        },
+        {
+          "place": "전북 완주군",
+          "count": 2,
+          "recruits": 6
+        }
+      ],
+      "recruits": 112
+    },
+    {
+      "id": "lh2015122300021227",
+      "origin": "lh",
+      "lhPanId": "2015122300021227",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "[전북지역본부]2026년 4차 신혼·신생아 매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
+      "region": "전북",
+      "regionGroup": "전북",
+      "regionRaw": "전북특별자치도",
+      "district": "",
+      "address": "",
+      "supplyType": "매입임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [
+        "공통신청자격: 공고일 현재(2026.12.24) 무주택세대구성원으로서 신혼·신생아 매입임대주택Ⅱ 소득 및 자산기준을 충족하는, ① 신혼부부 : 공고일 현재 혼인 7년 이내(혼인신고일이 2019.12.24.~2026.12.24.)인 사람 ② 예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람 ③ 한부…",
+        "1순위: - 신생아 가구 - 지원대상 한부모가족(「한부모가족 지원법 시행규칙」 제3조에 따라 여성가족부장관이 정하여 고시하는 모자가족 또는 부자가족)",
+        "2순위: 1순위가 아닌, - 미성년 자녀가 있는 신혼부부 및 예비신혼부부 - 6세 이하 자녀가 있는 한부모 가족",
+        "3순위: - 미성년 자녀가 없는 신혼부부 및 예비신혼부부"
+      ],
+      "extraRequirements": [
+        "공통신청자격: 공고일 현재(2026.12.24) 무주택세대구성원으로서 신혼·신생아 매입임대주택Ⅱ 소득 및 자산기준을 충족하는, ① 신혼부부 : 공고일 현재 혼인 7년 이내(혼인신고일이 2019.12.24.~2026.12.24.)인 사람 ② 예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람 ③ 한부…",
+        "1순위: - 신생아 가구 - 지원대상 한부모가족(「한부모가족 지원법 시행규칙」 제3조에 따라 여성가족부장관이 정하여 고시하는 모자가족 또는 부자가족)",
+        "2순위: 1순위가 아닌, - 미성년 자녀가 있는 신혼부부 및 예비신혼부부 - 6세 이하 자녀가 있는 한부모 가족",
+        "3순위: - 미성년 자녀가 없는 신혼부부 및 예비신혼부부",
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": 27,
+      "types": [],
+      "applyStart": "2027-01-04",
+      "applyEnd": "2027-01-06",
+      "applyDates": "2027-01-04 ~ 2027-01-06",
+      "openTime": "10:00",
+      "closeTime": "16:10",
+      "applyWay": "both",
+      "applyGuide": [
+        "신혼·신생아 매입임대는 인터넷(https://apply.lh.or.kr) 또는 모바일 앱(LH청약플러스)로 신청 가능하며, 현장접수는 받지않습니다."
+      ],
+      "announceDate": "2026-12-24",
+      "winnersDate": "2027-03-11",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021227&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70116861",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "place": "전북 전주시(덕진구)",
+          "count": 3,
+          "recruits": 6
+        },
+        {
+          "place": "전북 전주시(완산구)",
+          "count": 3,
+          "recruits": 6
+        },
+        {
+          "place": "전북 익산시",
+          "count": 1,
+          "recruits": 3
+        },
+        {
+          "place": "전북 정읍시",
+          "count": 1,
+          "recruits": 3
+        },
+        {
+          "place": "전북 김제시",
+          "count": 19,
+          "recruits": 38
+        }
+      ],
+      "recruits": 56
     },
     {
       "id": "lh2015122300021234",
