@@ -1,100 +1,6 @@
 {
  "schemaVersion": 1,
  "entries": {
-  "0000061145": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67727303",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T21:05:37+09:00",
-   "price": {
-    "sale": {
-     "min": 288580000,
-     "max": 329050000,
-     "page": 2
-    },
-    "units": 648
-   }
-  },
-  "2015122300020325": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67610820",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T20:21:04+09:00",
-   "price": {
-    "sale": {
-     "min": 210500000,
-     "max": 343500000,
-     "page": 2
-    },
-    "units": 45
-   }
-  },
-  "2015122300020518": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68108157",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T20:21:04+09:00",
-   "price": {
-    "sale": {
-     "min": 201000000,
-     "max": 224500000,
-     "page": 2
-    },
-    "units": 8
-   }
-  },
-  "2015122300020906": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68963717",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T20:21:04+09:00",
-   "price": {
-    "units": 141
-   }
-  },
-  "2015122300021006": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69298078",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T20:21:04+09:00",
-   "price": {
-    "sale": {
-     "min": 306500000,
-     "max": 323000000,
-     "page": 2
-    },
-    "units": 8
-   }
-  },
-  "2015122300021179": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69822583",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T20:21:04+09:00",
-   "price": {
-    "deposit": {
-     "min": 4076000,
-     "max": 4076000,
-     "page": 5
-    },
-    "rent": {
-     "min": 72820,
-     "max": 72820,
-     "page": 5
-    }
-   }
-  },
-  "2015122300021184": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69849844",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T20:21:04+09:00",
-   "price": {
-    "deposit": {
-     "min": 18042000,
-     "max": 25163000,
-     "page": 3
-    },
-    "rent": {
-     "min": 117940,
-     "max": 150950,
-     "page": 3
-    }
-   }
-  },
   "2015122300021213": {
    "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69926742",
    "promptVersion": 1,
@@ -694,6 +600,24 @@
     "units": 1
    }
   },
+  "2015122300021238": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70119381",
+   "promptVersion": 1,
+   "readAt": "2026-12-23T19:09:52+09:00",
+   "price": {
+    "deposit": {
+     "min": 87600000,
+     "max": 104000000,
+     "page": 2
+    },
+    "rent": {
+     "min": 372300,
+     "max": 442000,
+     "page": 2
+    },
+    "units": 120
+   }
+  },
   "2015122300021205": {
    "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69923631",
    "promptVersion": 1,
@@ -904,24 +828,6 @@
      "page": 3
     },
     "units": 659
-   }
-  },
-  "2015122300021238": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70119381",
-   "promptVersion": 1,
-   "readAt": "2026-12-23T19:09:52+09:00",
-   "price": {
-    "deposit": {
-     "min": 87600000,
-     "max": 104000000,
-     "page": 2
-    },
-    "rent": {
-     "min": 372300,
-     "max": 442000,
-     "page": 2
-    },
-    "units": 120
    }
   }
  }

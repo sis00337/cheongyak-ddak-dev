@@ -2,14 +2,14 @@
  "meta": {
   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
-  "collectedAt": "2026-12-23",
-  "updatedAt": "2026-12-23T19:04:42+09:00",
-  "count": 87,
+  "collectedAt": "2026-12-24",
+  "updatedAt": "2026-12-24T08:58:29+09:00",
+  "count": 75,
   "scope": "전국 · APT / 무순위·잔여세대 / 오피스텔·기타 / 공공지원민간임대 / 임의공급 · LH 공공분양·공공임대",
   "unit": "금액 단위: 만 원",
   "scannedCounts": {
-   "apt": 2992,
-   "remndr": 1788,
+   "apt": 2993,
+   "remndr": 1790,
    "other": 640,
    "rent": 196,
    "optional": 724
@@ -17,4020 +17,22 @@
   "eligibilityCounts": {
    "reviewed": 0,
    "needsReview": 0,
-   "auto": 87,
+   "auto": 75,
    "autoSkipped": 0
   },
   "unverified": [],
   "lh": {
-   "lhAdded": 62,
+   "lhAdded": 55,
    "lhLinked": 2,
    "status": "ok",
-   "attemptedAt": "2026-12-23T19:06:25+09:00",
-   "message": "LH 공고 64건 수집",
-   "lastSuccessAt": "2026-12-23T18:53:47+09:00",
+   "attemptedAt": "2026-12-24T09:00:07+09:00",
+   "message": "LH 공고 57건 수집",
+   "lastSuccessAt": "2026-12-24T08:44:42+09:00",
    "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
    "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do"
   }
  },
  "listings": [
-  {
-   "id": "ah2026000447",
-   "houseManageNo": "2026000447",
-   "pblancNo": "2026000447",
-   "category": "apt",
-   "houseSecd": "01",
-   "name": "더루나스535",
-   "region": "광주",
-   "regionGroup": "광주",
-   "district": "전남광주통합특별시 북구 용두동 296-1 번지 일원",
-   "address": "전남광주통합특별시 북구 용두동 296-1 번지 일원",
-   "supplyType": "APT",
-   "housingRequirement": "무관",
-   "requiredDeposit": null,
-   "depositNote": "지역·면적별 예치금 기준 적용 (거주지와 가장 작은 주택형으로 계산)",
-   "residenceRequirement": "광주·전남",
-   "eligibleRegions": [
-    "광주",
-    "전남"
-   ],
-   "priorityRegions": [],
-   "householderOnly": false,
-   "verified": true,
-   "eligibilityStatus": "auto_review",
-   "evidence": {},
-   "extraRequirements": [
-    "지역 우선순위: 1순위 내에서는 기존 광주광역시 1년 이상 계속 거주자(2025.12.11. 이전부터 거주)가 해당지역으로 우선하며, 1년 미만 광주 거주자와 기존 전라남도 거주자는 기타지역입니다.",
-    "미성년자 예외: 만19세 미만이라도 자녀양육·형제자매부양으로 세대주인 미성년자는 신청할 수 있습니다.",
-    "중복 청약 제한: 당첨자 발표일이 같은 주택에는 1인 1건만 신청할 수 있으며, 2건 이상 신청하면 모두 무효 또는 부적격 처리될 수 있습니다.",
-    "당첨 후 청약 제한: 당첨되면 당첨자와 세대원은 5년간 투기과열지구·청약과열지역 주택의 1순위 청약이 제한됩니다(재당첨제한 없음, 전매제한 6개월).",
-    "청약통장 유지: 청약 신청 전에 통장을 해지하면 청약할 수 없고, 계약 체결 전까지 통장을 유지해야 합니다."
-   ],
-   "priceLabel": "공급금액(주택형별 최고금액)",
-   "priceMin": 52080,
-   "priceMax": 72310,
-   "priceRange": "52,080만 원 ~ 72,310만 원",
-   "units": 173,
-   "types": [
-    {
-     "label": "059.7790",
-     "price": 52080,
-     "supplyArea": 84.3755,
-     "general": 7,
-     "special": 7
-    },
-    {
-     "label": "074.9536",
-     "price": 64570,
-     "supplyArea": 103.7773,
-     "general": 34,
-     "special": 42
-    },
-    {
-     "label": "084.6824A",
-     "price": 72310,
-     "supplyArea": 116.4577,
-     "general": 32,
-     "special": 39
-    },
-    {
-     "label": "084.5556B",
-     "price": 72030,
-     "supplyArea": 116.5586,
-     "general": 6,
-     "special": 6
-    }
-   ],
-   "applyStart": "2026-12-21",
-   "applyEnd": "2026-12-23",
-   "applyDates": "2026-12-21 ~ 2026-12-23",
-   "specialStart": "2026-12-21",
-   "specialEnd": "2026-12-21",
-   "steps": [
-    {
-     "key": "special",
-     "start": "2026-12-21",
-     "end": "2026-12-21"
-    },
-    {
-     "key": "rank1",
-     "start": "2026-12-22",
-     "end": "2026-12-22"
-    },
-    {
-     "key": "rank2",
-     "start": "2026-12-23",
-     "end": "2026-12-23"
-    }
-   ],
-   "publicHousing": false,
-   "zone": "none",
-   "priceCap": false,
-   "specialUnits": {
-    "multiChild": 17,
-    "newlywed": 26,
-    "firstLife": 12,
-    "oldParent": 5,
-    "newborn": 17,
-    "youth": 0,
-    "institution": 17,
-    "relocated": 0,
-    "total": 94
-   },
-   "announceDate": "2026-12-11",
-   "winnersDate": "2026-12-30",
-   "contractStart": "2027-01-11",
-   "contractEnd": "2027-01-13",
-   "moveIn": "202912",
-   "builder": "에스지씨이앤씨 주식회사",
-   "tel": "15995350",
-   "detailUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000447&pblancNo=2026000447",
-   "applyUrl": "",
-   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
-   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
-   "sourceEndpoint": "getAPTLttotPblancDetail",
-   "eligibility": {
-    "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
-    "reviewedAt": "2026-12-16",
-    "validUntil": "2026-12-23",
-    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000447&pblancNo=2026000447&atchmnflSeqNo=2050138&atchmnflSn=5",
-    "sourceSha256": "b190ba80927d18453a1dfa66ce3503193cf1f2b9c4874065651ce5c59b47ae58",
-    "checks": {
-     "housing": {
-      "kind": "not_required",
-      "page": 2,
-      "quote": "기존 전라남도 거주자 비규제지역"
-     },
-     "residence": {
-      "kind": "regions",
-      "page": 22,
-      "quote": "입주자모집공고일 현재 기존 광주광역시에 거주하거나 기존 전라남도에 거주하는 만19세 이상인 분",
-      "values": [
-       "광주",
-       "전남"
-      ]
-     },
-     "deposit": {
-      "kind": "standard_table",
-      "page": 22,
-      "quote": "주택청약종합저축에 가입하여 6개월이 경과하고, 지역별·면적별 예치금액 이상인 분"
-     },
-     "householder": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     },
-     "age": {
-      "kind": "range",
-      "page": 22,
-      "quote": "기존 전라남도에 거주하는 만19세 이상인 분 또는 세대주인 미성년자(자녀양육, 형제자매부양)",
-      "minAge": 19,
-      "maxAge": 0
-     },
-     "marriage": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     }
-    },
-    "manualChecks": [
-     {
-      "label": "지역 우선순위",
-      "note": "1순위 내에서는 기존 광주광역시 1년 이상 계속 거주자(2025.12.11. 이전부터 거주)가 해당지역으로 우선하며, 1년 미만 광주 거주자와 기존 전라남도 거주자는 기타지역입니다.",
-      "page": 23
-     },
-     {
-      "label": "미성년자 예외",
-      "note": "만19세 미만이라도 자녀양육·형제자매부양으로 세대주인 미성년자는 신청할 수 있습니다.",
-      "page": 22
-     },
-     {
-      "label": "중복 청약 제한",
-      "note": "당첨자 발표일이 같은 주택에는 1인 1건만 신청할 수 있으며, 2건 이상 신청하면 모두 무효 또는 부적격 처리될 수 있습니다.",
-      "page": 3
-     },
-     {
-      "label": "당첨 후 청약 제한",
-      "note": "당첨되면 당첨자와 세대원은 5년간 투기과열지구·청약과열지역 주택의 1순위 청약이 제한됩니다(재당첨제한 없음, 전매제한 6개월).",
-      "page": 3
-     },
-     {
-      "label": "청약통장 유지",
-      "note": "청약 신청 전에 통장을 해지하면 청약할 수 없고, 계약 체결 전까지 통장을 유지해야 합니다.",
-      "page": 2
-     }
-    ],
-    "analyzedAt": "2026-12-16T04:50:17+09:00",
-    "summary": "비규제지역 민영주택으로, 입주자모집공고일 현재 기존 광주광역시나 기존 전라남도에 사는 만19세 이상(세대주인 미성년자 포함)이면 주택 소유나 세대주 여부와 관계없이 1순위를 신청할 수 있습니다. 1순위는 청약통장 가입 6개월 경과와 지역별·면적별 예치금 충족이 필요하며, 광주 1년 이상 거주자가 우선합니다.",
-    "specialSupply": {
-     "multiChild": {
-      "offered": "yes",
-      "page": 1,
-      "quote": "합 계 173 17 17 26 5 12 17 94 79 11",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "자녀",
-        "note": "만19세 미만 자녀가 2명 이상(태아·입양자녀 포함) 있어야 합니다.",
-        "page": 12,
-        "quote": "만19세 미만의 자녀 2명 이상(태아, 입양자녀 포함)이 있는 분"
-       },
-       {
-        "label": "청약통장",
-        "note": "청약통장 가입 6개월이 지나고 지역별·면적별 예치금액 이상이어야 합니다.",
-        "page": 12,
-        "quote": "청약통장 가입기간 6개월 경과(지역별·면적별 예치금액 이상)한 분"
-       }
-      ]
-     },
-     "newlywed": {
-      "offered": "yes",
-      "page": 12,
-      "quote": "신혼부부 특별공급 (「주택공급에 관한 규칙」 제41조) 전용면적 85㎡ 이하 공급 세대수의 15% 범위 : 26세대",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "혼인",
-        "note": "혼인기간이 7년 이내여야 합니다.",
-        "page": 13,
-        "quote": "혼인기간이 7년 이내(혼인신고일 기준, 동일인과의 재혼인 경우에는 이전 혼인기간을 포함)인 분"
-       },
-       {
-        "label": "소득",
-        "note": "우선공급은 도시근로자 월평균소득 100% 이하(맞벌이 120% 이하), 일반공급은 140% 이하(맞벌이 160% 이하)입니다.",
-        "page": 13,
-        "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 100% 이하인 분"
-       },
-       {
-        "label": "자산",
-        "note": "소득 기준을 넘는 추첨공급은 부동산가액이 3억 3,100만원 이하여야 합니다.",
-        "page": 13,
-        "quote": "(부부 모두 소득이 있는 경우 160% 초과), 부동산가액 3억 3,100만원 이하인 분"
-       },
-       {
-        "label": "청약통장",
-        "note": "청약통장 가입 6개월이 지나고 지역별·면적별 예치금액 이상이어야 합니다.",
-        "page": 13,
-        "quote": "청약통장 가입기간 6개월 경과(지역별·면적별 예치금액 이상)한 분"
-       }
-      ]
-     },
-     "firstLife": {
-      "offered": "yes",
-      "page": 1,
-      "quote": "합 계 173 17 17 26 5 12 17 94 79 11",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "청약통장",
-        "note": "청약통장 1순위자(가입 6개월 경과, 예치금 충족)여야 합니다.",
-        "page": 10,
-        "quote": "주택청약종합저축 : 주택청약종합저축에 가입하여 6개월이 경과하고, 지역별·면적별 예치금액 이상인 1순위자"
-       },
-       {
-        "label": "소득세",
-        "note": "입주자모집공고일 이전 5개년도의 소득세 납부 사실을 입증해야 합니다.",
-        "page": 32,
-        "quote": "당첨자 본인의 소득세 납부사실을 입증하는 서류로서 입주자모집공고일 이전의 5개년도 서류"
-       }
-      ]
-     },
-     "oldParent": {
-      "offered": "yes",
-      "page": 1,
-      "quote": "합 계 173 17 17 26 5 12 17 94 79 11",
-      "housing": "none",
-      "householder": "required",
-      "requirements": [
-       {
-        "label": "세대주",
-        "note": "무주택세대주만 신청할 수 있습니다.",
-        "page": 10,
-        "quote": "노부모부양 특별공급 : 무주택세대주 요건"
-       },
-       {
-        "label": "청약통장",
-        "note": "청약통장 1순위자(가입 6개월 경과, 예치금 충족)여야 합니다.",
-        "page": 10,
-        "quote": "주택청약종합저축 : 주택청약종합저축에 가입하여 6개월이 경과하고, 지역별·면적별 예치금액 이상인 1순위자"
-       }
-      ]
-     },
-     "newborn": {
-      "offered": "yes",
-      "page": 1,
-      "quote": "합 계 173 17 17 26 5 12 17 94 79 11",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "청약통장",
-        "note": "청약통장 1순위자(가입 6개월 경과, 예치금 충족)여야 합니다.",
-        "page": 10,
-        "quote": "주택청약종합저축 : 주택청약종합저축에 가입하여 6개월이 경과하고, 지역별·면적별 예치금액 이상인 1순위자"
-       }
-      ]
-     },
-     "youth": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "institution": {
-      "offered": "yes",
-      "page": 1,
-      "quote": "합 계 173 17 17 26 5 12 17 94 79 11",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "청약통장",
-        "note": "장애인·국가유공자·철거주택 소유자는 청약통장이 필요 없고, 그 밖의 추천 대상자는 가입 6개월 경과와 예치금 충족이 필요합니다.",
-        "page": 10,
-        "quote": "기관추천(장애인, 국가유공자 및 철거주택 소유자(도시재생 부지제공자)는 청약통장 불필요)"
-       }
-      ]
-     },
-     "relocated": {
-      "offered": "no",
-      "basis": "absent"
-     }
-    }
-   },
-   "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000447&pblancNo=2026000447&atchmnflSeqNo=2050138&atchmnflSn=5"
-  },
-  {
-   "id": "ah2026000606",
-   "houseManageNo": "2026000606",
-   "pblancNo": "2026000606",
-   "category": "apt",
-   "houseSecd": "01",
-   "name": "양정엘리온",
-   "region": "부산",
-   "regionGroup": "부산",
-   "district": "부산광역시 부산진구 양정동 320-1번지 일원(양정1가로구역가로주택정비사업)",
-   "address": "부산광역시 부산진구 양정동 320-1번지 일원(양정1가로구역가로주택정비사업)",
-   "supplyType": "APT",
-   "housingRequirement": "무관",
-   "requiredDeposit": null,
-   "depositNote": "지역·면적별 예치금 기준 적용 (거주지와 가장 작은 주택형으로 계산)",
-   "residenceRequirement": "부산·울산·경남",
-   "eligibleRegions": [
-    "부산",
-    "울산",
-    "경남"
-   ],
-   "priorityRegions": [],
-   "householderOnly": false,
-   "verified": true,
-   "eligibilityStatus": "auto_review",
-   "evidence": {},
-   "extraRequirements": [
-    "지역 우선공급: 경쟁 시 부산광역시 1년 이상 계속 거주자(2025.12.11. 이전부터 계속 거주)가 울산·경남 및 부산 1년 미만 거주자보다 우선합니다.",
-    "미성년자 신청: 만19세 미만이라도 자녀양육·형제자매 부양으로 세대주가 된 미성년자는 신청할 수 있습니다.",
-    "가점제 당첨 제한: 공고일 기준 과거 2년 이내에 가점제로 당첨된 사람과 그 세대원은 가점제로 청약할 수 없습니다.",
-    "해외 체류: 계속 90일 또는 연간 183일을 넘겨 해외에 체류한 기간은 국내 거주로 인정되지 않아 해당지역 우선공급으로 신청할 수 없습니다.",
-    "중복 청약·전매: 당첨자발표일이 같은 주택에는 1인 1건만 신청할 수 있고, 전매제한 기간은 6개월입니다. 재당첨 제한은 적용되지 않습니다."
-   ],
-   "priceLabel": "공급금액(주택형별 최고금액)",
-   "priceMin": 50145,
-   "priceMax": 50145,
-   "priceRange": "50,145만 원",
-   "units": 70,
-   "types": [
-    {
-     "label": "059.9958A",
-     "price": 50145,
-     "supplyArea": 79.5641,
-     "general": 8,
-     "special": 10
-    },
-    {
-     "label": "059.8218B",
-     "price": 50145,
-     "supplyArea": 79.0513,
-     "general": 27,
-     "special": 25
-    }
-   ],
-   "applyStart": "2026-12-21",
-   "applyEnd": "2026-12-23",
-   "applyDates": "2026-12-21 ~ 2026-12-23",
-   "specialStart": "2026-12-21",
-   "specialEnd": "2026-12-21",
-   "steps": [
-    {
-     "key": "special",
-     "start": "2026-12-21",
-     "end": "2026-12-21"
-    },
-    {
-     "key": "rank1",
-     "start": "2026-12-22",
-     "end": "2026-12-22"
-    },
-    {
-     "key": "rank2",
-     "start": "2026-12-23",
-     "end": "2026-12-23"
-    }
-   ],
-   "publicHousing": false,
-   "zone": "none",
-   "priceCap": false,
-   "specialUnits": {
-    "multiChild": 7,
-    "newlywed": 11,
-    "firstLife": 6,
-    "oldParent": 3,
-    "newborn": 8,
-    "youth": 0,
-    "institution": 0,
-    "relocated": 0,
-    "total": 35
-   },
-   "announceDate": "2026-12-11",
-   "winnersDate": "2026-12-31",
-   "contractStart": "2027-01-11",
-   "contractEnd": "2027-01-13",
-   "moveIn": "202703",
-   "builder": "(주)온라이프건설",
-   "tel": "0518645177",
-   "detailUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000606&pblancNo=2026000606",
-   "applyUrl": "",
-   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
-   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
-   "sourceEndpoint": "getAPTLttotPblancDetail",
-   "eligibility": {
-    "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
-    "reviewedAt": "2026-12-12",
-    "validUntil": "2026-12-23",
-    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000606&pblancNo=2026000606&atchmnflSeqNo=2052121&atchmnflSn=3",
-    "sourceSha256": "0cddba3a48136243960ad0355ea6536bcf00d90a438cf6c26fd8837deedb4980",
-    "checks": {
-     "housing": {
-      "kind": "not_required",
-      "page": 5,
-      "quote": "비수도권 비투기과열지구 및 비청약과열지역의 민간택지에서 공급하는 분양가상한제 미적용 민영주택"
-     },
-     "residence": {
-      "kind": "regions",
-      "page": 22,
-      "quote": "부산광역시에 거주하거나 울산광역시 및 경상남도에 거주하는 만19세 이상인 분",
-      "values": [
-       "부산",
-       "울산",
-       "경남"
-      ]
-     },
-     "deposit": {
-      "kind": "standard_table",
-      "page": 22,
-      "quote": "주택청약종합저축 : 주택청약종합저축에 가입하여 6개월이 경과하고, 지역별·면적별 예치금액 이상인 분"
-     },
-     "householder": {
-      "kind": "not_required",
-      "page": 5,
-      "quote": "비수도권 비투기과열지구 및 비청약과열지역의 민간택지에서 공급하는 분양가상한제 미적용 민영주택"
-     },
-     "age": {
-      "kind": "range",
-      "page": 22,
-      "quote": "부산광역시에 거주하거나 울산광역시 및 경상남도에 거주하는 만19세 이상인 분",
-      "minAge": 19,
-      "maxAge": 0
-     },
-     "marriage": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     }
-    },
-    "manualChecks": [
-     {
-      "label": "지역 우선공급",
-      "note": "경쟁 시 부산광역시 1년 이상 계속 거주자(2025.12.11. 이전부터 계속 거주)가 울산·경남 및 부산 1년 미만 거주자보다 우선합니다.",
-      "page": 5
-     },
-     {
-      "label": "미성년자 신청",
-      "note": "만19세 미만이라도 자녀양육·형제자매 부양으로 세대주가 된 미성년자는 신청할 수 있습니다.",
-      "page": 22
-     },
-     {
-      "label": "가점제 당첨 제한",
-      "note": "공고일 기준 과거 2년 이내에 가점제로 당첨된 사람과 그 세대원은 가점제로 청약할 수 없습니다.",
-      "page": 26
-     },
-     {
-      "label": "해외 체류",
-      "note": "계속 90일 또는 연간 183일을 넘겨 해외에 체류한 기간은 국내 거주로 인정되지 않아 해당지역 우선공급으로 신청할 수 없습니다.",
-      "page": 4
-     },
-     {
-      "label": "중복 청약·전매",
-      "note": "당첨자발표일이 같은 주택에는 1인 1건만 신청할 수 있고, 전매제한 기간은 6개월입니다. 재당첨 제한은 적용되지 않습니다.",
-      "page": 2
-     }
-    ],
-    "analyzedAt": "2026-12-12T06:33:30+09:00",
-    "summary": "부산 부산진구의 비규제지역 민영 아파트입니다. 부산·울산·경남에 사는 만19세 이상(세대주인 미성년자 포함)이면 주택 소유나 세대주 여부와 관계없이 1순위로 신청할 수 있습니다. 1순위는 청약통장 가입 6개월이 지나고 지역별·면적별 예치금을 채워야 하며, 경쟁이 있으면 부산 1년 이상 거주자가 우선합니다.",
-    "specialSupply": {
-     "multiChild": {
-      "offered": "yes",
-      "page": 12,
-      "quote": "다자녀가구 특별공급 (「주택공급에 관한 규칙」 제40조) 공급 세대수의 10% 범위 : 7세대",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "자녀",
-        "note": "만19세 미만 자녀가 2명 이상(태아·입양자녀 포함) 있어야 합니다.",
-        "page": 12,
-        "quote": "만19세 미만의 자녀 2명 이상(태아, 입양자녀 포함)이 있는 분"
-       },
-       {
-        "label": "청약통장",
-        "note": "청약통장 가입 6개월이 지나고 지역별·면적별 예치금을 채워야 합니다.",
-        "page": 12,
-        "quote": "청약통장 가입기간 6개월 경과(지역별·면적별 예치금액 이상)한 분"
-       }
-      ]
-     },
-     "newlywed": {
-      "offered": "yes",
-      "page": 13,
-      "quote": "신혼부부 특별공급 (「주택공급에 관한 규칙」 제41조) 전용면적 85㎡ 이하 공급 세대수의 15% 범위 : 11세대",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "혼인",
-        "note": "혼인신고일 기준 혼인기간이 7년 이내여야 합니다.",
-        "page": 13,
-        "quote": "혼인기간이 7년 이내(혼인신고일 기준, 동일인과의 재혼인 경우에는 이전 혼인기간을 포함)인 분"
-       },
-       {
-        "label": "소득",
-        "note": "월평균소득이 도시근로자 140% 이하(맞벌이 160% 이하)여야 하며, 이를 넘으면 자산 기준으로 추첨 공급에 신청할 수 있습니다.",
-        "page": 13,
-        "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 100% 초과 140% 이하인 분"
-       },
-       {
-        "label": "자산",
-        "note": "소득 기준을 넘는 추첨공급은 부동산가액이 3억 3,100만원 이하여야 합니다.",
-        "page": 13,
-        "quote": "부동산가액 3억 3,100만원 이하인 분"
-       }
-      ]
-     },
-     "firstLife": {
-      "offered": "yes",
-      "page": 17,
-      "quote": "생애최초 특별공급 (「주택공급에 관한 규칙」 제43조) 전용면적 85㎡ 이하 공급세대수의 7% 범위 : 6세대",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "소득세",
-        "note": "근로자 또는 자영업자로서 5년 이상 소득세를 납부했어야 합니다.",
-        "page": 17,
-        "quote": "입주자모집공고일 현재 근로자 또는 자영업자*로서 5년 이상 소득세를 납부**한 분"
-       },
-       {
-        "label": "소득",
-        "note": "월평균소득이 도시근로자 160% 이하여야 하며, 이를 넘으면 자산 기준으로 추첨 공급에 신청할 수 있습니다.",
-        "page": 18,
-        "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 130% 초과 160% 이하인 분"
-       },
-       {
-        "label": "자산",
-        "note": "소득 기준을 넘는 추첨공급은 부동산가액이 3억 3,100만원 이하여야 합니다.",
-        "page": 18,
-        "quote": "부동산가액 3억 3,100만원 이하인 분"
-       },
-       {
-        "label": "청약통장",
-        "note": "1순위 청약통장(가입 6개월 경과, 예치금 충족)이 필요합니다.",
-        "page": 17,
-        "quote": "「주택공급에 관한 규칙」 제28조 제1항의 1순위에 해당하는 분"
-       }
-      ]
-     },
-     "oldParent": {
-      "offered": "yes",
-      "page": 16,
-      "quote": "노부모부양 특별공급 (「주택공급에 관한 규칙」 제46조) 공급세대수의 3% 범위 : 3세대",
-      "housing": "none",
-      "householder": "required",
-      "requirements": [
-       {
-        "label": "세대주",
-        "note": "무주택세대주만 신청할 수 있습니다.",
-        "page": 11,
-        "quote": "노부모부양 특별공급 : 무주택세대주 요건"
-       },
-       {
-        "label": "부양",
-        "note": "만65세 이상 직계존속을 3년 이상 계속 부양했어야 합니다.",
-        "page": 16,
-        "quote": "만65세 이상의 직계존속(배우자의 직계존속 포함)을 3년 이상 계속하여 부양"
-       },
-       {
-        "label": "청약통장",
-        "note": "1순위 청약통장이 필요합니다.",
-        "page": 16,
-        "quote": "「주택공급에 관한 규칙」 제28조 제1항의 1순위에 해당하는 분"
-       }
-      ]
-     },
-     "newborn": {
-      "offered": "yes",
-      "page": 20,
-      "quote": "신생아 특별공급 (「주택공급에 관한 규칙」 제35조의3) 전용면적 85㎡ 이하 공급 세대수의 10% 범위 : 8세대",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "자녀",
-        "note": "공고일 현재 2세 미만의 자녀(임신·입양 포함)가 있어야 합니다.",
-        "page": 20,
-        "quote": "입주자모집공고일 현재 2세 미만(2세가 되는 날을 포함한다)의 자녀(임신중이거나 입양한 경우 포함)가 있는 분"
-       },
-       {
-        "label": "소득",
-        "note": "월평균소득이 도시근로자 160% 이하여야 하며, 이를 넘으면 자산 기준으로 추첨 공급에 신청할 수 있습니다.",
-        "page": 20,
-        "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 130% 초과 160% 이하인 분"
-       },
-       {
-        "label": "자산",
-        "note": "소득 기준을 넘는 추첨공급은 부동산가액이 3억 3,100만원 이하여야 합니다.",
-        "page": 20,
-        "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 160% 초과하나, 부동산가액 3억 3,100만원"
-       }
-      ]
-     },
-     "youth": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "institution": {
-      "offered": "no",
-      "page": 5,
-      "quote": "기관추천 특별공급은 부산진구청과 협의 결과 시행하지 않으며"
-     },
-     "relocated": {
-      "offered": "no",
-      "basis": "absent"
-     }
-    }
-   },
-   "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000606&pblancNo=2026000606&atchmnflSeqNo=2052121&atchmnflSn=3"
-  },
-  {
-   "id": "ah2026000609",
-   "houseManageNo": "2026000609",
-   "pblancNo": "2026000609",
-   "category": "apt",
-   "houseSecd": "01",
-   "name": "대신 해모로 클래시움",
-   "region": "부산",
-   "regionGroup": "부산",
-   "district": "부산광역시 서구 서대신동3가 662번지 일원",
-   "address": "부산광역시 서구 서대신동3가 662번지 일원",
-   "supplyType": "APT",
-   "housingRequirement": "무관",
-   "requiredDeposit": null,
-   "depositNote": "지역·면적별 예치금 기준 적용 (거주지와 가장 작은 주택형으로 계산)",
-   "residenceRequirement": "부산·울산·경남",
-   "eligibleRegions": [
-    "부산",
-    "울산",
-    "경남"
-   ],
-   "priorityRegions": [],
-   "householderOnly": false,
-   "verified": true,
-   "eligibilityStatus": "auto_review",
-   "evidence": {},
-   "extraRequirements": [
-    "지역 우선공급: 경쟁이 있으면 부산광역시 거주자가 울산·경남 거주자보다 우선 공급됩니다.",
-    "미성년 세대주 예외: 만19세 미만이라도 자녀양육·형제자매부양 중인 세대주 미성년자는 신청할 수 있습니다.",
-    "해외 체류: 해외에 계속 90일을 넘게 머문 경우 해당지역 우선공급 대상자로도, 기타지역 거주자로도 인정되지 않습니다.",
-    "가점제 당첨 제한: 공고일 기준 과거 2년 안에 가점제로 당첨된 사람과 그 세대원은 가점제로 청약할 수 없습니다.",
-    "중복 청약·전매제한: 당첨자 발표일이 같은 주택에는 1인 1건만 신청할 수 있고, 전매제한은 6개월입니다."
-   ],
-   "priceLabel": "공급금액(주택형별 최고금액)",
-   "priceMin": 58200,
-   "priceMax": 77400,
-   "priceRange": "58,200만 원 ~ 77,400만 원",
-   "units": 258,
-   "types": [
-    {
-     "label": "059.8200",
-     "price": 58200,
-     "supplyArea": 84.15,
-     "general": 16,
-     "special": 17
-    },
-    {
-     "label": "073.8600",
-     "price": 66800,
-     "supplyArea": 99.12,
-     "general": 12,
-     "special": 11
-    },
-    {
-     "label": "084.9400A",
-     "price": 76200,
-     "supplyArea": 110.96,
-     "general": 61,
-     "special": 75
-    },
-    {
-     "label": "084.9200B",
-     "price": 77400,
-     "supplyArea": 112.16,
-     "general": 20,
-     "special": 23
-    },
-    {
-     "label": "084.9600C",
-     "price": 77400,
-     "supplyArea": 112.75,
-     "general": 11,
-     "special": 12
-    }
-   ],
-   "applyStart": "2026-12-21",
-   "applyEnd": "2026-12-23",
-   "applyDates": "2026-12-21 ~ 2026-12-23",
-   "specialStart": "2026-12-21",
-   "specialEnd": "2026-12-21",
-   "steps": [
-    {
-     "key": "special",
-     "start": "2026-12-21",
-     "end": "2026-12-21"
-    },
-    {
-     "key": "rank1",
-     "start": "2026-12-22",
-     "end": "2026-12-22"
-    },
-    {
-     "key": "rank2",
-     "start": "2026-12-23",
-     "end": "2026-12-23"
-    }
-   ],
-   "publicHousing": false,
-   "zone": "none",
-   "priceCap": false,
-   "specialUnits": {
-    "multiChild": 25,
-    "newlywed": 38,
-    "firstLife": 18,
-    "oldParent": 7,
-    "newborn": 25,
-    "youth": 0,
-    "institution": 25,
-    "relocated": 0,
-    "total": 138
-   },
-   "announceDate": "2026-12-11",
-   "winnersDate": "2026-12-30",
-   "contractStart": "2027-01-11",
-   "contractEnd": "2027-01-13",
-   "moveIn": "202903",
-   "builder": "(주)에이치제이중공업 건설부문",
-   "tel": "18995420",
-   "detailUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000609&pblancNo=2026000609",
-   "applyUrl": "",
-   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
-   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
-   "sourceEndpoint": "getAPTLttotPblancDetail",
-   "eligibility": {
-    "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
-    "reviewedAt": "2026-12-12",
-    "validUntil": "2026-12-23",
-    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000609&pblancNo=2026000609&atchmnflSeqNo=2050351&atchmnflSn=4",
-    "sourceSha256": "e1d2b709ec3665ee0dbb67b2400ec313927b44684970906d77ff2f851421f7d6",
-    "checks": {
-     "housing": {
-      "kind": "not_required",
-      "page": 1,
-      "quote": "울산광역시, 경상남도 거주자 비규제지역"
-     },
-     "residence": {
-      "kind": "regions",
-      "page": 23,
-      "quote": "입주자모집공고일 현재 부산광역시에 거주하거나 울산광역시 및 경상남도에 거주하는 만19세 이상인 분",
-      "values": [
-       "부산",
-       "울산",
-       "경남"
-      ]
-     },
-     "deposit": {
-      "kind": "standard_table",
-      "page": 23,
-      "quote": "주택청약종합저축에 가입하여 6개월이 경과하고, 지역별·면적별 예치금액 이상인 분"
-     },
-     "householder": {
-      "kind": "not_required",
-      "page": 1,
-      "quote": "울산광역시, 경상남도 거주자 비규제지역"
-     },
-     "age": {
-      "kind": "range",
-      "page": 23,
-      "quote": "울산광역시 및 경상남도에 거주하는 만19세 이상인 분 또는 세대주인 미성년자(자녀양육, 형제자매부양)",
-      "minAge": 19,
-      "maxAge": 0
-     },
-     "marriage": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     }
-    },
-    "manualChecks": [
-     {
-      "label": "지역 우선공급",
-      "note": "경쟁이 있으면 부산광역시 거주자가 울산·경남 거주자보다 우선 공급됩니다.",
-      "page": 23
-     },
-     {
-      "label": "미성년 세대주 예외",
-      "note": "만19세 미만이라도 자녀양육·형제자매부양 중인 세대주 미성년자는 신청할 수 있습니다.",
-      "page": 23
-     },
-     {
-      "label": "해외 체류",
-      "note": "해외에 계속 90일을 넘게 머문 경우 해당지역 우선공급 대상자로도, 기타지역 거주자로도 인정되지 않습니다.",
-      "page": 3
-     },
-     {
-      "label": "가점제 당첨 제한",
-      "note": "공고일 기준 과거 2년 안에 가점제로 당첨된 사람과 그 세대원은 가점제로 청약할 수 없습니다.",
-      "page": 26
-     },
-     {
-      "label": "중복 청약·전매제한",
-      "note": "당첨자 발표일이 같은 주택에는 1인 1건만 신청할 수 있고, 전매제한은 6개월입니다.",
-      "page": 2
-     }
-    ],
-    "analyzedAt": "2026-12-12T06:33:30+09:00",
-    "summary": "부산 민영 비규제지역 아파트입니다. 일반공급 1순위는 공고일 현재 부산·울산·경남에 사는 만19세 이상(미성년 세대주 포함)이면 신청할 수 있으며, 세대주 여부나 주택 소유와 관계없습니다. 청약통장은 가입 후 6개월이 지나고 지역별·면적별 예치금을 채워야 합니다.",
-    "specialSupply": {
-     "multiChild": {
-      "offered": "yes",
-      "page": 12,
-      "quote": "다자녀가구 특별공급 (「주택공급에 관한 규칙」 제40조)",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "자녀",
-        "note": "만19세 미만 자녀가 2명 이상(태아·입양자녀 포함) 있어야 합니다.",
-        "page": 12,
-        "quote": "만19세 미만의 자녀 2명 이상(태아, 입양자녀 포함)이 있는 분"
-       },
-       {
-        "label": "청약통장",
-        "note": "가입 6개월이 지나고 지역별·면적별 예치금 이상이어야 합니다.",
-        "page": 12,
-        "quote": "청약통장 가입기간 6개월 경과(지역별·면적별 예치금액 이상)한 분"
-       }
-      ]
-     },
-     "newlywed": {
-      "offered": "yes",
-      "page": 14,
-      "quote": "전용면적 85㎡ 이하 공급 세대수의 15% 범위 : 38세대",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "혼인",
-        "note": "혼인 기간이 7년 이내여야 합니다.",
-        "page": 14,
-        "quote": "혼인기간이 7년 이내(혼인신고일 기준, 동일인과의 재혼인 경우에는 이전 혼인기간을 포함)인 분"
-       },
-       {
-        "label": "소득",
-        "note": "우선공급은 도시근로자 월평균소득의 100% 이하(맞벌이 120% 이하)이고, 일반공급은 140%(맞벌이 160%) 이하입니다.",
-        "page": 14,
-        "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 100% 이하인 분"
-       },
-       {
-        "label": "자산",
-        "note": "소득 기준을 넘는 경우 추첨공급은 부동산가액 3억 3,100만원 이하여야 합니다.",
-        "page": 14,
-        "quote": "부동산가액 3억 3,100만원 이하인 분"
-       }
-      ]
-     },
-     "firstLife": {
-      "offered": "yes",
-      "page": 18,
-      "quote": "전용면적 85㎡ 이하 공급 세대수의 7% 범위 : 18세대",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "기타",
-        "note": "세대구성원 모두 과거에 주택을 소유한 적이 없어야 합니다.",
-        "page": 18,
-        "quote": "모든 세대구성원이 과거 주택을 소유한 사실이 없는 경우를 말함"
-       },
-       {
-        "label": "청약통장",
-        "note": "일반공급 1순위 자격을 갖춰야 합니다.",
-        "page": 18,
-        "quote": "「주택공급에 관한 규칙」 제28조 제1항의 1순위에 해당하는 분"
-       },
-       {
-        "label": "소득",
-        "note": "생애최초 운용지침의 소득기준 또는 자산기준을 충족해야 합니다.",
-        "page": 18,
-        "quote": "「생애최초 주택 특별공급 운용지침」에서 정하는 소득기준 또는 자산기준을 충족하는 분"
-       },
-       {
-        "label": "소득세",
-        "note": "근로자 또는 자영업자로서 5년 이상 소득세를 냈어야 합니다.",
-        "page": 18,
-        "quote": "입주자모집공고일 현재 근로자 또는 자영업자*로서 5년 이상 소득세를 납부**한 분"
-       }
-      ]
-     },
-     "oldParent": {
-      "offered": "yes",
-      "page": 17,
-      "quote": "공급 세대수의 3% 범위 : 7세대",
-      "housing": "none",
-      "householder": "required",
-      "requirements": [
-       {
-        "label": "세대주",
-        "note": "무주택세대주만 신청할 수 있습니다.",
-        "page": 11,
-        "quote": "노부모부양 특별공급 : 무주택세대주 요건"
-       },
-       {
-        "label": "부양",
-        "note": "만65세 이상 직계존속을 3년 이상 계속 부양해야 합니다.",
-        "page": 17,
-        "quote": "만65세 이상의 직계존속(배우자의 직계존속 포함)을 3년 이상 계속하여 부양"
-       },
-       {
-        "label": "청약통장",
-        "note": "일반공급 1순위 자격을 갖춰야 합니다.",
-        "page": 17,
-        "quote": "「주택공급에 관한 규칙」 제28조 제1항의 1순위에 해당하는 분"
-       }
-      ]
-     },
-     "newborn": {
-      "offered": "yes",
-      "page": 11,
-      "quote": "기관추천 / 다자녀가구 / 신혼부부 / 생애최초 / 신생아 특별공급 : 무주택세대구성원 요건",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": []
-     },
-     "youth": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "institution": {
-      "offered": "yes",
-      "page": 12,
-      "quote": "전용면적 85㎡ 이하 공급 세대수의 10% 범위 : 25세대",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "기타",
-        "note": "해당 기관의 추천을 받고 인정서류를 받은 사람만 신청할 수 있습니다.",
-        "page": 12,
-        "quote": "아래 해당 기관의 추천 및 인정서류를 받으신 분"
-       }
-      ]
-     },
-     "relocated": {
-      "offered": "no",
-      "basis": "absent"
-     }
-    }
-   },
-   "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000609&pblancNo=2026000609&atchmnflSeqNo=2050351&atchmnflSn=4"
-  },
-  {
-   "id": "ah2026000624",
-   "houseManageNo": "2026000624",
-   "pblancNo": "2026000624",
-   "category": "apt",
-   "houseSecd": "01",
-   "name": "e편한세상 센텀 리버루체",
-   "region": "부산",
-   "regionGroup": "부산",
-   "district": "부산광역시 해운대구 반여동 668-1번지 일원",
-   "address": "부산광역시 해운대구 반여동 668-1번지 일원",
-   "supplyType": "APT",
-   "housingRequirement": "무관",
-   "requiredDeposit": null,
-   "depositNote": "지역·면적별 예치금 기준 적용 (거주지와 가장 작은 주택형으로 계산)",
-   "residenceRequirement": "부산·울산·경남",
-   "eligibleRegions": [
-    "부산",
-    "울산",
-    "경남"
-   ],
-   "priorityRegions": [],
-   "householderOnly": false,
-   "verified": true,
-   "eligibilityStatus": "auto_review",
-   "evidence": {},
-   "extraRequirements": [
-    "지역 우선공급: 경쟁이 있으면 2025.12.11. 이전부터 부산광역시에 1년 이상 계속 거주한 사람이 우선이고, 1년 미만 거주자와 울산·경남 거주자는 기타지역으로 분류됩니다.",
-    "미성년 세대주: 만19세 미만이라도 자녀를 키우거나 형제자매를 부양하는 세대주라면 신청할 수 있습니다.",
-    "해외 체류: 해외에 계속 90일을 넘게 있었거나 1년에 183일을 넘게 있었다면 해당지역 우선공급 대상으로 인정되지 않습니다.",
-    "가점제 당첨 제한: 공고일 기준 최근 2년 안에 본인이나 세대원이 가점제로 당첨된 적이 있으면 가점제로 청약할 수 없습니다.",
-    "중복 청약: 당첨자 발표일이 같은 주택에는 1인 1건만 신청할 수 있고, 재당첨 제한은 적용되지 않지만 당첨에 쓴 청약통장은 다시 쓸 수 없습니다."
-   ],
-   "priceLabel": "공급금액(주택형별 최고금액)",
-   "priceMin": 49930,
-   "priceMax": 89020,
-   "priceRange": "49,930만 원 ~ 89,020만 원",
-   "units": 259,
-   "types": [
-    {
-     "label": "047.9837",
-     "price": 49930,
-     "supplyArea": 68.8541,
-     "general": 20,
-     "special": 26
-    },
-    {
-     "label": "059.9899A",
-     "price": 65570,
-     "supplyArea": 85.2745,
-     "general": 15,
-     "special": 21
-    },
-    {
-     "label": "059.9716B",
-     "price": 64610,
-     "supplyArea": 85.7429,
-     "general": 38,
-     "special": 46
-    },
-    {
-     "label": "084.9804A",
-     "price": 85830,
-     "supplyArea": 111.4934,
-     "general": 8,
-     "special": 11
-    },
-    {
-     "label": "084.9732B",
-     "price": 89020,
-     "supplyArea": 113.4546,
-     "general": 15,
-     "special": 17
-    },
-    {
-     "label": "084.9761C",
-     "price": 85610,
-     "supplyArea": 111.3302,
-     "general": 20,
-     "special": 22
-    }
-   ],
-   "applyStart": "2026-12-21",
-   "applyEnd": "2026-12-23",
-   "applyDates": "2026-12-21 ~ 2026-12-23",
-   "specialStart": "2026-12-21",
-   "specialEnd": "2026-12-21",
-   "steps": [
-    {
-     "key": "special",
-     "start": "2026-12-21",
-     "end": "2026-12-21"
-    },
-    {
-     "key": "rank1",
-     "start": "2026-12-22",
-     "end": "2026-12-22"
-    },
-    {
-     "key": "rank2",
-     "start": "2026-12-23",
-     "end": "2026-12-23"
-    }
-   ],
-   "publicHousing": false,
-   "zone": "none",
-   "priceCap": false,
-   "specialUnits": {
-    "multiChild": 26,
-    "newlywed": 39,
-    "firstLife": 18,
-    "oldParent": 8,
-    "newborn": 26,
-    "youth": 0,
-    "institution": 26,
-    "relocated": 0,
-    "total": 143
-   },
-   "announceDate": "2026-12-11",
-   "winnersDate": "2026-12-30",
-   "contractStart": "2027-01-11",
-   "contractEnd": "2027-01-13",
-   "moveIn": "202907",
-   "builder": "디엘이앤씨(주)",
-   "tel": "0516332777",
-   "detailUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000624&pblancNo=2026000624",
-   "applyUrl": "",
-   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
-   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
-   "sourceEndpoint": "getAPTLttotPblancDetail",
-   "eligibility": {
-    "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
-    "reviewedAt": "2026-12-12",
-    "validUntil": "2026-12-23",
-    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000624&pblancNo=2026000624&atchmnflSeqNo=2050460&atchmnflSn=3",
-    "sourceSha256": "6c2315caf2ba4301950c5c77202d763681c151b859e22f6c37f8d2ff02e692d3",
-    "checks": {
-     "housing": {
-      "kind": "not_required",
-      "page": 3,
-      "quote": "본 주택은 비수도권 비투기과열지구 및 비청약과열지역의 민간택지에서 공급하는 분양가상한제 미적용 민영주택으로"
-     },
-     "residence": {
-      "kind": "regions",
-      "page": 17,
-      "quote": "입주자모집공고일 현재 부산광역시에 거주하거나 울산광역시 및 경상남도에 거주하는 만19세 이상인 분",
-      "values": [
-       "부산",
-       "울산",
-       "경남"
-      ]
-     },
-     "deposit": {
-      "kind": "standard_table",
-      "page": 17,
-      "quote": "주택청약종합저축에 가입하여 6개월이 경과하고, 지역별·면적별 예치금액 이상인 분"
-     },
-     "householder": {
-      "kind": "not_required",
-      "page": 3,
-      "quote": "본 주택은 비수도권 비투기과열지구 및 비청약과열지역의 민간택지에서 공급하는 분양가상한제 미적용 민영주택으로"
-     },
-     "age": {
-      "kind": "range",
-      "page": 17,
-      "quote": "입주자모집공고일 현재 부산광역시에 거주하거나 울산광역시 및 경상남도에 거주하는 만19세 이상인 분",
-      "minAge": 19,
-      "maxAge": 0
-     },
-     "marriage": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     }
-    },
-    "manualChecks": [
-     {
-      "label": "지역 우선공급",
-      "note": "경쟁이 있으면 2025.12.11. 이전부터 부산광역시에 1년 이상 계속 거주한 사람이 우선이고, 1년 미만 거주자와 울산·경남 거주자는 기타지역으로 분류됩니다.",
-      "page": 3
-     },
-     {
-      "label": "미성년 세대주",
-      "note": "만19세 미만이라도 자녀를 키우거나 형제자매를 부양하는 세대주라면 신청할 수 있습니다.",
-      "page": 17
-     },
-     {
-      "label": "해외 체류",
-      "note": "해외에 계속 90일을 넘게 있었거나 1년에 183일을 넘게 있었다면 해당지역 우선공급 대상으로 인정되지 않습니다.",
-      "page": 2
-     },
-     {
-      "label": "가점제 당첨 제한",
-      "note": "공고일 기준 최근 2년 안에 본인이나 세대원이 가점제로 당첨된 적이 있으면 가점제로 청약할 수 없습니다.",
-      "page": 19
-     },
-     {
-      "label": "중복 청약",
-      "note": "당첨자 발표일이 같은 주택에는 1인 1건만 신청할 수 있고, 재당첨 제한은 적용되지 않지만 당첨에 쓴 청약통장은 다시 쓸 수 없습니다.",
-      "page": 1
-     }
-    ],
-    "analyzedAt": "2026-12-12T06:33:30+09:00",
-    "summary": "부산 비규제지역 민영주택입니다. 일반공급 1순위는 부산·울산·경남에 사는 만19세 이상(세대주인 미성년자 포함)이면 신청할 수 있습니다. 주택 소유나 세대주 여부와 관계없고, 가입한 지 6개월이 지나고 지역별·면적별 예치금을 채운 청약통장이 있어야 합니다. 경쟁이 있으면 부산에 1년 이상 산 사람이 우선입니다.",
-    "specialSupply": {
-     "multiChild": {
-      "offered": "yes",
-      "page": 9,
-      "quote": "공급 세대수의 10% 범위 : 26세대",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "자녀",
-        "note": "만19세 미만 자녀가 2명 이상이어야 하며, 태아와 입양자녀도 포함됩니다.",
-        "page": 9,
-        "quote": "만19세 미만의 자녀 2명 이상(태아, 입양자녀 포함)이 있는 분"
-       },
-       {
-        "label": "거주",
-        "note": "부산·울산·경남에 사는 무주택세대구성원이어야 합니다.",
-        "page": 9,
-        "quote": "최초 입주자모집공고일 현재 부산광역시에 거주하거나 울산광역시 및 경상남도에 거주하는 무주택세대구성원"
-       }
-      ]
-     },
-     "newlywed": {
-      "offered": "yes",
-      "page": 10,
-      "quote": "전용면적 85㎡ 이하 공급 세대수의 15% 범위 : 39세대",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "혼인",
-        "note": "혼인신고일 기준으로 혼인한 지 7년 이내여야 합니다.",
-        "page": 10,
-        "quote": "혼인기간이 7년 이내(혼인신고일 기준, 동일인과의 재혼인 경우에는 이전 혼인기간을 포함)인 분"
-       },
-       {
-        "label": "소득",
-        "note": "우선공급은 도시근로자 월평균소득의 100% 이하(맞벌이는 120% 이하)이고, 일반공급은 140%(맞벌이 160%) 이하입니다.",
-        "page": 10,
-        "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 100% 이하인 분"
-       },
-       {
-        "label": "자산",
-        "note": "소득 기준을 넘으면 추첨공급으로만 신청할 수 있고, 이때 부동산가액이 3억 3,100만원 이하여야 합니다.",
-        "page": 10,
-        "quote": "부동산가액 3억 3,100만원 이하인 분"
-       }
-      ]
-     },
-     "firstLife": {
-      "offered": "yes",
-      "page": 13,
-      "quote": "전용면적 85㎡ 이하 공급 세대수의 7% 범위 : 18세대",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "기타",
-        "note": "세대원 모두 과거에 주택을 소유한 적이 없어야 합니다.",
-        "page": 13,
-        "quote": "모든 세대구성원이 과거 주택을 소유한 사실이 없는 경우를 말함"
-       },
-       {
-        "label": "소득세",
-        "note": "근로자나 자영업자로서 소득세를 5년 이상 납부했어야 합니다.",
-        "page": 13,
-        "quote": "입주자모집공고일 현재 근로자 또는 자영업자*로서 5년 이상 소득세를 납부**한 분"
-       },
-       {
-        "label": "소득",
-        "note": "우선공급은 도시근로자 월평균소득의 130% 이하, 일반공급은 160% 이하이고, 이를 넘으면 부동산가액 3억 3,100만원 이하일 때 추첨공급으로 신청할 수 있습니다.",
-        "page": 14,
-        "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 130% 이하인 분"
-       },
-       {
-        "label": "청약통장",
-        "note": "청약통장 1순위 자격을 갖춰야 합니다.",
-        "page": 13,
-        "quote": "「주택공급에 관한 규칙」 제28조제1항의 1순위에 해당하는 분"
-       }
-      ]
-     },
-     "oldParent": {
-      "offered": "yes",
-      "page": 12,
-      "quote": "공급 세대수의 3% 범위 : 8세대",
-      "housing": "none",
-      "householder": "required",
-      "requirements": [
-       {
-        "label": "세대주",
-        "note": "부산·울산·경남에 사는 무주택세대주여야 합니다.",
-        "page": 12,
-        "quote": "부산광역시에 거주하거나 울산광역시 및 경상남도에 거주하는 무주택세대주"
-       },
-       {
-        "label": "부양",
-        "note": "만65세 이상 직계존속을 같은 주민등록표에 올리고 3년 이상 계속 함께 살며 부양해야 합니다.",
-        "page": 12,
-        "quote": "만65세 이상의 직계존속(배우자의 직계존속 포함)을 3년 이상 계속하여 부양"
-       },
-       {
-        "label": "청약통장",
-        "note": "청약통장 1순위 자격을 갖춰야 합니다.",
-        "page": 12,
-        "quote": "「주택공급에 관한 규칙」 제28조제1항의 1순위에 해당하는 분"
-       }
-      ]
-     },
-     "newborn": {
-      "offered": "yes",
-      "page": 15,
-      "quote": "전용면적 85㎡ 이하 공급 세대수의 10% 범위 : 26세대",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "자녀",
-        "note": "공고일 현재 2세 미만 자녀가 있어야 하며, 임신 중이거나 입양한 경우도 포함됩니다.",
-        "page": 15,
-        "quote": "입주자모집공고일 현재 2세 미만(2세가 되는 날을 포함한다)의 자녀(임신중이거나 입양한 경우 포함)가 있는 분"
-       },
-       {
-        "label": "소득",
-        "note": "우선공급은 도시근로자 월평균소득의 130% 이하, 일반공급은 160% 이하이고, 이를 넘으면 부동산가액 3억 3,100만원 이하일 때 추첨공급으로 신청할 수 있습니다.",
-        "page": 15,
-        "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 130% 이하인 분"
-       },
-       {
-        "label": "청약통장",
-        "note": "청약통장 1순위 자격을 갖춰야 합니다.",
-        "page": 15,
-        "quote": "「주택공급에 관한 규칙」 제28조제1항의 1순위에 해당하는 분"
-       }
-      ]
-     },
-     "youth": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "institution": {
-      "offered": "yes",
-      "page": 9,
-      "quote": "전용면적 85㎡ 이하 공급 세대수의 10% 범위 : 26세대",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "기타",
-        "note": "무주택세대구성원으로서 해당 기관의 추천을 받아야 합니다.",
-        "page": 9,
-        "quote": "최초 입주자모집공고일 현재 무주택세대구성원으로서 아래 해당 기관의 추천 및 인정서류를 받으신 분"
-       },
-       {
-        "label": "청약통장",
-        "note": "청약통장 가입 6개월이 지나야 하며, 장애인·국가유공자 등은 청약통장이 필요 없습니다.",
-        "page": 9,
-        "quote": "단, 장애인, 국가유공자 및 철거주택 소유자(도시재생 부지제공자)는 청약통장 불필요"
-       }
-      ]
-     },
-     "relocated": {
-      "offered": "no",
-      "basis": "absent"
-     }
-    }
-   },
-   "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000624&pblancNo=2026000624&atchmnflSeqNo=2050460&atchmnflSn=3"
-  },
-  {
-   "id": "ah2026000629",
-   "houseManageNo": "2026000629",
-   "pblancNo": "2026000629",
-   "category": "apt",
-   "houseSecd": "01",
-   "name": "힐스테이트 울산역리버포레",
-   "region": "울산",
-   "regionGroup": "울산",
-   "district": "울산광역시 울주군 삼남읍 신화리 1625번지 일원",
-   "address": "울산광역시 울주군 삼남읍 신화리 1625번지 일원",
-   "supplyType": "APT",
-   "housingRequirement": "무관",
-   "requiredDeposit": null,
-   "depositNote": "지역·면적별 예치금 기준 적용 (거주지와 가장 작은 주택형으로 계산)",
-   "residenceRequirement": "부산·울산·경남",
-   "eligibleRegions": [
-    "부산",
-    "울산",
-    "경남"
-   ],
-   "priorityRegions": [],
-   "householderOnly": false,
-   "verified": true,
-   "eligibilityStatus": "auto_review",
-   "evidence": {},
-   "extraRequirements": [
-    "지역 우선공급: 신청자 간 경쟁이 있으면 해당 주택건설지역인 울산광역시 거주자가 부산·경남 거주자보다 우선합니다.",
-    "해외 체류: 해외에 계속해서 90일을 넘게 체류한 기간은 국내 거주로 인정되지 않아 해당지역 우선공급 대상자로 신청할 수 없습니다.",
-    "가점제 당첨 제한: 입주자모집공고일 기준 과거 2년 안에 가점제로 당첨된 사람과 그 세대원은 1순위 가점제로 청약할 수 없습니다.",
-    "중복 청약: 당첨자 발표일이 같은 주택에는 1인 1건만 신청할 수 있고, 2건 이상 신청하면 모두 무효가 될 수 있습니다.",
-    "전매제한: 분양권 전매는 당첨자 발표일(2026.12.30.)부터 6개월 동안 제한됩니다."
-   ],
-   "priceLabel": "공급금액(주택형별 최고금액)",
-   "priceMin": 70600,
-   "priceMax": 71400,
-   "priceRange": "70,600만 원 ~ 71,400만 원",
-   "units": 436,
-   "types": [
-    {
-     "label": "084.3514A",
-     "price": 71400,
-     "supplyArea": 113.8812,
-     "general": 60,
-     "special": 88
-    },
-    {
-     "label": "084.4135B",
-     "price": 70600,
-     "supplyArea": 113.8417,
-     "general": 29,
-     "special": 45
-    },
-    {
-     "label": "084.5560C",
-     "price": 70900,
-     "supplyArea": 114.2002,
-     "general": 60,
-     "special": 88
-    },
-    {
-     "label": "084.2762D",
-     "price": 70600,
-     "supplyArea": 116.6304,
-     "general": 26,
-     "special": 40
-    }
-   ],
-   "applyStart": "2026-12-21",
-   "applyEnd": "2026-12-23",
-   "applyDates": "2026-12-21 ~ 2026-12-23",
-   "specialStart": "2026-12-21",
-   "specialEnd": "2026-12-21",
-   "steps": [
-    {
-     "key": "special",
-     "start": "2026-12-21",
-     "end": "2026-12-21"
-    },
-    {
-     "key": "rank1",
-     "start": "2026-12-22",
-     "end": "2026-12-22"
-    },
-    {
-     "key": "rank2",
-     "start": "2026-12-23",
-     "end": "2026-12-23"
-    }
-   ],
-   "publicHousing": false,
-   "zone": "none",
-   "priceCap": false,
-   "specialUnits": {
-    "multiChild": 65,
-    "newlywed": 65,
-    "firstLife": 29,
-    "oldParent": 12,
-    "newborn": 45,
-    "youth": 0,
-    "institution": 45,
-    "relocated": 0,
-    "total": 261
-   },
-   "announceDate": "2026-12-11",
-   "winnersDate": "2026-12-30",
-   "contractStart": "2027-01-11",
-   "contractEnd": "2027-01-13",
-   "moveIn": "203004",
-   "builder": "현대엔지니어링(주)",
-   "tel": "16600220",
-   "detailUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000629&pblancNo=2026000629",
-   "applyUrl": "",
-   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
-   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
-   "sourceEndpoint": "getAPTLttotPblancDetail",
-   "eligibility": {
-    "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
-    "reviewedAt": "2026-12-12",
-    "validUntil": "2026-12-23",
-    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000629&pblancNo=2026000629&atchmnflSeqNo=2050385&atchmnflSn=2",
-    "sourceSha256": "adb57fbb80a809478d111c3d67360b2594c769eda804ead0e12063cb3177ca79",
-    "checks": {
-     "housing": {
-      "kind": "not_required",
-      "page": 5,
-      "quote": "본 주택은 비수도권 비투기과열지구 및 비청약과열지역의 민간택지에서 공급하는 분양가상한제 미적용 민영주택으로"
-     },
-     "residence": {
-      "kind": "regions",
-      "page": 21,
-      "quote": "입주자모집공고일 현재 울산광역시에 거주하거나 부산광역시, 경상남도에 거주하는 만19세 이상인 분",
-      "values": [
-       "부산",
-       "울산",
-       "경남"
-      ]
-     },
-     "deposit": {
-      "kind": "standard_table",
-      "page": 22,
-      "quote": "주택청약종합저축에 가입하여 6개월이 경과하고, 지역별·면적별 예치금액 이상인 분"
-     },
-     "householder": {
-      "kind": "not_required",
-      "page": 5,
-      "quote": "본 주택은 비수도권 비투기과열지구 및 비청약과열지역의 민간택지에서 공급하는 분양가상한제 미적용 민영주택으로"
-     },
-     "age": {
-      "kind": "range",
-      "page": 21,
-      "quote": "입주자모집공고일 현재 울산광역시에 거주하거나 부산광역시, 경상남도에 거주하는 만19세 이상인 분",
-      "minAge": 19,
-      "maxAge": 0
-     },
-     "marriage": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     }
-    },
-    "manualChecks": [
-     {
-      "label": "지역 우선공급",
-      "note": "신청자 간 경쟁이 있으면 해당 주택건설지역인 울산광역시 거주자가 부산·경남 거주자보다 우선합니다.",
-      "page": 5
-     },
-     {
-      "label": "해외 체류",
-      "note": "해외에 계속해서 90일을 넘게 체류한 기간은 국내 거주로 인정되지 않아 해당지역 우선공급 대상자로 신청할 수 없습니다.",
-      "page": 3
-     },
-     {
-      "label": "가점제 당첨 제한",
-      "note": "입주자모집공고일 기준 과거 2년 안에 가점제로 당첨된 사람과 그 세대원은 1순위 가점제로 청약할 수 없습니다.",
-      "page": 25
-     },
-     {
-      "label": "중복 청약",
-      "note": "당첨자 발표일이 같은 주택에는 1인 1건만 신청할 수 있고, 2건 이상 신청하면 모두 무효가 될 수 있습니다.",
-      "page": 2
-     },
-     {
-      "label": "전매제한",
-      "note": "분양권 전매는 당첨자 발표일(2026.12.30.)부터 6개월 동안 제한됩니다.",
-      "page": 5
-     }
-    ],
-    "analyzedAt": "2026-12-12T06:33:30+09:00",
-    "summary": "울산·부산·경남에 사는 만19세 이상(또는 세대주인 미성년자)이면 일반공급 1순위를 신청할 수 있습니다. 청약통장 가입 6개월이 지나고 지역별·면적별 예치금을 채워야 합니다. 비규제지역이라 세대주나 무주택 요건이 없고 재당첨 제한도 없습니다. 다만 경쟁이 있으면 울산 거주자가 우선입니다.",
-    "specialSupply": {
-     "multiChild": {
-      "offered": "yes",
-      "page": 12,
-      "quote": "다자녀가구 특별공급 (「주택공급에 관한 규칙」 제40조) 공급 세대수의 15% 범위 : 65세대",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "자녀",
-        "note": "만19세 미만 자녀가 2명 이상(태아·입양자녀 포함) 있어야 합니다.",
-        "page": 12,
-        "quote": "만19세 미만의 자녀 2명 이상(태아, 입양자녀 포함)이 있는 분"
-       },
-       {
-        "label": "청약통장",
-        "note": "청약통장 가입 6개월이 지나고 지역별·면적별 예치금을 채워야 합니다.",
-        "page": 12,
-        "quote": "청약통장 가입기간 6개월 경과(지역별·면적별 예치금액 이상)한 분"
-       }
-      ]
-     },
-     "newlywed": {
-      "offered": "yes",
-      "page": 13,
-      "quote": "신혼부부 특별공급 (「주택공급에 관한 규칙」 제41조) 전용면적 85㎡ 이하 공급 세대수의 15% 범위 : 65세대",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "혼인",
-        "note": "혼인기간이 7년 이내여야 합니다.",
-        "page": 13,
-        "quote": "혼인기간이 7년 이내(혼인신고일 기준, 동일인과의 재혼인 경우에는 이전 혼인기간을 포함)인 분"
-       },
-       {
-        "label": "소득",
-        "note": "월평균소득이 도시근로자 월평균소득의 140% 이하여야 합니다(맞벌이는 160% 이하).",
-        "page": 13,
-        "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 100% 초과 140% 이하인 분"
-       },
-       {
-        "label": "자산",
-        "note": "소득 기준을 넘으면 부동산가액이 3억 3,100만원 이하여야 추첨공급에 신청할 수 있습니다.",
-        "page": 13,
-        "quote": "(부부 모두 소득이 있는 경우 160% 초과), 부동산가액 3억 3,100만원 이하인 분"
-       }
-      ]
-     },
-     "firstLife": {
-      "offered": "yes",
-      "page": 16,
-      "quote": "생애최초 특별공급 (「주택공급에 관한 규칙」 제43조) 전용면적 85㎡ 이하 공급 세대수의 7% 범위 : 29세대",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "기타",
-        "note": "세대구성원 모두가 과거에 주택을 소유한 적이 없어야 합니다.",
-        "page": 16,
-        "quote": "모든 세대구성원이 과거 주택을 소유한 사실이 없는 경우를 말함"
-       },
-       {
-        "label": "청약통장",
-        "note": "1순위 청약통장 자격(가입 6개월, 예치금 충족)을 갖춰야 합니다.",
-        "page": 16,
-        "quote": "「주택공급에 관한 규칙」 제28조제1항의 1순위에 해당하는 분"
-       },
-       {
-        "label": "소득세",
-        "note": "근로자 또는 자영업자로서 5년 이상 소득세를 납부했어야 합니다.",
-        "page": 17,
-        "quote": "입주자모집공고일 현재 근로자 또는 자영업자*로서 5년 이상 소득세를 납부**한 분"
-       },
-       {
-        "label": "소득",
-        "note": "월평균소득이 도시근로자 월평균소득의 160% 이하여야 하며, 초과하면 부동산가액 3억 3,100만원 이하일 때 추첨공급에 신청할 수 있습니다.",
-        "page": 17,
-        "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 130% 초과 160% 이하인 분"
-       }
-      ]
-     },
-     "oldParent": {
-      "offered": "yes",
-      "page": 15,
-      "quote": "노부모부양 특별공급 (「주택공급에 관한 규칙」 제46조) 공급 세대수의 3% 범위 : 12세대",
-      "housing": "none",
-      "householder": "required",
-      "requirements": [
-       {
-        "label": "부양",
-        "note": "만65세 이상 직계존속을 3년 이상 계속 부양해야 합니다.",
-        "page": 15,
-        "quote": "만65세 이상의 직계존속(배우자의 직계존속 포함)을 3년 이상 계속하여 부양"
-       },
-       {
-        "label": "청약통장",
-        "note": "1순위 청약통장 자격을 갖춰야 합니다.",
-        "page": 15,
-        "quote": "「주택공급에 관한 규칙」 제28조제1항의 1순위에 해당하는 분"
-       }
-      ]
-     },
-     "newborn": {
-      "offered": "yes",
-      "page": 19,
-      "quote": "신생아 특별공급 (「주택공급에 관한 규칙」 제35조의3) 전용면적 85㎡ 이하 공급 세대수의 10% 범위 : 45세대",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "자녀",
-        "note": "공고일 현재 2세 미만 자녀(임신·입양 포함)가 있어야 합니다.",
-        "page": 19,
-        "quote": "입주자모집공고일 현재 2세 미만(2세가 되는 날을 포함한다)의 자녀(임신중이거나 입양한 경우 포함)가 있는 분"
-       },
-       {
-        "label": "소득",
-        "note": "월평균소득이 도시근로자 월평균소득의 160% 이하여야 합니다.",
-        "page": 19,
-        "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 130% 초과 160% 이하인 분"
-       },
-       {
-        "label": "자산",
-        "note": "소득 160%를 넘으면 부동산가액 3억 3,100만원 이하일 때 추첨공급에 신청할 수 있습니다.",
-        "page": 20,
-        "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 160% 초과하나, 부동산가액 3억 3,100만원"
-       },
-       {
-        "label": "청약통장",
-        "note": "1순위 청약통장 자격을 갖춰야 합니다.",
-        "page": 19,
-        "quote": "「주택공급에 관한 규칙」 제28조제1항의 1순위에 해당하는 분"
-       }
-      ]
-     },
-     "youth": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "institution": {
-      "offered": "yes",
-      "page": 11,
-      "quote": "기관추천 특별공급 (「주택공급에 관한 규칙」 제36조) 전용면적 85㎡ 이하 공급 세대수의 10% 범위 : 45세대",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "기타",
-        "note": "무주택세대구성원으로서 해당 기관의 추천을 받아야 합니다.",
-        "page": 11,
-        "quote": "최초 입주자모집공고일 현재 무주택세대구성원으로서 아래 해당 기관의 추천 및 인정서류를 받으신 분"
-       },
-       {
-        "label": "청약통장",
-        "note": "청약통장 가입 6개월과 예치금이 필요하지만, 장애인·국가유공자·철거주택 소유자는 청약통장이 필요 없습니다.",
-        "page": 11,
-        "quote": "청약통장 가입기간 6개월 경과(지역별·면적별 예치금액 이상)한 분"
-       }
-      ]
-     },
-     "relocated": {
-      "offered": "no",
-      "basis": "absent"
-     }
-    }
-   },
-   "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000629&pblancNo=2026000629&atchmnflSeqNo=2050385&atchmnflSn=2"
-  },
-  {
-   "id": "ah2026000634",
-   "houseManageNo": "2026000634",
-   "pblancNo": "2026000634",
-   "category": "apt",
-   "houseSecd": "01",
-   "name": "영등 해모로 에클라임",
-   "region": "전북",
-   "regionGroup": "전북",
-   "district": "전북특별자치도 익산시 영등동 530-1번지",
-   "address": "전북특별자치도 익산시 영등동 530-1번지",
-   "supplyType": "APT",
-   "housingRequirement": "무관",
-   "requiredDeposit": null,
-   "depositNote": "지역·면적별 예치금 기준 적용 (거주지와 가장 작은 주택형으로 계산)",
-   "residenceRequirement": "전북",
-   "eligibleRegions": [
-    "전북"
-   ],
-   "priorityRegions": [],
-   "householderOnly": false,
-   "verified": true,
-   "eligibilityStatus": "auto_review",
-   "evidence": {},
-   "extraRequirements": [
-    "해당지역 우선: 경쟁이 있으면 공고일 현재 익산시 거주자가 전북특별자치도 거주자보다 우선 선정됩니다.",
-    "해외 체류: 계속하여 90일을 초과해 해외에 체류한 경우 해당지역 우선공급 대상자로 신청할 수 없습니다.",
-    "가점제 당첨 제한: 공고일 기준 과거 2년 이내 가점제로 당첨된 분과 그 세대원은 1순위 가점제로 청약할 수 없습니다.",
-    "중복 청약: 당첨자 발표일이 같은 주택에는 1인 1건만 신청할 수 있으며, 2건 이상 신청하면 모두 무효 처리될 수 있습니다.",
-    "미성년자 신청: 만19세 미만이라도 자녀를 양육하거나 형제자매를 부양하는 세대주인 미성년자는 신청할 수 있습니다."
-   ],
-   "priceLabel": "공급금액(주택형별 최고금액)",
-   "priceMin": 25400,
-   "priceMax": 51000,
-   "priceRange": "25,400만 원 ~ 51,000만 원",
-   "units": 393,
-   "types": [
-    {
-     "label": "045.9917",
-     "price": 25400,
-     "supplyArea": 62.477,
-     "general": 22,
-     "special": 17
-    },
-    {
-     "label": "059.9620",
-     "price": 34500,
-     "supplyArea": 80.9288,
-     "general": 36,
-     "special": 45
-    },
-    {
-     "label": "075.9907",
-     "price": 44400,
-     "supplyArea": 102.1528,
-     "general": 29,
-     "special": 38
-    },
-    {
-     "label": "084.9530A",
-     "price": 50700,
-     "supplyArea": 113.7808,
-     "general": 76,
-     "special": 87
-    },
-    {
-     "label": "084.9935B",
-     "price": 51000,
-     "supplyArea": 113.1912,
-     "general": 20,
-     "special": 23
-    }
-   ],
-   "applyStart": "2026-12-21",
-   "applyEnd": "2026-12-23",
-   "applyDates": "2026-12-21 ~ 2026-12-23",
-   "specialStart": "2026-12-21",
-   "specialEnd": "2026-12-21",
-   "steps": [
-    {
-     "key": "special",
-     "start": "2026-12-21",
-     "end": "2026-12-21"
-    },
-    {
-     "key": "rank1",
-     "start": "2026-12-22",
-     "end": "2026-12-22"
-    },
-    {
-     "key": "rank2",
-     "start": "2026-12-23",
-     "end": "2026-12-23"
-    }
-   ],
-   "publicHousing": false,
-   "zone": "none",
-   "priceCap": false,
-   "specialUnits": {
-    "multiChild": 38,
-    "newlywed": 58,
-    "firstLife": 27,
-    "oldParent": 11,
-    "newborn": 39,
-    "youth": 0,
-    "institution": 37,
-    "relocated": 0,
-    "total": 210
-   },
-   "announceDate": "2026-12-16",
-   "winnersDate": "2026-12-30",
-   "contractStart": "2027-01-11",
-   "contractEnd": "2027-01-13",
-   "moveIn": "203003",
-   "builder": "(주)에이치제이중공업 건설부문",
-   "tel": "0638316066",
-   "detailUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000634&pblancNo=2026000634",
-   "applyUrl": "",
-   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
-   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
-   "sourceEndpoint": "getAPTLttotPblancDetail",
-   "eligibility": {
-    "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
-    "reviewedAt": "2026-12-17",
-    "validUntil": "2026-12-23",
-    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000634&pblancNo=2026000634&atchmnflSeqNo=2053091&atchmnflSn=4",
-    "sourceSha256": "c3225925e003fa328a6a80af800f42e5bec6526b901c99d98d99d16a959209b9",
-    "checks": {
-     "housing": {
-      "kind": "not_required",
-      "page": 5,
-      "quote": "본 주택은 비수도권 비투기과열지구 및 비청약과열지역의 민간택지에서 공급하는 분양가상한제 미적용 민영주택으로"
-     },
-     "residence": {
-      "kind": "regions",
-      "page": 24,
-      "quote": "입주자모집공고일(2026.12.16.(수)) 현재 익산시에 거주하거나 전북특별자치도에 거주하는 만19세 이상인 분",
-      "values": [
-       "전북"
-      ]
-     },
-     "deposit": {
-      "kind": "standard_table",
-      "page": 24,
-      "quote": "주택청약종합저축 : 주택청약종합저축에 가입하여 6개월이 경과하고, 지역별·면적별 예치금액 이상인 분"
-     },
-     "householder": {
-      "kind": "not_required",
-      "page": 5,
-      "quote": "본 주택은 비수도권 비투기과열지구 및 비청약과열지역의 민간택지에서 공급하는 분양가상한제 미적용 민영주택으로"
-     },
-     "age": {
-      "kind": "range",
-      "page": 24,
-      "quote": "전북특별자치도에 거주하는 만19세 이상인 분 또는 세대주인 미성년자(자녀양육, 형제자매부양)",
-      "minAge": 19,
-      "maxAge": 0
-     },
-     "marriage": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     }
-    },
-    "manualChecks": [
-     {
-      "label": "해당지역 우선",
-      "note": "경쟁이 있으면 공고일 현재 익산시 거주자가 전북특별자치도 거주자보다 우선 선정됩니다.",
-      "page": 5
-     },
-     {
-      "label": "해외 체류",
-      "note": "계속하여 90일을 초과해 해외에 체류한 경우 해당지역 우선공급 대상자로 신청할 수 없습니다.",
-      "page": 3
-     },
-     {
-      "label": "가점제 당첨 제한",
-      "note": "공고일 기준 과거 2년 이내 가점제로 당첨된 분과 그 세대원은 1순위 가점제로 청약할 수 없습니다.",
-      "page": 26
-     },
-     {
-      "label": "중복 청약",
-      "note": "당첨자 발표일이 같은 주택에는 1인 1건만 신청할 수 있으며, 2건 이상 신청하면 모두 무효 처리될 수 있습니다.",
-      "page": 2
-     },
-     {
-      "label": "미성년자 신청",
-      "note": "만19세 미만이라도 자녀를 양육하거나 형제자매를 부양하는 세대주인 미성년자는 신청할 수 있습니다.",
-      "page": 24
-     }
-    ],
-    "analyzedAt": "2026-12-17T15:28:31+09:00",
-    "summary": "익산 영등 해모로 에클라임은 비규제지역 민영주택입니다. 공고일 현재 전북특별자치도에 사는 만19세 이상(또는 세대주인 미성년자)이면 신청할 수 있고, 청약통장 가입 6개월이 지나고 지역별·면적별 예치금을 채우면 1순위입니다. 1순위 일반공급은 세대주 여부나 주택 소유와 관계없이 신청할 수 있으며, 익산시 거주자가 우선 선정됩니다.",
-    "specialSupply": {
-     "multiChild": {
-      "offered": "yes",
-      "page": 10,
-      "quote": "다자녀가구 특별공급 | -: -, 45: -, 59: 8, 75: 8, 84A: 17, 84B: 5, 계: 38",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "자녀",
-        "note": "만19세 미만 자녀가 2명 이상(태아·입양자녀 포함) 있어야 합니다.",
-        "page": 14,
-        "quote": "만19세 미만의 자녀 2명 이상(태아, 입양자녀 포함)이 있는 분"
-       },
-       {
-        "label": "청약통장",
-        "note": "청약통장 가입 6개월이 지나고 지역별·면적별 예치금 이상이어야 합니다.",
-        "page": 14,
-        "quote": "청약통장 가입기간 6개월 경과(지역별·면적별 예치금액 이상)한 분"
-       }
-      ]
-     },
-     "newlywed": {
-      "offered": "yes",
-      "page": 10,
-      "quote": "신혼부부 특별공급 | -: -, 45: 6, 59: 12, 75: 10, 84A: 24, 84B: 6, 계: 58",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "혼인",
-        "note": "혼인한 지 7년 이내(혼인신고일 기준)여야 합니다.",
-        "page": 15,
-        "quote": "혼인기간이 7년 이내(혼인신고일 기준, 동일인과의 재혼인 경우에는 이전 혼인기간을 포함)인 분"
-       },
-       {
-        "label": "소득",
-        "note": "우선공급은 도시근로자 월평균소득 100% 이하(맞벌이는 120% 이하)입니다.",
-        "page": 15,
-        "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 100% 이하인 분"
-       },
-       {
-        "label": "소득",
-        "note": "일반공급은 도시근로자 월평균소득 100% 초과 140% 이하(맞벌이는 120% 초과 160% 이하)입니다.",
-        "page": 15,
-        "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 100% 초과 140% 이하인 분"
-       },
-       {
-        "label": "자산",
-        "note": "소득 기준을 넘으면 부동산가액 3억 3,100만원 이하일 때 추첨공급으로 신청할 수 있습니다.",
-        "page": 15,
-        "quote": "(부부 모두 소득이 있는 경우 160% 초과), 부동산가액 3억 3,100만원 이하인 분"
-       }
-      ]
-     },
-     "firstLife": {
-      "offered": "yes",
-      "page": 10,
-      "quote": "생애최초 특별공급 | -: -, 45: 3, 59: 7, 75: 5, 84A: 9, 84B: 3, 계: 27",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "기타",
-        "note": "세대원 모두 과거에 주택을 소유한 적이 없어야 합니다.",
-        "page": 19,
-        "quote": "모든 세대구성원이 과거 주택을 소유한 사실이 없는 경우를 말함"
-       },
-       {
-        "label": "청약통장",
-        "note": "일반공급 1순위에 해당해야 합니다.",
-        "page": 19,
-        "quote": "「주택공급에 관한 규칙」 제28조제1항의 1순위에 해당하는 분"
-       },
-       {
-        "label": "소득세",
-        "note": "근로자나 자영업자로 5년 이상 소득세를 낸 분이어야 합니다.",
-        "page": 19,
-        "quote": "입주자모집공고일 현재 근로자 또는 자영업자*로서 5년 이상 소득세를 납부**한 분"
-       },
-       {
-        "label": "소득",
-        "note": "우선공급은 도시근로자 월평균소득 130% 이하, 일반공급은 130% 초과 160% 이하입니다.",
-        "page": 19,
-        "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 130% 이하인 분"
-       }
-      ]
-     },
-     "oldParent": {
-      "offered": "yes",
-      "page": 10,
-      "quote": "노부모부양 특별공급 | -: -, 45: 1, 59: 2, 75: 2, 84A: 5, 84B: 1, 계: 11",
-      "housing": "none",
-      "householder": "required",
-      "requirements": [
-       {
-        "label": "세대주",
-        "note": "무주택 세대주만 신청할 수 있습니다.",
-        "page": 12,
-        "quote": "노부모부양 특별공급 : 무주택세대주 요건"
-       },
-       {
-        "label": "부양",
-        "note": "만65세 이상 직계존속을 3년 이상 계속 부양해야 합니다.",
-        "page": 18,
-        "quote": "만65세 이상의 직계존속(배우자의 직계존속 포함)을 3년 이상 계속하여 부양"
-       },
-       {
-        "label": "청약통장",
-        "note": "일반공급 1순위에 해당해야 합니다.",
-        "page": 18,
-        "quote": "「주택공급에 관한 규칙」 제28조제1항의 1순위에 해당하는 분"
-       }
-      ]
-     },
-     "newborn": {
-      "offered": "yes",
-      "page": 10,
-      "quote": "신생아 특별공급 | -: -, 45: 4, 59: 8, 75: 7, 84A: 16, 84B: 4, 계: 39",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "자녀",
-        "note": "공고일 현재 2세 미만 자녀가 있어야 합니다(임신·입양 포함).",
-        "page": 22,
-        "quote": "입주자모집공고일 현재 2세 미만(2세가 되는 날을 포함한다)의 자녀(임신중이거나 입양한 경우 포함)가 있는 분"
-       },
-       {
-        "label": "청약통장",
-        "note": "일반공급 1순위에 해당해야 합니다.",
-        "page": 22,
-        "quote": "「주택공급에 관한 규칙」 제28조제1항의 1순위에 해당하는 분"
-       },
-       {
-        "label": "소득",
-        "note": "우선공급은 도시근로자 월평균소득 130% 이하, 일반공급은 130% 초과 160% 이하입니다.",
-        "page": 22,
-        "quote": "세대의 월평균소득이 전년도 도시근로자 가구원수별 월평균소득의 130% 초과 160% 이하인 분"
-       }
-      ]
-     },
-     "youth": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "institution": {
-      "offered": "yes",
-      "page": 13,
-      "quote": "기관추천 특별공급 ( 「주택공급에 관한 규칙」 제36조 전용면적 85㎡ 이하 공급 세대수의 10% 범위) : 37세대",
-      "housing": "none",
-      "householder": "not_required",
-      "requirements": [
-       {
-        "label": "기타",
-        "note": "해당 기관장의 추천을 받아야 신청할 수 있습니다.",
-        "page": 13,
-        "quote": "특별공급 대상 해당 기관장의 추천 및 인정서류를 받으신 분"
-       }
-      ]
-     },
-     "relocated": {
-      "offered": "no",
-      "basis": "absent"
-     }
-    }
-   },
-   "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000634&pblancNo=2026000634&atchmnflSeqNo=2053091&atchmnflSn=4"
-  },
-  {
-   "id": "ah2026910323",
-   "houseManageNo": "2026910323",
-   "pblancNo": "2026910323",
-   "category": "remndr",
-   "houseSecd": "04",
-   "name": "동탄신도시 금강펜테리움 6차 센트럴파크(A59BL)(4차)",
-   "region": "경기",
-   "regionGroup": "경기",
-   "district": "경기도 화성시 동탄구 동탄신리천로8길 46, 동탄신도시 금강펜테리움 6차 센트럴파크",
-   "address": "경기도 화성시 동탄구 동탄신리천로8길 46, 동탄신도시 금강펜테리움 6차 센트럴파크",
-   "supplyType": "무순위·잔여세대",
-   "housingRequirement": "무주택 전용",
-   "requiredDeposit": 0,
-   "depositNote": "청약통장 불필요 (공고문 기준)",
-   "residenceRequirement": "경기",
-   "eligibleRegions": [
-    "경기"
-   ],
-   "priorityRegions": [],
-   "householderOnly": false,
-   "verified": true,
-   "eligibilityStatus": "auto_review",
-   "evidence": {},
-   "extraRequirements": [
-    "청약신청 제한: 이 주택에 이미 당첨돼 계약했거나 계약하지 않은 사람, 부적격 당첨 제한기간 중인 사람, 공급질서교란 제한기간 중인 사람은 신청할 수 없습니다.",
-    "해외 체류: 해외에 계속해서 90일 넘게 머문 장기해외체류자는 신청할 수 없습니다(본인만 생업 때문에 국외에 있는 경우는 예외).",
-    "주택 소유 간주: 당첨돼 계약하고 분양권을 가지면 이후 청약에서 주택을 소유한 것으로 봅니다.",
-    "중복 청약: 1인 1건만 신청할 수 있고, 2건 이상 신청하면 모두 무효입니다.",
-    "외국인 불가: 외국인은 신청할 수 없으며, 분양가는 대출 알선 없이 전액 직접 마련해야 합니다."
-   ],
-   "priceLabel": "공급금액(주택형별 최고금액)",
-   "priceMin": 46960,
-   "priceMax": 54820,
-   "priceRange": "46,960만 원 ~ 54,820만 원",
-   "units": 7,
-   "types": [
-    {
-     "label": "084.7576A",
-     "price": 46960,
-     "units": 2
-    },
-    {
-     "label": "084.9856B",
-     "price": 49180,
-     "units": 4
-    },
-    {
-     "label": "100.8334A",
-     "price": 54820,
-     "units": 1
-    }
-   ],
-   "applyStart": "2026-12-23",
-   "applyEnd": "2026-12-23",
-   "applyDates": "2026-12-23 ~ 2026-12-23",
-   "specialUnits": {
-    "total": 0
-   },
-   "announceDate": "2026-12-18",
-   "winnersDate": "2026-12-29",
-   "contractStart": "2027-01-11",
-   "contractEnd": "2027-01-12",
-   "moveIn": "202702",
-   "builder": "(주)금강주택",
-   "tel": "0234687746",
-   "detailUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910323&pblancNo=2026910323",
-   "applyUrl": "",
-   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
-   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
-   "sourceEndpoint": "getRemndrLttotPblancDetail",
-   "eligibility": {
-    "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
-    "reviewedAt": "2026-12-19",
-    "validUntil": "2026-12-23",
-    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910323&pblancNo=2026910323&atchmnflSeqNo=2050346&atchmnflSn=3",
-    "sourceSha256": "a5a6d6a7b6799f3b0b83c8ba60dfe0bd5d29c5721ab9bc236e60c85bcfd3ae55",
-    "checks": {
-     "housing": {
-      "kind": "none",
-      "page": 9,
-      "quote": "무순위(사후) 입주자모집공고일 현재 경기도에 거주하는 무주택세대구성원"
-     },
-     "residence": {
-      "kind": "regions",
-      "page": 9,
-      "quote": "무순위(사후) 입주자모집공고일 현재 경기도에 거주하는 무주택세대구성원",
-      "values": [
-       "경기"
-      ]
-     },
-     "deposit": {
-      "kind": "not_required",
-      "page": 9,
-      "quote": "청약통장 가입여부와 무관하게 신청가능"
-     },
-     "householder": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     },
-     "age": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     },
-     "marriage": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     }
-    },
-    "manualChecks": [
-     {
-      "label": "청약신청 제한",
-      "note": "이 주택에 이미 당첨돼 계약했거나 계약하지 않은 사람, 부적격 당첨 제한기간 중인 사람, 공급질서교란 제한기간 중인 사람은 신청할 수 없습니다.",
-      "page": 9
-     },
-     {
-      "label": "해외 체류",
-      "note": "해외에 계속해서 90일 넘게 머문 장기해외체류자는 신청할 수 없습니다(본인만 생업 때문에 국외에 있는 경우는 예외).",
-      "page": 2
-     },
-     {
-      "label": "주택 소유 간주",
-      "note": "당첨돼 계약하고 분양권을 가지면 이후 청약에서 주택을 소유한 것으로 봅니다.",
-      "page": 2
-     },
-     {
-      "label": "중복 청약",
-      "note": "1인 1건만 신청할 수 있고, 2건 이상 신청하면 모두 무효입니다.",
-      "page": 3
-     },
-     {
-      "label": "외국인 불가",
-      "note": "외국인은 신청할 수 없으며, 분양가는 대출 알선 없이 전액 직접 마련해야 합니다.",
-      "page": 9
-     }
-    ],
-    "analyzedAt": "2026-12-19T14:40:40+09:00",
-    "summary": "공고일(2026.12.18.) 현재 경기도에 사는 무주택세대구성원이면 청약통장·세대주 여부·나이·혼인 여부와 상관없이 신청할 수 있는 무순위(사후) 공고입니다. 당첨자는 무작위 추첨으로 정하고, 특별공급은 없습니다.",
-    "specialSupply": {
-     "multiChild": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "newlywed": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "firstLife": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "oldParent": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "newborn": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "youth": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "institution": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "relocated": {
-      "offered": "no",
-      "basis": "absent"
-     }
-    }
-   },
-   "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910323&pblancNo=2026910323&atchmnflSeqNo=2050346&atchmnflSn=3"
-  },
-  {
-   "id": "ah2026940275",
-   "houseManageNo": "2026940275",
-   "pblancNo": "2026940275",
-   "category": "optional",
-   "houseSecd": "11",
-   "name": "고촌센트럴자이(15차)",
-   "region": "경기",
-   "regionGroup": "경기",
-   "district": "경기도 김포시 고촌읍 신곡리 김포신곡6지구 도시개발사업구역 A3BL",
-   "address": "경기도 김포시 고촌읍 신곡리 김포신곡6지구 도시개발사업구역 A3BL",
-   "supplyType": "임의공급",
-   "housingRequirement": "무관",
-   "requiredDeposit": 0,
-   "depositNote": "청약통장 불필요 (공고문 기준)",
-   "residenceRequirement": "전국",
-   "eligibleRegions": [
-    "서울",
-    "경기",
-    "인천",
-    "부산",
-    "울산",
-    "경남",
-    "대구",
-    "경북",
-    "대전",
-    "세종",
-    "충북",
-    "충남",
-    "광주",
-    "전북",
-    "전남",
-    "강원",
-    "제주"
-   ],
-   "priorityRegions": [],
-   "householderOnly": false,
-   "verified": true,
-   "eligibilityStatus": "auto_review",
-   "evidence": {},
-   "extraRequirements": [
-    "미성년자 예외: 만 19세 미만이라도 자녀를 양육하거나 형제자매를 부양하는 세대주인 미성년자는 신청할 수 있습니다.",
-    "중복 청약 제한: 청약 신청은 1인 1건만 가능하며, 1인 2건 이상 청약하면 모두 무효 처리됩니다.",
-    "계약 후 주택 소유 간주: 084.9109A·105.9852 주택형은 계약해 분양권을 소유하면 향후 청약 시 주택을 소유한 것으로 보고, 084.3506B 주택형은 소유하지 않은 것으로 봅니다.",
-    "재당첨 제한: 청약통장을 사용하지 않는 청약으로, 당첨되어도 당첨자로 명단관리되지 않아 재당첨 제한 등을 받지 않습니다.",
-    "부정 청약 제한: 위장전입·불법 전매 등 주택법 위반으로 적발되면 적발한 날부터 10년간 입주자로 선정될 수 없습니다."
-   ],
-   "priceLabel": "공급금액(주택형별 최고금액)",
-   "priceMin": 74520,
-   "priceMax": 93780,
-   "priceRange": "74,520만 원 ~ 93,780만 원",
-   "units": 9,
-   "types": [
-    {
-     "label": "084.9109A",
-     "price": 75840,
-     "units": 4
-    },
-    {
-     "label": "084.3506B",
-     "price": 74520,
-     "units": 3
-    },
-    {
-     "label": "105.9852",
-     "price": 93780,
-     "units": 2
-    }
-   ],
-   "applyStart": "2026-12-23",
-   "applyEnd": "2026-12-23",
-   "applyDates": "2026-12-23 ~ 2026-12-23",
-   "announceDate": "2026-12-21",
-   "winnersDate": "2026-12-29",
-   "contractStart": "2026-12-31",
-   "contractEnd": "2026-12-31",
-   "moveIn": "202708",
-   "builder": "(주)일레븐건설",
-   "tel": "16443318",
-   "detailUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026940275&pblancNo=2026940275",
-   "applyUrl": "",
-   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
-   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
-   "sourceEndpoint": "getOPTLttotPblancDetail",
-   "eligibility": {
-    "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
-    "reviewedAt": "2026-12-22",
-    "validUntil": "2026-12-23",
-    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026940275&pblancNo=2026940275&atchmnflSeqNo=2050417&atchmnflSn=2",
-    "sourceSha256": "1074e658532ad3780cd5ec21bf9597f5596193a033693f92efb6c688c2ed7739",
-    "checks": {
-     "housing": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     },
-     "residence": {
-      "kind": "regions",
-      "page": 4,
-      "quote": "입주자모집공고일 현재 국내에 거주하는 만19세 이상인 분 또는 세대주인 미성년자(자녀양육, 형제자매부양)",
-      "values": [
-       "서울",
-       "경기",
-       "인천",
-       "부산",
-       "울산",
-       "경남",
-       "대구",
-       "경북",
-       "대전",
-       "세종",
-       "충북",
-       "충남",
-       "광주",
-       "전북",
-       "전남",
-       "강원",
-       "제주"
-      ]
-     },
-     "deposit": {
-      "kind": "not_required",
-      "page": 4,
-      "quote": "청약통장 가입여부와 무관하게 신청가능"
-     },
-     "householder": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     },
-     "age": {
-      "kind": "range",
-      "page": 4,
-      "quote": "입주자모집공고일 현재 국내에 거주하는 만19세 이상인 분 또는 세대주인 미성년자(자녀양육, 형제자매부양)",
-      "minAge": 19,
-      "maxAge": 0
-     },
-     "marriage": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     }
-    },
-    "manualChecks": [
-     {
-      "label": "미성년자 예외",
-      "note": "만 19세 미만이라도 자녀를 양육하거나 형제자매를 부양하는 세대주인 미성년자는 신청할 수 있습니다.",
-      "page": 4
-     },
-     {
-      "label": "중복 청약 제한",
-      "note": "청약 신청은 1인 1건만 가능하며, 1인 2건 이상 청약하면 모두 무효 처리됩니다.",
-      "page": 2
-     },
-     {
-      "label": "계약 후 주택 소유 간주",
-      "note": "084.9109A·105.9852 주택형은 계약해 분양권을 소유하면 향후 청약 시 주택을 소유한 것으로 보고, 084.3506B 주택형은 소유하지 않은 것으로 봅니다.",
-      "page": 2
-     },
-     {
-      "label": "재당첨 제한",
-      "note": "청약통장을 사용하지 않는 청약으로, 당첨되어도 당첨자로 명단관리되지 않아 재당첨 제한 등을 받지 않습니다.",
-      "page": 6
-     },
-     {
-      "label": "부정 청약 제한",
-      "note": "위장전입·불법 전매 등 주택법 위반으로 적발되면 적발한 날부터 10년간 입주자로 선정될 수 없습니다.",
-      "page": 2
-     }
-    ],
-    "analyzedAt": "2026-12-22T16:25:01+09:00",
-    "summary": "2026.12.21. 공고일 현재 국내에 거주하는 만 19세 이상이면 청약통장 없이 신청할 수 있고, 주택 소유·세대주·혼인 요건은 공고문에 없습니다. 자녀양육·형제자매부양 중인 세대주 미성년자도 신청할 수 있으며, 당첨자는 추첨으로 선정합니다.",
-    "specialSupply": {
-     "multiChild": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "newlywed": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "firstLife": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "oldParent": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "newborn": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "youth": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "institution": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "relocated": {
-      "offered": "no",
-      "basis": "absent"
-     }
-    }
-   },
-   "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026940275&pblancNo=2026940275&atchmnflSeqNo=2050417&atchmnflSn=2"
-  },
-  {
-   "id": "lh0000061145",
-   "origin": "lh",
-   "lhPanId": "0000061145",
-   "houseManageNo": "",
-   "pblancNo": "",
-   "category": "lh_sale",
-   "houseSecd": null,
-   "name": "(계약금 1,000만원)청주지북B1블록 공공분양 잔여세대 추가 입주자모집(선착순 동호지정)",
-   "region": "충북",
-   "regionGroup": "충북",
-   "regionRaw": "충청북도",
-   "district": "",
-   "address": "",
-   "supplyType": "공공분양",
-   "lhStatus": "공고중",
-   "housingRequirement": "무관",
-   "requiredDeposit": 0,
-   "depositNote": "청약통장 불필요 (공고문 기준)",
-   "residenceRequirement": "전국",
-   "eligibleRegions": [
-    "서울",
-    "경기",
-    "인천",
-    "부산",
-    "울산",
-    "경남",
-    "대구",
-    "경북",
-    "대전",
-    "세종",
-    "충북",
-    "충남",
-    "광주",
-    "전북",
-    "전남",
-    "강원",
-    "제주"
-   ],
-   "priorityRegions": [],
-   "householderOnly": false,
-   "verified": true,
-   "eligibilityStatus": "auto_review",
-   "eligibility": {
-    "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
-    "reviewedAt": "2026-12-09",
-    "validUntil": "2026-12-23",
-    "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67727303",
-    "sourceSha256": "b6102a6e202fecebed1256f0d18f5404c7e8d033f4920cc59487c31eeff6d770",
-    "checks": {
-     "housing": {
-      "kind": "not_required",
-      "page": 8,
-      "quote": "주택소유여부, 거주지역, 소득 및 자산요건, 입주자저축 가입여부, 과거당첨사실여부를 불문하며"
-     },
-     "residence": {
-      "kind": "regions",
-      "page": 8,
-      "quote": "주택공급계약체결일 현재 국내에 거주하는 만 19세 이상 성년자와 법인(단, 외국인 신청불가)",
-      "values": [
-       "서울",
-       "경기",
-       "인천",
-       "부산",
-       "울산",
-       "경남",
-       "대구",
-       "경북",
-       "대전",
-       "세종",
-       "충북",
-       "충남",
-       "광주",
-       "전북",
-       "전남",
-       "강원",
-       "제주"
-      ]
-     },
-     "deposit": {
-      "kind": "not_required",
-      "page": 8,
-      "quote": "주택소유여부, 거주지역, 소득 및 자산요건, 입주자저축 가입여부, 과거당첨사실여부를 불문하며"
-     },
-     "householder": {
-      "kind": "not_required",
-      "page": 8,
-      "quote": "1세대 1주택에 한하지 않으므로 청주지북지구 B1블록 기계약자 및 그 세대원도 신청이 가능합니다."
-     },
-     "age": {
-      "kind": "range",
-      "page": 8,
-      "quote": "주택공급계약체결일 현재 국내에 거주하는 만 19세 이상 성년자와 법인(단, 외국인 신청불가)",
-      "minAge": 19,
-      "maxAge": 0
-     },
-     "marriage": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     }
-    },
-    "manualChecks": [
-     {
-      "label": "외국인 신청 불가",
-      "note": "국내 거주(주민등록표 기준) 성년자와 법인만 신청할 수 있고 외국인은 신청할 수 없습니다.",
-      "page": 1
-     },
-     {
-      "label": "현장 선착순 계약",
-      "note": "2026.07.23. 오전 10시부터 청주지북 B1블록 주택전시관에서만 선착순으로 접수·계약하며, 전화·인터넷 신청은 받지 않습니다.",
-      "page": 1
-     },
-     {
-      "label": "전매제한",
-      "note": "입주자로 선정된 날(2025.12.17.)부터 1년 동안 전매가 금지됩니다.",
-      "page": 9
-     },
-     {
-      "label": "LH 임직원 취득 제한",
-      "note": "LH 임직원과 이해관계자(배우자, 임직원 본인의 직계존·비속)는 공사 규정에 따라 이 주택을 취득하지 못할 수 있습니다.",
-      "page": 8
-     },
-     {
-      "label": "미성년자 예외",
-      "note": "민법상 미성년자는 형제자매나 자녀를 부양하는 세대주인 경우에만 신청할 수 있습니다.",
-      "page": 8
-     }
-    ],
-    "analyzedAt": "2026-12-09T21:20:52+09:00",
-    "summary": "청주지북 B1블록 공공분양 잔여세대(648세대)를 선착순 동호지정 방식으로 공급하는 공고입니다. 계약 체결일 현재 국내에 거주하는 만 19세 이상 성년자와 법인이면 누구나 신청할 수 있습니다(외국인 불가). 주택 소유 여부, 거주지역, 소득·자산, 청약통장 가입 여부, 과거 당첨 사실은 따지지 않습니다. 특별공급은 없습니다.",
-    "specialSupply": {
-     "multiChild": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "newlywed": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "firstLife": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "oldParent": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "newborn": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "youth": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "institution": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "relocated": {
-      "offered": "no",
-      "basis": "absent"
-     }
-    }
-   },
-   "evidence": {},
-   "lhRequirements": [],
-   "extraRequirements": [
-    "외국인 신청 불가: 국내 거주(주민등록표 기준) 성년자와 법인만 신청할 수 있고 외국인은 신청할 수 없습니다.",
-    "현장 선착순 계약: 2026.07.23. 오전 10시부터 청주지북 B1블록 주택전시관에서만 선착순으로 접수·계약하며, 전화·인터넷 신청은 받지 않습니다.",
-    "전매제한: 입주자로 선정된 날(2025.12.17.)부터 1년 동안 전매가 금지됩니다.",
-    "LH 임직원 취득 제한: LH 임직원과 이해관계자(배우자, 임직원 본인의 직계존·비속)는 공사 규정에 따라 이 주택을 취득하지 못할 수 있습니다.",
-    "미성년자 예외: 민법상 미성년자는 형제자매나 자녀를 부양하는 세대주인 경우에만 신청할 수 있습니다."
-   ],
-   "priceLabel": "분양가",
-   "priceMin": 28858,
-   "priceMax": 32905,
-   "priceRange": "28,858만 원 ~ 32,905만 원",
-   "units": null,
-   "types": [],
-   "applyStart": null,
-   "applyEnd": "2026-12-23",
-   "applyDates": "미정 ~ 2026-12-23",
-   "applyWay": "contract",
-   "applyGuide": [
-    "금회 공급하는 주택은 선착순 동호지정 계약으로 이루어지므로, 현장접수 및 현장계약만 가능합니다.(유선 신청 및 예약, 인터넷 청약 등 불가)"
-   ],
-   "announceDate": "2026-07-16",
-   "winnersDate": null,
-   "contractStart": null,
-   "moveIn": null,
-   "builder": "한국토지주택공사(LH)",
-   "tel": null,
-   "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061145&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
-   "applyUrl": "",
-   "applyPath": "LH 청약플러스",
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67727303",
-   "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-   "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-   "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-   "sources": [
-    "LH"
-   ],
-   "regions": [
-    "충북"
-   ],
-   "pricePage": 2
-  },
-  {
-   "id": "lh2015122300020325",
-   "origin": "lh",
-   "lhPanId": "2015122300020325",
-   "houseManageNo": "",
-   "pblancNo": "",
-   "category": "lh_sale",
-   "houseSecd": null,
-   "name": "부산연지자이2차 잔여세대 일반매각 공고 (선착순 동호지정)",
-   "region": "부산",
-   "regionGroup": "부산",
-   "regionRaw": "부산광역시",
-   "district": "부산광역시 부산진구 초연로 11(연지동,연지자이2차아파트) 11, 부산연지자이2차 (연지동)",
-   "address": "부산광역시 부산진구 초연로 11(연지동,연지자이2차아파트) 11, 부산연지자이2차 (연지동)",
-   "supplyType": "공공분양",
-   "lhStatus": "공고중",
-   "housingRequirement": "무관",
-   "requiredDeposit": 0,
-   "depositNote": "청약통장 불필요 (공고문 기준)",
-   "residenceRequirement": "전국",
-   "eligibleRegions": [
-    "서울",
-    "경기",
-    "인천",
-    "부산",
-    "울산",
-    "경남",
-    "대구",
-    "경북",
-    "대전",
-    "세종",
-    "충북",
-    "충남",
-    "광주",
-    "전북",
-    "전남",
-    "강원",
-    "제주"
-   ],
-   "priorityRegions": [],
-   "householderOnly": false,
-   "verified": true,
-   "eligibilityStatus": "auto_review",
-   "eligibility": {
-    "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
-    "reviewedAt": "2026-12-09",
-    "validUntil": "2026-12-23",
-    "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67610820",
-    "sourceSha256": "146610feeea6ae9e90d50f9d5965823760547861dc5215490a5a144988377497",
-    "checks": {
-     "housing": {
-      "kind": "not_required",
-      "page": 3,
-      "quote": "주택소유 여부(유주택자 신청 가능), 소득 및 자산요건, 입주자저축 가입 여부, 과거 당첨사실 여부에 관계없이 신청 가능합니다."
-     },
-     "residence": {
-      "kind": "regions",
-      "page": 3,
-      "quote": "매각공고일(2026.07.10.) 기준 국내에 거주하는 만 19세 이상의 성년자(주민등록표등본 기준)",
-      "values": [
-       "서울",
-       "경기",
-       "인천",
-       "부산",
-       "울산",
-       "경남",
-       "대구",
-       "경북",
-       "대전",
-       "세종",
-       "충북",
-       "충남",
-       "광주",
-       "전북",
-       "전남",
-       "강원",
-       "제주"
-      ]
-     },
-     "deposit": {
-      "kind": "not_required",
-      "page": 3,
-      "quote": "주택소유 여부(유주택자 신청 가능), 소득 및 자산요건, 입주자저축 가입 여부, 과거 당첨사실 여부에 관계없이 신청 가능합니다."
-     },
-     "householder": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     },
-     "age": {
-      "kind": "range",
-      "page": 3,
-      "quote": "매각공고일(2026.07.10.) 기준 국내에 거주하는 만 19세 이상의 성년자(주민등록표등본 기준)",
-      "minAge": 19,
-      "maxAge": 0
-     },
-     "marriage": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     }
-    },
-    "manualChecks": [
-     {
-      "label": "1인 1주택",
-      "note": "1인당 1주택만 계약할 수 있습니다.",
-      "page": 3
-     },
-     {
-      "label": "선착순 현장계약",
-      "note": "2026.07.23.~12.23. 월~목 13:30~16:00에 LH 부산울산지역본부에서 선착순 동·호지정 현장계약만 가능하며, 동·호지정 당일 16:00까지 계약금을 입금하고 계약해야 합니다.",
-      "page": 4
-     },
-     {
-      "label": "명의 제한",
-      "note": "계약자 명의변경이나 공동명의 계약은 할 수 없습니다.",
-      "page": 1
-     },
-     {
-      "label": "위약금·현상태 공급",
-      "note": "보수 없이 현재 상태 그대로 공급해 하자보수를 요구할 수 없고, 계약 후 해약하면 총 주택가격의 10%를 위약금으로 공제합니다.",
-      "page": 1
-     },
-     {
-      "label": "LH 임대주택 거주자",
-      "note": "LH 임대주택에 거주하는 사람이 계약하면 당첨된 주택의 입주일까지 기존 임대주택을 LH에 반환해야 합니다.",
-      "page": 1
-     }
-    ],
-    "analyzedAt": "2026-12-09T20:58:43+09:00",
-    "summary": "부산연지자이2차 잔여세대 45호를 선착순 동·호지정으로 파는 공고입니다. 공고일(2026.07.10.) 기준 국내에 거주하는 만 19세 이상이면 누구나 신청할 수 있습니다. 주택 소유, 소득·자산, 청약통장, 과거 당첨 여부는 따지지 않고, 1인 1주택 기준으로 현장에서만 계약합니다.",
-    "specialSupply": {
-     "multiChild": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "newlywed": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "firstLife": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "oldParent": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "newborn": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "youth": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "institution": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "relocated": {
-      "offered": "no",
-      "basis": "absent"
-     }
-    }
-   },
-   "evidence": {},
-   "lhRequirements": [],
-   "extraRequirements": [
-    "1인 1주택: 1인당 1주택만 계약할 수 있습니다.",
-    "선착순 현장계약: 2026.07.23.~12.23. 월~목 13:30~16:00에 LH 부산울산지역본부에서 선착순 동·호지정 현장계약만 가능하며, 동·호지정 당일 16:00까지 계약금을 입금하고 계약해야 합니다.",
-    "명의 제한: 계약자 명의변경이나 공동명의 계약은 할 수 없습니다.",
-    "위약금·현상태 공급: 보수 없이 현재 상태 그대로 공급해 하자보수를 요구할 수 없고, 계약 후 해약하면 총 주택가격의 10%를 위약금으로 공제합니다.",
-    "LH 임대주택 거주자: LH 임대주택에 거주하는 사람이 계약하면 당첨된 주택의 입주일까지 기존 임대주택을 LH에 반환해야 합니다."
-   ],
-   "priceLabel": "분양가",
-   "priceMin": 21050,
-   "priceMax": 34350,
-   "priceRange": "21,050만 원 ~ 34,350만 원",
-   "units": 45,
-   "types": [],
-   "applyStart": "2026-07-23",
-   "applyEnd": "2026-12-23",
-   "applyDates": "2026-07-23 ~ 2026-12-23",
-   "applyWay": "contract",
-   "applyPlace": "부산광역시 동구 중앙대로 224(초량동) LH 부산울산지역본부 마이홈센터(2층)",
-   "applyTel": "1600-1004",
-   "announceDate": "2026-07-10",
-   "winnersDate": null,
-   "contractStart": null,
-   "moveIn": null,
-   "builder": "한국토지주택공사(LH)",
-   "tel": null,
-   "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020325&ccrCnntSysDsCd=03&uppAisTpCd=05&aisTpCd=05&mi=1027",
-   "applyUrl": "",
-   "applyPath": "LH 청약플러스",
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67610820",
-   "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-   "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-   "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-   "sources": [
-    "LH"
-   ],
-   "supply": [
-    {
-     "place": "부산연지자이2차(재개발매입)",
-     "label": "39.9857",
-     "area": "39.9857",
-     "count": 20
-    },
-    {
-     "place": "부산연지자이2차(재개발매입)",
-     "label": "59.9074",
-     "area": "59.9074",
-     "count": 25
-    }
-   ],
-   "regions": [
-    "부산"
-   ],
-   "pricePage": 2
-  },
-  {
-   "id": "lh2015122300020518",
-   "origin": "lh",
-   "lhPanId": "2015122300020518",
-   "houseManageNo": "",
-   "pblancNo": "",
-   "category": "lh_sale",
-   "houseSecd": null,
-   "name": "울산 중산디아채 잔여세대 일반매각 공고(선착순)",
-   "region": "울산",
-   "regionGroup": "울산",
-   "regionRaw": "울산광역시",
-   "district": "울산광역시 북구 중산동로 37 (중산디아채)",
-   "address": "울산광역시 북구 중산동로 37 (중산디아채)",
-   "supplyType": "공공분양",
-   "lhStatus": "공고중",
-   "housingRequirement": "무관",
-   "requiredDeposit": 0,
-   "depositNote": "청약통장 불필요 (공고문 기준)",
-   "residenceRequirement": "전국",
-   "eligibleRegions": [
-    "서울",
-    "경기",
-    "인천",
-    "부산",
-    "울산",
-    "경남",
-    "대구",
-    "경북",
-    "대전",
-    "세종",
-    "충북",
-    "충남",
-    "광주",
-    "전북",
-    "전남",
-    "강원",
-    "제주"
-   ],
-   "priorityRegions": [],
-   "householderOnly": false,
-   "verified": true,
-   "eligibilityStatus": "auto_review",
-   "eligibility": {
-    "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
-    "reviewedAt": "2026-12-09",
-    "validUntil": "2026-12-23",
-    "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68108157",
-    "sourceSha256": "f4fa48b878f01597f26e8ffb739163ef52a00cdac00f4b826ce4c6471f8730ca",
-    "checks": {
-     "housing": {
-      "kind": "not_required",
-      "page": 3,
-      "quote": "주택소유여부, 입주자저축 가입여부, 거주지역과 관계없이 신청가능합니다."
-     },
-     "residence": {
-      "kind": "regions",
-      "page": 3,
-      "quote": "주택소유여부, 입주자저축 가입여부, 거주지역과 관계없이 신청가능합니다.",
-      "values": [
-       "서울",
-       "경기",
-       "인천",
-       "부산",
-       "울산",
-       "경남",
-       "대구",
-       "경북",
-       "대전",
-       "세종",
-       "충북",
-       "충남",
-       "광주",
-       "전북",
-       "전남",
-       "강원",
-       "제주"
-      ]
-     },
-     "deposit": {
-      "kind": "not_required",
-      "page": 1,
-      "quote": "(유주택자 신청가능, 청약통장 불필요)"
-     },
-     "householder": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     },
-     "age": {
-      "kind": "range",
-      "page": 3,
-      "quote": "현재 국내에 거주(주민등록표등본)하는 만 19세 이상의 성년자",
-      "minAge": 19,
-      "maxAge": 0
-     },
-     "marriage": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     }
-    },
-    "manualChecks": [
-     {
-      "label": "1인 1주택·법인/외국인 불가",
-      "note": "1인당 1주택만 공급하며, 법인과 외국인은 신청할 수 없습니다.",
-      "page": 1
-     },
-     {
-      "label": "현장 선착순 계약",
-      "note": "2026.09.01~12.23(금요일·휴무일 제외) 13:30~16:00에 LH부산울산지역본부(부산 동구)를 방문해 선착순으로 동·호를 지정하고 당일 계약해야 하며, 구비서류가 하나라도 없으면 계약할 수 없습니다.",
-      "page": 3
-     },
-     {
-      "label": "현 상태 공급·하자보수 불가",
-      "note": "2007년 준공 주택을 보수 없이 현재 상태로 공급하므로 미리 열람해야 하며, 입주 후 하자보수를 요구할 수 없습니다.",
-      "page": 1
-     },
-     {
-      "label": "명의변경 불가·위약금",
-      "note": "명의변경과 공동명의 계약은 불가능하고, 계약 후 해약하면 주택가격의 10%를 위약금으로 냅니다.",
-      "page": 1
-     },
-     {
-      "label": "LH 임대주택 거주자",
-      "note": "LH 임대주택에 살면서 계약하면 당첨 주택 입주일까지 그 임대주택을 LH에 반환해야 합니다.",
-      "page": 1
-     }
-    ],
-    "analyzedAt": "2026-12-09T20:58:43+09:00",
-    "summary": "매각공고일(2026.08.19.) 현재 국내에 거주하는 만 19세 이상 성년자라면 주택 소유 여부, 청약통장, 거주지역과 상관없이 누구나 신청할 수 있습니다(법인·외국인 불가). 울산 중산디아채 잔여 8호를 현장에서 선착순으로 동·호를 지정해 계약하는 방식입니다.",
-    "specialSupply": {
-     "multiChild": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "newlywed": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "firstLife": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "oldParent": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "newborn": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "youth": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "institution": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "relocated": {
-      "offered": "no",
-      "basis": "absent"
-     }
-    }
-   },
-   "evidence": {},
-   "lhRequirements": [],
-   "extraRequirements": [
-    "1인 1주택·법인/외국인 불가: 1인당 1주택만 공급하며, 법인과 외국인은 신청할 수 없습니다.",
-    "현장 선착순 계약: 2026.09.01~12.23(금요일·휴무일 제외) 13:30~16:00에 LH부산울산지역본부(부산 동구)를 방문해 선착순으로 동·호를 지정하고 당일 계약해야 하며, 구비서류가 하나라도 없으면 계약할 수 없습니다.",
-    "현 상태 공급·하자보수 불가: 2007년 준공 주택을 보수 없이 현재 상태로 공급하므로 미리 열람해야 하며, 입주 후 하자보수를 요구할 수 없습니다.",
-    "명의변경 불가·위약금: 명의변경과 공동명의 계약은 불가능하고, 계약 후 해약하면 주택가격의 10%를 위약금으로 냅니다.",
-    "LH 임대주택 거주자: LH 임대주택에 살면서 계약하면 당첨 주택 입주일까지 그 임대주택을 LH에 반환해야 합니다."
-   ],
-   "priceLabel": "분양가",
-   "priceMin": 20100,
-   "priceMax": 22450,
-   "priceRange": "20,100만 원 ~ 22,450만 원",
-   "units": 8,
-   "types": [],
-   "applyStart": "2026-09-01",
-   "applyEnd": "2026-12-23",
-   "applyDates": "2026-09-01 ~ 2026-12-23",
-   "applyWay": "contract",
-   "applyPlace": "부산광역시 동구 중앙대로 224(초량동) LH 부산울산지역본부 임대공급운영팀(4층)",
-   "applyGuide": [
-    "선착순 계약기간 : 2026.09.01.(화) ~ 2026.12.23.(수)"
-   ],
-   "applyTel": "1600-1004",
-   "announceDate": "2026-08-19",
-   "winnersDate": null,
-   "contractStart": null,
-   "moveIn": null,
-   "builder": "한국토지주택공사(LH)",
-   "tel": null,
-   "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020518&ccrCnntSysDsCd=03&uppAisTpCd=05&aisTpCd=05&mi=1027",
-   "applyUrl": "",
-   "applyPath": "LH 청약플러스",
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68108157",
-   "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-   "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-   "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-   "sources": [
-    "LH"
-   ],
-   "supply": [
-    {
-     "place": "울산중산디아채",
-     "label": "084.9921A, 084.9805B",
-     "area": "84.9805",
-     "count": 8
-    }
-   ],
-   "regions": [
-    "울산"
-   ],
-   "pricePage": 2
-  },
-  {
-   "id": "lh2015122300020906",
-   "origin": "lh",
-   "lhPanId": "2015122300020906",
-   "houseManageNo": "",
-   "pblancNo": "",
-   "category": "lh_sale",
-   "houseSecd": null,
-   "name": "광주전남혁신 빛가람LH3단지 잔여세대 일반매각 공고(상시, 선착순 동호지정)",
-   "region": "전남",
-   "regionGroup": "전남",
-   "regionRaw": "전남광주통합특별시",
-   "district": "전남광주통합특별시 나주시 그린로 154(빛가람동,빛가람엘에이치3단지아파트)",
-   "address": "전남광주통합특별시 나주시 그린로 154(빛가람동,빛가람엘에이치3단지아파트)",
-   "supplyType": "공공분양",
-   "lhStatus": "공고중",
-   "housingRequirement": "무관",
-   "requiredDeposit": 0,
-   "depositNote": "청약통장 불필요 (공고문 기준)",
-   "residenceRequirement": "전국",
-   "eligibleRegions": [
-    "서울",
-    "경기",
-    "인천",
-    "부산",
-    "울산",
-    "경남",
-    "대구",
-    "경북",
-    "대전",
-    "세종",
-    "충북",
-    "충남",
-    "광주",
-    "전북",
-    "전남",
-    "강원",
-    "제주"
-   ],
-   "priorityRegions": [],
-   "householderOnly": false,
-   "verified": true,
-   "eligibilityStatus": "auto_review",
-   "eligibility": {
-    "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
-    "reviewedAt": "2026-12-09",
-    "validUntil": "2026-12-23",
-    "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68963717",
-    "sourceSha256": "92e4ac2215f07e1b5690a60585b2fd2e2c3cad7818516d6c8b75e754c60d41e3",
-    "checks": {
-     "housing": {
-      "kind": "not_required",
-      "page": 7,
-      "quote": "주택소유 여부(유주택자 신청 가능)"
-     },
-     "residence": {
-      "kind": "regions",
-      "page": 1,
-      "quote": "공고일 현재 국내(전국)에 거주하는 만19세 이상인 성년자(법인 가능)에게 1인 1주택 기준으로 공급합니다.",
-      "values": [
-       "서울",
-       "경기",
-       "인천",
-       "부산",
-       "울산",
-       "경남",
-       "대구",
-       "경북",
-       "대전",
-       "세종",
-       "충북",
-       "충남",
-       "광주",
-       "전북",
-       "전남",
-       "강원",
-       "제주"
-      ]
-     },
-     "deposit": {
-      "kind": "not_required",
-      "page": 7,
-      "quote": "주택종합청약저축 가입 여부, 과거 당첨사실 여부, 소득 및 자산요건에 관계없이 신청"
-     },
-     "householder": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     },
-     "age": {
-      "kind": "range",
-      "page": 7,
-      "quote": "공고일(2026.10.14.) 기준 현재 국내(전국)에 거주하는 만19세 이상인 자",
-      "minAge": 19,
-      "maxAge": 0
-     },
-     "marriage": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     }
-    },
-    "manualChecks": [
-     {
-      "label": "1인 1주택",
-      "note": "1인당 1주택만 계약할 수 있고, 명의변경이나 공동명의 계약은 할 수 없습니다.",
-      "page": 7
-     },
-     {
-      "label": "외국인 불가",
-      "note": "외국인은 신청할 수 없습니다.",
-      "page": 7
-     },
-     {
-      "label": "토지거래허가",
-      "note": "전용 74㎡·84㎡ 세대는 나주시 토지거래허가 사전협의가 필요하며, 취득일부터 2년간 매매·임대를 할 수 없고 실거주 이용의무가 생깁니다.",
-      "page": 1
-     },
-     {
-      "label": "LH 임직원 제한",
-      "note": "한국토지주택공사 임직원과 이해관계자는 이 공고의 분양주택을 계약할 수 없습니다.",
-      "page": 9
-     },
-     {
-      "label": "현장 확인·위약금",
-      "note": "현재 상태 그대로 공급하므로 하자보수를 요구할 수 없고, 계약 후 해약하면 주택가격의 10%를 위약금으로 냅니다.",
-      "page": 2
-     }
-    ],
-    "analyzedAt": "2026-12-09T21:20:52+09:00",
-    "summary": "공고일(2026.10.14.) 기준 국내에 사는 만 19세 이상이면 주택 소유 여부, 청약통장, 거주지역, 과거 당첨 사실, 소득·자산과 관계없이 선착순으로 계약할 수 있습니다(법인 가능, 외국인 불가). 재당첨 제한도 적용되지 않습니다. 단, 1인 1주택만 계약할 수 있고, 전용 74·84㎡는 토지거래허가 협의를 거쳐야 합니다.",
-    "specialSupply": {
-     "multiChild": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "newlywed": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "firstLife": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "oldParent": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "newborn": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "youth": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "institution": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "relocated": {
-      "offered": "no",
-      "basis": "absent"
-     }
-    }
-   },
-   "evidence": {},
-   "lhRequirements": [],
-   "extraRequirements": [
-    "1인 1주택: 1인당 1주택만 계약할 수 있고, 명의변경이나 공동명의 계약은 할 수 없습니다.",
-    "외국인 불가: 외국인은 신청할 수 없습니다.",
-    "토지거래허가: 전용 74㎡·84㎡ 세대는 나주시 토지거래허가 사전협의가 필요하며, 취득일부터 2년간 매매·임대를 할 수 없고 실거주 이용의무가 생깁니다.",
-    "LH 임직원 제한: 한국토지주택공사 임직원과 이해관계자는 이 공고의 분양주택을 계약할 수 없습니다.",
-    "현장 확인·위약금: 현재 상태 그대로 공급하므로 하자보수를 요구할 수 없고, 계약 후 해약하면 주택가격의 10%를 위약금으로 냅니다."
-   ],
-   "priceLabel": "분양가",
-   "priceMin": null,
-   "priceMax": null,
-   "priceRange": "공고문 확인",
-   "units": 141,
-   "types": [],
-   "applyStart": "2026-10-28",
-   "applyEnd": "2026-12-23",
-   "applyDates": "2026-10-28 ~ 2026-12-23",
-   "applyWay": "contract",
-   "applyGuide": [
-    "금회 공급은 상시 동호지정 계약으로 진행되며, 계약을 원하시는 고객님께서는 사전 문의 후 방문하시기를 권장드립니다."
-   ],
-   "applyTel": "062-360-3075",
-   "announceDate": "2026-10-14",
-   "winnersDate": null,
-   "contractStart": null,
-   "moveIn": null,
-   "builder": "한국토지주택공사(LH)",
-   "tel": null,
-   "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020906&ccrCnntSysDsCd=03&uppAisTpCd=05&aisTpCd=05&mi=1027",
-   "applyUrl": "",
-   "applyPath": "LH 청약플러스",
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68963717",
-   "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-   "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-   "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-   "sources": [
-    "LH"
-   ],
-   "supply": [
-    {
-     "place": "광주전남혁신 3단지(빛가람3)",
-     "label": "59.89B",
-     "area": "59.89",
-     "count": 2
-    },
-    {
-     "place": "광주전남혁신 3단지(빛가람3)",
-     "label": "59.9A",
-     "area": "59.9",
-     "count": 27
-    },
-    {
-     "place": "광주전남혁신 3단지(빛가람3)",
-     "label": "74.91A",
-     "area": "74.91",
-     "count": 50
-    },
-    {
-     "place": "광주전남혁신 3단지(빛가람3)",
-     "label": "84.72B",
-     "area": "84.72",
-     "count": 27
-    },
-    {
-     "place": "광주전남혁신 3단지(빛가람3)",
-     "label": "84.96A",
-     "area": "84.96",
-     "count": 35
-    }
-   ],
-   "regions": [
-    "전남"
-   ]
-  },
-  {
-   "id": "lh2015122300021006",
-   "origin": "lh",
-   "lhPanId": "2015122300021006",
-   "houseManageNo": "",
-   "pblancNo": "",
-   "category": "lh_sale",
-   "houseSecd": null,
-   "name": "중동 경남아너스빌 잔여세대 일반매각 공고(선착순)",
-   "region": "부산",
-   "regionGroup": "부산",
-   "regionRaw": "부산광역시",
-   "district": "부산광역시 해운대구 해운대로 732(중동,해운대경남아너스빌)",
-   "address": "부산광역시 해운대구 해운대로 732(중동,해운대경남아너스빌)",
-   "supplyType": "공공분양",
-   "lhStatus": "공고중",
-   "housingRequirement": "무주택 전용",
-   "requiredDeposit": 0,
-   "depositNote": "청약통장 불필요 (공고문 기준)",
-   "residenceRequirement": "부산",
-   "eligibleRegions": [
-    "부산"
-   ],
-   "priorityRegions": [],
-   "householderOnly": false,
-   "verified": true,
-   "eligibilityStatus": "auto_review",
-   "eligibility": {
-    "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
-    "reviewedAt": "2026-12-19",
-    "validUntil": "2026-12-23",
-    "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69298078",
-    "sourceSha256": "eda74a3827e7d08b1aa913fb878829db04c51357bee479367abd7e0bfe65774d",
-    "checks": {
-     "housing": {
-      "kind": "none",
-      "page": 3,
-      "quote": "공고일(2026.11.06.) 현재 부산광역시에 거주하는 만19세 이상 무주택세대구성원"
-     },
-     "residence": {
-      "kind": "regions",
-      "page": 3,
-      "quote": "공고일(2026.11.06.) 현재 부산광역시에 거주하는 만19세 이상 무주택세대구성원",
-      "values": [
-       "부산"
-      ]
-     },
-     "deposit": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     },
-     "householder": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     },
-     "age": {
-      "kind": "range",
-      "page": 3,
-      "quote": "공고일(2026.11.06.) 현재 부산광역시에 거주하는 만19세 이상 무주택세대구성원",
-      "minAge": 19,
-      "maxAge": 0
-     },
-     "marriage": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     }
-    },
-    "manualChecks": [
-     {
-      "label": "중복신청 제한",
-      "note": "1세대 1주택 원칙이며, 분리된 배우자도 같은 세대로 보고 한 세대에서 2명 이상 신청하면 모두 무효(부적격) 처리됩니다.",
-      "page": 3
-     },
-     {
-      "label": "자격 유지",
-      "note": "거주·나이·무주택 요건은 주민등록등본 기준으로 판단하며, 공고일부터 입주 때까지 유지해야 합니다.",
-      "page": 3
-     },
-     {
-      "label": "선계약 후검증",
-      "note": "계약한 뒤 주택소유 전산검색(7일 이상 걸림)으로 자격을 확인하며, 부적격으로 판명되면 계약이 취소됩니다.",
-      "page": 4
-     },
-     {
-      "label": "위약금·명의",
-      "note": "계약 후 해약하면 총 주택가격의 10%를 위약금으로 공제하며, 명의변경이나 공동명의 계약은 할 수 없습니다.",
-      "page": 1
-     },
-     {
-      "label": "현장 선착순 계약",
-      "note": "현장계약만 가능하며(월~목 13:30~16:00), 동·호를 지정한 당일 16:00까지 계약금 10%를 입금하고 계약해야 합니다.",
-      "page": 4
-     }
-    ],
-    "analyzedAt": "2026-12-19T21:19:26+09:00",
-    "summary": "공고일(2026.11.06.) 기준 부산광역시에 사는 만 19세 이상 무주택세대구성원이면 신청할 수 있습니다. 청약통장, 세대주 여부, 혼인 여부는 따지지 않고 선착순으로 동·호를 지정해 현장에서 계약합니다. 자격은 계약한 뒤에 검증합니다.",
-    "specialSupply": {
-     "multiChild": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "newlywed": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "firstLife": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "oldParent": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "newborn": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "youth": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "institution": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "relocated": {
-      "offered": "no",
-      "basis": "absent"
-     }
-    }
-   },
-   "evidence": {},
-   "lhRequirements": [],
-   "extraRequirements": [
-    "중복신청 제한: 1세대 1주택 원칙이며, 분리된 배우자도 같은 세대로 보고 한 세대에서 2명 이상 신청하면 모두 무효(부적격) 처리됩니다.",
-    "자격 유지: 거주·나이·무주택 요건은 주민등록등본 기준으로 판단하며, 공고일부터 입주 때까지 유지해야 합니다.",
-    "선계약 후검증: 계약한 뒤 주택소유 전산검색(7일 이상 걸림)으로 자격을 확인하며, 부적격으로 판명되면 계약이 취소됩니다.",
-    "위약금·명의: 계약 후 해약하면 총 주택가격의 10%를 위약금으로 공제하며, 명의변경이나 공동명의 계약은 할 수 없습니다.",
-    "현장 선착순 계약: 현장계약만 가능하며(월~목 13:30~16:00), 동·호를 지정한 당일 16:00까지 계약금 10%를 입금하고 계약해야 합니다."
-   ],
-   "priceLabel": "분양가",
-   "priceMin": 30650,
-   "priceMax": 32300,
-   "priceRange": "30,650만 원 ~ 32,300만 원",
-   "units": 8,
-   "types": [],
-   "applyStart": "2026-11-16",
-   "applyEnd": "2026-12-23",
-   "applyDates": "2026-11-16 ~ 2026-12-23",
-   "applyWay": "contract",
-   "applyPlace": "부산광역시 동구 중앙대로 224(초량동) LH 부산울산지역본부 임대공급운영팀(4층)",
-   "applyTel": "1600-1004",
-   "announceDate": "2026-11-06",
-   "winnersDate": null,
-   "contractStart": null,
-   "moveIn": null,
-   "builder": "한국토지주택공사(LH)",
-   "tel": null,
-   "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021006&ccrCnntSysDsCd=03&uppAisTpCd=05&aisTpCd=05&mi=1027",
-   "applyUrl": "",
-   "applyPath": "LH 청약플러스",
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69298078",
-   "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-   "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-   "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-   "sources": [
-    "LH"
-   ],
-   "supply": [
-    {
-     "place": "중동 경남아너스빌(재개발매입)",
-     "label": "39.6602",
-     "area": "39.6602",
-     "count": 8
-    }
-   ],
-   "regions": [
-    "부산"
-   ],
-   "pricePage": 2
-  },
-  {
-   "id": "lh2015122300021179",
-   "origin": "lh",
-   "lhPanId": "2015122300021179",
-   "houseManageNo": "",
-   "pblancNo": "",
-   "category": "lh_rent",
-   "houseSecd": null,
-   "name": "익산한스빌 국민임대주택 예비입주자 자격완화 모집 공고",
-   "region": "전북",
-   "regionGroup": "전북",
-   "regionRaw": "전북특별자치도",
-   "district": "전북특별자치도 익산시 목천로 30-14(목천동,한스빌아파트) 30-14 (한스빌아파트)",
-   "address": "전북특별자치도 익산시 목천로 30-14(목천동,한스빌아파트) 30-14 (한스빌아파트)",
-   "supplyType": "국민임대",
-   "lhStatus": "공고중",
-   "housingRequirement": "무주택(완화 기준)",
-   "requiredDeposit": 0,
-   "depositNote": "청약통장 불필요 (공고문 기준)",
-   "residenceRequirement": "거주지 무관",
-   "eligibleRegions": [],
-   "priorityRegions": [],
-   "householderOnly": false,
-   "verified": true,
-   "eligibilityStatus": "auto_review",
-   "eligibility": {
-    "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
-    "reviewedAt": "2026-12-22",
-    "validUntil": "2026-12-23",
-    "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69822583",
-    "sourceSha256": "e7fd7daa5c7a78c024b6e1b6311c66be978544c5a0b950fb4438784da08f686c",
-    "checks": {
-     "housing": {
-      "kind": "none_relaxed",
-      "page": 5,
-      "quote": "∘해당지역(익산시) 또는 연접지역에 주택이 없을 경우 허용"
-     },
-     "residence": {
-      "kind": "not_required",
-      "page": 9,
-      "quote": "국민임대주택 입주자격을 충족하는 자에 대하여 거주지역, 순위 및 배점 등에 상관없이 신청접수 순번대로"
-     },
-     "deposit": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     },
-     "householder": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     },
-     "age": {
-      "kind": "range",
-      "page": 5,
-      "quote": "「민법」상 미성년자(19세 미만)는 공급 신청할 수 없습니다.",
-      "minAge": 19,
-      "maxAge": 0
-     },
-     "marriage": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     },
-     "target": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     }
-    },
-    "manualChecks": [
-     {
-      "label": "무주택 완화 범위",
-      "note": "소형·저가주택(아파트 60㎡ 이하·1억원(수도권 1억 6천만원) 이하, 아파트 외 85㎡ 이하·3억원(수도권 5억원) 이하)은 무주택으로 보고, 세대원이 익산시와 연접지역(전주·군산·김제·논산시, 완주·부여·서천군)에 주택이 없으면 신청할 수 있습니다.",
-      "page": 1
-     },
-     {
-      "label": "소득·자산·자동차",
-      "note": "소득과 총자산 요건은 배제되지만, 세대구성원 전원이 보유한 개별 자동차가액은 4,542만원 이하여야 합니다.",
-      "page": 1
-     },
-     {
-      "label": "재계약 제한",
-      "note": "무주택 요건 완화로 입주하면 공고 전 취득한 주택에 한해 재계약이 1회만 허용되고, 종전 주택을 계속 보유하거나 새로 취득하면 2회차 재계약은 거절됩니다.",
-      "page": 15
-     },
-     {
-      "label": "선착순 현장접수·중복신청",
-      "note": "2026.12.22.~12.23. 오전 10시~오후 4시 선착순 현장접수로만 받고 조기 마감될 수 있으며, 1세대 1주택 신청 원칙으로 중복 신청하면 전부 무효입니다.",
-      "page": 3
-     },
-     {
-      "label": "신청 불가 대상",
-      "note": "외국인은 신청할 수 없고, 세대구성원 중 공공임대 불법양도·전대로 적발된 후 4년이 지나지 않은 사람이 있으면 선정되지 않으며, 미성년자는 자녀가 있는 세대주 등 예외만 신청할 수 있습니다.",
-      "page": 6
-     }
-    ],
-    "analyzedAt": "2026-12-22T19:29:41+09:00",
-    "summary": "만 19세 이상 무주택세대구성원이면 거주지역·청약통장·소득·총자산과 관계없이 선착순으로 신청할 수 있는 국민임대 예비입주자 모집입니다. 소형·저가주택이 있거나 익산시와 연접지역 밖에만 주택이 있어도 신청할 수 있지만, 자동차가액은 4,542만원 이하여야 합니다.",
-    "specialSupply": {
-     "multiChild": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "newlywed": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "firstLife": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "oldParent": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "newborn": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "youth": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "institution": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "relocated": {
-      "offered": "no",
-      "basis": "absent"
-     }
-    }
-   },
-   "evidence": {},
-   "lhRequirements": [],
-   "extraRequirements": [
-    "무주택 완화 범위: 소형·저가주택(아파트 60㎡ 이하·1억원(수도권 1억 6천만원) 이하, 아파트 외 85㎡ 이하·3억원(수도권 5억원) 이하)은 무주택으로 보고, 세대원이 익산시와 연접지역(전주·군산·김제·논산시, 완주·부여·서천군)에 주택이 없으면 신청할 수 있습니다.",
-    "소득·자산·자동차: 소득과 총자산 요건은 배제되지만, 세대구성원 전원이 보유한 개별 자동차가액은 4,542만원 이하여야 합니다.",
-    "재계약 제한: 무주택 요건 완화로 입주하면 공고 전 취득한 주택에 한해 재계약이 1회만 허용되고, 종전 주택을 계속 보유하거나 새로 취득하면 2회차 재계약은 거절됩니다.",
-    "선착순 현장접수·중복신청: 2026.12.22.~12.23. 오전 10시~오후 4시 선착순 현장접수로만 받고 조기 마감될 수 있으며, 1세대 1주택 신청 원칙으로 중복 신청하면 전부 무효입니다.",
-    "신청 불가 대상: 외국인은 신청할 수 없고, 세대구성원 중 공공임대 불법양도·전대로 적발된 후 4년이 지나지 않은 사람이 있으면 선정되지 않으며, 미성년자는 자녀가 있는 세대주 등 예외만 신청할 수 있습니다."
-   ],
-   "priceLabel": "임대보증금·월임대료",
-   "priceMin": null,
-   "priceMax": null,
-   "priceRange": "공고문 확인",
-   "units": null,
-   "types": [],
-   "applyStart": "2026-12-22",
-   "applyEnd": "2026-12-23",
-   "applyDates": "2026-12-22 ~ 2026-12-23",
-   "applyPlace": "전북특별자치도 익산시 목천로 30-14(목천동,한스빌아파트) 2층 관리사무소",
-   "applyTel": "063-843-0039",
-   "announceDate": "2026-12-08",
-   "winnersDate": "2027-02-18",
-   "contractStart": null,
-   "moveIn": null,
-   "builder": "한국토지주택공사(LH)",
-   "tel": null,
-   "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021179&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
-   "applyUrl": "",
-   "applyPath": "LH 청약플러스",
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69822583",
-   "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-   "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-   "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-   "sources": [
-    "LH"
-   ],
-   "regions": [
-    "전북"
-   ],
-   "rent": {
-    "deposit": [
-     4076000,
-     4076000
-    ],
-    "monthly": [
-     72820,
-     72820
-    ]
-   },
-   "pricePage": 5
-  },
-  {
-   "id": "lh2015122300021184",
-   "origin": "lh",
-   "lhPanId": "2015122300021184",
-   "houseManageNo": "",
-   "pblancNo": "",
-   "category": "lh_rent",
-   "houseSecd": null,
-   "name": "김제하동 국민임대주택 모집공고",
-   "region": "전북",
-   "regionGroup": "전북",
-   "regionRaw": "전북특별자치도",
-   "district": "전북특별자치도 김제시 하동1길 127(하동,김제하동주공아파트)",
-   "address": "전북특별자치도 김제시 하동1길 127(하동,김제하동주공아파트)",
-   "supplyType": "국민임대",
-   "lhStatus": "공고중",
-   "housingRequirement": "무주택 전용",
-   "requiredDeposit": 0,
-   "depositNote": "청약통장 불필요 (공고문 기준)",
-   "residenceRequirement": "거주지 무관",
-   "eligibleRegions": [],
-   "priorityRegions": [],
-   "householderOnly": false,
-   "verified": true,
-   "eligibilityStatus": "auto_review",
-   "eligibility": {
-    "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
-    "reviewedAt": "2026-12-22",
-    "validUntil": "2026-12-23",
-    "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69849844",
-    "sourceSha256": "f840c3d1dc736b37413b88a2822342e6e451a67b5171f9024410e416ebdc21ad",
-    "checks": {
-     "housing": {
-      "kind": "none",
-      "page": 3,
-      "quote": "현재 무주택세대구성원으로서 아래의 ‘소득 및 자산보유 기준’을 충족하는 사람"
-     },
-     "residence": {
-      "kind": "not_required",
-      "page": 8,
-      "quote": "③ 3순위 : 제1순위 및 제2순위에 해당되지 아니하는 자"
-     },
-     "deposit": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     },
-     "householder": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     },
-     "age": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     },
-     "marriage": {
-      "kind": "not_required",
-      "basis": "absent",
-      "page": 0,
-      "quote": ""
-     },
-     "target": {
-      "kind": "groups",
-      "page": 5,
-      "quote": "① 고령자(65세 이상인 자) ② 「장애인복지법」 제2조제2항에 해당하는 장애인",
-      "allOf": [
-       {
-        "anyOf": [
-         "senior",
-         "disabled",
-         "veteran"
-        ],
-        "page": 5,
-        "quote": "① 고령자(65세 이상인 자) ② 「장애인복지법」 제2조제2항에 해당하는 장애인"
-       }
-      ]
-     }
-    },
-    "manualChecks": [
-     {
-      "label": "소득 기준",
-      "note": "세대 월평균소득이 도시근로자 가구원수별 월평균소득의 70% 이하(1인 가구 90% 3,432,027원, 2인 가구 80% 4,693,016원, 3인 가구 70% 5,717,900원)여야 하며, 출산자녀가 있으면 10~20% 가산됩니다.",
-      "page": 5
-     },
-     {
-      "label": "자산·자동차 기준",
-      "note": "세대구성원 전원의 총자산 합산 3억 4,500만 원 이하, 개별 자동차가액 4,542만 원 이하여야 하며, 2023.3.28. 이후 출산한 자녀가 있으면 기준이 완화됩니다.",
-      "page": 5
-     },
-     {
-      "label": "주거약자 세부 요건",
-      "note": "65세 이상 고령자와 등록 장애인 외에 국가유공자·보훈보상대상자 등은 상이등급 1~7급 등 공고문이 정한 등급 판정을 받아야 합니다.",
-      "page": 5
-     },
-     {
-      "label": "거주지 순위",
-      "note": "신청자가 많으면 모집공고일 현재 주소지가 김제시이면 1순위, 전주·익산·군산·정읍시·부안군이면 2순위, 그 밖의 지역은 3순위로 선정합니다.",
-      "page": 8
-     },
-     {
-      "label": "중복 신청·불법전대 제한",
-      "note": "1세대 1주택만 신청할 수 있어 중복 신청하면 모두 무효이고, 세대구성원이 공공임대 불법양도·전대로 적발된 지 4년이 지나지 않았으면 선정될 수 없습니다.",
-      "page": 5
-     }
-    ],
-    "analyzedAt": "2026-12-22T19:29:41+09:00",
-    "summary": "65세 이상 고령자, 장애인, 상이등급 등을 받은 국가유공자 등 주거약자만 신청할 수 있는 국민임대 예비입주자 모집으로, 무주택세대구성원이면서 소득·자산 기준을 충족해야 합니다. 청약통장과 거주지역 제한은 없지만 경쟁이 있으면 김제시 거주자가 1순위로 먼저 선정됩니다.",
-    "specialSupply": {
-     "multiChild": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "newlywed": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "firstLife": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "oldParent": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "newborn": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "youth": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "institution": {
-      "offered": "no",
-      "basis": "absent"
-     },
-     "relocated": {
-      "offered": "no",
-      "basis": "absent"
-     }
-    }
-   },
-   "evidence": {},
-   "lhRequirements": [],
-   "extraRequirements": [
-    "소득 기준: 세대 월평균소득이 도시근로자 가구원수별 월평균소득의 70% 이하(1인 가구 90% 3,432,027원, 2인 가구 80% 4,693,016원, 3인 가구 70% 5,717,900원)여야 하며, 출산자녀가 있으면 10~20% 가산됩니다.",
-    "자산·자동차 기준: 세대구성원 전원의 총자산 합산 3억 4,500만 원 이하, 개별 자동차가액 4,542만 원 이하여야 하며, 2023.3.28. 이후 출산한 자녀가 있으면 기준이 완화됩니다.",
-    "주거약자 세부 요건: 65세 이상 고령자와 등록 장애인 외에 국가유공자·보훈보상대상자 등은 상이등급 1~7급 등 공고문이 정한 등급 판정을 받아야 합니다.",
-    "거주지 순위: 신청자가 많으면 모집공고일 현재 주소지가 김제시이면 1순위, 전주·익산·군산·정읍시·부안군이면 2순위, 그 밖의 지역은 3순위로 선정합니다.",
-    "중복 신청·불법전대 제한: 1세대 1주택만 신청할 수 있어 중복 신청하면 모두 무효이고, 세대구성원이 공공임대 불법양도·전대로 적발된 지 4년이 지나지 않았으면 선정될 수 없습니다."
-   ],
-   "priceLabel": "임대보증금·월임대료",
-   "priceMin": null,
-   "priceMax": null,
-   "priceRange": "공고문 확인",
-   "units": 17,
-   "types": [],
-   "applyStart": "2026-12-22",
-   "applyEnd": "2026-12-23",
-   "applyDates": "2026-12-22 ~ 2026-12-23",
-   "applyWay": "onsite",
-   "applyPlace": "전북특별자치도 김제시 하동1길 127(하동,김제하동주공아파트) 관리사무소",
-   "applyGuide": [
-    "신청접수일 : 2026.12.22.(화) ~ 2026.12.23.(수) 10:00 ~ 15:00",
-    "현장방문 접수장소 : 전북 김제시 하동1길 127, 김제하동관리사무소 (☎063-545-0440)",
-    "참고사항 : 금회 공고는 현장접수만 가능하면 자세한 내용은 첨부파일 모집공고를 참고하여 주시기 바랍니다."
-   ],
-   "applyTel": "063-545-0440",
-   "announceDate": "2026-12-09",
-   "winnersDate": "2027-03-30",
-   "contractStart": null,
-   "moveIn": null,
-   "builder": "한국토지주택공사(LH)",
-   "tel": null,
-   "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021184&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
-   "applyUrl": "",
-   "applyPath": "LH 청약플러스",
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69849844",
-   "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-   "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-   "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-   "sources": [
-    "LH"
-   ],
-   "supply": [
-    {
-     "place": "김제하동 고령자용 국민임대주택",
-     "label": "60",
-     "area": "34.28",
-     "count": 7
-    },
-    {
-     "place": "김제하동 고령자용 국민임대주택",
-     "label": "75",
-     "area": "42.87",
-     "count": 10
-    }
-   ],
-   "regions": [
-    "전북"
-   ],
-   "rent": {
-    "deposit": [
-     18042000,
-     25163000
-    ],
-    "monthly": [
-     117940,
-     150950
-    ]
-   },
-   "pricePage": 3
-  },
   {
    "id": "ah2026000610",
    "houseManageNo": "2026000610",
@@ -4177,7 +179,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-17",
     "validUntil": "2026-12-24",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000610&pblancNo=2026000610&atchmnflSeqNo=2039029&atchmnflSn=4",
@@ -4533,7 +535,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-19",
     "validUntil": "2026-12-24",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000640&pblancNo=2026000640&atchmnflSeqNo=2061012&atchmnflSn=4",
@@ -4940,7 +942,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-19",
     "validUntil": "2026-12-24",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000645&pblancNo=2026000645&atchmnflSeqNo=2059136&atchmnflSn=3",
@@ -5329,7 +1331,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-19",
     "validUntil": "2026-12-24",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000646&pblancNo=2026000646&atchmnflSeqNo=2059141&atchmnflSn=3",
@@ -5676,7 +1678,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-23",
     "validUntil": "2026-12-28",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910325&pblancNo=2026910325&atchmnflSeqNo=2068993&atchmnflSn=3",
@@ -5872,7 +1874,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-28",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910326&pblancNo=2026910326&atchmnflSeqNo=2068000&atchmnflSn=2",
@@ -5998,6 +2000,198 @@
    "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910326&pblancNo=2026910326&atchmnflSeqNo=2068000&atchmnflSn=2"
   },
   {
+   "id": "ah2026910327",
+   "houseManageNo": "2026910327",
+   "pblancNo": "2026910327",
+   "category": "remndr",
+   "houseSecd": "04",
+   "name": "해링턴 플레이스 문래",
+   "region": "서울",
+   "regionGroup": "서울",
+   "district": "서울특별시 영등포구 문래동3가 27-1번지 일원",
+   "address": "서울특별시 영등포구 문래동3가 27-1번지 일원",
+   "supplyType": "무순위·잔여세대",
+   "housingRequirement": "무주택 전용",
+   "requiredDeposit": 0,
+   "depositNote": "청약통장 불필요 (공고문 기준)",
+   "residenceRequirement": "서울·경기·인천",
+   "eligibleRegions": [
+    "서울",
+    "경기",
+    "인천"
+   ],
+   "priorityRegions": [],
+   "householderOnly": false,
+   "verified": true,
+   "eligibilityStatus": "auto_review",
+   "evidence": {},
+   "extraRequirements": [
+    "재당첨 제한: 과거 재당첨 제한 대상 주택에 당첨되어 제한 기간 중인 분과 그 세대원은 신청할 수 없고, 이번에 당첨되면 계약 여부와 관계없이 당첨자발표일로부터 10년간 재당첨 제한을 받습니다.",
+    "청약신청 제한: 이 주택에 이미 당첨된 분(계약 여부 무관), 예비입주자 중 추가입주자로 선정된 분, 부적격 당첨자·공급질서교란자로 제한기간 중인 분은 신청할 수 없습니다.",
+    "해외 체류·외국인: 해외 체류기간이 계속하여 90일을 초과하면 국내 거주로 인정되지 않아 신청할 수 없고(본인만 생업으로 국외 체류 중인 경우는 예외), 외국인도 신청할 수 없습니다.",
+    "중복 청약 제한: 당첨자 발표일이 같은 모든 주택(APT, 불법행위재공급, 규제지역 무순위)을 통틀어 1인 1건만 신청할 수 있으며, 2건 이상 신청하면 모두 무효 또는 부적격 처리될 수 있습니다.",
+    "무주택 판정 기준: 신청자와 세대원 전원의 주택과 분양권등을 확인하며, 일정 면적·가격 이하의 주택 1호만 소유한 경우 등은 주택을 소유하지 않은 것으로 보므로 세부 기준을 확인해야 합니다."
+   ],
+   "priceLabel": "공급금액(주택형별 최고금액)",
+   "priceMin": 177500,
+   "priceMax": 182700,
+   "priceRange": "177,500만 원 ~ 182,700만 원",
+   "units": 128,
+   "types": [
+    {
+     "label": "084.9409A",
+     "price": 182700,
+     "units": 56
+    },
+    {
+     "label": "084.9708B",
+     "price": 178500,
+     "units": 33
+    },
+    {
+     "label": "084.9894C",
+     "price": 177500,
+     "units": 39
+    }
+   ],
+   "applyStart": "2026-12-28",
+   "applyEnd": "2026-12-28",
+   "applyDates": "2026-12-28 ~ 2026-12-28",
+   "specialUnits": {
+    "total": 0
+   },
+   "announceDate": "2026-12-23",
+   "winnersDate": "2027-01-04",
+   "contractStart": "2027-01-09",
+   "contractEnd": "2027-01-09",
+   "moveIn": "203003",
+   "builder": "우리자산신탁 주식회사",
+   "tel": "0234637774",
+   "detailUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910327&pblancNo=2026910327",
+   "applyUrl": "",
+   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
+   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
+   "sourceEndpoint": "getRemndrLttotPblancDetail",
+   "eligibility": {
+    "state": "auto",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
+    "reviewedAt": "2026-12-24",
+    "validUntil": "2026-12-28",
+    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910327&pblancNo=2026910327&atchmnflSeqNo=2070004&atchmnflSn=2",
+    "sourceSha256": "c359ebaa05b6a42a68f485d8b7640402dbfc8fbd8c60c3df1e580b1b31ebe554",
+    "checks": {
+     "housing": {
+      "kind": "none",
+      "page": 8,
+      "quote": "무순위 입주자모집공고일 현재 수도권(서울특별시, 경기도, 인천광역시)에 거주하는 무주택세대구성원"
+     },
+     "residence": {
+      "kind": "regions",
+      "page": 8,
+      "quote": "무순위 입주자모집공고일 현재 수도권(서울특별시, 경기도, 인천광역시)에 거주하는 무주택세대구성원",
+      "values": [
+       "서울",
+       "경기",
+       "인천"
+      ]
+     },
+     "deposit": {
+      "kind": "not_required",
+      "page": 8,
+      "quote": "청약통장 가입여부와 무관하게 신청가능"
+     },
+     "householder": {
+      "kind": "not_required",
+      "basis": "absent",
+      "page": 0,
+      "quote": ""
+     },
+     "age": {
+      "kind": "not_required",
+      "basis": "absent",
+      "page": 0,
+      "quote": ""
+     },
+     "marriage": {
+      "kind": "not_required",
+      "basis": "absent",
+      "page": 0,
+      "quote": ""
+     },
+     "target": {
+      "kind": "not_required",
+      "basis": "absent",
+      "page": 0,
+      "quote": ""
+     }
+    },
+    "manualChecks": [
+     {
+      "label": "재당첨 제한",
+      "note": "과거 재당첨 제한 대상 주택에 당첨되어 제한 기간 중인 분과 그 세대원은 신청할 수 없고, 이번에 당첨되면 계약 여부와 관계없이 당첨자발표일로부터 10년간 재당첨 제한을 받습니다.",
+      "page": 3
+     },
+     {
+      "label": "청약신청 제한",
+      "note": "이 주택에 이미 당첨된 분(계약 여부 무관), 예비입주자 중 추가입주자로 선정된 분, 부적격 당첨자·공급질서교란자로 제한기간 중인 분은 신청할 수 없습니다.",
+      "page": 8
+     },
+     {
+      "label": "해외 체류·외국인",
+      "note": "해외 체류기간이 계속하여 90일을 초과하면 국내 거주로 인정되지 않아 신청할 수 없고(본인만 생업으로 국외 체류 중인 경우는 예외), 외국인도 신청할 수 없습니다.",
+      "page": 2
+     },
+     {
+      "label": "중복 청약 제한",
+      "note": "당첨자 발표일이 같은 모든 주택(APT, 불법행위재공급, 규제지역 무순위)을 통틀어 1인 1건만 신청할 수 있으며, 2건 이상 신청하면 모두 무효 또는 부적격 처리될 수 있습니다.",
+      "page": 3
+     },
+     {
+      "label": "무주택 판정 기준",
+      "note": "신청자와 세대원 전원의 주택과 분양권등을 확인하며, 일정 면적·가격 이하의 주택 1호만 소유한 경우 등은 주택을 소유하지 않은 것으로 보므로 세부 기준을 확인해야 합니다.",
+      "page": 12
+     }
+    ],
+    "analyzedAt": "2026-12-24T09:00:10+09:00",
+    "summary": "2026.12.23. 현재 서울·경기·인천에 거주하는 무주택세대구성원이면 청약통장 없이, 세대주가 아니어도 신청할 수 있는 무순위 공급입니다. 다만 재당첨 제한 기간 중인 분과 그 세대원, 이 주택에 이미 당첨된 분, 외국인, 90일을 초과해 해외에 계속 체류한 분은 신청이 제한됩니다.",
+    "specialSupply": {
+     "multiChild": {
+      "offered": "no",
+      "basis": "absent"
+     },
+     "newlywed": {
+      "offered": "no",
+      "basis": "absent"
+     },
+     "firstLife": {
+      "offered": "no",
+      "basis": "absent"
+     },
+     "oldParent": {
+      "offered": "no",
+      "basis": "absent"
+     },
+     "newborn": {
+      "offered": "no",
+      "basis": "absent"
+     },
+     "youth": {
+      "offered": "no",
+      "basis": "absent"
+     },
+     "institution": {
+      "offered": "no",
+      "basis": "absent"
+     },
+     "relocated": {
+      "offered": "no",
+      "basis": "absent"
+     }
+    }
+   },
+   "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910327&pblancNo=2026910327&atchmnflSeqNo=2070004&atchmnflSn=2"
+  },
+  {
    "id": "ah2026910330",
    "houseManageNo": "2026910330",
    "pblancNo": "2026910330",
@@ -6062,7 +2256,7 @@
    "sourceEndpoint": "getRemndrLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-28",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910330&pblancNo=2026910330&atchmnflSeqNo=2066038&atchmnflSn=1",
@@ -6174,6 +2368,211 @@
    "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910330&pblancNo=2026910330&atchmnflSeqNo=2066038&atchmnflSn=1"
   },
   {
+   "id": "ah2026930052",
+   "houseManageNo": "2026930052",
+   "pblancNo": "2026930052",
+   "category": "remndr",
+   "houseSecd": "06",
+   "name": "평택지제역자이",
+   "region": "경기",
+   "regionGroup": "경기",
+   "district": "경기도 평택시 지제동삭3로 11(영신지구 도시개발사업구역 A3BL)",
+   "address": "경기도 평택시 지제동삭3로 11(영신지구 도시개발사업구역 A3BL)",
+   "supplyType": "불법행위재공급",
+   "housingRequirement": "무주택 전용",
+   "requiredDeposit": 0,
+   "depositNote": "청약통장 불필요 (공고문 기준)",
+   "residenceRequirement": "평택시 거주",
+   "eligibleRegions": [
+    "경기"
+   ],
+   "priorityRegions": [],
+   "householderOnly": false,
+   "verified": true,
+   "eligibilityStatus": "auto_review",
+   "evidence": {},
+   "extraRequirements": [
+    "미성년 자녀 2명 이상: 일반공급 없이 다자녀가구 특별공급 1세대만 공급하므로, 만19세 미만 자녀가 2명 이상(태아·입양자녀 포함) 있어야 신청할 수 있습니다.",
+    "특별공급 횟수·세대 내 중복 청약: 특별공급은 한 차례만 받을 수 있고 1세대 2인 이상이 청약해 한 명이라도 당첨되면 모두 부적격 처리되며, 부부 중복청약은 예외가 있습니다.",
+    "출산특례: 2024.6.19. 이후 출생한 자녀가 있고 본인 또는 배우자가 과거 특별공급에 당첨된 이력이 있으면, 주택을 소유했더라도 기존주택 처분 조건으로 신청할 수 있습니다.",
+    "해외 체류·외국인 제한: 계속하여 90일을 초과해 해외에 체류한 기간은 국내 거주로 인정되지 않아 신청할 수 없고(생업 목적 단신 체류는 예외), 외국인도 제외됩니다.",
+    "청약 제한 기간: 공급질서 교란·전매제한 위반에 따른 자격 제한기간이나 부적격 당첨에 따른 선정 제한기간 중이면 청약할 수 없습니다."
+   ],
+   "priceLabel": "공급금액(주택형별 최고금액)",
+   "priceMin": 48680,
+   "priceMax": 48680,
+   "priceRange": "48,680만 원",
+   "units": 1,
+   "types": [
+    {
+     "label": "084.9807B",
+     "price": 48680,
+     "supplyArea": 111.0872,
+     "units": 0
+    }
+   ],
+   "applyStart": "2026-12-28",
+   "applyEnd": "2026-12-28",
+   "applyDates": "2026-12-28 ~ 2026-12-28",
+   "specialUnits": {
+    "total": 1
+   },
+   "announceDate": "2026-12-23",
+   "winnersDate": "2027-01-04",
+   "contractStart": "2027-01-12",
+   "contractEnd": "2027-01-12",
+   "moveIn": "202703",
+   "builder": "교보자산신탁(주)",
+   "tel": "07071328174",
+   "detailUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026930052&pblancNo=2026930052",
+   "applyUrl": "",
+   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
+   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
+   "sourceEndpoint": "getRemndrLttotPblancDetail",
+   "eligibility": {
+    "state": "auto",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
+    "reviewedAt": "2026-12-24",
+    "validUntil": "2026-12-28",
+    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026930052&pblancNo=2026930052&atchmnflSeqNo=2050286&atchmnflSn=4",
+    "sourceSha256": "6aaf45698a6cf0b0a468ff0303d54728c866cfabb15b2c12607e9d5ed9a91683",
+    "checks": {
+     "housing": {
+      "kind": "none",
+      "page": 7,
+      "quote": "입주자모집공고일 현재 해당 주택건설지역인 평택시에 거주하는 무주택세대구성원"
+     },
+     "residence": {
+      "kind": "local",
+      "page": 7,
+      "quote": "입주자모집공고일 현재 해당 주택건설지역인 평택시에 거주하는 무주택세대구성원",
+      "values": [
+       "경기"
+      ],
+      "areas": [
+       "평택시"
+      ]
+     },
+     "deposit": {
+      "kind": "not_required",
+      "page": 2,
+      "quote": "본 입주자모집공고는 청약통장 가입여부와 관계없이 청약신청 가능합니다."
+     },
+     "householder": {
+      "kind": "not_required",
+      "basis": "absent",
+      "page": 0,
+      "quote": ""
+     },
+     "age": {
+      "kind": "not_required",
+      "basis": "absent",
+      "page": 0,
+      "quote": ""
+     },
+     "marriage": {
+      "kind": "not_required",
+      "basis": "absent",
+      "page": 0,
+      "quote": ""
+     },
+     "target": {
+      "kind": "not_required",
+      "basis": "absent",
+      "page": 0,
+      "quote": ""
+     }
+    },
+    "manualChecks": [
+     {
+      "label": "미성년 자녀 2명 이상",
+      "note": "일반공급 없이 다자녀가구 특별공급 1세대만 공급하므로, 만19세 미만 자녀가 2명 이상(태아·입양자녀 포함) 있어야 신청할 수 있습니다.",
+      "page": 7
+     },
+     {
+      "label": "특별공급 횟수·세대 내 중복 청약",
+      "note": "특별공급은 한 차례만 받을 수 있고 1세대 2인 이상이 청약해 한 명이라도 당첨되면 모두 부적격 처리되며, 부부 중복청약은 예외가 있습니다.",
+      "page": 7
+     },
+     {
+      "label": "출산특례",
+      "note": "2024.6.19. 이후 출생한 자녀가 있고 본인 또는 배우자가 과거 특별공급에 당첨된 이력이 있으면, 주택을 소유했더라도 기존주택 처분 조건으로 신청할 수 있습니다.",
+      "page": 6
+     },
+     {
+      "label": "해외 체류·외국인 제한",
+      "note": "계속하여 90일을 초과해 해외에 체류한 기간은 국내 거주로 인정되지 않아 신청할 수 없고(생업 목적 단신 체류는 예외), 외국인도 제외됩니다.",
+      "page": 2
+     },
+     {
+      "label": "청약 제한 기간",
+      "note": "공급질서 교란·전매제한 위반에 따른 자격 제한기간이나 부적격 당첨에 따른 선정 제한기간 중이면 청약할 수 없습니다.",
+      "page": 3
+     }
+    ],
+    "analyzedAt": "2026-12-24T09:00:10+09:00",
+    "summary": "일반공급 없이 다자녀가구 특별공급 1세대만 재공급하는 공고로, 공고일(2026.12.23.) 현재 평택시에 거주하는 무주택세대구성원 중 만19세 미만 자녀가 2명 이상(태아·입양 포함)인 사람만 신청할 수 있습니다. 청약통장은 필요 없고 세대주 요건도 없으며, 경쟁이 있으면 추첨으로 선정합니다.",
+    "specialSupply": {
+     "multiChild": {
+      "offered": "yes",
+      "page": 4,
+      "quote": "불법행위재공급 1세대 [특별공급 1세대(다자녀가구 1세대) 포함]",
+      "housing": "none",
+      "householder": "not_required",
+      "requirements": [
+       {
+        "label": "자녀",
+        "note": "만19세 미만 자녀가 2명 이상(태아, 입양자녀 포함) 있어야 합니다.",
+        "page": 7,
+        "quote": "만19세 미만의 자녀 2명 이상(태아, 입양자녀 포함)이 있는 분"
+       },
+       {
+        "label": "거주",
+        "note": "입주자모집공고일 현재 평택시에 거주해야 합니다.",
+        "page": 7,
+        "quote": "입주자모집공고일 현재 해당 주택건설지역인 평택시에 거주하는 무주택세대구성원"
+       },
+       {
+        "label": "청약통장",
+        "note": "청약통장이 없어도 신청할 수 있습니다.",
+        "page": 2,
+        "quote": "본 입주자모집공고는 청약통장 가입여부와 관계없이 청약신청 가능합니다."
+       }
+      ]
+     },
+     "newlywed": {
+      "offered": "no",
+      "basis": "absent"
+     },
+     "firstLife": {
+      "offered": "no",
+      "basis": "absent"
+     },
+     "oldParent": {
+      "offered": "no",
+      "basis": "absent"
+     },
+     "newborn": {
+      "offered": "no",
+      "basis": "absent"
+     },
+     "youth": {
+      "offered": "no",
+      "basis": "absent"
+     },
+     "institution": {
+      "offered": "no",
+      "basis": "absent"
+     },
+     "relocated": {
+      "offered": "no",
+      "basis": "absent"
+     }
+    }
+   },
+   "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026930052&pblancNo=2026930052&atchmnflSeqNo=2050286&atchmnflSn=4"
+  },
+  {
    "id": "lh2015122300021213",
    "origin": "lh",
    "lhPanId": "2015122300021213",
@@ -6200,7 +2599,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-28",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69926742",
@@ -6406,7 +2805,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-29",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69931847",
@@ -6663,7 +3062,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-29",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69931360",
@@ -6888,7 +3287,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-29",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69952991",
@@ -7113,7 +3512,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-29",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69952705",
@@ -7436,7 +3835,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-19",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000616&pblancNo=2026000616&atchmnflSeqNo=2050508&atchmnflSn=6",
@@ -7777,7 +4176,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-19",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000620&pblancNo=2026000620&atchmnflSeqNo=2053011&atchmnflSn=5",
@@ -8125,7 +4524,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-18",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000623&pblancNo=2026000623&atchmnflSeqNo=2064040&atchmnflSn=4",
@@ -8493,7 +4892,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-19",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000628&pblancNo=2026000628&atchmnflSeqNo=2050263&atchmnflSn=5",
@@ -8886,7 +5285,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-19",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000641&pblancNo=2026000641&atchmnflSeqNo=2062105&atchmnflSn=2",
@@ -9234,7 +5633,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-19",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000642&pblancNo=2026000642&atchmnflSeqNo=2059170&atchmnflSn=2",
@@ -9565,7 +5964,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70098414",
@@ -9876,7 +6275,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67181881",
@@ -10105,7 +6504,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69761258",
@@ -10311,7 +6710,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69948406",
@@ -10551,7 +6950,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69827696",
@@ -10768,7 +7167,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69857412",
@@ -10980,7 +7379,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69902402",
@@ -11191,7 +7590,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69921688",
@@ -11408,7 +7807,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69921818",
@@ -11637,7 +8036,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69922279",
@@ -11858,7 +8257,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69968725",
@@ -12072,7 +8471,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69968697",
@@ -12302,7 +8701,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70006954",
@@ -12562,7 +8961,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70019927",
@@ -12779,7 +9178,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70050980",
@@ -13022,7 +9421,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-30",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70064748",
@@ -13351,7 +9750,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-19",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000569&pblancNo=2026000569&atchmnflSeqNo=2064069&atchmnflSn=1",
@@ -13668,7 +10067,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=64791644",
@@ -14067,7 +10466,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=64791818",
@@ -14390,7 +10789,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65558441",
@@ -14605,7 +11004,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65464835",
@@ -14807,7 +11206,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65499745",
@@ -15017,7 +11416,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68869885",
@@ -15225,7 +11624,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=65965106",
@@ -15426,7 +11825,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68868379",
@@ -15620,7 +12019,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68868733",
@@ -15818,7 +12217,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68869337",
@@ -16031,7 +12430,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-19",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67048725",
@@ -16255,7 +12654,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67196486",
@@ -16461,7 +12860,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68561929",
@@ -16672,7 +13071,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69191063",
@@ -16887,7 +13286,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2026-12-31",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69850830",
@@ -17191,7 +13590,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-19",
     "validUntil": "2027-01-05",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69923907",
@@ -17577,7 +13976,7 @@
    "sourceEndpoint": "getAPTLttotPblancDetail",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2027-01-06",
     "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000613&pblancNo=2026000613&atchmnflSeqNo=2037012&atchmnflSn=9",
@@ -17839,6 +14238,243 @@
    "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000613&pblancNo=2026000613&atchmnflSeqNo=2037012&atchmnflSn=9"
   },
   {
+   "id": "ah2026000651",
+   "houseManageNo": "2026000651",
+   "pblancNo": "2026000651",
+   "category": "apt",
+   "houseSecd": "01",
+   "name": "영등포자이 디그니티(조합원 취소분)",
+   "region": "서울",
+   "regionGroup": "서울",
+   "district": "서울특별시 영등포구 양평동1가 265-1 일원",
+   "address": "서울특별시 영등포구 양평동1가 265-1 일원",
+   "supplyType": "APT",
+   "housingRequirement": "1주택 가능",
+   "requiredDeposit": null,
+   "depositNote": "지역·면적별 예치금 기준 적용 (거주지와 가장 작은 주택형으로 계산)",
+   "residenceRequirement": "서울·경기·인천",
+   "eligibleRegions": [
+    "서울",
+    "경기",
+    "인천"
+   ],
+   "priorityRegions": [],
+   "householderOnly": true,
+   "verified": true,
+   "eligibilityStatus": "auto_review",
+   "evidence": {},
+   "extraRequirements": [
+    "과거 당첨 이력: 과거 5년 이내 다른 주택에 당첨된 사람이 있는 세대에 속하면 1순위로 신청할 수 없습니다.",
+    "재당첨 제한: 기존 주택 당첨으로 재당첨 제한 기간 내에 있는 분과 그 세대에 속한 분은 청약할 수 없으며, 이 주택에 당첨되면 10년간 재당첨 제한을 받습니다.",
+    "거주기간 우선: 경쟁이 있으면 서울특별시 2년 이상 계속 거주자(2024.12.23. 이전부터)가 우선하며, 서울 2년 미만 거주자와 경기·인천 거주자는 기타지역으로 신청합니다.",
+    "가점제·추첨제 주택 소유: 1주택 이상 소유한 세대에 속한 분은 1순위 가점제 청약이 불가하고, 추첨제 물량의 75%는 무주택세대구성원에게 먼저 공급됩니다.",
+    "해외 체류: 계속하여 90일을 초과하거나 연간 183일을 초과해 국외에 거주한 기간은 국내 거주로 인정되지 않아 해당지역(서울) 우선공급 대상자로 청약할 수 없습니다."
+   ],
+   "priceLabel": "공급금액(주택형별 최고금액)",
+   "priceMin": 183400,
+   "priceMax": 239400,
+   "priceRange": "183,400만 원 ~ 239,400만 원",
+   "units": 4,
+   "types": [
+    {
+     "label": "059.9921A",
+     "price": 183400,
+     "supplyArea": 80.5214,
+     "general": 1,
+     "special": 0
+    },
+    {
+     "label": "059.9318C",
+     "price": 183400,
+     "supplyArea": 80.6452,
+     "general": 1,
+     "special": 0
+    },
+    {
+     "label": "084.9087A",
+     "price": 239400,
+     "supplyArea": 112.9362,
+     "general": 1,
+     "special": 0
+    },
+    {
+     "label": "084.8353B",
+     "price": 234600,
+     "supplyArea": 113.2574,
+     "general": 1,
+     "special": 0
+    }
+   ],
+   "applyStart": "2027-01-04",
+   "applyEnd": "2027-01-06",
+   "applyDates": "2027-01-04 ~ 2027-01-06",
+   "specialStart": null,
+   "specialEnd": null,
+   "steps": [
+    {
+     "key": "rank1",
+     "area": "local",
+     "start": "2027-01-04",
+     "end": "2027-01-04"
+    },
+    {
+     "key": "rank1",
+     "area": "other",
+     "start": "2027-01-05",
+     "end": "2027-01-05"
+    },
+    {
+     "key": "rank2",
+     "start": "2027-01-06",
+     "end": "2027-01-06"
+    }
+   ],
+   "publicHousing": false,
+   "zone": "speculative",
+   "priceCap": false,
+   "specialUnits": {
+    "multiChild": 0,
+    "newlywed": 0,
+    "firstLife": 0,
+    "oldParent": 0,
+    "newborn": 0,
+    "youth": 0,
+    "institution": 0,
+    "relocated": 0,
+    "total": 0
+   },
+   "announceDate": "2026-12-23",
+   "winnersDate": "2027-01-12",
+   "contractStart": "2027-01-25",
+   "contractEnd": "2027-01-27",
+   "moveIn": "202701",
+   "builder": "지에스건설 주식회사",
+   "tel": "0220520180",
+   "detailUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000651&pblancNo=2026000651",
+   "applyUrl": "",
+   "source": "한국부동산원 청약홈 분양정보 조회 서비스",
+   "sourceUrl": "https://www.data.go.kr/data/15098547/openapi.do",
+   "sourceEndpoint": "getAPTLttotPblancDetail",
+   "eligibility": {
+    "state": "auto",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
+    "reviewedAt": "2026-12-24",
+    "validUntil": "2027-01-06",
+    "sourceUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000651&pblancNo=2026000651&atchmnflSeqNo=2070058&atchmnflSn=2",
+    "sourceSha256": "b500027a14e3212ac322d5b62590adef35ffaaacfefe62021bd17bb4a15187c8",
+    "checks": {
+     "housing": {
+      "kind": "max_one",
+      "page": 7,
+      "quote": "2주택 이상을 소유한 세대에 속하지 않을 것"
+     },
+     "residence": {
+      "kind": "regions",
+      "page": 7,
+      "quote": "입주자모집공고일 현재 서울특별시에 거주하거나 수도권(경기도, 인천광역시)에 거주하는 만19세 이상인 분",
+      "values": [
+       "서울",
+       "경기",
+       "인천"
+      ]
+     },
+     "deposit": {
+      "kind": "standard_table",
+      "page": 7,
+      "quote": "주택청약종합저축에 가입하여 24개월이 경과하고, 지역별·면적별 예치금액 이상인 분"
+     },
+     "householder": {
+      "kind": "required",
+      "page": 7,
+      "quote": "세대주일 것 (외국인은 주민등록법상 세대주로 인정되지 않으므로, 규제지역 1순위 청약 불가)"
+     },
+     "age": {
+      "kind": "range",
+      "page": 7,
+      "quote": "수도권(경기도, 인천광역시)에 거주하는 만19세 이상인 분 또는 세대주인 미성년자(자녀양육, 형제자매부양)",
+      "minAge": 19,
+      "maxAge": 0
+     },
+     "marriage": {
+      "kind": "not_required",
+      "basis": "absent",
+      "page": 0,
+      "quote": ""
+     },
+     "target": {
+      "kind": "not_required",
+      "basis": "absent",
+      "page": 0,
+      "quote": ""
+     }
+    },
+    "manualChecks": [
+     {
+      "label": "과거 당첨 이력",
+      "note": "과거 5년 이내 다른 주택에 당첨된 사람이 있는 세대에 속하면 1순위로 신청할 수 없습니다.",
+      "page": 7
+     },
+     {
+      "label": "재당첨 제한",
+      "note": "기존 주택 당첨으로 재당첨 제한 기간 내에 있는 분과 그 세대에 속한 분은 청약할 수 없으며, 이 주택에 당첨되면 10년간 재당첨 제한을 받습니다.",
+      "page": 4
+     },
+     {
+      "label": "거주기간 우선",
+      "note": "경쟁이 있으면 서울특별시 2년 이상 계속 거주자(2024.12.23. 이전부터)가 우선하며, 서울 2년 미만 거주자와 경기·인천 거주자는 기타지역으로 신청합니다.",
+      "page": 4
+     },
+     {
+      "label": "가점제·추첨제 주택 소유",
+      "note": "1주택 이상 소유한 세대에 속한 분은 1순위 가점제 청약이 불가하고, 추첨제 물량의 75%는 무주택세대구성원에게 먼저 공급됩니다.",
+      "page": 9
+     },
+     {
+      "label": "해외 체류",
+      "note": "계속하여 90일을 초과하거나 연간 183일을 초과해 국외에 거주한 기간은 국내 거주로 인정되지 않아 해당지역(서울) 우선공급 대상자로 청약할 수 없습니다.",
+      "page": 3
+     }
+    ],
+    "analyzedAt": "2026-12-24T09:00:10+09:00",
+    "summary": "투기과열지구·청약과열지역 민영주택의 조합원 취소분 4세대를 일반공급으로만 공급하며, 1순위는 서울·경기·인천에 거주하는 만 19세 이상(자녀양육·형제자매부양 세대주인 미성년자 포함) 세대주로서 세대가 1주택 이하이고 5년 이내 당첨 이력이 없어야 합니다. 청약통장은 가입 24개월 경과와 지역별·면적별 예치금액 충족이 필요하고, 경쟁 시 서울 2년 이상 계속 거주자가 우선합니다.",
+    "specialSupply": {
+     "multiChild": {
+      "offered": "no",
+      "basis": "absent"
+     },
+     "newlywed": {
+      "offered": "no",
+      "basis": "absent"
+     },
+     "firstLife": {
+      "offered": "no",
+      "basis": "absent"
+     },
+     "oldParent": {
+      "offered": "no",
+      "basis": "absent"
+     },
+     "newborn": {
+      "offered": "no",
+      "basis": "absent"
+     },
+     "youth": {
+      "offered": "no",
+      "basis": "absent"
+     },
+     "institution": {
+      "offered": "no",
+      "basis": "absent"
+     },
+     "relocated": {
+      "offered": "no",
+      "basis": "absent"
+     }
+    }
+   },
+   "pdfUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000651&pblancNo=2026000651&atchmnflSeqNo=2070058&atchmnflSn=2"
+  },
+  {
    "id": "lh2015122300021142",
    "origin": "lh",
    "lhPanId": "2015122300021142",
@@ -17865,7 +14501,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2027-01-06",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70054538",
@@ -18140,7 +14776,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2027-01-06",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70033876",
@@ -18386,7 +15022,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-23",
     "validUntil": "2027-01-06",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70073583",
@@ -18599,7 +15235,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-23",
     "validUntil": "2027-01-06",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70073687",
@@ -18807,7 +15443,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-23",
     "validUntil": "2027-01-06",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70073840",
@@ -19009,7 +15645,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-23",
     "validUntil": "2027-01-07",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70119381",
@@ -19251,7 +15887,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2027-01-08",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69923631",
@@ -19542,7 +16178,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2027-01-08",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69934708",
@@ -19761,7 +16397,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2027-01-15",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69670449",
@@ -19976,7 +16612,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2027-01-22",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69779135",
@@ -20191,7 +16827,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2027-01-22",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69910268",
@@ -20399,7 +17035,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2027-01-22",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68195754",
@@ -20643,7 +17279,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2027-01-09",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=66508277",
@@ -20862,7 +17498,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2027-01-09",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67470761",
@@ -21086,7 +17722,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2027-01-09",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=66970504",
@@ -21301,7 +17937,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2027-01-09",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67129412",
@@ -21502,7 +18138,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-22",
     "validUntil": "2027-01-22",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67837147",
@@ -21777,7 +18413,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2027-01-09",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=68731064",
@@ -21996,7 +18632,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-09",
     "validUntil": "2027-01-09",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69762874",
@@ -22227,7 +18863,7 @@
    "eligibilityStatus": "auto_review",
    "eligibility": {
     "state": "auto",
-    "checkedAt": "2026-12-23T19:06:30+09:00",
+    "checkedAt": "2026-12-24T09:00:10+09:00",
     "reviewedAt": "2026-12-19",
     "validUntil": "2027-01-19",
     "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69937925",
