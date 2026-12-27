@@ -1,7 +1,7 @@
 {
   "meta": {
-    "updatedAt": "2026-12-27T19:10:29+09:00",
-    "lastSuccessAt": "2026-12-27T19:10:29+09:00",
+    "updatedAt": "2026-12-28T07:54:39+09:00",
+    "lastSuccessAt": "2026-12-28T07:54:39+09:00",
     "status": "ok",
     "message": "LH 공고 61건 수집",
     "count": 61,
@@ -1033,7 +1033,7 @@
       "district": "",
       "address": "",
       "supplyType": "매입임대",
-      "lhStatus": "공고중",
+      "lhStatus": "접수중",
       "housingRequirement": "확인 필요",
       "requiredDeposit": null,
       "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
@@ -1280,7 +1280,7 @@
       "district": "",
       "address": "",
       "supplyType": "매입임대",
-      "lhStatus": "공고중",
+      "lhStatus": "접수중",
       "housingRequirement": "확인 필요",
       "requiredDeposit": null,
       "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
