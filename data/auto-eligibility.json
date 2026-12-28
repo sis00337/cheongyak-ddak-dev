@@ -10309,6 +10309,119 @@
     }
    }
   },
+  "lh-2015122300021241": {
+   "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70106761",
+   "sha256": "dff051e2df4769eb626b61cf1dc313664ebf1d47ac13cefc5d0d29d47bf7ce08",
+   "announceDate": "2026-12-28",
+   "analyzedAt": "2026-12-28T11:42:49+09:00",
+   "model": "claude-opus-5-5",
+   "promptVersion": 7,
+   "checks": {
+    "housing": {
+     "kind": "none",
+     "page": 9,
+     "quote": "입주자 모집공고일(2026.12.28.) 현재 ①성년자인 무주택세대구성원으로서"
+    },
+    "residence": {
+     "kind": "not_required",
+     "page": 19,
+     "quote": "무주택세대구성원으로서 해당 세대의 월평균소득이 기준 중위소득의 150퍼센트"
+    },
+    "deposit": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    },
+    "householder": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    },
+    "age": {
+     "kind": "range",
+     "page": 9,
+     "quote": "「민법」상 미성년자(19세 미만)는 신청하실 수 없습니다.",
+     "minAge": 19,
+     "maxAge": 0
+    },
+    "marriage": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    },
+    "target": {
+     "kind": "not_required",
+     "basis": "absent",
+     "page": 0,
+     "quote": ""
+    }
+   },
+   "manualChecks": [
+    {
+     "label": "소득 기준",
+     "note": "일반공급은 세대 월평균소득이 기준 중위소득 150% 이하(1인 170%, 2인 160%, 맞벌이 신혼부부 30%p·출산자녀 1인 10%p·2인 이상 20%p 가산), 우선공급은 100% 이하(1인 120%, 2인 110%)여야 합니다.",
+     "page": 14
+    },
+    {
+     "label": "자산·자동차 기준",
+     "note": "총자산 345,000,000원 이하, 자동차 45,420,000원 이하여야 하며, 2023.3.28. 이후 출산자녀가 있으면 1명은 379,000,000원·49,960,000원, 2명 이상은 413,000,000원·54,510,000원까지 완화됩니다.",
+     "page": 12
+    },
+    {
+     "label": "나이 예외·계층별 요건",
+     "note": "19세 미만은 원칙적으로 신청할 수 없지만 청년 계층(18~39세 미혼), 예비신혼부부, 자녀를 양육하는 세대주 등은 법정대리인의 동의나 대리로 신청할 수 있고, 고령자 계층은 65세 이상이어야 합니다.",
+     "page": 9
+    },
+    {
+     "label": "중복 신청·과거 위반",
+     "note": "1세대 1주택 신청이 원칙이라 세대 내 중복 신청은 전부 무효이며(세대주가 아닌 청년끼리는 각각 신청 가능), 세대구성원 중 공공임대 불법양도·전대로 적발된 후 4년이 지나지 않은 사람이 있으면 선정되지 않습니다.",
+     "page": 15
+    },
+    {
+     "label": "우선공급 배점",
+     "note": "거주지역과 청약통장은 신청 요건이 아니지만, 우선공급에서 경쟁하면 인제군 연속 거주기간과 주택청약종합저축 납입횟수 등이 배점에 반영됩니다.",
+     "page": 25
+    }
+   ],
+   "summary": "19세 이상 무주택세대구성원으로서 소득(일반공급 기준 중위소득 150% 이하, 1~2인·출산가구 등은 가산)과 자산 기준을 충족하면 거주지역·청약통장·혼인 여부와 관계없이 신청할 수 있습니다. 청년·신혼부부·고령자 계층과 우선공급, 주거약자용 주택은 별도 요건이 있으며, 18세 청년 등 일부 미성년자도 법정대리인 동의로 신청할 수 있습니다.",
+   "specialSupply": {
+    "multiChild": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "newlywed": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "firstLife": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "oldParent": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "newborn": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "youth": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "institution": {
+     "offered": "no",
+     "basis": "absent"
+    },
+    "relocated": {
+     "offered": "no",
+     "basis": "absent"
+    }
+   }
+  },
   "lh-2015122300021209": {
    "sourceUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69910268",
    "sha256": "527e9b4cec8d643db07efb3eb3b4c4f80827d0a31a2b230d2805ddb9809bd15c",
