@@ -377,6 +377,19 @@
     "units": 1170
    }
   },
+  "2015122300019811": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=66508277",
+   "promptVersion": 1,
+   "readAt": "2026-12-22T21:05:37+09:00",
+   "price": {
+    "sale": {
+     "min": 139246000,
+     "max": 144496000,
+     "page": 1
+    },
+    "units": 19
+   }
+  },
   "2015122300020037": {
    "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=67048725",
    "promptVersion": 1,
@@ -736,19 +749,6 @@
      "max": 167550,
      "page": 2
     }
-   }
-  },
-  "2015122300019811": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=66508277",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T21:05:37+09:00",
-   "price": {
-    "sale": {
-     "min": 139246000,
-     "max": 144496000,
-     "page": 1
-    },
-    "units": 19
    }
   },
   "2015122300020248": {
