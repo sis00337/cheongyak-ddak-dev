@@ -18,180 +18,6 @@
     }
    }
   },
-  "2015122300021167": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69761258",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T20:21:04+09:00",
-   "price": {
-    "deposit": {
-     "min": 11260000,
-     "max": 14689000,
-     "page": 3
-    },
-    "rent": {
-     "min": 212190,
-     "max": 247830,
-     "page": 3
-    }
-   }
-  },
-  "2015122300021178": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69948406",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T20:21:04+09:00",
-   "price": {
-    "deposit": {
-     "min": 199600000,
-     "max": 241200000,
-     "page": 3
-    },
-    "rent": {
-     "min": 798400,
-     "max": 964800,
-     "page": 3
-    },
-    "units": 342
-   }
-  },
-  "2015122300021181": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69827696",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T20:21:04+09:00",
-   "price": {
-    "deposit": {
-     "min": 9808000,
-     "max": 9808000,
-     "page": 2
-    },
-    "rent": {
-     "min": 99700,
-     "max": 99700,
-     "page": 2
-    },
-    "units": 30
-   }
-  },
-  "2015122300021185": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69857412",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T20:21:04+09:00",
-   "price": {
-    "deposit": {
-     "min": 14586000,
-     "max": 15444000,
-     "page": 2
-    },
-    "rent": {
-     "min": 76570,
-     "max": 81080,
-     "page": 2
-    },
-    "units": 90
-   }
-  },
-  "2015122300021204": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69902402",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T20:21:04+09:00",
-   "price": {
-    "note": {
-     "text": "시중 시세의 70~80% 수준 (준전세형)",
-     "page": 1
-    },
-    "units": 7
-   }
-  },
-  "2015122300021210": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69921688",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T20:21:04+09:00",
-   "price": {
-    "deposit": {
-     "min": 18576000,
-     "max": 24768000,
-     "page": 2
-    },
-    "rent": {
-     "min": 100620,
-     "max": 134160,
-     "page": 2
-    },
-    "units": 10
-   }
-  },
-  "2015122300021211": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69921818",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T20:21:04+09:00",
-   "price": {
-    "deposit": {
-     "min": 7437000,
-     "max": 20084000,
-     "page": 2
-    },
-    "rent": {
-     "min": 44620,
-     "max": 120500,
-     "page": 2
-    }
-   }
-  },
-  "2015122300021212": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69922279",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T20:21:04+09:00",
-   "price": {
-    "deposit": {
-     "min": 1000000,
-     "max": 2000000,
-     "page": 1
-    },
-    "units": 52
-   }
-  },
-  "2015122300021216": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69968725",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T20:21:04+09:00",
-   "price": {
-    "deposit": {
-     "min": 600000,
-     "max": 600000,
-     "page": 2
-    },
-    "units": 6
-   }
-  },
-  "2015122300021221": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69968697",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T20:21:04+09:00",
-   "price": {
-    "deposit": {
-     "min": 1000000,
-     "max": 2000000,
-     "page": 2
-    },
-    "units": 44
-   }
-  },
-  "2015122300021228": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70006954",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T20:21:04+09:00",
-   "price": {
-    "deposit": {
-     "min": 16500000,
-     "max": 42400000,
-     "page": 5
-    },
-    "rent": {
-     "min": 68750,
-     "max": 176660,
-     "page": 5
-    }
-   }
-  },
   "2015122300021229": {
    "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70019927",
    "promptVersion": 1,
@@ -207,18 +33,6 @@
      "max": 85890,
      "page": 7
     }
-   }
-  },
-  "2015122300021231": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70050980",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T20:21:04+09:00",
-   "price": {
-    "note": {
-     "text": "시중 시세의 30~40% 수준",
-     "page": 2
-    },
-    "units": 87
    }
   },
   "2015122300021233": {
@@ -514,31 +328,6 @@
     "units": 24
    }
   },
-  "2015122300021225": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70116115",
-   "promptVersion": 1,
-   "readAt": "2026-12-24T19:33:41+09:00",
-   "price": {
-    "deposit": {
-     "min": 1000000,
-     "max": 2000000,
-     "page": 2
-    },
-    "units": 55
-   }
-  },
-  "2015122300021227": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70116861",
-   "promptVersion": 1,
-   "readAt": "2026-12-24T19:33:41+09:00",
-   "price": {
-    "note": {
-     "text": "시중 시세의 70~80% 수준(주택내역 참조)",
-     "page": 2
-    },
-    "units": 27
-   }
-  },
   "2015122300021234": {
    "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70073583",
    "promptVersion": 1,
@@ -662,6 +451,18 @@
      "max": 90550,
      "page": 2
     }
+   }
+  },
+  "2015122300021253": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70202142",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T12:19:05+09:00",
+   "price": {
+    "note": {
+     "text": "시중 시세 30∼40% 수준",
+     "page": 2
+    },
+    "units": 1
    }
   },
   "2015122300021170": {
@@ -846,16 +647,297 @@
     "units": 659
    }
   },
-  "2015122300021253": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70202142",
+  "2015122300021265": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70213421",
    "promptVersion": 1,
-   "readAt": "2026-12-30T12:19:05+09:00",
+   "readAt": "2026-12-30T20:06:47+09:00",
+   "price": {
+    "deposit": {
+     "min": 1000000,
+     "max": 2000000,
+     "page": 2
+    },
+    "units": 68
+   }
+  },
+  "2015122300021267": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70213918",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T20:06:47+09:00",
    "price": {
     "note": {
-     "text": "시중 시세 30∼40% 수준",
+     "text": "시중 시세의 70~80% 수준(전세형)",
+     "page": 2
+    },
+    "units": 30
+   }
+  },
+  "0000061227": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70197756",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T20:06:47+09:00",
+   "price": {
+    "sale": {
+     "min": 206135000,
+     "max": 262182000,
+     "page": 2
+    },
+    "units": 37
+   }
+  },
+  "2015122300021240": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70214843",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T20:06:47+09:00",
+   "price": {
+    "deposit": {
+     "min": 1000000,
+     "max": 2000000,
+     "page": 3
+    },
+    "units": 59
+   }
+  },
+  "2015122300021246": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70222865",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T20:06:47+09:00",
+   "price": {
+    "note": {
+     "text": "시중 시세의 70~80% 수준 임대보증금·임대료",
+     "page": 2
+    },
+    "units": 256
+   }
+  },
+  "2015122300021248": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70200166",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T20:06:47+09:00",
+   "price": {
+    "deposit": {
+     "min": 16708000,
+     "max": 16708000,
+     "page": 1
+    },
+    "rent": {
+     "min": 334250,
+     "max": 334250,
+     "page": 1
+    },
+    "units": 1
+   }
+  },
+  "2015122300021249": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70220793",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T20:06:47+09:00",
+   "price": {
+    "deposit": {
+     "min": 19087000,
+     "max": 84892000,
+     "page": 7
+    },
+    "rent": {
+     "min": 144740,
+     "max": 643760,
+     "page": 7
+    },
+    "units": 191
+   }
+  },
+  "2015122300021250": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70207830",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T20:06:47+09:00",
+   "price": {
+    "deposit": {
+     "min": 1000000,
+     "max": 2000000,
+     "page": 2
+    },
+    "units": 168
+   }
+  },
+  "2015122300021254": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70202346",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T20:06:47+09:00",
+   "price": {
+    "deposit": {
+     "min": 600000,
+     "max": 600000,
      "page": 2
     },
     "units": 1
+   }
+  },
+  "2015122300021259": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70205283",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T20:06:47+09:00",
+   "price": {
+    "note": {
+     "text": "시중 시세의 30~40% 수준",
+     "page": 2
+    },
+    "units": 29
+   }
+  },
+  "2015122300021260": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70209262",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T20:06:47+09:00",
+   "price": {
+    "deposit": {
+     "min": 600000,
+     "max": 600000,
+     "page": 2
+    },
+    "units": 10
+   }
+  },
+  "2015122300021263": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70207833",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T20:06:47+09:00",
+   "price": {
+    "note": {
+     "text": "시중 시세의 70~80% 수준",
+     "page": 2
+    },
+    "units": 26
+   }
+  },
+  "2015122300021264": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70208748",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T20:06:47+09:00",
+   "price": {
+    "deposit": {
+     "min": 1000000,
+     "max": 2000000,
+     "page": 2
+    },
+    "units": 38
+   }
+  },
+  "2015122300021269": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70225925",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T20:06:47+09:00",
+   "price": {
+    "note": {
+     "text": "시중 시세 90% 수준의 전세",
+     "page": 2
+    },
+    "units": 10
+   }
+  },
+  "2015122300021274": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70230909",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T20:06:47+09:00",
+   "price": {
+    "note": {
+     "text": "시중 시세 90% 수준의 전세",
+     "page": 2
+    },
+    "units": 38
+   }
+  },
+  "2015122300021261": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70206785",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T20:06:47+09:00",
+   "price": {
+    "deposit": {
+     "min": 15368000,
+     "max": 51086000,
+     "page": 3
+    },
+    "rent": {
+     "min": 123680,
+     "max": 411120,
+     "page": 3
+    },
+    "units": 200
+   }
+  },
+  "2015122300021262": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70206975",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T20:06:47+09:00",
+   "price": {
+    "deposit": {
+     "min": 13494000,
+     "max": 34700000,
+     "page": 5
+    },
+    "rent": {
+     "min": 108590,
+     "max": 279250,
+     "page": 5
+    },
+    "units": 100
+   }
+  },
+  "0000061241": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70221837",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T20:06:47+09:00",
+   "price": {
+    "sale": {
+     "min": 493695000,
+     "max": 504867400,
+     "page": 2
+    },
+    "units": 54
+   }
+  },
+  "2015122300021251": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70209376",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T20:06:47+09:00",
+   "price": {
+    "note": {
+     "text": "시중 시세의 30∼40% 수준",
+     "page": 2
+    },
+    "units": 10
+   }
+  },
+  "2015122300021252": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70209424",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T20:06:47+09:00",
+   "price": {
+    "note": {
+     "text": "시중 시세 30% 수준",
+     "page": 6
+    },
+    "units": 2
+   }
+  },
+  "0000061243": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70216201",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T20:06:47+09:00",
+   "price": {
+    "sale": {
+     "min": 422700000,
+     "max": 459140000,
+     "page": 4
+    },
+    "units": 357
+   }
+  },
+  "0000061244": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70220456",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T20:06:47+09:00",
+   "price": {
+    "units": 773
    }
   }
  }

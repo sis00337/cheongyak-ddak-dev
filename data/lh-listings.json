@@ -1,122 +1,20 @@
 {
   "meta": {
-    "updatedAt": "2026-12-30T12:04:14+09:00",
-    "lastSuccessAt": "2026-12-30T12:04:14+09:00",
+    "updatedAt": "2026-12-30T19:39:12+09:00",
+    "lastSuccessAt": "2026-12-30T19:39:12+09:00",
     "status": "ok",
-    "message": "LH 공고 60건 수집",
-    "count": 60,
+    "message": "LH 공고 67건 수집",
+    "count": 67,
     "scannedCounts": {
-      "05": 123,
-      "06": 1086,
-      "13": 457,
-      "39": 80
+      "05": 126,
+      "06": 1089,
+      "13": 476,
+      "39": 81
     },
     "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
     "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do"
   },
   "listings": [
-    {
-      "id": "lh0000061239",
-      "origin": "lh",
-      "lhPanId": "0000061239",
-      "houseManageNo": "",
-      "pblancNo": "",
-      "category": "lh_sale",
-      "houseSecd": null,
-      "name": "수원당수 B-3블록 공공분양주택 입주자모집공고",
-      "region": "경기",
-      "regionGroup": "경기",
-      "regionRaw": "경기도",
-      "district": "경기도 수원시 권선구 당수동 수원당수지구 내 B-3블록",
-      "address": "경기도 수원시 권선구 당수동 수원당수지구 내 B-3블록",
-      "supplyType": "공공분양",
-      "lhStatus": "접수중",
-      "housingRequirement": "확인 필요",
-      "requiredDeposit": null,
-      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
-      "residenceRequirement": "확인 필요",
-      "eligibleRegions": [],
-      "priorityRegions": [],
-      "householderOnly": null,
-      "verified": false,
-      "eligibilityStatus": "needs_review",
-      "eligibility": {
-        "state": "needs_review",
-        "reason": "LH 공고문에서 신청 자격을 확인해 주세요."
-      },
-      "evidence": {},
-      "lhRequirements": [],
-      "extraRequirements": [
-        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
-      ],
-      "priceLabel": "평균 분양가",
-      "priceMin": 50200,
-      "priceMax": 70000,
-      "priceRange": "50,200만 원 ~ 70,000만 원",
-      "units": 394,
-      "types": [],
-      "applyStart": "2026-12-28",
-      "applyEnd": "2026-12-30",
-      "applyDates": "2026-12-28 ~ 2026-12-30",
-      "steps": [
-        {
-          "key": "special",
-          "start": "2026-12-28",
-          "end": "2026-12-28"
-        },
-        {
-          "key": "general",
-          "start": "2026-12-29",
-          "end": "2026-12-30"
-        }
-      ],
-      "specialStart": "2026-12-28",
-      "specialEnd": "2026-12-28",
-      "openTime": "10:00",
-      "closeTime": "17:00",
-      "applyWay": "net",
-      "applyPlace": "경기도 수원시 권선구 금곡동 1149",
-      "applyTel": "297-5229",
-      "announceDate": "2026-12-22",
-      "winnersDate": "2027-01-14",
-      "contractStart": null,
-      "moveIn": null,
-      "builder": "한국토지주택공사(LH)",
-      "tel": null,
-      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061239&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
-      "applyUrl": "",
-      "applyPath": "LH 청약플러스",
-      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70098414",
-      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-      "sources": [
-        "LH"
-      ],
-      "supply": [
-        {
-          "place": "수원당수 B3",
-          "label": "59A",
-          "area": "59.98",
-          "count": 146,
-          "price": 502000000
-        },
-        {
-          "place": "수원당수 B3",
-          "label": "74A",
-          "area": "74.95",
-          "count": 150,
-          "price": 612000000
-        },
-        {
-          "place": "수원당수 B3",
-          "label": "84A",
-          "area": "84.77",
-          "count": 98,
-          "price": 700000000
-        }
-      ]
-    },
     {
       "id": "lh2015122300020090",
       "origin": "lh",
@@ -219,996 +117,6 @@
       ]
     },
     {
-      "id": "lh2015122300021167",
-      "origin": "lh",
-      "lhPanId": "2015122300021167",
-      "houseManageNo": "",
-      "pblancNo": "",
-      "category": "lh_rent",
-      "houseSecd": null,
-      "name": "동해천곡5단지 50년 공공임대 예비입주자 모집",
-      "region": "강원",
-      "regionGroup": "강원",
-      "regionRaw": "강원특별자치도",
-      "district": "강원특별자치도 동해시 동굴로 15(천곡동,동해천곡주공5차아파트)",
-      "address": "강원특별자치도 동해시 동굴로 15(천곡동,동해천곡주공5차아파트)",
-      "supplyType": "공공임대",
-      "lhStatus": "접수중",
-      "housingRequirement": "확인 필요",
-      "requiredDeposit": null,
-      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
-      "residenceRequirement": "확인 필요",
-      "eligibleRegions": [],
-      "priorityRegions": [],
-      "householderOnly": null,
-      "verified": false,
-      "eligibilityStatus": "needs_review",
-      "eligibility": {
-        "state": "needs_review",
-        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
-      },
-      "evidence": {},
-      "lhRequirements": [],
-      "extraRequirements": [
-        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
-      ],
-      "priceLabel": "임대보증금·월임대료",
-      "priceMin": null,
-      "priceMax": null,
-      "priceRange": "공고문 확인",
-      "units": 150,
-      "types": [],
-      "applyStart": "2026-12-29",
-      "applyEnd": "2026-12-30",
-      "applyDates": "2026-12-29 ~ 2026-12-30",
-      "openTime": "10:00",
-      "closeTime": "16:10",
-      "applyWay": "net",
-      "applyPlace": "강원특별자치도 동해시 동굴로 15(천곡동,동해천곡주공5차아파트) 관리동 1층 관리사무소",
-      "applyTel": "033-535-2175",
-      "announceDate": "2026-12-08",
-      "winnersDate": "2027-02-25",
-      "contractStart": null,
-      "moveIn": null,
-      "builder": "한국토지주택공사(LH)",
-      "tel": null,
-      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021167&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=08&mi=1026",
-      "applyUrl": "",
-      "applyPath": "LH 청약플러스",
-      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69761258",
-      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-      "sources": [
-        "LH"
-      ],
-      "supply": [
-        {
-          "place": "동해천곡5",
-          "label": "16평(503동)",
-          "area": "37.67",
-          "count": 50
-        },
-        {
-          "place": "동해천곡5",
-          "label": "20평(504~507동)",
-          "area": "49.69",
-          "count": 100
-        }
-      ]
-    },
-    {
-      "id": "lh2015122300021178",
-      "origin": "lh",
-      "lhPanId": "2015122300021178",
-      "houseManageNo": "",
-      "pblancNo": "",
-      "category": "lh_rent",
-      "houseSecd": null,
-      "name": "과천주암 C2블록 신혼희망타운 행복주택 입주자 모집공고",
-      "region": "경기",
-      "regionGroup": "경기",
-      "regionRaw": "경기도",
-      "district": "경기도 과천시 주암동 142",
-      "address": "경기도 과천시 주암동 142",
-      "supplyType": "신혼희망타운(행복주택)",
-      "lhStatus": "접수중",
-      "housingRequirement": "확인 필요",
-      "requiredDeposit": null,
-      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
-      "residenceRequirement": "확인 필요",
-      "eligibleRegions": [],
-      "priorityRegions": [],
-      "householderOnly": null,
-      "verified": false,
-      "eligibilityStatus": "needs_review",
-      "eligibility": {
-        "state": "needs_review",
-        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
-      },
-      "evidence": {},
-      "lhRequirements": [],
-      "extraRequirements": [
-        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
-      ],
-      "priceLabel": "임대보증금·월임대료",
-      "priceMin": null,
-      "priceMax": null,
-      "priceRange": "공고문 확인",
-      "units": 342,
-      "types": [],
-      "applyStart": "2026-12-28",
-      "applyEnd": "2026-12-30",
-      "applyDates": "2026-12-28 ~ 2026-12-30",
-      "openTime": "09:30",
-      "closeTime": "16:05",
-      "applyWay": "both",
-      "applyPlace": "경기도 성남시 분당구 성남대로54번길 3(구미동) 3층 대회의실",
-      "applyPlaceDates": [
-        "2026-12-28",
-        "2026-12-28"
-      ],
-      "applyGuide": [
-        "현장접수 시 혼잡 방지를 위하여 인터넷 신청이 어려운 고령자(65세 이상) 및 장애인 등에 한하여 아래의 장소에서 청약신청을 도와드립니다.",
-        "장 소 : LH 경기남부지역본부 3층 대회의실 (경기 성남시 분당구 성남대로54번길 3, 수인분당선 오리역 1번출구)"
-      ],
-      "applyTel": "1600-1004",
-      "announceDate": "2026-12-16",
-      "winnersDate": "2027-04-27",
-      "contractStart": null,
-      "moveIn": null,
-      "builder": "한국토지주택공사(LH)",
-      "tel": null,
-      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021178&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026",
-      "applyUrl": "",
-      "applyPath": "LH 청약플러스",
-      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69948406",
-      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-      "sources": [
-        "LH"
-      ],
-      "supply": [
-        {
-          "place": "과천주암 C2블록 신혼희망타운 행복주택",
-          "label": "46A",
-          "area": "46.79",
-          "count": 30
-        },
-        {
-          "place": "과천주암 C2블록 신혼희망타운 행복주택",
-          "label": "55A",
-          "area": "55.98",
-          "count": 209
-        },
-        {
-          "place": "과천주암 C2블록 신혼희망타운 행복주택",
-          "label": "55AS(주거약자)",
-          "area": "55.96",
-          "count": 28
-        },
-        {
-          "place": "과천주암 C2블록 신혼희망타운 행복주택",
-          "label": "55B",
-          "area": "55.99",
-          "count": 51
-        },
-        {
-          "place": "과천주암 C2블록 신혼희망타운 행복주택",
-          "label": "55C",
-          "area": "55.99",
-          "count": 24
-        }
-      ]
-    },
-    {
-      "id": "lh2015122300021181",
-      "origin": "lh",
-      "lhPanId": "2015122300021181",
-      "houseManageNo": "",
-      "pblancNo": "",
-      "category": "lh_rent",
-      "houseSecd": null,
-      "name": "영암남풍 고령자복지주택(영구임대) 소득기준완화 예비입주자 모집",
-      "region": "전남",
-      "regionGroup": "전남",
-      "regionRaw": "전남광주통합특별시",
-      "district": "전남광주통합특별시 영암군 영암읍 잠곡동길 81",
-      "address": "전남광주통합특별시 영암군 영암읍 잠곡동길 81",
-      "supplyType": "영구임대",
-      "lhStatus": "접수중",
-      "housingRequirement": "확인 필요",
-      "requiredDeposit": null,
-      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
-      "residenceRequirement": "확인 필요",
-      "eligibleRegions": [],
-      "priorityRegions": [],
-      "householderOnly": null,
-      "verified": false,
-      "eligibilityStatus": "needs_review",
-      "eligibility": {
-        "state": "needs_review",
-        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
-      },
-      "evidence": {},
-      "lhRequirements": [],
-      "extraRequirements": [
-        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
-      ],
-      "priceLabel": "임대보증금·월임대료",
-      "priceMin": null,
-      "priceMax": null,
-      "priceRange": "공고문 확인",
-      "units": 30,
-      "types": [],
-      "applyStart": "2026-12-28",
-      "applyEnd": "2026-12-30",
-      "applyDates": "2026-12-28 ~ 2026-12-30",
-      "openTime": "10:00",
-      "closeTime": "16:10",
-      "applyWay": "both",
-      "applyPlace": "전남광주통합특별시 영암군 영암읍 잠곡동길 81 영암남풍 고령자복지주택 주거행복지원센터(구.관리사무소)",
-      "applyPlaceDates": [
-        "2026-12-30",
-        "2026-12-30"
-      ],
-      "applyGuide": [
-        "현장접수 : '26.12.30(수) 14:00~16:00 (접수처: 영암남풍고령자복지주택 주거행복지원센터)",
-        "현장 신청접수는 2026.12.30(수) 14시부터 일부시간만 진행되므로 일시 및 장소를 확인하여 주시기 바라며, 제출서류와 구비서류를 빠짐없이 지참하여 주시기 바랍니다."
-      ],
-      "applyTel": "1600-1004",
-      "announceDate": "2026-12-09",
-      "winnersDate": "2027-04-09",
-      "contractStart": null,
-      "moveIn": null,
-      "builder": "한국토지주택공사(LH)",
-      "tel": null,
-      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021181&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
-      "applyUrl": "",
-      "applyPath": "LH 청약플러스",
-      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69827696",
-      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-      "sources": [
-        "LH"
-      ],
-      "supply": [
-        {
-          "place": "영암남풍 고령자복지주택",
-          "label": "26형",
-          "area": "26.99",
-          "count": 30
-        }
-      ]
-    },
-    {
-      "id": "lh2015122300021185",
-      "origin": "lh",
-      "lhPanId": "2015122300021185",
-      "houseManageNo": "",
-      "pblancNo": "",
-      "category": "lh_rent",
-      "houseSecd": null,
-      "name": "원주태장8 행복주택 예비입주자 모집",
-      "region": "강원",
-      "regionGroup": "강원",
-      "regionRaw": "강원특별자치도",
-      "district": "강원특별자치도 원주시 소일마을2길 60(태장동)",
-      "address": "강원특별자치도 원주시 소일마을2길 60(태장동)",
-      "supplyType": "행복주택",
-      "lhStatus": "접수중",
-      "housingRequirement": "확인 필요",
-      "requiredDeposit": null,
-      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
-      "residenceRequirement": "확인 필요",
-      "eligibleRegions": [],
-      "priorityRegions": [],
-      "householderOnly": null,
-      "verified": false,
-      "eligibilityStatus": "needs_review",
-      "eligibility": {
-        "state": "needs_review",
-        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
-      },
-      "evidence": {},
-      "lhRequirements": [],
-      "extraRequirements": [
-        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
-      ],
-      "priceLabel": "임대보증금·월임대료",
-      "priceMin": null,
-      "priceMax": null,
-      "priceRange": "공고문 확인",
-      "units": 90,
-      "types": [],
-      "applyStart": "2026-12-29",
-      "applyEnd": "2026-12-30",
-      "applyDates": "2026-12-29 ~ 2026-12-30",
-      "openTime": "10:00",
-      "closeTime": "16:10",
-      "applyWay": "both",
-      "applyPlace": "강원특별자치도 원주시 양지로 26(반곡동) LH원주권주거복지지사 (농협하나로마트 3층)",
-      "applyGuide": [
-        "장애인 등 인터넷 사용이 어려운 신청자는 공고문을 참조하여 모든 신청서류를 구비하여 현장접수",
-        "장소로 방문하시면 접수를 대행하여 드립니다."
-      ],
-      "applyTel": "1600-1004",
-      "announceDate": "2026-12-15",
-      "winnersDate": "2027-04-29",
-      "contractStart": null,
-      "moveIn": null,
-      "builder": "한국토지주택공사(LH)",
-      "tel": null,
-      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021185&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
-      "applyUrl": "",
-      "applyPath": "LH 청약플러스",
-      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69857412",
-      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-      "sources": [
-        "LH"
-      ],
-      "supply": [
-        {
-          "place": "원주태장8 행복주택",
-          "label": "21(청년)",
-          "area": "21.12",
-          "count": 90
-        }
-      ]
-    },
-    {
-      "id": "lh2015122300021204",
-      "origin": "lh",
-      "lhPanId": "2015122300021204",
-      "houseManageNo": "",
-      "pblancNo": "",
-      "category": "lh_rent",
-      "houseSecd": null,
-      "name": "[충북지역본부]신혼·신생아 매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
-      "region": "충북",
-      "regionGroup": "충북",
-      "regionRaw": "충청북도",
-      "district": "",
-      "address": "",
-      "supplyType": "매입임대",
-      "lhStatus": "접수중",
-      "housingRequirement": "확인 필요",
-      "requiredDeposit": null,
-      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
-      "residenceRequirement": "확인 필요",
-      "eligibleRegions": [],
-      "priorityRegions": [],
-      "householderOnly": null,
-      "verified": false,
-      "eligibilityStatus": "needs_review",
-      "eligibility": {
-        "state": "needs_review",
-        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
-      },
-      "evidence": {},
-      "lhRequirements": [
-        "공통신청자격: ？＊공고일 현재 무주택세대구성원으로서 신혼·신생아 매입임대주택Ⅱ 소득 및 자산기준을 충족하는, ① 신혼부부 : 공고일 현재 혼인 7년 이내(혼인신고일이 2019.12.15.~2026.12.15.)인 사람 ② 예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람 ③-1 한부모가족 : 6세…",
-        "1순위: * 신생아 가구 * 지원대상 한부모가족(「한부모가족 지원법 시행규칙」 제3조에 따라 성평등부장관이 정하여 고시하는 모자가족 또는 부자가족)",
-        "2순위: 1순위가 아닌, * 미성년 자녀가 있는 신혼부부 및 예비신혼부부 * 6세 이하 자녀가 있는 한부모 가족",
-        "3순위: * 미성년 자녀가 없는 신혼부부 및 예비신혼부부"
-      ],
-      "extraRequirements": [
-        "공통신청자격: ？＊공고일 현재 무주택세대구성원으로서 신혼·신생아 매입임대주택Ⅱ 소득 및 자산기준을 충족하는, ① 신혼부부 : 공고일 현재 혼인 7년 이내(혼인신고일이 2019.12.15.~2026.12.15.)인 사람 ② 예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람 ③-1 한부모가족 : 6세…",
-        "1순위: * 신생아 가구 * 지원대상 한부모가족(「한부모가족 지원법 시행규칙」 제3조에 따라 성평등부장관이 정하여 고시하는 모자가족 또는 부자가족)",
-        "2순위: 1순위가 아닌, * 미성년 자녀가 있는 신혼부부 및 예비신혼부부 * 6세 이하 자녀가 있는 한부모 가족",
-        "3순위: * 미성년 자녀가 없는 신혼부부 및 예비신혼부부",
-        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
-      ],
-      "priceLabel": "임대보증금·월임대료",
-      "priceMin": null,
-      "priceMax": null,
-      "priceRange": "공고문 확인",
-      "units": 7,
-      "types": [],
-      "applyStart": "2026-12-28",
-      "applyEnd": "2026-12-30",
-      "applyDates": "2026-12-28 ~ 2026-12-30",
-      "openTime": "10:00",
-      "closeTime": "16:00",
-      "applyWay": "net",
-      "announceDate": "2026-12-15",
-      "winnersDate": "2027-03-25",
-      "contractStart": null,
-      "moveIn": null,
-      "builder": "한국토지주택공사(LH)",
-      "tel": null,
-      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021204&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-      "applyUrl": "",
-      "applyPath": "LH 청약플러스",
-      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69902402",
-      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-      "sources": [
-        "LH"
-      ],
-      "noticeName": "[충북지역본부]신혼·신생아 매입임대주택Ⅱ(전세형) 예비입주자 모집공고(261215)",
-      "supply": [
-        {
-          "place": "신혼신생아매입임대Ⅱ(전세형)(청주시 서원구)_20261215 공고",
-          "count": 6,
-          "recruits": 18
-        },
-        {
-          "place": "신혼신생아매입임대Ⅱ(전세형)(청주시 흥덕구)_20261215 공고",
-          "count": 1,
-          "recruits": 3
-        }
-      ],
-      "recruits": 21
-    },
-    {
-      "id": "lh2015122300021210",
-      "origin": "lh",
-      "lhPanId": "2015122300021210",
-      "houseManageNo": "",
-      "pblancNo": "",
-      "category": "lh_rent",
-      "houseSecd": null,
-      "name": "광주첨단 H-1BL 행복주택 예비입주자 모집",
-      "region": "광주",
-      "regionGroup": "광주",
-      "regionRaw": "전남광주통합특별시",
-      "district": "전남광주통합특별시 광산구 첨단중앙로152번길 6-8(쌍암동)",
-      "address": "전남광주통합특별시 광산구 첨단중앙로152번길 6-8(쌍암동)",
-      "supplyType": "행복주택",
-      "lhStatus": "접수중",
-      "housingRequirement": "확인 필요",
-      "requiredDeposit": null,
-      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
-      "residenceRequirement": "확인 필요",
-      "eligibleRegions": [],
-      "priorityRegions": [],
-      "householderOnly": null,
-      "verified": false,
-      "eligibilityStatus": "needs_review",
-      "eligibility": {
-        "state": "needs_review",
-        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
-      },
-      "evidence": {},
-      "lhRequirements": [],
-      "extraRequirements": [
-        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
-      ],
-      "priceLabel": "임대보증금·월임대료",
-      "priceMin": null,
-      "priceMax": null,
-      "priceRange": "공고문 확인",
-      "units": 10,
-      "types": [],
-      "applyStart": "2026-12-29",
-      "applyEnd": "2026-12-30",
-      "applyDates": "2026-12-29 ~ 2026-12-30",
-      "openTime": "10:00",
-      "closeTime": "16:10",
-      "applyWay": "both",
-      "applyPlace": "전남광주통합특별시 광산구 임방울대로800번길 11-5(월계동,광주첨단 LH 3단지) 2층 LH광주북부권주거복지지사",
-      "applyPlaceDates": [
-        "2026-12-30",
-        "2026-12-30"
-      ],
-      "applyGuide": [
-        "현장접수는 12.30(수) 10:00~16:00 당일 하루만 가능합니다.(점심시간 12:00~13:00 제외)"
-      ],
-      "applyTel": "1600-1004",
-      "announceDate": "2026-12-15",
-      "winnersDate": "2027-04-22",
-      "contractStart": null,
-      "moveIn": null,
-      "builder": "한국토지주택공사(LH)",
-      "tel": null,
-      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021210&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
-      "applyUrl": "",
-      "applyPath": "LH 청약플러스",
-      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69921688",
-      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-      "sources": [
-        "LH"
-      ],
-      "noticeName": "광주첨단 H-1BL 행복주택 예비입주자 모집(2026.12.15.공고)",
-      "supply": [
-        {
-          "place": "광주첨단 창업지원주택",
-          "label": "21형(창업(주거약자용))",
-          "area": "21.88",
-          "count": 10
-        }
-      ]
-    },
-    {
-      "id": "lh2015122300021211",
-      "origin": "lh",
-      "lhPanId": "2015122300021211",
-      "houseManageNo": "",
-      "pblancNo": "",
-      "category": "lh_rent",
-      "houseSecd": null,
-      "name": "장성삼계 행복주택 예비입주자 모집",
-      "region": "전남",
-      "regionGroup": "전남",
-      "regionRaw": "전남광주통합특별시",
-      "district": "전남광주통합특별시 장성군 삼계면 영장로 1589",
-      "address": "전남광주통합특별시 장성군 삼계면 영장로 1589",
-      "supplyType": "행복주택",
-      "lhStatus": "접수중",
-      "housingRequirement": "확인 필요",
-      "requiredDeposit": null,
-      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
-      "residenceRequirement": "확인 필요",
-      "eligibleRegions": [],
-      "priorityRegions": [],
-      "householderOnly": null,
-      "verified": false,
-      "eligibilityStatus": "needs_review",
-      "eligibility": {
-        "state": "needs_review",
-        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
-      },
-      "evidence": {},
-      "lhRequirements": [],
-      "extraRequirements": [
-        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
-      ],
-      "priceLabel": "임대보증금·월임대료",
-      "priceMin": null,
-      "priceMax": null,
-      "priceRange": "공고문 확인",
-      "units": 30,
-      "types": [],
-      "applyStart": "2026-12-29",
-      "applyEnd": "2026-12-30",
-      "applyDates": "2026-12-29 ~ 2026-12-30",
-      "openTime": "10:00",
-      "closeTime": "16:10",
-      "applyWay": "both",
-      "applyPlace": "전남광주통합특별시 광산구 임방울대로800번길 11-5(월계동,광주첨단 LH 3단지) 상가 2층 LH광주북부권주거복지지사",
-      "applyPlaceDates": [
-        "2026-12-30",
-        "2026-12-30"
-      ],
-      "applyGuide": [
-        "현장접수는 12.30(수) 10:00~16:00 당일 하루만 가능합니다.(점심시간 12:00~13:00 제외)"
-      ],
-      "applyTel": "1600-1004",
-      "announceDate": "2026-12-15",
-      "winnersDate": "2027-04-22",
-      "contractStart": null,
-      "moveIn": null,
-      "builder": "한국토지주택공사(LH)",
-      "tel": null,
-      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021211&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
-      "applyUrl": "",
-      "applyPath": "LH 청약플러스",
-      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69921818",
-      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-      "sources": [
-        "LH"
-      ],
-      "noticeName": "장성삼계 행복주택 예비입주자 모집(2026.12.15)",
-      "supply": [
-        {
-          "place": "장성삼계 행복주택",
-          "label": "16(대학생계층,청년계층)",
-          "area": "16.98",
-          "count": 10
-        },
-        {
-          "place": "장성삼계 행복주택",
-          "label": "36(청년계층, 신혼부부 및 한부모가족, 고령자)",
-          "area": "36.65",
-          "count": 20
-        }
-      ]
-    },
-    {
-      "id": "lh2015122300021212",
-      "origin": "lh",
-      "lhPanId": "2015122300021212",
-      "houseManageNo": "",
-      "pblancNo": "",
-      "category": "lh_rent",
-      "houseSecd": null,
-      "name": "[충북지역본부]청년 매입임대주택 예비입주자 모집 공고",
-      "region": "충북",
-      "regionGroup": "충북",
-      "regionRaw": "충청북도",
-      "district": "",
-      "address": "",
-      "supplyType": "매입임대",
-      "lhStatus": "접수중",
-      "housingRequirement": "확인 필요",
-      "requiredDeposit": null,
-      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
-      "residenceRequirement": "확인 필요",
-      "eligibleRegions": [],
-      "priorityRegions": [],
-      "householderOnly": null,
-      "verified": false,
-      "eligibilityStatus": "needs_review",
-      "eligibility": {
-        "state": "needs_review",
-        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
-      },
-      "evidence": {},
-      "lhRequirements": [
-        "공통신청자격: ？ 공고일 현재 무주택자인 미혼 청년으로서 소득 및 자산 기준을 충족하는, ① 19세 이상39세 이하인 사람 (1986.12.16. ~ 2007.12.15. 출생자) ② 대학교재학생(입학·복학 예정자 포함) ③ 취업준비생(고등학교·대학교 등을 졸업·중퇴 후 2년 이내인 사람으로서 미취업자) * ①에 해당되지 않는 사람만 …",
-        "1순위: ？「국민기초생활보장법」 제7조에 따른 생계·의료·주거급여 중 어느 하나에 해당하는 급여를 받는 수급자 가구 ？「한부모가족 지원법 시행규칙」 제3조에 따라 성평등가족부장관이 정하는 기준에 해당하는 한부모가족 ？「국민기초생활보장법」 제2조 제10호에 해당하는 차상위계층 가구",
-        "2순위: ？ 본인과 부모의 월평균 소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 100% 이하이고, 본인과 부모의 자산이 국민임대주택 자산기준을 충족하는 자",
-        "3순위: ？ 본인의 월평균 소득이 전년도 도시근로자 1인 가구 월평균소득 100% 이하이고, 행복주택(청년) 자산기준을 충족하는 자"
-      ],
-      "extraRequirements": [
-        "공통신청자격: ？ 공고일 현재 무주택자인 미혼 청년으로서 소득 및 자산 기준을 충족하는, ① 19세 이상39세 이하인 사람 (1986.12.16. ~ 2007.12.15. 출생자) ② 대학교재학생(입학·복학 예정자 포함) ③ 취업준비생(고등학교·대학교 등을 졸업·중퇴 후 2년 이내인 사람으로서 미취업자) * ①에 해당되지 않는 사람만 …",
-        "1순위: ？「국민기초생활보장법」 제7조에 따른 생계·의료·주거급여 중 어느 하나에 해당하는 급여를 받는 수급자 가구 ？「한부모가족 지원법 시행규칙」 제3조에 따라 성평등가족부장관이 정하는 기준에 해당하는 한부모가족 ？「국민기초생활보장법」 제2조 제10호에 해당하는 차상위계층 가구",
-        "2순위: ？ 본인과 부모의 월평균 소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 100% 이하이고, 본인과 부모의 자산이 국민임대주택 자산기준을 충족하는 자",
-        "3순위: ？ 본인의 월평균 소득이 전년도 도시근로자 1인 가구 월평균소득 100% 이하이고, 행복주택(청년) 자산기준을 충족하는 자",
-        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
-      ],
-      "priceLabel": "임대보증금·월임대료",
-      "priceMin": null,
-      "priceMax": null,
-      "priceRange": "공고문 확인",
-      "units": 52,
-      "types": [],
-      "applyStart": "2026-12-28",
-      "applyEnd": "2026-12-30",
-      "applyDates": "2026-12-28 ~ 2026-12-30",
-      "openTime": "10:00",
-      "closeTime": "16:00",
-      "applyWay": "net",
-      "announceDate": "2026-12-15",
-      "winnersDate": "2027-03-25",
-      "contractStart": null,
-      "moveIn": null,
-      "builder": "한국토지주택공사(LH)",
-      "tel": null,
-      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021212&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-      "applyUrl": "",
-      "applyPath": "LH 청약플러스",
-      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69922279",
-      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-      "sources": [
-        "LH"
-      ],
-      "noticeName": "[충북지역본부]청년 매입임대주택 예비입주자 모집 공고(261215)",
-      "supply": [
-        {
-          "place": "청년매입임대(청주시 서원구)_20261215 공고",
-          "count": 5,
-          "recruits": 15
-        },
-        {
-          "place": "청년매입임대(청주시 청원구)_20261215 공고",
-          "count": 5,
-          "recruits": 15
-        },
-        {
-          "place": "청년매입임대(청주시 상당구)_20261215 공고",
-          "count": 12,
-          "recruits": 36
-        },
-        {
-          "place": "청년매입임대(청주시 흥덕구)_20261215 공고",
-          "count": 30,
-          "recruits": 90
-        }
-      ],
-      "recruits": 156
-    },
-    {
-      "id": "lh2015122300021216",
-      "origin": "lh",
-      "lhPanId": "2015122300021216",
-      "houseManageNo": "",
-      "pblancNo": "",
-      "category": "lh_rent",
-      "houseSecd": null,
-      "name": "[경남지역본부] 기숙사형 청년주택(여성전용) 예비입주자 모집공고",
-      "region": "경남",
-      "regionGroup": "경남",
-      "regionRaw": "경상남도",
-      "district": "",
-      "address": "",
-      "supplyType": "매입임대",
-      "lhStatus": "접수중",
-      "housingRequirement": "확인 필요",
-      "requiredDeposit": null,
-      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
-      "residenceRequirement": "확인 필요",
-      "eligibleRegions": [],
-      "priorityRegions": [],
-      "householderOnly": null,
-      "verified": false,
-      "eligibilityStatus": "needs_review",
-      "eligibility": {
-        "state": "needs_review",
-        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
-      },
-      "evidence": {},
-      "lhRequirements": [
-        "공통신청자격: 공고일('26.12.17.) 현재 무주택자인 미혼 청년으로서 소득 기준을 충족하는, ① 대학교 및 대학원 재학생(입학·복학 예정자 포함) ② 19세 이상 39세 이하인 사람 (1986.12.18. ~ 2007.12.17. 출생자) * ②은 3순위에 한하여 신청 가능합니다. * 외국인은 신청 불가하며, 재외국민 거주자(재외…",
-        "1순위: -「국민기초생활보장법」 제7조에 따른 생계·의료·주거급여 중 어느 하나에 해당하는 급여를 받는 수급자 가구에 속하는 대학생·대학원생 -「한부모가족 지원법 시행규칙」 제3조에 따라 성평등가족부장관이 정하는 기준에 해당하는 한부모가족 대학생·대학원생 -「국민기초생활보장법」 제2조 제10호에 해당하는 차상위계층 가구에 속하는 …",
-        "2순위: 본인과 부모의 월평균 소득이 전년도 도시근로자 가구당 월평균소득 100% 이하인 대학생·대학원생",
-        "3순위: 본인의 월평균 소득이 전년도 도시근로자 1인가구 월평균소득 100% 이하인 대학생·대학원생 및 19세 이상 39세 이하인 사람"
-      ],
-      "extraRequirements": [
-        "공통신청자격: 공고일('26.12.17.) 현재 무주택자인 미혼 청년으로서 소득 기준을 충족하는, ① 대학교 및 대학원 재학생(입학·복학 예정자 포함) ② 19세 이상 39세 이하인 사람 (1986.12.18. ~ 2007.12.17. 출생자) * ②은 3순위에 한하여 신청 가능합니다. * 외국인은 신청 불가하며, 재외국민 거주자(재외…",
-        "1순위: -「국민기초생활보장법」 제7조에 따른 생계·의료·주거급여 중 어느 하나에 해당하는 급여를 받는 수급자 가구에 속하는 대학생·대학원생 -「한부모가족 지원법 시행규칙」 제3조에 따라 성평등가족부장관이 정하는 기준에 해당하는 한부모가족 대학생·대학원생 -「국민기초생활보장법」 제2조 제10호에 해당하는 차상위계층 가구에 속하는 …",
-        "2순위: 본인과 부모의 월평균 소득이 전년도 도시근로자 가구당 월평균소득 100% 이하인 대학생·대학원생",
-        "3순위: 본인의 월평균 소득이 전년도 도시근로자 1인가구 월평균소득 100% 이하인 대학생·대학원생 및 19세 이상 39세 이하인 사람",
-        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
-      ],
-      "priceLabel": "임대보증금·월임대료",
-      "priceMin": null,
-      "priceMax": null,
-      "priceRange": "공고문 확인",
-      "units": 6,
-      "types": [],
-      "applyStart": "2026-12-28",
-      "applyEnd": "2026-12-30",
-      "applyDates": "2026-12-28 ~ 2026-12-30",
-      "openTime": "10:00",
-      "closeTime": "16:10",
-      "applyWay": "net",
-      "announceDate": "2026-12-17",
-      "winnersDate": "2027-03-19",
-      "contractStart": null,
-      "moveIn": null,
-      "builder": "한국토지주택공사(LH)",
-      "tel": null,
-      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021216&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-      "applyUrl": "",
-      "applyPath": "LH 청약플러스",
-      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69968725",
-      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-      "sources": [
-        "LH"
-      ],
-      "supply": [
-        {
-          "place": "경남 창원시(상우더헤라우스)",
-          "count": 6,
-          "recruits": 18
-        }
-      ],
-      "recruits": 18
-    },
-    {
-      "id": "lh2015122300021221",
-      "origin": "lh",
-      "lhPanId": "2015122300021221",
-      "houseManageNo": "",
-      "pblancNo": "",
-      "category": "lh_rent",
-      "houseSecd": null,
-      "name": "[경남지역본부]26년 4차 청년매입임대 예비입주자 모집공고",
-      "region": "경남",
-      "regionGroup": "경남",
-      "regionRaw": "경상남도",
-      "district": "",
-      "address": "",
-      "supplyType": "매입임대",
-      "lhStatus": "접수중",
-      "housingRequirement": "확인 필요",
-      "requiredDeposit": null,
-      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
-      "residenceRequirement": "확인 필요",
-      "eligibleRegions": [],
-      "priorityRegions": [],
-      "householderOnly": null,
-      "verified": false,
-      "eligibilityStatus": "needs_review",
-      "eligibility": {
-        "state": "needs_review",
-        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
-      },
-      "evidence": {},
-      "lhRequirements": [
-        "공통신청자격: 공고일 현재 무주택자인 미혼 청년으로서 소득 및 자산 기준을 충족하는, ① 19세 이상39세 이하인 사람 ② 대학생(입학·복학 예정자 포함) ③ 취업준비생(고등학교·대학교 등을 졸업·중퇴 후 2년 이내인 사람으로서 미취업자)",
-        "1순위: 「국민기초생활보장법」 제7조에 따른 생계·의료·주거급여 중 어느 하나에 해당하는 급여를 받는 수급자 가구 「한부모가족 지원법 시행규칙」 제3조에 따라 여성가족부장관이 정하는 기준에 해당하는 한부모가족 「국민기초생활보장법」 제2조 제10호에 해당하는 차상위계층 가구",
-        "2순위: 본인과 부모의 월평균 소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 100% 이하이고, 본인과 부모의 자산이 국민임대주택 자산기준을 충족하는 자",
-        "3순위: 본인의 월평균 소득이 전년도 도시근로자 1인 가구 월평균소득 100% 이하이고, 행복주택(청년) 자산기준을 충족하는 자"
-      ],
-      "extraRequirements": [
-        "공통신청자격: 공고일 현재 무주택자인 미혼 청년으로서 소득 및 자산 기준을 충족하는, ① 19세 이상39세 이하인 사람 ② 대학생(입학·복학 예정자 포함) ③ 취업준비생(고등학교·대학교 등을 졸업·중퇴 후 2년 이내인 사람으로서 미취업자)",
-        "1순위: 「국민기초생활보장법」 제7조에 따른 생계·의료·주거급여 중 어느 하나에 해당하는 급여를 받는 수급자 가구 「한부모가족 지원법 시행규칙」 제3조에 따라 여성가족부장관이 정하는 기준에 해당하는 한부모가족 「국민기초생활보장법」 제2조 제10호에 해당하는 차상위계층 가구",
-        "2순위: 본인과 부모의 월평균 소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 100% 이하이고, 본인과 부모의 자산이 국민임대주택 자산기준을 충족하는 자",
-        "3순위: 본인의 월평균 소득이 전년도 도시근로자 1인 가구 월평균소득 100% 이하이고, 행복주택(청년) 자산기준을 충족하는 자",
-        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
-      ],
-      "priceLabel": "임대보증금·월임대료",
-      "priceMin": null,
-      "priceMax": null,
-      "priceRange": "공고문 확인",
-      "units": 44,
-      "types": [],
-      "applyStart": "2026-12-28",
-      "applyEnd": "2026-12-30",
-      "applyDates": "2026-12-28 ~ 2026-12-30",
-      "announceDate": "2026-12-17",
-      "winnersDate": "2027-03-19",
-      "contractStart": null,
-      "moveIn": null,
-      "builder": "한국토지주택공사(LH)",
-      "tel": null,
-      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021221&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-      "applyUrl": "",
-      "applyPath": "LH 청약플러스",
-      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69968697",
-      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-      "sources": [
-        "LH"
-      ],
-      "supply": [
-        {
-          "place": "경남 창원시(공동거주형)",
-          "count": 2,
-          "recruits": 10
-        },
-        {
-          "place": "경남 창원시(마산)",
-          "count": 2,
-          "recruits": 10
-        },
-        {
-          "place": "경남 창원시(창원)",
-          "count": 6,
-          "recruits": 18
-        },
-        {
-          "place": "경남 창원시(진해)",
-          "count": 7,
-          "recruits": 21
-        },
-        {
-          "place": "경남 진주시",
-          "count": 15,
-          "recruits": 60
-        },
-        {
-          "place": "경남 김해시",
-          "count": 12,
-          "recruits": 48
-        }
-      ],
-      "recruits": 167
-    },
-    {
-      "id": "lh2015122300021228",
-      "origin": "lh",
-      "lhPanId": "2015122300021228",
-      "houseManageNo": "",
-      "pblancNo": "",
-      "category": "lh_rent",
-      "houseSecd": null,
-      "name": "양산사송 A-8BL 행복주택 입주자격완화 입주자 추가모집",
-      "region": "경남",
-      "regionGroup": "경남",
-      "regionRaw": "경상남도",
-      "district": "경상남도 양산시 동면 사송로 183",
-      "address": "경상남도 양산시 동면 사송로 183",
-      "supplyType": "행복주택",
-      "lhStatus": "접수중",
-      "housingRequirement": "확인 필요",
-      "requiredDeposit": null,
-      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
-      "residenceRequirement": "확인 필요",
-      "eligibleRegions": [],
-      "priorityRegions": [],
-      "householderOnly": null,
-      "verified": false,
-      "eligibilityStatus": "needs_review",
-      "eligibility": {
-        "state": "needs_review",
-        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
-      },
-      "evidence": {},
-      "lhRequirements": [],
-      "extraRequirements": [
-        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
-      ],
-      "priceLabel": "임대보증금·월임대료",
-      "priceMin": null,
-      "priceMax": null,
-      "priceRange": "공고문 확인",
-      "units": 24,
-      "types": [],
-      "applyStart": "2026-12-28",
-      "applyEnd": "2026-12-30",
-      "applyDates": "2026-12-28 ~ 2026-12-30",
-      "openTime": "10:00",
-      "closeTime": "17:10",
-      "applyWay": "both",
-      "applyPlace": "경상남도 양산시 물금읍 청운로 358 LH 양산권주거복지지사 6층",
-      "applyPlaceDates": [
-        "2026-12-30",
-        "2026-12-30"
-      ],
-      "applyGuide": [
-        "접수처는 현장접수일 당일(2026.12.30.) 운영하므로 본 공고와 관련된 문의는 대표 콜센터 1600-1004로 문의하시기 바랍니다."
-      ],
-      "applyTel": "1600-1004",
-      "announceDate": "2026-12-18",
-      "winnersDate": "2027-01-21",
-      "contractStart": null,
-      "moveIn": null,
-      "builder": "한국토지주택공사(LH)",
-      "tel": null,
-      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021228&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
-      "applyUrl": "",
-      "applyPath": "LH 청약플러스",
-      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70006954",
-      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-      "sources": [
-        "LH"
-      ],
-      "supply": [
-        {
-          "place": "양산사송 A-8BL 행복주택",
-          "label": "21A(대학생, 청년)",
-          "area": "21.82",
-          "count": 9
-        },
-        {
-          "place": "양산사송 A-8BL 행복주택",
-          "label": "21A(주거급여수급자)",
-          "area": "21.82",
-          "count": 2
-        },
-        {
-          "place": "양산사송 A-8BL 행복주택",
-          "label": "29A(대학생, 청년)",
-          "area": "29.94",
-          "count": 3
-        },
-        {
-          "place": "양산사송 A-8BL 행복주택",
-          "label": "29A(신혼부부)",
-          "area": "29.94",
-          "count": 3
-        },
-        {
-          "place": "양산사송 A-8BL 행복주택",
-          "label": "29B(고령자)",
-          "area": "29.94",
-          "count": 2
-        },
-        {
-          "place": "양산사송 A-8BL 행복주택",
-          "label": "29B(주거급여수급자)",
-          "area": "29.94",
-          "count": 1
-        },
-        {
-          "place": "양산사송 A-8BL 행복주택",
-          "label": "44A(신혼부부)",
-          "area": "44.45",
-          "count": 4
-        }
-      ]
-    },
-    {
       "id": "lh2015122300021229",
       "origin": "lh",
       "lhPanId": "2015122300021229",
@@ -1296,123 +204,6 @@
           "count": 17
         }
       ]
-    },
-    {
-      "id": "lh2015122300021231",
-      "origin": "lh",
-      "lhPanId": "2015122300021231",
-      "houseManageNo": "",
-      "pblancNo": "",
-      "category": "lh_rent",
-      "houseSecd": null,
-      "name": "[경남지역본부]26년 4차 신혼·신생아매입임대Ⅰ 예비입주자 모집공고",
-      "region": "경남",
-      "regionGroup": "경남",
-      "regionRaw": "경상남도",
-      "district": "",
-      "address": "",
-      "supplyType": "매입임대",
-      "lhStatus": "접수중",
-      "housingRequirement": "확인 필요",
-      "requiredDeposit": null,
-      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
-      "residenceRequirement": "확인 필요",
-      "eligibleRegions": [],
-      "priorityRegions": [],
-      "householderOnly": null,
-      "verified": false,
-      "eligibilityStatus": "needs_review",
-      "eligibility": {
-        "state": "needs_review",
-        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
-      },
-      "evidence": {},
-      "lhRequirements": [
-        "공통신청자격: 공고일 현재 무주택세대구성원으로서 신혼·신생아 매입임대주택Ⅰ 소득 및 자산기준을 충족하는, ① 신혼부부 : 공고일 현재 혼인 7년 이내인 사람 ② 예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람 ③-1 한부모가족 : 6세 이하 자녀를 둔 모자가족 또는 부자가족 ③-2 지원대상 한부…",
-        "1순위: - 신생아 가구 - 지원대상 한부모가족(「한부모가족 지원법 시행규칙」 제3조에 따라 여성가족부장관이 정하여 고시하는 모자가족 또는 부자가족)",
-        "2순위: 1순위가 아닌, - 미성년 자녀가 있는 신혼부부 및 예비신혼부부 - 6세 이하 자녀가 있는 한부모 가족",
-        "3순위: - 미성년 자녀가 없는 신혼부부 및 예비신혼부부"
-      ],
-      "extraRequirements": [
-        "공통신청자격: 공고일 현재 무주택세대구성원으로서 신혼·신생아 매입임대주택Ⅰ 소득 및 자산기준을 충족하는, ① 신혼부부 : 공고일 현재 혼인 7년 이내인 사람 ② 예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람 ③-1 한부모가족 : 6세 이하 자녀를 둔 모자가족 또는 부자가족 ③-2 지원대상 한부…",
-        "1순위: - 신생아 가구 - 지원대상 한부모가족(「한부모가족 지원법 시행규칙」 제3조에 따라 여성가족부장관이 정하여 고시하는 모자가족 또는 부자가족)",
-        "2순위: 1순위가 아닌, - 미성년 자녀가 있는 신혼부부 및 예비신혼부부 - 6세 이하 자녀가 있는 한부모 가족",
-        "3순위: - 미성년 자녀가 없는 신혼부부 및 예비신혼부부",
-        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
-      ],
-      "priceLabel": "임대보증금·월임대료",
-      "priceMin": null,
-      "priceMax": null,
-      "priceRange": "공고문 확인",
-      "units": 87,
-      "types": [],
-      "applyStart": "2026-12-28",
-      "applyEnd": "2026-12-30",
-      "applyDates": "2026-12-28 ~ 2026-12-30",
-      "announceDate": "2026-12-21",
-      "winnersDate": "2027-03-19",
-      "contractStart": null,
-      "moveIn": null,
-      "builder": "한국토지주택공사(LH)",
-      "tel": null,
-      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021231&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-      "applyUrl": "",
-      "applyPath": "LH 청약플러스",
-      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70050980",
-      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-      "sources": [
-        "LH"
-      ],
-      "supply": [
-        {
-          "place": "경남 창원시(마산합포구)",
-          "count": 1,
-          "recruits": 5
-        },
-        {
-          "place": "경남 창원시(마산회원구)",
-          "count": 1,
-          "recruits": 5
-        },
-        {
-          "place": "경남 창원시(성산구)",
-          "count": 3,
-          "recruits": 15
-        },
-        {
-          "place": "경남 창원시(의창구)",
-          "count": 4,
-          "recruits": 20
-        },
-        {
-          "place": "경남 창원시(진해구)",
-          "count": 16,
-          "recruits": 48
-        },
-        {
-          "place": "경남 진주시",
-          "count": 2,
-          "recruits": 12
-        },
-        {
-          "place": "경남 사천시",
-          "count": 5,
-          "recruits": 20
-        },
-        {
-          "place": "경남 김해시",
-          "count": 50,
-          "recruits": 150
-        },
-        {
-          "place": "경남 양산시",
-          "count": 5,
-          "recruits": 20
-        }
-      ],
-      "recruits": 295
     },
     {
       "id": "lh2015122300021233",
@@ -3559,207 +2350,6 @@
       "recruits": 72
     },
     {
-      "id": "lh2015122300021225",
-      "origin": "lh",
-      "lhPanId": "2015122300021225",
-      "houseManageNo": "",
-      "pblancNo": "",
-      "category": "lh_rent",
-      "houseSecd": null,
-      "name": "[전북지역본부]2026년 4차 청년매입임대주택 예비입주자 모집공고",
-      "region": "전북",
-      "regionGroup": "전북",
-      "regionRaw": "전북특별자치도",
-      "district": "",
-      "address": "",
-      "supplyType": "매입임대",
-      "lhStatus": "공고중",
-      "housingRequirement": "확인 필요",
-      "requiredDeposit": null,
-      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
-      "residenceRequirement": "확인 필요",
-      "eligibleRegions": [],
-      "priorityRegions": [],
-      "householderOnly": null,
-      "verified": false,
-      "eligibilityStatus": "needs_review",
-      "eligibility": {
-        "state": "needs_review",
-        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
-      },
-      "evidence": {},
-      "lhRequirements": [
-        "공통신청자격: 공고일 현재(2026.12.24.) 무주택자인 미혼 청년으로서 소득 및 자산 기준을 충족하는, ① 19세 이상 39세 이하인 사람 (1986.12.25. ~ 2007.12.24. 출생자) ② 대학교 재학생(입학·복학 예정자 포함) ③ 취업준비생(고등학교·대학교 등을 졸업·중퇴 후 2년 이내인 사람으로서 미취업자) * ①에…",
-        "1순위: ○「국민기초생활보장법」 제7조에 따른 생계·의료·주거급여 중 어느 하나에 해당하는 급여를 받는 수급자 가구 * 신청자 본인이 수급자가 아닌 경우, 수급자인 부모와 동일 주민등록표에 등재되어 있어야 하며, 30세 미만인 경우에 한하여 수급자인 부모와 분리 거주 시에도 신청 가능 ** 시설에서 급여를 실시하는 보장시설 수급자…",
-        "2순위: 본인과 부모의 월평균 소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 100% 이하이고, 본인과 부모의 자산이 국민임대주택 자산기준을 충족하는 자",
-        "3순위: 본인의 월평균 소득이 전년도 도시근로자 1인 가구 월평균소득 100% 이하이고, 행복주택(청년) 자산기준을 충족하는 자"
-      ],
-      "extraRequirements": [
-        "공통신청자격: 공고일 현재(2026.12.24.) 무주택자인 미혼 청년으로서 소득 및 자산 기준을 충족하는, ① 19세 이상 39세 이하인 사람 (1986.12.25. ~ 2007.12.24. 출생자) ② 대학교 재학생(입학·복학 예정자 포함) ③ 취업준비생(고등학교·대학교 등을 졸업·중퇴 후 2년 이내인 사람으로서 미취업자) * ①에…",
-        "1순위: ○「국민기초생활보장법」 제7조에 따른 생계·의료·주거급여 중 어느 하나에 해당하는 급여를 받는 수급자 가구 * 신청자 본인이 수급자가 아닌 경우, 수급자인 부모와 동일 주민등록표에 등재되어 있어야 하며, 30세 미만인 경우에 한하여 수급자인 부모와 분리 거주 시에도 신청 가능 ** 시설에서 급여를 실시하는 보장시설 수급자…",
-        "2순위: 본인과 부모의 월평균 소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 100% 이하이고, 본인과 부모의 자산이 국민임대주택 자산기준을 충족하는 자",
-        "3순위: 본인의 월평균 소득이 전년도 도시근로자 1인 가구 월평균소득 100% 이하이고, 행복주택(청년) 자산기준을 충족하는 자",
-        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
-      ],
-      "priceLabel": "임대보증금·월임대료",
-      "priceMin": null,
-      "priceMax": null,
-      "priceRange": "공고문 확인",
-      "units": 55,
-      "types": [],
-      "applyStart": "2027-01-04",
-      "applyEnd": "2027-01-06",
-      "applyDates": "2027-01-04 ~ 2027-01-06",
-      "openTime": "10:00",
-      "closeTime": "16:10",
-      "applyWay": "both",
-      "applyGuide": [
-        "청년 매입임대는 인터넷(https://apply.lh.or.kr) 또는 모바일 앱(LH청약플러스)으로 신청 가능하며, 현장접수는 받지 않습니다."
-      ],
-      "announceDate": "2026-12-24",
-      "winnersDate": "2027-03-11",
-      "contractStart": null,
-      "moveIn": null,
-      "builder": "한국토지주택공사(LH)",
-      "tel": null,
-      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021225&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-      "applyUrl": "",
-      "applyPath": "LH 청약플러스",
-      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70116115",
-      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-      "sources": [
-        "LH"
-      ],
-      "supply": [
-        {
-          "place": "전북 전주시",
-          "count": 24,
-          "recruits": 48
-        },
-        {
-          "place": "전북 군산시",
-          "count": 10,
-          "recruits": 20
-        },
-        {
-          "place": "전북 익산시",
-          "count": 19,
-          "recruits": 38
-        },
-        {
-          "place": "전북 완주군",
-          "count": 2,
-          "recruits": 6
-        }
-      ],
-      "recruits": 112
-    },
-    {
-      "id": "lh2015122300021227",
-      "origin": "lh",
-      "lhPanId": "2015122300021227",
-      "houseManageNo": "",
-      "pblancNo": "",
-      "category": "lh_rent",
-      "houseSecd": null,
-      "name": "[전북지역본부]2026년 4차 신혼·신생아 매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
-      "region": "전북",
-      "regionGroup": "전북",
-      "regionRaw": "전북특별자치도",
-      "district": "",
-      "address": "",
-      "supplyType": "매입임대",
-      "lhStatus": "공고중",
-      "housingRequirement": "확인 필요",
-      "requiredDeposit": null,
-      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
-      "residenceRequirement": "확인 필요",
-      "eligibleRegions": [],
-      "priorityRegions": [],
-      "householderOnly": null,
-      "verified": false,
-      "eligibilityStatus": "needs_review",
-      "eligibility": {
-        "state": "needs_review",
-        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
-      },
-      "evidence": {},
-      "lhRequirements": [
-        "공통신청자격: 공고일 현재(2026.12.24) 무주택세대구성원으로서 신혼·신생아 매입임대주택Ⅱ 소득 및 자산기준을 충족하는, ① 신혼부부 : 공고일 현재 혼인 7년 이내(혼인신고일이 2019.12.24.~2026.12.24.)인 사람 ② 예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람 ③ 한부…",
-        "1순위: - 신생아 가구 - 지원대상 한부모가족(「한부모가족 지원법 시행규칙」 제3조에 따라 여성가족부장관이 정하여 고시하는 모자가족 또는 부자가족)",
-        "2순위: 1순위가 아닌, - 미성년 자녀가 있는 신혼부부 및 예비신혼부부 - 6세 이하 자녀가 있는 한부모 가족",
-        "3순위: - 미성년 자녀가 없는 신혼부부 및 예비신혼부부"
-      ],
-      "extraRequirements": [
-        "공통신청자격: 공고일 현재(2026.12.24) 무주택세대구성원으로서 신혼·신생아 매입임대주택Ⅱ 소득 및 자산기준을 충족하는, ① 신혼부부 : 공고일 현재 혼인 7년 이내(혼인신고일이 2019.12.24.~2026.12.24.)인 사람 ② 예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람 ③ 한부…",
-        "1순위: - 신생아 가구 - 지원대상 한부모가족(「한부모가족 지원법 시행규칙」 제3조에 따라 여성가족부장관이 정하여 고시하는 모자가족 또는 부자가족)",
-        "2순위: 1순위가 아닌, - 미성년 자녀가 있는 신혼부부 및 예비신혼부부 - 6세 이하 자녀가 있는 한부모 가족",
-        "3순위: - 미성년 자녀가 없는 신혼부부 및 예비신혼부부",
-        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
-      ],
-      "priceLabel": "임대보증금·월임대료",
-      "priceMin": null,
-      "priceMax": null,
-      "priceRange": "공고문 확인",
-      "units": 27,
-      "types": [],
-      "applyStart": "2027-01-04",
-      "applyEnd": "2027-01-06",
-      "applyDates": "2027-01-04 ~ 2027-01-06",
-      "openTime": "10:00",
-      "closeTime": "16:10",
-      "applyWay": "both",
-      "applyGuide": [
-        "신혼·신생아 매입임대는 인터넷(https://apply.lh.or.kr) 또는 모바일 앱(LH청약플러스)로 신청 가능하며, 현장접수는 받지않습니다."
-      ],
-      "announceDate": "2026-12-24",
-      "winnersDate": "2027-03-11",
-      "contractStart": null,
-      "moveIn": null,
-      "builder": "한국토지주택공사(LH)",
-      "tel": null,
-      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021227&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
-      "applyUrl": "",
-      "applyPath": "LH 청약플러스",
-      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70116861",
-      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
-      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
-      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
-      "sources": [
-        "LH"
-      ],
-      "supply": [
-        {
-          "place": "전북 전주시(덕진구)",
-          "count": 3,
-          "recruits": 6
-        },
-        {
-          "place": "전북 전주시(완산구)",
-          "count": 3,
-          "recruits": 6
-        },
-        {
-          "place": "전북 익산시",
-          "count": 1,
-          "recruits": 3
-        },
-        {
-          "place": "전북 정읍시",
-          "count": 1,
-          "recruits": 3
-        },
-        {
-          "place": "전북 김제시",
-          "count": 19,
-          "recruits": 38
-        }
-      ],
-      "recruits": 56
-    },
-    {
       "id": "lh2015122300021234",
       "origin": "lh",
       "lhPanId": "2015122300021234",
@@ -3986,6 +2576,360 @@
         }
       ],
       "recruits": 3
+    },
+    {
+      "id": "lh2015122300021265",
+      "origin": "lh",
+      "lhPanId": "2015122300021265",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "[전북지역본부]2026년 4차 청년매입임대주택 예비입주자 모집공고",
+      "region": "전북",
+      "regionGroup": "전북",
+      "regionRaw": "전북특별자치도",
+      "district": "",
+      "address": "",
+      "supplyType": "매입임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [
+        "공통신청자격: 공고일 현재(2026.12.24.) 무주택자인 미혼 청년으로서 소득 및 자산 기준을 충족하는, ① 19세 이상 39세 이하인 사람 (1986.12.25. ~ 2007.12.24. 출생자) ② 대학교 재학생(입학·복학 예정자 포함) ③ 취업준비생(고등학교·대학교 등을 졸업·중퇴 후 2년 이내인 사람으로서 미취업자) * ①에…",
+        "1순위: ○「국민기초생활보장법」 제7조에 따른 생계·의료·주거급여 중 어느 하나에 해당하는 급여를 받는 수급자 가구 * 신청자 본인이 수급자가 아닌 경우, 수급자인 부모와 동일 주민등록표에 등재되어 있어야 하며, 30세 미만인 경우에 한하여 수급자인 부모와 분리 거주 시에도 신청 가능 ** 시설에서 급여를 실시하는 보장시설 수급자…",
+        "2순위: 본인과 부모의 월평균 소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 100% 이하이고, 본인과 부모의 자산이 국민임대주택 자산기준을 충족하는 자",
+        "3순위: 본인의 월평균 소득이 전년도 도시근로자 1인 가구 월평균소득 100% 이하이고, 행복주택(청년) 자산기준을 충족하는 자"
+      ],
+      "extraRequirements": [
+        "공통신청자격: 공고일 현재(2026.12.24.) 무주택자인 미혼 청년으로서 소득 및 자산 기준을 충족하는, ① 19세 이상 39세 이하인 사람 (1986.12.25. ~ 2007.12.24. 출생자) ② 대학교 재학생(입학·복학 예정자 포함) ③ 취업준비생(고등학교·대학교 등을 졸업·중퇴 후 2년 이내인 사람으로서 미취업자) * ①에…",
+        "1순위: ○「국민기초생활보장법」 제7조에 따른 생계·의료·주거급여 중 어느 하나에 해당하는 급여를 받는 수급자 가구 * 신청자 본인이 수급자가 아닌 경우, 수급자인 부모와 동일 주민등록표에 등재되어 있어야 하며, 30세 미만인 경우에 한하여 수급자인 부모와 분리 거주 시에도 신청 가능 ** 시설에서 급여를 실시하는 보장시설 수급자…",
+        "2순위: 본인과 부모의 월평균 소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 100% 이하이고, 본인과 부모의 자산이 국민임대주택 자산기준을 충족하는 자",
+        "3순위: 본인의 월평균 소득이 전년도 도시근로자 1인 가구 월평균소득 100% 이하이고, 행복주택(청년) 자산기준을 충족하는 자",
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": 68,
+      "types": [],
+      "applyStart": "2027-01-04",
+      "applyEnd": "2027-01-06",
+      "applyDates": "2027-01-04 ~ 2027-01-06",
+      "openTime": "10:00",
+      "closeTime": "16:10",
+      "applyWay": "both",
+      "applyGuide": [
+        "청년 매입임대는 인터넷(https://apply.lh.or.kr) 또는 모바일 앱(LH청약플러스)으로 신청 가능하며, 현장접수는 받지 않습니다."
+      ],
+      "announceDate": "2026-12-30",
+      "winnersDate": "2027-03-11",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021265&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70213421",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "place": "전북 전주시",
+          "count": 36,
+          "recruits": 72
+        },
+        {
+          "place": "전북 군산시",
+          "count": 10,
+          "recruits": 20
+        },
+        {
+          "place": "전북 익산시",
+          "count": 19,
+          "recruits": 38
+        },
+        {
+          "place": "전북 완주군",
+          "count": 3,
+          "recruits": 9
+        }
+      ],
+      "recruits": 139
+    },
+    {
+      "id": "lh2015122300021267",
+      "origin": "lh",
+      "lhPanId": "2015122300021267",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "[전북지역본부]2026년 4차 신혼·신생아 매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
+      "region": "전북",
+      "regionGroup": "전북",
+      "regionRaw": "전북특별자치도",
+      "district": "",
+      "address": "",
+      "supplyType": "매입임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [
+        "공통신청자격: 공고일 현재(2026.12.24) 무주택세대구성원으로서 신혼·신생아 매입임대주택Ⅱ 소득 및 자산기준을 충족하는, ① 신혼부부 : 공고일 현재 혼인 7년 이내(혼인신고일이 2019.12.24.~2026.12.24.)인 사람 ② 예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람 ③ 한부…",
+        "1순위: - 신생아 가구 - 지원대상 한부모가족(「한부모가족 지원법 시행규칙」 제3조에 따라 여성가족부장관이 정하여 고시하는 모자가족 또는 부자가족)",
+        "2순위: 1순위가 아닌, - 미성년 자녀가 있는 신혼부부 및 예비신혼부부 - 6세 이하 자녀가 있는 한부모 가족",
+        "3순위: - 미성년 자녀가 없는 신혼부부 및 예비신혼부부"
+      ],
+      "extraRequirements": [
+        "공통신청자격: 공고일 현재(2026.12.24) 무주택세대구성원으로서 신혼·신생아 매입임대주택Ⅱ 소득 및 자산기준을 충족하는, ① 신혼부부 : 공고일 현재 혼인 7년 이내(혼인신고일이 2019.12.24.~2026.12.24.)인 사람 ② 예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람 ③ 한부…",
+        "1순위: - 신생아 가구 - 지원대상 한부모가족(「한부모가족 지원법 시행규칙」 제3조에 따라 여성가족부장관이 정하여 고시하는 모자가족 또는 부자가족)",
+        "2순위: 1순위가 아닌, - 미성년 자녀가 있는 신혼부부 및 예비신혼부부 - 6세 이하 자녀가 있는 한부모 가족",
+        "3순위: - 미성년 자녀가 없는 신혼부부 및 예비신혼부부",
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": 30,
+      "types": [],
+      "applyStart": "2027-01-04",
+      "applyEnd": "2027-01-06",
+      "applyDates": "2027-01-04 ~ 2027-01-06",
+      "openTime": "10:00",
+      "closeTime": "16:10",
+      "applyWay": "both",
+      "applyGuide": [
+        "신혼·신생아 매입임대는 인터넷(https://apply.lh.or.kr) 또는 모바일 앱(LH청약플러스)로 신청 가능하며, 현장접수는 받지않습니다."
+      ],
+      "announceDate": "2026-12-30",
+      "winnersDate": "2027-03-11",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021267&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70213918",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "place": "전북 전주시(덕진구)",
+          "count": 5,
+          "recruits": 10
+        },
+        {
+          "place": "전북 전주시(완산구)",
+          "count": 4,
+          "recruits": 8
+        },
+        {
+          "place": "전북 익산시",
+          "count": 1,
+          "recruits": 3
+        },
+        {
+          "place": "전북 정읍시",
+          "count": 1,
+          "recruits": 3
+        },
+        {
+          "place": "전북 김제시",
+          "count": 19,
+          "recruits": 38
+        }
+      ],
+      "recruits": 62
+    },
+    {
+      "id": "lh0000061227",
+      "origin": "lh",
+      "lhPanId": "0000061227",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_sale",
+      "houseSecd": null,
+      "name": "행정중심복합도시 5-1L1BL 단지내 오피스텔 잔여호실 분양광고",
+      "region": "세종",
+      "regionGroup": "세종",
+      "regionRaw": "세종특별자치시",
+      "district": "세종특별자치시 합강동 L1블록",
+      "address": "세종특별자치시 합강동 L1블록",
+      "supplyType": "공공분양",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 공고문에서 신청 자격을 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [],
+      "extraRequirements": [
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "평균 분양가",
+      "priceMin": 20614,
+      "priceMax": 26218,
+      "priceRange": "20,614만 원 ~ 26,218만 원",
+      "units": 37,
+      "types": [],
+      "applyStart": "2027-01-06",
+      "applyEnd": "2027-01-07",
+      "applyDates": "2027-01-06 ~ 2027-01-07",
+      "openTime": "10:00",
+      "closeTime": "17:00",
+      "applyWay": "net",
+      "applyPlace": "세종특별자치시 합강동 202번지 일원",
+      "applyGuide": [
+        "계약체결일(현장계약) : 2027.1.19(화)~20(수) 10:00~17:00 (세종특별본부 판매팀)"
+      ],
+      "announceDate": "2026-12-30",
+      "winnersDate": "2027-01-12",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061227&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70197756",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "place": "행정중심복합도시 51L1",
+          "label": "40.99A",
+          "area": "40.99",
+          "count": 2,
+          "price": 206135000
+        },
+        {
+          "place": "행정중심복합도시 51L1",
+          "label": "43.89A",
+          "area": "43.89",
+          "count": 1,
+          "price": 220720000
+        },
+        {
+          "place": "행정중심복합도시 51L1",
+          "label": "44.68A",
+          "area": "44.68",
+          "count": 1,
+          "price": 224700000
+        },
+        {
+          "place": "행정중심복합도시 51L1",
+          "label": "45.42A",
+          "area": "45.42",
+          "count": 1,
+          "price": 228413000
+        },
+        {
+          "place": "행정중심복합도시 51L1",
+          "label": "46.66A",
+          "area": "46.66",
+          "count": 1,
+          "price": 229665000
+        },
+        {
+          "place": "행정중심복합도시 51L1",
+          "label": "46.76C",
+          "area": "46.76",
+          "count": 1,
+          "price": 230157000
+        },
+        {
+          "place": "행정중심복합도시 51L1",
+          "label": "46.72B",
+          "area": "46.72",
+          "count": 1,
+          "price": 229954000
+        },
+        {
+          "place": "행정중심복합도시 51L1",
+          "label": "47.45A",
+          "area": "47.45",
+          "count": 1,
+          "price": 233549000
+        },
+        {
+          "place": "행정중심복합도시 51L1",
+          "label": "48.79A",
+          "area": "48.79",
+          "count": 24,
+          "price": 240140000
+        },
+        {
+          "place": "행정중심복합도시 51L1",
+          "label": "50.66A",
+          "area": "50.66",
+          "count": 2,
+          "price": 249353000
+        },
+        {
+          "place": "행정중심복합도시 51L1",
+          "label": "51.43A",
+          "area": "51.43",
+          "count": 1,
+          "price": 253141000
+        },
+        {
+          "place": "행정중심복합도시 51L1",
+          "label": "54.45A",
+          "area": "54.45",
+          "count": 1,
+          "price": 262182000
+        }
+      ]
     },
     {
       "id": "lh2015122300021238",
@@ -4323,6 +3267,1021 @@
       ]
     },
     {
+      "id": "lh2015122300021240",
+      "origin": "lh",
+      "lhPanId": "2015122300021240",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "[인천지역본부] 26년 8차 청년 매입임대주택 예비입주자 모집공고(인천)",
+      "region": "인천",
+      "regionGroup": "인천",
+      "regionRaw": "인천광역시",
+      "district": "",
+      "address": "",
+      "supplyType": "매입임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [],
+      "extraRequirements": [
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": 59,
+      "types": [],
+      "applyStart": "2027-01-11",
+      "applyEnd": "2027-01-12",
+      "applyDates": "2027-01-11 ~ 2027-01-12",
+      "openTime": "10:00",
+      "closeTime": "16:10",
+      "applyWay": "net",
+      "announceDate": "2026-12-30",
+      "winnersDate": "2027-03-18",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021240&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70214843",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "place": "26-8 검단구",
+          "count": 59,
+          "recruits": 177
+        }
+      ],
+      "recruits": 177
+    },
+    {
+      "id": "lh2015122300021246",
+      "origin": "lh",
+      "lhPanId": "2015122300021246",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "[경기남부] 신혼·신생아 매입임대주택Ⅱ(전세형) 예비입주자 모집공고",
+      "region": "경기",
+      "regionGroup": "경기",
+      "regionRaw": "경기도",
+      "district": "",
+      "address": "",
+      "supplyType": "매입임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [
+        "공통신청자격: ※ 공고일 현재 무주택세대구성원으로서 신혼·신생아 매입임대주택Ⅱ 소득 및 자산기준을 충족하는, 1. 신혼부부 : 공고일 현재 혼인 7년 이내인 사람 2. 예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람 3-1. 한부모가족 : 6세 이하 자녀를 둔 모자가족 또는 부자가족 3-2. 지…",
+        "1순위: ※ 신생아 가구, 지원대상 한부모가족(「한부모가족 지원법 시행규칙」 제3조에 따라 여성가족부장관이 정하여 고시하는 모자가족 또는 부자가족)",
+        "2순위: ※ 1순위가 아닌, 미성년 자녀가 있는 신혼부부 및 예비신혼부부, 6세 이하 자녀가 있는 한부모가족",
+        "3순위: ※ 미성년 자녀가 없는 신혼부부 및 예비신혼부부"
+      ],
+      "extraRequirements": [
+        "공통신청자격: ※ 공고일 현재 무주택세대구성원으로서 신혼·신생아 매입임대주택Ⅱ 소득 및 자산기준을 충족하는, 1. 신혼부부 : 공고일 현재 혼인 7년 이내인 사람 2. 예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람 3-1. 한부모가족 : 6세 이하 자녀를 둔 모자가족 또는 부자가족 3-2. 지…",
+        "1순위: ※ 신생아 가구, 지원대상 한부모가족(「한부모가족 지원법 시행규칙」 제3조에 따라 여성가족부장관이 정하여 고시하는 모자가족 또는 부자가족)",
+        "2순위: ※ 1순위가 아닌, 미성년 자녀가 있는 신혼부부 및 예비신혼부부, 6세 이하 자녀가 있는 한부모가족",
+        "3순위: ※ 미성년 자녀가 없는 신혼부부 및 예비신혼부부",
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": 256,
+      "types": [],
+      "applyStart": "2027-01-11",
+      "applyEnd": "2027-01-13",
+      "applyDates": "2027-01-11 ~ 2027-01-13",
+      "openTime": "10:00",
+      "closeTime": "16:10",
+      "applyWay": "net",
+      "announceDate": "2026-12-30",
+      "winnersDate": "2027-03-31",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021246&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70222865",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "place": "오산오산",
+          "count": 104,
+          "recruits": 200
+        },
+        {
+          "place": "군포금정",
+          "count": 152,
+          "recruits": 300
+        }
+      ],
+      "recruits": 500
+    },
+    {
+      "id": "lh2015122300021248",
+      "origin": "lh",
+      "lhPanId": "2015122300021248",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "[서울지역본부] 집주인 임대주택 예비입주자 모집공고(매입형)",
+      "region": "서울",
+      "regionGroup": "서울",
+      "regionRaw": "서울특별시",
+      "district": "",
+      "address": "",
+      "supplyType": "집주인임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [
+        "공통: 입주자모집공고일(2026.12.30.) 현재 무주택세대구성원"
+      ],
+      "extraRequirements": [
+        "공통: 입주자모집공고일(2026.12.30.) 현재 무주택세대구성원",
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": null,
+      "types": [],
+      "applyStart": "2027-01-11",
+      "applyEnd": "2027-01-13",
+      "applyDates": "2027-01-11 ~ 2027-01-13",
+      "openTime": "10:00",
+      "closeTime": "16:10",
+      "applyWay": "net",
+      "announceDate": "2026-12-30",
+      "winnersDate": "2027-03-25",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021248&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=37&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70200166",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ]
+    },
+    {
+      "id": "lh2015122300021249",
+      "origin": "lh",
+      "lhPanId": "2015122300021249",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "의왕초평 A-4블록 통합공공임대주택 최초 입주자 모집공고",
+      "region": "경기",
+      "regionGroup": "경기",
+      "regionRaw": "경기도",
+      "district": "경기도 의왕시 초평동 71-3",
+      "address": "경기도 의왕시 초평동 71-3",
+      "supplyType": "통합공공임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [],
+      "extraRequirements": [
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": 191,
+      "types": [],
+      "applyStart": "2027-01-11",
+      "applyEnd": "2027-01-13",
+      "applyDates": "2027-01-11 ~ 2027-01-13",
+      "applyWay": "both",
+      "applyPlace": "경기도 성남시 분당구 성남대로54번길 3(구미동) 1층 대강당",
+      "applyPlaceDates": [
+        "2027-01-11",
+        "2027-01-12"
+      ],
+      "applyGuide": [
+        "현장접수 시 혼잡 방지를 위하여 인터넷 신청이 어려운 고령자(65세 이상) 및 장애인 등에 한하여 아래의 장소에서 청약신청을 도와드립니다.",
+        "장 소 : LH 경기남부지역본부 1층 대강당 (경기 성남시 분당구 성남대로54번길 3, 수인분당선 오리역 1번출구)"
+      ],
+      "applyTel": "1600-1004",
+      "announceDate": "2026-12-30",
+      "winnersDate": "2027-05-17",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021249&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=48&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70220793",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "place": "의왕초평 A-4블록 통합공공임대주택",
+          "label": "26A",
+          "area": "26.04",
+          "count": 73
+        },
+        {
+          "place": "의왕초평 A-4블록 통합공공임대주택",
+          "label": "26AS",
+          "area": "26.04",
+          "count": 15
+        },
+        {
+          "place": "의왕초평 A-4블록 통합공공임대주택",
+          "label": "36A",
+          "area": "36.19",
+          "count": 44
+        },
+        {
+          "place": "의왕초평 A-4블록 통합공공임대주택",
+          "label": "36B",
+          "area": "36.07",
+          "count": 10
+        },
+        {
+          "place": "의왕초평 A-4블록 통합공공임대주택",
+          "label": "46A",
+          "area": "46.44",
+          "count": 32
+        },
+        {
+          "place": "의왕초평 A-4블록 통합공공임대주택",
+          "label": "46B",
+          "area": "46.32",
+          "count": 8
+        },
+        {
+          "place": "의왕초평 A-4블록 통합공공임대주택",
+          "label": "46C",
+          "area": "46.32",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "id": "lh2015122300021250",
+      "origin": "lh",
+      "lhPanId": "2015122300021250",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "[경기남부] 수원시 청년 매입임대주택 예비입주자 모집공고",
+      "region": "경기",
+      "regionGroup": "경기",
+      "regionRaw": "경기도",
+      "district": "",
+      "address": "",
+      "supplyType": "매입임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [
+        "공통신청자격: 공고일 현재 무주택자인 미혼 청년으로서 소득 및 자산 기준을 충족하는, ① 19세 이상 39세 이하인 사람(생년월일 1986.12.31.~2007.12.30.) ② 대학생(입학·복학 예정자 포함) ③ 취업준비생(고등학교·대학교 등을 졸업·중퇴 후 2년 이내인 사람으로서 미취업자) * ①에 해당되지 않는 사람만 ② 또는 ③…",
+        "1순위: (수급자 가구) 「국민기초생활보장법」 제7조에 따른 생계·의료·주거급여 중 어느 하나에 해당하는 급여를 받는 수급자 가구 * 신청자 본인이 수급자가 아닌 경우, 수급자인 부모와 동일 주민등록표에 등재되어 있어야 하며, 만30세 미만인 경우에 한하여 수급자인 부모와 분리 거주 시에도 신청 가능 (지원대상 한부모가족)「한부모…",
+        "2순위: 본인과 부모의 월평균 소득이 전년도 도시근로자 가구당 월평균소득의 100% 이하이고, 본인과 부모의 자산이 국민임대주택 자산기준을 충족하는 자",
+        "3순위: 본인의 월평균 소득이 전년도 도시근로자 1인 가구 월평균소득 100% 이하이고, 행복주택(청년) 자산기준을 충족하는 자"
+      ],
+      "extraRequirements": [
+        "공통신청자격: 공고일 현재 무주택자인 미혼 청년으로서 소득 및 자산 기준을 충족하는, ① 19세 이상 39세 이하인 사람(생년월일 1986.12.31.~2007.12.30.) ② 대학생(입학·복학 예정자 포함) ③ 취업준비생(고등학교·대학교 등을 졸업·중퇴 후 2년 이내인 사람으로서 미취업자) * ①에 해당되지 않는 사람만 ② 또는 ③…",
+        "1순위: (수급자 가구) 「국민기초생활보장법」 제7조에 따른 생계·의료·주거급여 중 어느 하나에 해당하는 급여를 받는 수급자 가구 * 신청자 본인이 수급자가 아닌 경우, 수급자인 부모와 동일 주민등록표에 등재되어 있어야 하며, 만30세 미만인 경우에 한하여 수급자인 부모와 분리 거주 시에도 신청 가능 (지원대상 한부모가족)「한부모…",
+        "2순위: 본인과 부모의 월평균 소득이 전년도 도시근로자 가구당 월평균소득의 100% 이하이고, 본인과 부모의 자산이 국민임대주택 자산기준을 충족하는 자",
+        "3순위: 본인의 월평균 소득이 전년도 도시근로자 1인 가구 월평균소득 100% 이하이고, 행복주택(청년) 자산기준을 충족하는 자",
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": 168,
+      "types": [],
+      "applyStart": "2027-01-11",
+      "applyEnd": "2027-01-13",
+      "applyDates": "2027-01-11 ~ 2027-01-13",
+      "openTime": "10:00",
+      "closeTime": "16:10",
+      "applyWay": "net",
+      "announceDate": "2026-12-30",
+      "winnersDate": "2027-03-31",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021250&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70207830",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "place": "수원평동",
+          "count": 168,
+          "recruits": 420
+        }
+      ],
+      "recruits": 420
+    },
+    {
+      "id": "lh2015122300021254",
+      "origin": "lh",
+      "lhPanId": "2015122300021254",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "[강원지역본부] 26년 4차 기숙사형 청년주택 예비자 모집공고",
+      "region": "강원",
+      "regionGroup": "강원",
+      "regionRaw": "강원특별자치도",
+      "district": "",
+      "address": "",
+      "supplyType": "매입임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [
+        "공통신청자격: 공고일(2026.12.30.) 현재 무주택자인 미혼 청년으로서 소득 기준을 충족하는, ① 대학생 및 대학원생(입학·복학 예정자 포함) ② 19세 이상 39세 이하인 사람 (1986.12.31. ~ 2007.12.30. 출생자) * ②은 3순위에 한하여 신청 가능합니다.",
+        "1순위: ①「국민기초생활보장법」 제7조에 따른 생계·의료·주거급여 중 어느 하나에 해당하는 급여를 받는 수급자 가구 대학생 및 대학원생 ②「한부모가족 지원법 시행규칙」 제3조에 따라 성평등가족부장관이 정하는 기준에 해당하는 한부모가족 대학생 및 대학원생 ③「국민기초생활보장법」 제2조 제10호에 해당하는 차상위계층 가구 대학생 및 …",
+        "2순위: 본인과 부모의 월평균 소득이 전년도 도시근로자 가구당 월평균소득 100% 이하인 대학생·대학원생",
+        "3순위: 본인의 월평균 소득이 전년도 도시근로자 1인가구 월평균소득 100% 이하인 대학생·대학원생 및 19세 이상 39세 이하인 사람"
+      ],
+      "extraRequirements": [
+        "공통신청자격: 공고일(2026.12.30.) 현재 무주택자인 미혼 청년으로서 소득 기준을 충족하는, ① 대학생 및 대학원생(입학·복학 예정자 포함) ② 19세 이상 39세 이하인 사람 (1986.12.31. ~ 2007.12.30. 출생자) * ②은 3순위에 한하여 신청 가능합니다.",
+        "1순위: ①「국민기초생활보장법」 제7조에 따른 생계·의료·주거급여 중 어느 하나에 해당하는 급여를 받는 수급자 가구 대학생 및 대학원생 ②「한부모가족 지원법 시행규칙」 제3조에 따라 성평등가족부장관이 정하는 기준에 해당하는 한부모가족 대학생 및 대학원생 ③「국민기초생활보장법」 제2조 제10호에 해당하는 차상위계층 가구 대학생 및 …",
+        "2순위: 본인과 부모의 월평균 소득이 전년도 도시근로자 가구당 월평균소득 100% 이하인 대학생·대학원생",
+        "3순위: 본인의 월평균 소득이 전년도 도시근로자 1인가구 월평균소득 100% 이하인 대학생·대학원생 및 19세 이상 39세 이하인 사람",
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": 1,
+      "types": [],
+      "applyStart": "2027-01-11",
+      "applyEnd": "2027-01-13",
+      "applyDates": "2027-01-11 ~ 2027-01-13",
+      "openTime": "10:00",
+      "closeTime": "16:10",
+      "applyWay": "both",
+      "applyGuide": [
+        "기숙사형 청년주택은 인터넷(https://apply.lh.or.kr) 또는 모바일 앱(LH청약플러스)으로 신청 가능하며, 현장접수는 받지 않습니다."
+      ],
+      "applyTel": "1600-1004",
+      "announceDate": "2026-12-30",
+      "winnersDate": "2027-03-25",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021254&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70202346",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "place": "기숙사형청년(강원 원주시)",
+          "count": 1,
+          "recruits": 3
+        }
+      ],
+      "recruits": 3
+    },
+    {
+      "id": "lh2015122300021259",
+      "origin": "lh",
+      "lhPanId": "2015122300021259",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "[강원지역본부] 26년 4차 신혼신생아1 매입임대주택 예비자 모집공고",
+      "region": "강원",
+      "regionGroup": "강원",
+      "regionRaw": "강원특별자치도",
+      "district": "",
+      "address": "",
+      "supplyType": "매입임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [
+        "공통신청자격: 공고일(‘26.12.30.) 현재 무주택세대구성원으로서 신혼·신생아 매입임대주택Ⅰ 소득 및 자산기준을 충족하는, 1. 신혼부부 : 공고일 현재 혼인 7년 이내(혼인신고일이 2019.12.30. ~ 2026.12.30.)인 사람 2. 예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람 …",
+        "1순위: 1. 신생아 가구 2. 지원대상 한부모가족(「한부모가족 지원법 시행규칙」 제3조에 따라 성평등가족부장관이 정하여 고시하는 모자가족 또는 부자가족)",
+        "2순위: 1순위가 아닌, - 미성년 자녀가 있는 신혼부부 및 예비신혼부부 - 6세 이하 자녀가 있는 한부모 가족",
+        "3순위: - 미성년 자녀가 없는 신혼부부 및 예비신혼부부"
+      ],
+      "extraRequirements": [
+        "공통신청자격: 공고일(‘26.12.30.) 현재 무주택세대구성원으로서 신혼·신생아 매입임대주택Ⅰ 소득 및 자산기준을 충족하는, 1. 신혼부부 : 공고일 현재 혼인 7년 이내(혼인신고일이 2019.12.30. ~ 2026.12.30.)인 사람 2. 예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람 …",
+        "1순위: 1. 신생아 가구 2. 지원대상 한부모가족(「한부모가족 지원법 시행규칙」 제3조에 따라 성평등가족부장관이 정하여 고시하는 모자가족 또는 부자가족)",
+        "2순위: 1순위가 아닌, - 미성년 자녀가 있는 신혼부부 및 예비신혼부부 - 6세 이하 자녀가 있는 한부모 가족",
+        "3순위: - 미성년 자녀가 없는 신혼부부 및 예비신혼부부",
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": 29,
+      "types": [],
+      "applyStart": "2027-01-11",
+      "applyEnd": "2027-01-13",
+      "applyDates": "2027-01-11 ~ 2027-01-13",
+      "openTime": "10:00",
+      "closeTime": "16:10",
+      "applyWay": "both",
+      "applyGuide": [
+        "신혼신생아1 매입임대는 인터넷(https://apply.lh.or.kr) 또는 모바일 앱(LH청약플러스)으로 신청 가능하며, 현장접수는 받지 않습니다."
+      ],
+      "applyTel": "1600-1004",
+      "announceDate": "2026-12-30",
+      "winnersDate": "2027-04-21",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021259&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70205283",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "place": "신혼신생아매입임대1(강원 춘천시)",
+          "count": 17,
+          "recruits": 51
+        },
+        {
+          "place": "신혼신생아매입임대1(강원 원주시)",
+          "count": 9,
+          "recruits": 27
+        },
+        {
+          "place": "신혼신생아매입임대1(강원 강릉시)",
+          "count": 3,
+          "recruits": 9
+        }
+      ],
+      "recruits": 87
+    },
+    {
+      "id": "lh2015122300021260",
+      "origin": "lh",
+      "lhPanId": "2015122300021260",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "[경기 군포·안산시] 26년 3차 기숙사형 청년주택 예비입주자 모집공고",
+      "region": "경기",
+      "regionGroup": "경기",
+      "regionRaw": "경기도",
+      "district": "",
+      "address": "",
+      "supplyType": "매입임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [
+        "공통신청자격: 공고일 현재 무주택자인 미혼 청년으로서 본인 또는 본인과 부모의 월평균 소득이 전년도 도시근로자 가구당 월평균 소득의 100% 이하인, ① 대학생 및 대학원생(입학·복학 예정자 포함) ② 19세 이상 39세 이하인 사람(3순위에 한해 신청 가능)",
+        "1순위: ㅇ수급자가구 : 「국민기초생활보장법」 제7조에 따른 생계·의료·주거급여 수급자 가구에 속하는 대학생·대학원생 ㅇ지원대상한부모가족 : 「한부모가족 지원법 시행규칙」 제3조에 따라 여성가족부장관이 정하는 기준에 해당하는 한부모가족 대학생·대학원생(신청자 본인이 한부모가족 지원대상자에 해당되어야 함) ㅇ차상위계층 : 「국민기초…",
+        "2순위: 본인과 부모의 월평균 소득이 전년도 도시근로자 가구당 월평균소득 100% 이하인 대학생·대학원생",
+        "3순위: 본인의 월평균 소득이 전년도 도시근로자 1인가구 월평균소득 100% 이하인 대학생·대학원생 및 19세 이상 39세 이하인 사람"
+      ],
+      "extraRequirements": [
+        "공통신청자격: 공고일 현재 무주택자인 미혼 청년으로서 본인 또는 본인과 부모의 월평균 소득이 전년도 도시근로자 가구당 월평균 소득의 100% 이하인, ① 대학생 및 대학원생(입학·복학 예정자 포함) ② 19세 이상 39세 이하인 사람(3순위에 한해 신청 가능)",
+        "1순위: ㅇ수급자가구 : 「국민기초생활보장법」 제7조에 따른 생계·의료·주거급여 수급자 가구에 속하는 대학생·대학원생 ㅇ지원대상한부모가족 : 「한부모가족 지원법 시행규칙」 제3조에 따라 여성가족부장관이 정하는 기준에 해당하는 한부모가족 대학생·대학원생(신청자 본인이 한부모가족 지원대상자에 해당되어야 함) ㅇ차상위계층 : 「국민기초…",
+        "2순위: 본인과 부모의 월평균 소득이 전년도 도시근로자 가구당 월평균소득 100% 이하인 대학생·대학원생",
+        "3순위: 본인의 월평균 소득이 전년도 도시근로자 1인가구 월평균소득 100% 이하인 대학생·대학원생 및 19세 이상 39세 이하인 사람",
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": 10,
+      "types": [],
+      "applyStart": "2027-01-11",
+      "applyEnd": "2027-01-13",
+      "applyDates": "2027-01-11 ~ 2027-01-13",
+      "openTime": "10:00",
+      "closeTime": "16:10",
+      "applyWay": "net",
+      "announceDate": "2026-12-30",
+      "winnersDate": "2027-03-19",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021260&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70209262",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "place": "안산(남성)",
+          "count": 1,
+          "recruits": 3
+        },
+        {
+          "place": "안산(여성)",
+          "count": 1,
+          "recruits": 3
+        },
+        {
+          "place": "군포(한림에스타워)",
+          "count": 8,
+          "recruits": 24
+        }
+      ],
+      "recruits": 30
+    },
+    {
+      "id": "lh2015122300021263",
+      "origin": "lh",
+      "lhPanId": "2015122300021263",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "[강원지역본부] 26년 4차 신혼신생아2(전세형) 매입임대주택 예비자 모집공고",
+      "region": "강원",
+      "regionGroup": "강원",
+      "regionRaw": "강원특별자치도",
+      "district": "",
+      "address": "",
+      "supplyType": "매입임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [
+        "공통신청자격: 공고일(‘26.12.30.) 현재 무주택세대구성원으로서 신혼·신생아 매입임대주택Ⅱ 소득 및 자산기준을 충족하는, 1. 신혼부부 : 공고일 현재 혼인 7년 이내(혼인신고일이 2019.12.30. ~ 2026.12.30.)인 사람 2. 예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람 …",
+        "1순위: 1. 신생아 가구 2. 지원대상 한부모가족(「한부모가족 지원법 시행규칙」 제3조에 따라 성평등가족부장관이 정하여 고시하는 모자가족 또는 부자가족)",
+        "2순위: 1순위가 아닌, - 미성년 자녀가 있는 신혼부부 및 예비신혼부부 - 6세 이하 자녀가 있는 한부모 가족",
+        "3순위: - 미성년 자녀가 없는 신혼부부 및 예비신혼부부"
+      ],
+      "extraRequirements": [
+        "공통신청자격: 공고일(‘26.12.30.) 현재 무주택세대구성원으로서 신혼·신생아 매입임대주택Ⅱ 소득 및 자산기준을 충족하는, 1. 신혼부부 : 공고일 현재 혼인 7년 이내(혼인신고일이 2019.12.30. ~ 2026.12.30.)인 사람 2. 예비신혼부부 : 공고일 현재 혼인 예정인 사람으로서 입주일 전일까지 혼인신고를 하는 사람 …",
+        "1순위: 1. 신생아 가구 2. 지원대상 한부모가족(「한부모가족 지원법 시행규칙」 제3조에 따라 성평등가족부장관이 정하여 고시하는 모자가족 또는 부자가족)",
+        "2순위: 1순위가 아닌, - 미성년 자녀가 있는 신혼부부 및 예비신혼부부 - 6세 이하 자녀가 있는 한부모 가족",
+        "3순위: - 미성년 자녀가 없는 신혼부부 및 예비신혼부부",
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": 26,
+      "types": [],
+      "applyStart": "2027-01-11",
+      "applyEnd": "2027-01-13",
+      "applyDates": "2027-01-11 ~ 2027-01-13",
+      "openTime": "10:00",
+      "closeTime": "16:10",
+      "applyWay": "both",
+      "applyGuide": [
+        "신혼신생아2 매입임대(전세형)는 인터넷(https://apply.lh.or.kr) 또는 모바일 앱(LH청약플러스)으로 신청 가능하며, 현장접수는 받지 않습니다."
+      ],
+      "applyTel": "1600-1004",
+      "announceDate": "2026-12-30",
+      "winnersDate": "2027-04-21",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021263&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70207833",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "place": "신혼신생아매입임대2(강원 춘천시)",
+          "count": 8,
+          "recruits": 24
+        },
+        {
+          "place": "신혼신생아매입임대2(강원 원주시)",
+          "count": 8,
+          "recruits": 24
+        },
+        {
+          "place": "신혼신생아매입임대2(강원 강릉시)",
+          "count": 3,
+          "recruits": 9
+        },
+        {
+          "place": "신혼신생아매입임대2(강원 동해시)",
+          "count": 2,
+          "recruits": 6
+        },
+        {
+          "place": "신혼신생아매입임대2(강원 속초시)",
+          "count": 5,
+          "recruits": 15
+        }
+      ],
+      "recruits": 78
+    },
+    {
+      "id": "lh2015122300021264",
+      "origin": "lh",
+      "lhPanId": "2015122300021264",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "[강원지역본부] 26년 4차 청년 매입임대주택 예비자 모집공고",
+      "region": "강원",
+      "regionGroup": "강원",
+      "regionRaw": "강원특별자치도",
+      "district": "",
+      "address": "",
+      "supplyType": "매입임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [
+        "공통신청자격: 공고일(2026.12.30.) 현재 무주택자인 미혼 청년으로서 소득 및 자산 기준을 충족하는, ① 19세 이상39세 이하인 사람(1986.12.31. ~ 2007.12.30. 출생자) ② 대학생(입학·복학 예정자 포함) ③ 취업준비생(고등학교·대학교 등을 졸업·중퇴 후 2년 이내인 사람으로서 미취업자) * ①에 해당되지 …",
+        "1순위: ①「국민기초생활보장법」 제7조에 따른 생계·의료·주거급여 중 어느 하나에 해당하는 급여를 받는 수급자 가구 ②「한부모가족 지원법 시행규칙」 제3조에 따라 성평등가족부장관이 정하는 기준에 해당하는 한부모가족 ③「국민기초생활보장법」 제2조 제10호에 해당하는 차상위계층 가구",
+        "2순위: 본인과 부모의 월평균 소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 100% 이하이고, 본인과 부모의 자산이 국민임대주택 자산기준을 충족하는 자",
+        "3순위: 본인의 월평균 소득이 전년도 도시근로자 1인 가구 월평균소득 100% 이하이고, 행복주택(청년) 자산기준을 충족하는 자"
+      ],
+      "extraRequirements": [
+        "공통신청자격: 공고일(2026.12.30.) 현재 무주택자인 미혼 청년으로서 소득 및 자산 기준을 충족하는, ① 19세 이상39세 이하인 사람(1986.12.31. ~ 2007.12.30. 출생자) ② 대학생(입학·복학 예정자 포함) ③ 취업준비생(고등학교·대학교 등을 졸업·중퇴 후 2년 이내인 사람으로서 미취업자) * ①에 해당되지 …",
+        "1순위: ①「국민기초생활보장법」 제7조에 따른 생계·의료·주거급여 중 어느 하나에 해당하는 급여를 받는 수급자 가구 ②「한부모가족 지원법 시행규칙」 제3조에 따라 성평등가족부장관이 정하는 기준에 해당하는 한부모가족 ③「국민기초생활보장법」 제2조 제10호에 해당하는 차상위계층 가구",
+        "2순위: 본인과 부모의 월평균 소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 100% 이하이고, 본인과 부모의 자산이 국민임대주택 자산기준을 충족하는 자",
+        "3순위: 본인의 월평균 소득이 전년도 도시근로자 1인 가구 월평균소득 100% 이하이고, 행복주택(청년) 자산기준을 충족하는 자",
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": 38,
+      "types": [],
+      "applyStart": "2027-01-11",
+      "applyEnd": "2027-01-13",
+      "applyDates": "2027-01-11 ~ 2027-01-13",
+      "openTime": "10:00",
+      "closeTime": "16:10",
+      "applyWay": "both",
+      "applyGuide": [
+        "청년 매입임대는 인터넷(https://apply.lh.or.kr) 또는 모바일 앱(LH청약플러스)으로 신청 가능하며, 현장접수는 받지 않습니다."
+      ],
+      "applyTel": "1600-1004",
+      "announceDate": "2026-12-30",
+      "winnersDate": "2027-04-21",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021264&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70208748",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "place": "청년매입임대(강원 춘천시)",
+          "count": 25,
+          "recruits": 75
+        },
+        {
+          "place": "청년매입임대(강원 원주시)",
+          "count": 7,
+          "recruits": 21
+        },
+        {
+          "place": "청년매입임대(강원 강릉시)",
+          "count": 6,
+          "recruits": 18
+        }
+      ],
+      "recruits": 114
+    },
+    {
+      "id": "lh2015122300021269",
+      "origin": "lh",
+      "lhPanId": "2015122300021269",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "[기존임차인]세종시 분양전환형 든든전세주택 입주자 모집공고",
+      "region": "세종",
+      "regionGroup": "세종",
+      "regionRaw": "세종특별자치시",
+      "district": "",
+      "address": "",
+      "supplyType": "매입임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [],
+      "extraRequirements": [
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": 10,
+      "types": [],
+      "applyStart": "2027-01-11",
+      "applyEnd": "2027-01-13",
+      "applyDates": "2027-01-11 ~ 2027-01-13",
+      "announceDate": "2026-12-30",
+      "winnersDate": "2027-02-22",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021269&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70225925",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "lh2015122300021274",
+      "origin": "lh",
+      "lhPanId": "2015122300021274",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "세종시 분양전환형 든든전세주택 입주자 모집공고",
+      "region": "세종",
+      "regionGroup": "세종",
+      "regionRaw": "세종특별자치시",
+      "district": "",
+      "address": "",
+      "supplyType": "매입임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [],
+      "extraRequirements": [
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": 38,
+      "types": [],
+      "applyStart": "2027-01-11",
+      "applyEnd": "2027-01-13",
+      "applyDates": "2027-01-11 ~ 2027-01-13",
+      "announceDate": "2026-12-30",
+      "winnersDate": "2027-02-22",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021274&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70230909",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "count": 38,
+          "recruits": 76
+        }
+      ],
+      "recruits": 76
+    },
+    {
       "id": "lh2015122300021232",
       "origin": "lh",
       "lhPanId": "2015122300021232",
@@ -4392,6 +4351,255 @@
           "label": "39",
           "area": "39.64",
           "count": 30
+        }
+      ]
+    },
+    {
+      "id": "lh2015122300021261",
+      "origin": "lh",
+      "lhPanId": "2015122300021261",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "대구연호 A-3BL 일자리연계형 통합공공임대주택 입주자모집",
+      "region": "대구",
+      "regionGroup": "대구",
+      "regionRaw": "대구광역시",
+      "district": "대구광역시 수성구 연호동 254-1",
+      "address": "대구광역시 수성구 연호동 254-1",
+      "supplyType": "통합공공임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [],
+      "extraRequirements": [
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": 200,
+      "types": [],
+      "applyStart": "2027-01-12",
+      "applyEnd": "2027-01-14",
+      "applyDates": "2027-01-12 ~ 2027-01-14",
+      "openTime": "10:00",
+      "closeTime": "18:10",
+      "applyWay": "both",
+      "applyPlace": "대구광역시 달서구 상화로 272(도원동) LH대구경북지역본부",
+      "applyPlaceDates": [
+        "2027-01-13",
+        "2027-01-14"
+      ],
+      "applyGuide": [
+        "장소 : LH대구경북지역본부 2층 커뮤니티실",
+        "현장접수시 구비서류가 미비할 경우 접수가 불가합니다.",
+        "65세 이상 고령자 등 인터넷 접수가 어려우신 분에 한하여 현장접수가 가능합니다."
+      ],
+      "applyTel": "1600-1004",
+      "announceDate": "2026-12-30",
+      "winnersDate": "2027-06-25",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021261&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=48&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70206785",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "place": "대구연호 A-3블록 통합공공임대",
+          "label": "36A",
+          "area": "36.68",
+          "count": 84
+        },
+        {
+          "place": "대구연호 A-3블록 통합공공임대",
+          "label": "46A",
+          "area": "46.89",
+          "count": 116
+        }
+      ]
+    },
+    {
+      "id": "lh2015122300021262",
+      "origin": "lh",
+      "lhPanId": "2015122300021262",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "대구연호 A-2BL 고령자복지 통합공공임대주택 입주자모집",
+      "region": "대구",
+      "regionGroup": "대구",
+      "regionRaw": "대구광역시",
+      "district": "대구광역시 수성구 이천동 236-1",
+      "address": "대구광역시 수성구 이천동 236-1",
+      "supplyType": "통합공공임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [],
+      "extraRequirements": [
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": 100,
+      "types": [],
+      "applyStart": "2027-01-12",
+      "applyEnd": "2027-01-14",
+      "applyDates": "2027-01-12 ~ 2027-01-14",
+      "openTime": "10:00",
+      "closeTime": "18:10",
+      "applyWay": "both",
+      "applyPlace": "대구광역시 달서구 상화로 272(도원동) LH대구경북지역본부",
+      "applyPlaceDates": [
+        "2027-01-13",
+        "2027-01-14"
+      ],
+      "applyGuide": [
+        "현장신청접수시 신청접수 첫날 등 접수 초기에는 신청자가 집중되어 현장 대기시간이 길어질 수 있으니 이 점 유의하시어 여유 있게 방문하여 주시기 바랍니다.",
+        "장소 : LH대구경북지역본부 2층 커뮤니티실",
+        "현장접수시 구비서류가 미비할 경우 접수가 불가합니다.",
+        "65세 이상 고령자 등 인터넷 접수가 어려우신 분에 한하여 현장접수가 가능합니다."
+      ],
+      "applyTel": "1600-1004",
+      "announceDate": "2026-12-30",
+      "winnersDate": "2027-06-25",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021262&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=48&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70206975",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "place": "대구연호 A-2블록 통합공공임대",
+          "label": "31AS",
+          "area": "31.86",
+          "count": 100
+        }
+      ]
+    },
+    {
+      "id": "lh0000061241",
+      "origin": "lh",
+      "lhPanId": "0000061241",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_sale",
+      "houseSecd": null,
+      "name": "병점복합타운 주복1블록 오피스텔 분양광고",
+      "region": "경기",
+      "regionGroup": "경기",
+      "regionRaw": "경기도",
+      "district": "경기도 화성시 병점구 병점노을2로 13 (병점동) 병점복합타운 주복1BL",
+      "address": "경기도 화성시 병점구 병점노을2로 13 (병점동) 병점복합타운 주복1BL",
+      "supplyType": "공공분양",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 공고문에서 신청 자격을 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [],
+      "extraRequirements": [
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "평균 분양가",
+      "priceMin": 50076,
+      "priceMax": 50076,
+      "priceRange": "50,076만 원 ~ 50,076만 원",
+      "units": 54,
+      "types": [],
+      "applyStart": "2027-01-14",
+      "applyEnd": "2027-01-15",
+      "applyDates": "2027-01-14 ~ 2027-01-15",
+      "openTime": "10:00",
+      "closeTime": "17:00",
+      "applyWay": "net",
+      "applyPlace": "경기도 화성시 동탄구 청계동 519-1, LH 병점복합타운 주복1블록 주택전시관",
+      "applyGuide": [
+        "본 오피스텔은 실물 견본주택(유니트)를 건립하지 않으며, 주택전시관은 현장 청약신청(법인) 및 계약체결 장소로만 활용됩니다.",
+        "개인은 인터넷 청약신청만 가능합니다.(방문신청 불가)"
+      ],
+      "applyTel": "031-8077-7989",
+      "announceDate": "2026-12-30",
+      "winnersDate": "2027-01-20",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061241&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70221837",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "place": "병점복합타운(주상복합) 주복1",
+          "label": "84.99O",
+          "area": "84.99",
+          "count": 54,
+          "price": 500759000
         }
       ]
     },
@@ -4476,6 +4684,136 @@
       ]
     },
     {
+      "id": "lh2015122300021251",
+      "origin": "lh",
+      "lhPanId": "2015122300021251",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "[전남광주통합특별시 해남군] 다자녀 매입임대주택 예비입주자 모집 공고",
+      "region": "전국",
+      "regionGroup": "전국",
+      "regionRaw": "전국",
+      "district": "",
+      "address": "",
+      "supplyType": "매입임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [
+        "공통신청자격: 입주자 모집공고일(2026.12.30.) 현재 두 명 이상의 직계비속*을 양육하는 무주택세대구성원으로서, 해당 세대의 월평균소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 70% 이하이고, 국민임대주택 자산 기준(총자산 34,500만원, 자동차 4,542만원 이하)을 충족하는 다자녀 가구 * 직계비속 : 태아를 포…"
+      ],
+      "extraRequirements": [
+        "공통신청자격: 입주자 모집공고일(2026.12.30.) 현재 두 명 이상의 직계비속*을 양육하는 무주택세대구성원으로서, 해당 세대의 월평균소득이 전년도 도시근로자 가구원수별 가구당 월평균소득의 70% 이하이고, 국민임대주택 자산 기준(총자산 34,500만원, 자동차 4,542만원 이하)을 충족하는 다자녀 가구 * 직계비속 : 태아를 포…",
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": null,
+      "types": [],
+      "applyStart": "2027-01-11",
+      "applyEnd": "2027-01-15",
+      "applyDates": "2027-01-11 ~ 2027-01-15",
+      "announceDate": "2026-12-30",
+      "winnersDate": "2027-03-31",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021251&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70209376",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ]
+    },
+    {
+      "id": "lh2015122300021252",
+      "origin": "lh",
+      "lhPanId": "2015122300021252",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_rent",
+      "houseSecd": null,
+      "name": "[전남광주통합특별시 해남군] 일반 매입임대주택 예비입주자 모집 공고",
+      "region": "전국",
+      "regionGroup": "전국",
+      "regionRaw": "전국",
+      "district": "",
+      "address": "",
+      "supplyType": "매입임대",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 임대 공고는 소득·자산·무주택 기준이 공고마다 달라요. 공고문에서 직접 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [
+        "공통신청자격: 입주자모집공고일(2026.12.30.) 현재 사업대상지역(전남광주통합특별시 해남군)에 주민등록이 등재되어 있는 무주택세대구성원으로서 아래의 1, 2순위 자격을 갖춘 자 ※ 단, 일반 매입임대주택 기입주자는 신청 불가함",
+        "1순위: ①「국민기초생활보장법」 제7조제1항제1호에 따른 생계급여 수급자 또는 제7조제1항제3호에 따른 의료급여 수급자 ②「한부모가족지원법 시행규칙」 제3조에 따라 여성가족부장관이 정하는 기준에 해당하는 지원대상 한부모가족 ③「국민기초생활보장법」 제2조제1호 또는 제2조제10호에 해당하는 자 중 국토교통부가 설정한 최저주거기준에 …",
+        "2순위: ① 해당 세대의 월평균소득이 전년도 도시근로자 가구원수별(태아를 포함) 가구당 월평균소득의 50%이하인 자로 영구임대주택 자산기준을 충족한 자 ②「장애인복지법」에 의해 제32조제1항에 따라 장애인등록증이 교부된 자(지적장애인·정신장애인 및 장애의 정도가 심한 뇌병변장애인의 경우 배우자 포함) 중 해당 세대의 월평균소득이 …"
+      ],
+      "extraRequirements": [
+        "공통신청자격: 입주자모집공고일(2026.12.30.) 현재 사업대상지역(전남광주통합특별시 해남군)에 주민등록이 등재되어 있는 무주택세대구성원으로서 아래의 1, 2순위 자격을 갖춘 자 ※ 단, 일반 매입임대주택 기입주자는 신청 불가함",
+        "1순위: ①「국민기초생활보장법」 제7조제1항제1호에 따른 생계급여 수급자 또는 제7조제1항제3호에 따른 의료급여 수급자 ②「한부모가족지원법 시행규칙」 제3조에 따라 여성가족부장관이 정하는 기준에 해당하는 지원대상 한부모가족 ③「국민기초생활보장법」 제2조제1호 또는 제2조제10호에 해당하는 자 중 국토교통부가 설정한 최저주거기준에 …",
+        "2순위: ① 해당 세대의 월평균소득이 전년도 도시근로자 가구원수별(태아를 포함) 가구당 월평균소득의 50%이하인 자로 영구임대주택 자산기준을 충족한 자 ②「장애인복지법」에 의해 제32조제1항에 따라 장애인등록증이 교부된 자(지적장애인·정신장애인 및 장애의 정도가 심한 뇌병변장애인의 경우 배우자 포함) 중 해당 세대의 월평균소득이 …",
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "임대보증금·월임대료",
+      "priceMin": null,
+      "priceMax": null,
+      "priceRange": "공고문 확인",
+      "units": null,
+      "types": [],
+      "applyStart": "2027-01-11",
+      "applyEnd": "2027-01-15",
+      "applyDates": "2027-01-11 ~ 2027-01-15",
+      "announceDate": "2026-12-30",
+      "winnersDate": "2027-03-31",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021252&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70209424",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ]
+    },
+    {
       "id": "lh2015122300021253",
       "origin": "lh",
       "lhPanId": "2015122300021253",
@@ -4533,6 +4871,100 @@
       "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
       "sources": [
         "LH"
+      ]
+    },
+    {
+      "id": "lh0000061243",
+      "origin": "lh",
+      "lhPanId": "0000061243",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_sale",
+      "houseSecd": null,
+      "name": "안산신길2 A-1블록 신혼희망타운(공공분양) 입주자모집공고",
+      "region": "경기",
+      "regionGroup": "경기",
+      "regionRaw": "경기도",
+      "district": "경기도 안산시 단원구 신길동 일원 안산신길2 공공주택지구 내 A-1블록",
+      "address": "경기도 안산시 단원구 신길동 일원 안산신길2 공공주택지구 내 A-1블록",
+      "supplyType": "신혼희망타운(공공분양)",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 공고문에서 신청 자격을 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [],
+      "extraRequirements": [
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "평균 분양가",
+      "priceMin": 45134,
+      "priceMax": 45492,
+      "priceRange": "45,134만 원 ~ 45,492만 원",
+      "units": 357,
+      "types": [],
+      "applyStart": "2027-01-18",
+      "applyEnd": "2027-01-19",
+      "applyDates": "2027-01-18 ~ 2027-01-19",
+      "steps": [
+        {
+          "key": "pre",
+          "start": "2027-01-11",
+          "end": "2027-01-12"
+        },
+        {
+          "key": "general",
+          "start": "2027-01-18",
+          "end": "2027-01-19",
+          "label": "본청약"
+        }
+      ],
+      "openTime": "10:00",
+      "closeTime": "17:00",
+      "applyWay": "net",
+      "applyPlace": "경기도 수원시 권선구 금곡동 1149",
+      "applyTel": "297-5229",
+      "announceDate": "2026-12-30",
+      "winnersDate": "2027-01-29",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061243&ccrCnntSysDsCd=02&uppAisTpCd=39&aisTpCd=39&mi=1027",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70216201",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "place": "안산신길2 A-1,3",
+          "label": "55A",
+          "area": "55.98",
+          "count": 274,
+          "price": 454918000
+        },
+        {
+          "place": "안산신길2 A-1,3",
+          "label": "55B",
+          "area": "55.82",
+          "count": 83,
+          "price": 451338000
+        }
       ]
     },
     {
@@ -4700,6 +5132,125 @@
           "label": "46A",
           "area": "46.36",
           "count": 28
+        }
+      ]
+    },
+    {
+      "id": "lh0000061244",
+      "origin": "lh",
+      "lhPanId": "0000061244",
+      "houseManageNo": "",
+      "pblancNo": "",
+      "category": "lh_sale",
+      "houseSecd": null,
+      "name": "고양창릉 S-2블록 공공분양주택 입주자모집공고",
+      "region": "경기",
+      "regionGroup": "경기",
+      "regionRaw": "경기도",
+      "district": "경기도 고양시 덕양구 도내동 고양창릉 공공주택지구내 S-2블록",
+      "address": "경기도 고양시 덕양구 도내동 고양창릉 공공주택지구내 S-2블록",
+      "supplyType": "공공분양",
+      "lhStatus": "공고중",
+      "housingRequirement": "확인 필요",
+      "requiredDeposit": null,
+      "depositNote": "청약통장·소득·자산 기준은 공고문에서 확인 필요",
+      "residenceRequirement": "확인 필요",
+      "eligibleRegions": [],
+      "priorityRegions": [],
+      "householderOnly": null,
+      "verified": false,
+      "eligibilityStatus": "needs_review",
+      "eligibility": {
+        "state": "needs_review",
+        "reason": "LH 공고문에서 신청 자격을 확인해 주세요."
+      },
+      "evidence": {},
+      "lhRequirements": [],
+      "extraRequirements": [
+        "신청 자격(소득·자산·무주택 등)은 LH 공고문에서 확인해야 합니다"
+      ],
+      "priceLabel": "평균 분양가",
+      "priceMin": 59316,
+      "priceMax": 85306,
+      "priceRange": "59,316만 원 ~ 85,306만 원",
+      "units": 773,
+      "types": [],
+      "applyStart": "2027-01-25",
+      "applyEnd": "2027-01-27",
+      "applyDates": "2027-01-25 ~ 2027-01-27",
+      "steps": [
+        {
+          "key": "special",
+          "start": "2027-01-25",
+          "end": "2027-01-25"
+        },
+        {
+          "key": "general",
+          "start": "2027-01-26",
+          "end": "2027-01-27"
+        }
+      ],
+      "specialStart": "2027-01-25",
+      "specialEnd": "2027-01-25",
+      "openTime": "10:00",
+      "closeTime": "17:00",
+      "applyWay": "net",
+      "applyPlace": "경기도 파주시 가람로116번길 111 (와동동)",
+      "applyGuide": [
+        "방문청약접수불가(인터넷 청약접수만 가능)"
+      ],
+      "applyTel": "943-2230",
+      "announceDate": "2026-12-30",
+      "winnersDate": "2027-02-17",
+      "contractStart": null,
+      "moveIn": null,
+      "builder": "한국토지주택공사(LH)",
+      "tel": null,
+      "detailUrl": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061244&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+      "applyUrl": "",
+      "applyPath": "LH 청약플러스",
+      "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70220456",
+      "source": "LH 청약플러스 분양·임대 공고 (한국토지주택공사)",
+      "sourceUrl": "https://www.data.go.kr/data/15058530/openapi.do",
+      "sourceEndpoint": "lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
+      "sources": [
+        "LH"
+      ],
+      "supply": [
+        {
+          "place": "고양창릉 S-02",
+          "label": "59.93D",
+          "area": "59.93",
+          "count": 424,
+          "price": 597695000
+        },
+        {
+          "place": "고양창릉 S-02",
+          "label": "59.44E",
+          "area": "59.44",
+          "count": 102,
+          "price": 593165000
+        },
+        {
+          "place": "고양창릉 S-02",
+          "label": "84.51B",
+          "area": "84.51",
+          "count": 95,
+          "price": 832013000
+        },
+        {
+          "place": "고양창릉 S-02",
+          "label": "84.95C",
+          "area": "84.95",
+          "count": 35,
+          "price": 853057000
+        },
+        {
+          "place": "고양창릉 S-02",
+          "label": "84.96D",
+          "area": "84.96",
+          "count": 117,
+          "price": 834617000
         }
       ]
     },
