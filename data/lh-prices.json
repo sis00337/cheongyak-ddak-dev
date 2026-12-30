@@ -845,6 +845,18 @@
     },
     "units": 659
    }
+  },
+  "2015122300021253": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70202142",
+   "promptVersion": 1,
+   "readAt": "2026-12-30T12:19:05+09:00",
+   "price": {
+    "note": {
+     "text": "시중 시세 30∼40% 수준",
+     "page": 2
+    },
+    "units": 1
+   }
   }
  }
 }
