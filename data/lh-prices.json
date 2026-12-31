@@ -867,6 +867,24 @@
     },
     "units": 659
    }
+  },
+  "2015122300021214": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70215143",
+   "promptVersion": 1,
+   "readAt": "2026-12-31T12:26:04+09:00",
+   "price": {
+    "deposit": {
+     "min": 8906000,
+     "max": 34060000,
+     "page": 6
+    },
+    "rent": {
+     "min": 128180,
+     "max": 490220,
+     "page": 6
+    },
+    "units": 90
+   }
   }
  }
 }
