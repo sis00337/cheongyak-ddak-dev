@@ -200,24 +200,6 @@
     }
    }
   },
-  "2015122300021176": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69850830",
-   "promptVersion": 1,
-   "readAt": "2026-12-22T20:21:04+09:00",
-   "price": {
-    "deposit": {
-     "min": 12294000,
-     "max": 47422000,
-     "page": 7
-    },
-    "rent": {
-     "min": 136990,
-     "max": 528420,
-     "page": 7
-    },
-    "units": 42
-   }
-  },
   "2015122300021142": {
    "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70054538",
    "promptVersion": 1,
@@ -686,6 +668,24 @@
     "units": 1
    }
   },
+  "2015122300021214": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70215143",
+   "promptVersion": 1,
+   "readAt": "2026-12-31T12:26:04+09:00",
+   "price": {
+    "deposit": {
+     "min": 8906000,
+     "max": 34060000,
+     "page": 6
+    },
+    "rent": {
+     "min": 128180,
+     "max": 490220,
+     "page": 6
+    },
+    "units": 90
+   }
+  },
   "2015122300021170": {
    "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69779135",
    "promptVersion": 1,
@@ -868,22 +868,41 @@
     "units": 659
    }
   },
-  "2015122300021214": {
-   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70215143",
+  "2015122300021271": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70224093",
    "promptVersion": 1,
-   "readAt": "2026-12-31T12:26:04+09:00",
+   "readAt": "2026-12-31T20:02:20+09:00",
    "price": {
     "deposit": {
-     "min": 8906000,
-     "max": 34060000,
-     "page": 6
+     "min": 1000000,
+     "max": 2000000,
+     "page": 2
     },
-    "rent": {
-     "min": 128180,
-     "max": 490220,
-     "page": 6
+    "units": 271
+   }
+  },
+  "2015122300021272": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70224150",
+   "promptVersion": 1,
+   "readAt": "2026-12-31T20:02:20+09:00",
+   "price": {
+    "note": {
+     "text": "시중 시세의 30~40% 수준",
+     "page": 2
     },
-    "units": 90
+    "units": 95
+   }
+  },
+  "2015122300021273": {
+   "pdfUrl": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=70224196",
+   "promptVersion": 1,
+   "readAt": "2026-12-31T20:02:20+09:00",
+   "price": {
+    "note": {
+     "text": "시중 시세의 70~80% 수준 (80% 준전세형)",
+     "page": 2
+    },
+    "units": 60
    }
   }
  }
